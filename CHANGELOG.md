@@ -12,6 +12,10 @@
 - Đồng hồ thảo luận có tạm dừng, chạy tiếp, kết thúc sớm và báo khi sắp hết giờ.
 - Log chia theo từng đêm và ngày; màn Kết thúc hiện role và tình trạng của mọi người.
 - Nút bánh răng trên dòng của role khi tạo ván chứa tùy chọn riêng của role đó; bước luật chỉ còn luật chung.
+- Đủ 37 vai trò chơi được, gồm các role soi, Cupid, Thợ Săn, Khủng Bố, các loại Sói, Kẻ Phá Rối và các role trung lập. Ma Cà Rồng vẫn ẩn.
+- Khi có người đổi vai trò, app báo cho quản trò và cho người đó xem thẻ mới. Ai nhận Thợ Săn, Cupid hay Nhân Bản giữa ván được dùng kỹ năng một lần ngay lúc đó.
+- Ban ngày nhắc ai bị cấm nói, ai không được vote, khi nào được treo 2 người và ai đang chờ công bố.
+- Thêm các cách thắng của Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái và Sói Cô Độc. Kẻ Phá Rối còn sống thì thắng cùng.
 - Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
 - Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
 - Logo và mặt sau thẻ.

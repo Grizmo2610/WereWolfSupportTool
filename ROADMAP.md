@@ -114,23 +114,23 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 4. Đủ role và luật
 
 ### 4.1 Role ban đêm còn lại
-- [ ] Các role soi, Mục Sư, Nữ Thợ Săn, Sát Nhân, Con Bạc, Pháp Sư, Mụ Già, Khăn Đỏ, Thám Tử
-- [ ] Các loại Sói, Thanh Niên Cứng, Người Bị Bệnh
-- [ ] Kiểm tra: phần C và D còn lại, K2
+- [x] Các role soi, Mục Sư, Nữ Thợ Săn, Sát Nhân, Con Bạc, Pháp Sư, Mụ Già, Khăn Đỏ, Thám Tử
+- [x] Các loại Sói, Thanh Niên Cứng, Người Bị Bệnh
+- [ ] Kiểm tra trên app (luật đã chạy đúng trên lõi): phần C và D còn lại, K2
 
 ### 4.2 Chết dây chuyền và chờ công bố
-- [ ] Cupid, Thợ Săn, Khủng Bố, hàng xóm theo vòng ghế, nhãn **Chờ công bố**
-- [ ] Kiểm tra: phần E, B13
+- [x] Cupid, Thợ Săn, Khủng Bố, hàng xóm theo vòng ghế, nhãn **Chờ công bố**
+- [ ] Kiểm tra trên app (luật đã chạy đúng trên lõi): phần E, B13
 
 ### 4.3 Đổi role giữa ván
-- [ ] Kẻ Bị Nguyền, Tiên Tri Tập Sự, Bà Đồng, Nhân Bản, Kẻ Phá Rối, Bợm Nhậu
-- [ ] Cho xem role mới, lượt một lần của Thợ Săn, Cupid và Nhân Bản
-- [ ] Kiểm tra: phần F, B11
+- [x] Kẻ Bị Nguyền, Tiên Tri Tập Sự, Bà Đồng, Nhân Bản, Kẻ Phá Rối, Bợm Nhậu
+- [x] Cho xem role mới, lượt một lần của Thợ Săn, Cupid và Nhân Bản
+- [ ] Kiểm tra trên app (luật đã chạy đúng trên lõi): phần F, B11
 
 ### 4.4 Ban ngày và thắng thua còn lại
-- [ ] Hoàng Tử, Sói Con, Kẻ Chán Đời, Song Sinh, Cặp đôi, Chủ Giáo Phái, Sói Cô Độc, Sát Nhân
-- [ ] Ma Cà Rồng: viết code và để ẩn; chưa có điều kiện thắng nên chỉ kiểm tra được là không xuất hiện trong ván
-- [ ] Kiểm tra: phần G và H còn lại, trừ H17 để sang phần 5
+- [x] Hoàng Tử, Sói Con, Kẻ Chán Đời, Song Sinh, Cặp đôi, Chủ Giáo Phái, Sói Cô Độc, Sát Nhân
+- [x] Ma Cà Rồng: viết code và để ẩn; chưa có điều kiện thắng nên chỉ kiểm tra được là không xuất hiện trong ván
+- [ ] Kiểm tra trên app (luật đã chạy đúng trên lõi): phần G và H còn lại, trừ H17 để sang phần 5
 
 ## Phần 5. Hoàn thiện
 
