@@ -10,6 +10,10 @@ Role đã chết hoặc hết kỹ năng vẫn **gọi giả**. Role không có 
 
 **Chỉ đêm 1:** Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ, Thợ Săn (bắt buộc đánh dấu 1 người). Các đêm sau không gọi những lượt này, kể cả gọi giả; riêng Khăn Đỏ theo dòng cuối của bảng dưới. Bà Ngoại và Khăn Đỏ nhận ra nhau ở đêm 1: Bà Ngoại mở mắt trước và giữ nguyên, Khăn Đỏ mở mắt sau, hai người nhìn nhau rồi cùng nhắm mắt. Chế độ có bài gọi thêm mọi role không thức đêm (trừ Dân thường) để gán tên.
 
+Đêm 1 của chế độ có bài, app chưa biết ai giữ role nào cho tới khi gán, nên thứ tự gọi đổi như sau để kết quả soi luôn đúng:
+- Các role chỉ cần gán tên được gọi trước tiên.
+- Tiên Tri Bí Ẩn và Ngoại Cảm được gọi sau cùng. Khi bật "Tiên Tri thấy phe Trung lập" thì Tiên Tri và Sói Tiên Tri cũng gọi sau cùng.
+
 **Mỗi đêm:**
 
 | # | Role | Mục tiêu / hành động | Giới hạn |
