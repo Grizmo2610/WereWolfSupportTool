@@ -14,7 +14,7 @@ export function UpdateNotice({ postponed }: { postponed: boolean }) {
 
   // the new version takes over every tab, so a game started in another tab is shown here instead
   async function update() {
-    if (await hasActiveGame().catch(() => false)) await load()
+    if (await hasActiveGame().catch(() => true)) await load()
     else await updateServiceWorker()
   }
 
