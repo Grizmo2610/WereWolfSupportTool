@@ -10,13 +10,14 @@ import { useGame } from '../../store/useGame.ts'
 import { DealScreen } from './DealScreen.tsx'
 import { HandoverMessage } from './HandoverMessage.tsx'
 import { HostReturnButton } from './HostReturnButton.tsx'
+import { NewRoleScreen } from './NewRoleScreen.tsx'
 import { ReviewScreen } from './ReviewScreen.tsx'
 import { useBackGuard } from './useBackGuard.ts'
 
 export function PlayerScreen({ handover }: { handover: Handover }) {
   const amend = useGameStore((store) => store.amend)
   const [locks, setLocks] = useState(0)
-  const playerId = handover.screen === 'deal' ? handover.playerId : ''
+  const playerId = 'playerId' in handover ? handover.playerId : ''
 
   useBackGuard(() => {
     setLocks((count) => count + 1)
@@ -53,6 +54,8 @@ function CurrentScreen({ handover }: { handover: Handover }) {
           <HostReturnButton />
         </section>
       )
+    case 'new_role':
+      return <NewRoleScreen playerId={handover.playerId} />
     case 'return':
       return (
         <HandoverMessage label={text.return_to} name={text.host}>

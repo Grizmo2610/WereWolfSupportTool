@@ -1,28 +1,24 @@
-import { getPlayer, isInPlay, isWolf, listHolders } from './players.ts'
+import { getPlayer, isInPlay, isWolf, listHolders, listPlayers } from './players.ts'
+import { pickRandom } from './random.ts'
 import { getFaction, type RoleId } from './roles/roleIds.ts'
-import type { GameState, NightTurn, PlayerState, TurnAction, TurnStage } from './types.ts'
+import { getNeighbors } from './seats.ts'
+import { countInDeck } from './turns.ts'
+import type { GameState, NightTurn, PlayerState, TurnAction, TurnId, TurnStage } from './types.ts'
 
 export const POTION_SAVE = 'witch_save'
 export const POTION_POISON = 'witch_poison'
+export const ALPHA_CONVERT = 'alpha_convert'
 
-const NIGHT_ORDER: readonly NightTurn[] = [
-  { id: 'wolf_pack', roles: ['werewolf'] },
-  { id: 'guard', roles: ['guard'] },
-  { id: 'seer', roles: ['seer'] },
-  { id: 'witch', roles: ['witch'] },
-]
-
-export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self'
+export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' | 'in_couple' | 'in_cult'
 export type SeerResult = 'wolf' | 'village' | 'neutral'
+export type TurnResult =
+  | { kind: 'side'; side: SeerResult }
+  | { kind: 'role'; roleId: RoleId }
+  | { kind: 'same_side'; same: boolean }
+  | { kind: 'has_wolf'; found: boolean }
+  | { kind: 'wolf_name' }
 
-export function buildTurns(state: GameState): NightTurn[] {
-  const inGame = (roleId: RoleId) => countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0
-  return NIGHT_ORDER.map((turn) => ({ ...turn, roles: turn.roles.filter(inGame) })).filter((turn) => turn.roles.length > 0)
-}
-
-export function countInDeck(state: GameState, roleId: RoleId): number {
-  return state.setup.roleCounts[roleId] ?? 0
-}
+const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
 
 export function getCurrentTurn(state: GameState): NightTurn | undefined {
   return state.night?.turns[state.night.turnIndex]
@@ -34,7 +30,17 @@ export function getRoleToAssign(state: GameState, turn: NightTurn): RoleId | und
 }
 
 export function getActors(state: GameState, turn: NightTurn): PlayerState[] {
-  return listHolders(state, turn.roles).filter((player) => isInPlay(player) && hasAbilityLeft(player))
+  return listHolders(state, turn.roles).filter((player) => isInPlay(player) && canAct(player, turn))
+}
+
+function canAct(player: PlayerState, turn: NightTurn): boolean {
+  if (turn.id === 'witch') return canUsePotion(player, POTION_SAVE) || canUsePotion(player, POTION_POISON)
+  if (turn.id === 'wolf_pack') return player.roleId !== 'vegetarian_wolf'
+  return !turn.oncePerGame || !player.usedAbilities.includes(turn.id)
+}
+
+export function isPackSick(state: GameState, turn: NightTurn): boolean {
+  return turn.id === 'wolf_pack' && state.wolvesSickRound === state.round
 }
 
 export function isFakeTurn(state: GameState, turn: NightTurn): boolean {
@@ -43,23 +49,27 @@ export function isFakeTurn(state: GameState, turn: NightTurn): boolean {
 
 export function getOpeningStage(state: GameState, turn: NightTurn): TurnStage {
   if (getRoleToAssign(state, turn)) return 'assign'
-  return isFakeTurn(state, turn) ? 'done' : 'act'
-}
-
-function hasAbilityLeft(player: PlayerState): boolean {
-  if (player.roleId !== 'witch') return true
-  return canUsePotion(player, POTION_SAVE) || canUsePotion(player, POTION_POISON)
+  const nothingToDo = turn.kind === 'assign' || turn.kind === 'meet' || isPackSick(state, turn) || isFakeTurn(state, turn)
+  return nothingToDo ? 'done' : 'act'
 }
 
 export function canUsePotion(witch: PlayerState, potion: string): boolean {
   return !witch.usedAbilities.includes(potion)
 }
 
+export function canConvert(state: GameState, turn: NightTurn): boolean {
+  return turn.id === 'wolf_pack' &&
+    getActors(state, turn).some((player) => player.roleId === 'alpha_wolf' && !player.usedAbilities.includes(ALPHA_CONVERT))
+}
+
 export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string): InvalidReason | undefined {
   const target = getPlayer(state, targetId)
   if (!isInPlay(target)) return 'dead'
+  if (NOT_SELF.has(turn.id) && getActors(state, turn).some((actor) => actor.id === targetId)) return 'self'
   if (turn.id === 'wolf_pack' && isWolf(target)) return 'wolf_teammate'
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
+  if (turn.id === 'cupid' && state.couples.some((couple) => couple.includes(targetId))) return 'in_couple'
+  if (turn.id === 'cult_leader' && target.inCult) return 'in_cult'
   return undefined
 }
 
@@ -72,6 +82,28 @@ function getGuardProblem(state: GameState, turn: NightTurn, targetId: string): I
   return repeated ? 'guarded_last_night' : undefined
 }
 
+export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
+  return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= turn.targetCount
+}
+
+export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison'>): boolean {
+  if (turn.kind !== 'witch') {
+    const { targetIds } = action
+    return new Set(targetIds).size === turn.targetCount && targetIds.length === turn.targetCount &&
+      targetIds.every((id) => !getInvalidReason(state, turn, id))
+  }
+  const count = Number(action.save !== undefined) + Number(action.poison !== undefined)
+  return count === 1 || (count === 2 && state.setup.options.witch_two_potions)
+}
+
+// the draw depends only on the seed and the night, so undoing it brings the same name back
+export function drawTargets(state: GameState, turn: NightTurn): string[] {
+  const candidates = listPlayers(state).filter((player) =>
+    isInPlay(player) && (turn.id === 'red_hood' ? isWolf(player) : player.roleId !== turn.id))
+  const drawn = pickRandom(candidates, state.setup.seed, state.round, turn.id)
+  return drawn ? [drawn.id] : []
+}
+
 export function getSeerResult(state: GameState, targetId: string): SeerResult {
   const { roleId } = getPlayer(state, targetId)
   if (roleId === null) return 'village'
@@ -80,21 +112,37 @@ export function getSeerResult(state: GameState, targetId: string): SeerResult {
   return faction === 'neutral' && !state.setup.options.seer_sees_neutral ? 'village' : faction
 }
 
+export function getAskedNeighbors(state: GameState, playerId: string): string[] {
+  return getNeighbors(state.seatOrder, playerId, (id) => isInPlay(getPlayer(state, id)))
+}
+
+export function getTurnResult(state: GameState, turnId: TurnId, targetIds: readonly string[]): TurnResult | undefined {
+  const [first, second] = targetIds
+  if (first === undefined) return undefined
+  switch (turnId) {
+    case 'seer':
+    case 'wolf_seer':
+      return { kind: 'side', side: getSeerResult(state, first) }
+    case 'mystic_seer':
+      return { kind: 'role', roleId: getPlayer(state, first).roleId ?? 'villager' }
+    case 'clairvoyant':
+      return { kind: 'same_side', same: second !== undefined && getSeerResult(state, first) === getSeerResult(state, second) }
+    case 'detective':
+      return { kind: 'has_wolf', found: [first, ...getAskedNeighbors(state, first)].some((id) => isWolf(getPlayer(state, id))) }
+    case 'red_hood':
+      return { kind: 'wolf_name' }
+    default:
+      return undefined
+  }
+}
+
 // the host may turn a result towards one player, so nothing private may share the screen with it
 export function isResultShown(state: GameState): boolean {
   const turn = getCurrentTurn(state)
-  return state.night?.stage === 'done' && turn?.id === 'seer' && state.night.actions.seer !== undefined
+  const action = turn && state.night?.actions[turn.id]
+  return state.night?.stage === 'done' && action !== undefined && getTurnResult(state, action.turn, action.targetIds) !== undefined
 }
 
 export function getWolfTarget(state: GameState): string | undefined {
   return state.night?.actions.wolf_pack?.targetIds[0]
-}
-
-export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison'>): boolean {
-  if (turn.id !== 'witch') {
-    const [targetId] = action.targetIds
-    return action.targetIds.length === 1 && targetId !== undefined && !getInvalidReason(state, turn, targetId)
-  }
-  const count = Number(action.save !== undefined) + Number(action.poison !== undefined)
-  return count === 1 || (count === 2 && state.setup.options.witch_two_potions)
 }

@@ -46,7 +46,7 @@ export function HostBar() {
             <Button tone="secondary" onClick={() => void handOver({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
             {game.mode === 'no-card' && (
               <>
-                <Button tone="secondary" disabled={!game.dealt} onClick={() => void handOver({ handover: { screen: 'review' } })}>
+                <Button tone="secondary" disabled={!game.dealt || state.notices.length > 0} onClick={() => void handOver({ handover: { screen: 'review' } })}>
                   {handover.review}
                 </Button>
                 <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>

@@ -1,6 +1,6 @@
 import log from '../../content/log.yaml'
 import type { LogLine, LogSection } from '../core/log.ts'
-import type { SeerResult } from '../core/night.ts'
+import type { TurnResult } from '../core/night.ts'
 import type { TurnId } from '../core/types.ts'
 import { format } from './format.ts'
 import { getRoleText } from './roles.ts'
@@ -12,15 +12,26 @@ const { sections, lines, causes } = log as TextOf<typeof LOG_SCHEMA>
 const TARGET_LINES: Partial<Record<TurnId, string>> = {
   wolf_pack: lines.target_wolf_pack,
   guard: lines.target_guard,
-  seer: lines.target_seer,
 }
 
 export function getTurnName(turn: TurnId): string {
   return turn === 'wolf_pack' ? uiText.night.wolf_pack : getRoleText(turn).name
 }
 
-export function getSeerResultText(result: SeerResult): string {
-  return uiText.night[`result_${result}`]
+export function getResultText(result: TurnResult): string | undefined {
+  const { night } = uiText
+  switch (result.kind) {
+    case 'side':
+      return night[`result_${result.side}`]
+    case 'role':
+      return getRoleText(result.roleId).name
+    case 'same_side':
+      return result.same ? night.same_side : night.other_side
+    case 'has_wolf':
+      return result.found ? night.has_wolf : night.no_wolf
+    case 'wolf_name':
+      return undefined
+  }
 }
 
 export function getSectionTitle(section: LogSection): string {
@@ -35,9 +46,10 @@ export function getLogText(line: LogLine): string {
     case 'assign':
       return format(lines.assign, { role: getRoleText(line.roleId).name, names: line.names.join(', ') })
     case 'target': {
-      const template = TARGET_LINES[line.turn] ?? lines.target
-      const result = line.result ? getSeerResultText(line.result) : ''
-      return format(template, { role: getTurnName(line.turn), name: line.name, result })
+      const result = line.result && getResultText(line.result)
+      const name = line.names.join(', ') || uiText.night.no_wolf_left
+      const template = line.convert ? lines.target_convert : result ? lines.target_result : TARGET_LINES[line.turn] ?? lines.target
+      return format(template, { role: getTurnName(line.turn), name, result: result ?? '' })
     }
     case 'hidden_target':
       return format(lines.hidden_target, { role: getTurnName(line.turn) })
@@ -51,12 +63,20 @@ export function getLogText(line: LogLine): string {
     case 'deaths':
       return getDeathsText(line.deaths)
     case 'lynch':
-      return line.name === undefined ? lines.lynch_nobody : format(lines.lynch, { name: line.name })
+      return getLynchText(line)
+    case 'role_change':
+      return format(lines.role_change, { name: line.name, role: getRoleText(line.roleId).name })
     case 'winner':
       return format(lines.winner, { winner: uiText.end[line.winner] })
     default:
       return lines[line.kind]
   }
+}
+
+function getLynchText({ name, spared, followers }: Extract<LogLine, { kind: 'lynch' }>): string {
+  if (name === undefined) return lines.lynch_nobody
+  if (spared) return format(lines.lynch_spared, { name })
+  return followers.length > 0 ? format(lines.lynch_followers, { name, followers: followers.join(', ') }) : format(lines.lynch, { name })
 }
 
 function getDeathsText(deaths: Extract<LogLine, { kind: 'deaths' }>['deaths']): string {

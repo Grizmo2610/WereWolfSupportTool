@@ -2,7 +2,7 @@ import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { getPlayer } from '../../core/players.ts'
+import { getPlayer, isInPlay } from '../../core/players.ts'
 import type { DayState, Death, GameState } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -16,10 +16,12 @@ export function DayView({ day }: { day: DayState }) {
   const { host, day: text } = uiText
   const { game, state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
+  const canVoteAgain = day.lynchesLeft > 0
 
   return (
     <section>
       <h1 className="mb-5 font-display text-3xl font-extrabold">{format(host.day, { round: state.round })}</h1>
+      {!state.winner && day.step !== 'result' && <DayEffects day={day} />}
       {day.step === 'announce' && (
         <>
           <ReadAloud lines={[text.wake, ...getDeathLines(state, day.announced)]} />
@@ -42,16 +44,54 @@ export function DayView({ day }: { day: DayState }) {
       {day.step === 'vote' && <VotePanel />}
       {day.step === 'result' && (
         <>
-          <ReadAloud lines={getLynchLines(state, day.lynched)} />
+          <ReadAloud lines={[getLynchLine(state, day)]} />
+          <WaitingDeaths />
           {!state.winner && (
             <StickyActions>
-              <Button className="col-span-2" onClick={() => dispatch({ type: 'start_night' })}>{text.to_night}</Button>
+              <Button className="col-span-2" onClick={() => dispatch({ type: canVoteAgain ? 'start_vote' : 'start_night' })}>
+                {canVoteAgain ? text.second_vote : text.to_night}
+              </Button>
             </StickyActions>
           )}
         </>
       )}
       {state.winner && <WinnerPanel winner={state.winner} />}
     </section>
+  )
+}
+
+function DayEffects({ day }: { day: DayState }) {
+  const { day: text } = uiText
+  const { state } = useGame()
+  const listNames = (ids: string[]) => ids.map((id) => getPlayer(state, id)).filter(isInPlay).map(({ name }) => name).join(', ')
+  const muted = listNames(day.muted)
+  const voteless = listNames(day.voteless)
+  const lines = [
+    day.saboteurUsed && day.step === 'announce' && text.saboteur_used,
+    muted && format(text.muted_line, { names: muted }),
+    voteless && format(text.voteless_line, { names: voteless }),
+    day.lynchesLeft > 1 && text.double_lynch,
+  ].filter((line): line is string => typeof line === 'string' && line !== '')
+  if (lines.length === 0) return null
+
+  return (
+    <aside className="mb-6 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3">
+      <h2 className="font-bold text-warning">{text.effects}</h2>
+      <ul className="mt-1 space-y-1 text-base">{lines.map((line) => <li key={line}>{line}</li>)}</ul>
+    </aside>
+  )
+}
+
+function WaitingDeaths() {
+  const { waiting, waiting_hint: hint } = uiText.day
+  const { state } = useGame()
+  if (state.pendingDeaths.length === 0) return null
+  const names = state.pendingDeaths.map(({ playerId }) => getPlayer(state, playerId).name).join(', ')
+  return (
+    <aside className="mt-6 rounded-xl border border-line-strong bg-surface-2 px-4 py-3">
+      <p className="text-base font-semibold">{format(waiting, { names })}</p>
+      {!state.winner && <p className="mt-1 text-sm text-text-2">{hint}</p>}
+    </aside>
   )
 }
 
@@ -70,10 +110,12 @@ function getDeathLines(state: GameState, deaths: Death[]): string[] {
   return deaths.map((death) => describeDeath(state, death, died, died_with_role))
 }
 
-function getLynchLines(state: GameState, deaths: Death[]): string[] {
-  const { nobody_hanged, hanged, hanged_with_role } = uiText.day
-  if (deaths.length === 0) return [nobody_hanged]
-  return deaths.map((death) => describeDeath(state, death, hanged, hanged_with_role))
+function getLynchLine(state: GameState, { lastLynch }: DayState): string {
+  const { nobody_hanged, hanged, hanged_with_role, spared } = uiText.day
+  if (!lastLynch || lastLynch.playerId === null) return nobody_hanged
+  const { playerId } = lastLynch
+  if (lastLynch.spared) return format(spared, { name: getPlayer(state, playerId).name })
+  return describeDeath(state, { playerId, cause: 'lynch' }, hanged, hanged_with_role)
 }
 
 function describeDeath(state: GameState, death: Death, plain: string, withRole: string): string {

@@ -4,8 +4,9 @@ import type { RoleId } from './roles/roleIds.ts'
 export type GameMode = 'no-card' | 'with-card'
 export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
-export type Winner = 'village' | 'wolf'
-export type DeathCause = 'wolf' | 'poison' | 'lynch'
+export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'wolf' | 'village'
+export type DeathCause =
+  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch'
 
 export type RoleCounts = Partial<Record<RoleId, number>>
 
@@ -31,6 +32,7 @@ export type Handover =
   | { screen: 'deal'; playerId: string }
   | { screen: 'review' }
   | { screen: 'roles' }
+  | { screen: 'new_role'; playerId: string }
   | { screen: 'return' }
 
 export interface Game extends GameSetup {
@@ -52,6 +54,8 @@ export interface NightActionData {
   turn: TurnId
   save?: string
   poison?: string
+  // the alpha wolf turns the target into a wolf instead of killing
+  convert?: boolean
 }
 
 export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
@@ -60,6 +64,9 @@ export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
   | { type: 'night_action'; data: NightActionData }
   | { type: 'skip_action'; data: { turn: TurnId } }
   | { type: 'next_turn' }
+  | { type: 'notice_done' }
+  | { type: 'bonus_action'; data: { turn: TurnId } }
+  | { type: 'bonus_skip'; data: { turn: TurnId } }
   | { type: 'resolve_night' }
   | { type: 'start_discussion' }
   | { type: 'start_vote' }
@@ -87,6 +94,12 @@ export interface PlayerState {
   life: LifeStatus
   usedAbilities: string[]
   lastGuarded?: { targetId: string; round: number }
+  blessed?: boolean
+  inCult?: boolean
+  markedTarget?: string
+  cloneTarget?: string
+  // the night a bitten tough youth finally dies
+  doomedRound?: number
 }
 
 export interface Death {
@@ -94,9 +107,16 @@ export interface Death {
   cause: DeathCause
 }
 
+// assign: only names the holder; meet: players open their eyes; draw: the app picks the target
+export type TurnKind = 'target' | 'witch' | 'assign' | 'meet' | 'draw'
+
 export interface NightTurn {
   id: TurnId
   roles: RoleId[]
+  kind: TurnKind
+  targetCount: number
+  oncePerGame?: boolean
+  required?: boolean
 }
 
 export type TurnStage = 'assign' | 'act' | 'done'
@@ -107,6 +127,7 @@ export interface TurnAction {
   targetIds: string[]
   save?: string
   poison?: string
+  convert?: boolean
 }
 
 export interface NightState {
@@ -119,7 +140,21 @@ export interface NightState {
 export interface DayState {
   step: 'announce' | 'discuss' | 'vote' | 'result'
   announced: Death[]
-  lynched: Death[]
+  muted: string[]
+  voteless: string[]
+  saboteurUsed: boolean
+  lynchesLeft: number
+  lastLynch: LynchResult | null
+}
+
+export interface LynchResult {
+  playerId: string | null
+  spared: boolean
+}
+
+export interface RoleNotice {
+  playerId: string
+  roleId: RoleId
 }
 
 export interface GameState {
@@ -128,6 +163,17 @@ export interface GameState {
   round: number
   players: Record<string, PlayerState>
   seatOrder: string[]
+  couples: string[][]
+  pendingDeaths: Death[]
+  // dead players whose role is passed on when the next night starts
+  heirsWaiting: string[]
+  pendingSwap: string[] | null
+  drainedId: string | null
+  wolvesSickRound: number | null
+  doubleLynchRound: number | null
+  // new roles the holders have not seen yet
+  notices: RoleNotice[]
+  bonus: { playerId: string; turn: NightTurn } | null
   night: NightState | null
   day: DayState | null
   winner: Winner | null

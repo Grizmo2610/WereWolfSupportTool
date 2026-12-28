@@ -1,6 +1,6 @@
 import { getUndoEvent } from './game.ts'
-import { getCurrentTurn, getSeerResult, type SeerResult } from './night.ts'
-import { getPlayer } from './players.ts'
+import { getCurrentTurn, getTurnResult, type TurnResult } from './night.ts'
+import { getPlayer, listPlayers } from './players.ts'
 import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import type { Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
@@ -9,14 +9,16 @@ export type LogLine =
   | { kind: 'start_night'; round: number }
   | { kind: 'resolve_night'; round: number }
   | { kind: 'assign'; roleId: RoleId; names: string[] }
-  | { kind: 'target'; turn: TurnId; name: string; result?: SeerResult }
+  | { kind: 'target'; turn: TurnId; names: string[]; convert?: boolean; result?: TurnResult }
   | { kind: 'hidden_target'; turn: TurnId }
   | { kind: 'witch'; saved?: string; poisoned?: string }
   | { kind: 'skip'; turn: TurnId }
   | { kind: 'deaths'; deaths: { name: string; cause: DeathCause }[] }
   | { kind: 'start_discussion' }
   | { kind: 'start_vote' }
-  | { kind: 'lynch'; name?: string }
+  | { kind: 'lynch'; name?: string; spared: boolean; followers: string[] }
+  | { kind: 'role_change'; name: string; roleId: RoleId }
+  | { kind: 'notice_done' }
   | { kind: 'reorder_seats' }
   | { kind: 'winner'; winner: Winner }
   | { kind: 'cancelled' }
@@ -27,7 +29,7 @@ export interface LogSection {
   lines: LogLine[]
 }
 
-const HIDDEN_KINDS: ReadonlySet<LogLine['kind']> = new Set<LogLine['kind']>(['start_night', 'start_discussion', 'start_vote'])
+const HIDDEN_KINDS: ReadonlySet<LogLine['kind']> = new Set<LogLine['kind']>(['start_night', 'start_discussion', 'start_vote', 'notice_done'])
 
 export function buildLog(game: Game): LogSection[] {
   const sections: LogSection[] = []
@@ -36,26 +38,31 @@ export function buildLog(game: Game): LogSection[] {
     const before = state
     state = applyEvent(before, event)
     const line = describeEvent(before, event)
-    if (!line || HIDDEN_KINDS.has(line.kind)) continue
-    const lines = event.type === 'end_game' || !state.winner || before.winner ? [line] : [line, describeWinner(state.winner)]
-    addLines(sections, event, lines)
+    const lines = line && !HIDDEN_KINDS.has(line.kind) ? [line] : []
+    if (event.type === 'resolve_night' || event.type === 'start_night') lines.push(...describeRoleChanges(before, state))
+    if (state.winner && !before.winner) lines.push({ kind: 'winner', winner: state.winner })
+    // what happens as a night starts belongs to that night
+    addLines(sections, event.type === 'start_night' ? state : event, lines)
   }
   return sections
 }
 
-function describeWinner(winner: Winner): LogLine {
-  return { kind: 'winner', winner }
+function describeRoleChanges(before: GameState, after: GameState): LogLine[] {
+  return listPlayers(after).flatMap(({ id, name, roleId }): LogLine[] => {
+    const changed = roleId !== null && roleId !== (getPlayer(before, id).roleId ?? 'villager')
+    return changed ? [{ kind: 'role_change', name, roleId }] : []
+  })
 }
 
-function addLines(sections: LogSection[], event: GameEvent, lines: LogLine[]) {
+function addLines(sections: LogSection[], { phase, round }: Pick<LogSection, 'phase' | 'round'>, lines: LogLine[]) {
+  if (lines.length === 0) return
   const last = sections.at(-1)
-  if (last && last.phase === event.phase && last.round === event.round) last.lines.push(...lines)
-  else sections.push({ phase: event.phase, round: event.round, lines })
+  if (last && last.phase === phase && last.round === round) last.lines.push(...lines)
+  else sections.push({ phase, round, lines })
 }
 
 export function describeEvent(before: GameState, event: GameEvent): LogLine | null {
   const nameOf = (id: string) => getPlayer(before, id).name
-  const [targetId] = event.targetIds
   switch (event.type) {
     case 'start_night':
       return { kind: 'start_night', round: before.round + 1 }
@@ -63,14 +70,18 @@ export function describeEvent(before: GameState, event: GameEvent): LogLine | nu
       return { kind: 'assign', roleId: event.data.roleId, names: event.targetIds.map(nameOf) }
     case 'night_action':
       return describeAction(before, event, nameOf)
+    case 'bonus_action':
+      return { kind: 'target', turn: event.data.turn, names: event.targetIds.map(nameOf) }
     case 'skip_action':
+    case 'bonus_skip':
       return { kind: 'skip', turn: event.data.turn }
     case 'resolve_night':
       return { kind: 'deaths', deaths: describeDeaths(applyEvent(before, event).day?.announced ?? [], nameOf) }
     case 'lynch':
-      return { kind: 'lynch', name: targetId === undefined ? undefined : nameOf(targetId) }
+      return describeLynch(before, event, nameOf)
     case 'start_discussion':
     case 'start_vote':
+    case 'notice_done':
     case 'reorder_seats':
       return { kind: event.type }
     case 'cancel_game':
@@ -83,15 +94,29 @@ export function describeEvent(before: GameState, event: GameEvent): LogLine | nu
 
 function describeAction(
   before: GameState,
-  { data, targetIds }: Extract<GameEvent, { type: 'night_action' }>,
+  event: Extract<GameEvent, { type: 'night_action' }>,
   nameOf: (id: string) => string,
 ): LogLine {
+  const { data } = event
   if (data.turn === 'witch') {
     return { kind: 'witch', saved: data.save && nameOf(data.save), poisoned: data.poison && nameOf(data.poison) }
   }
-  const targetId = targetIds[0] ?? ''
-  const result = data.turn === 'seer' ? getSeerResult(before, targetId) : undefined
-  return { kind: 'target', turn: data.turn, name: nameOf(targetId), result }
+  // the app may have drawn the target itself
+  const targetIds = applyEvent(before, event).night?.actions[data.turn]?.targetIds ?? []
+  const result = getTurnResult(before, data.turn, targetIds)
+  return { kind: 'target', turn: data.turn, names: targetIds.map(nameOf), convert: data.convert, result }
+}
+
+function describeLynch(before: GameState, event: GameEvent, nameOf: (id: string) => string): LogLine {
+  const [targetId] = event.targetIds
+  const after = applyEvent(before, event)
+  const known = new Set(before.pendingDeaths.map(({ playerId }) => playerId))
+  return {
+    kind: 'lynch',
+    name: targetId === undefined ? undefined : nameOf(targetId),
+    spared: after.day?.lastLynch?.spared ?? false,
+    followers: after.pendingDeaths.filter(({ playerId }) => !known.has(playerId)).map(({ playerId }) => nameOf(playerId)),
+  }
 }
 
 function describeDeaths(deaths: Death[], nameOf: (id: string) => string) {

@@ -23,6 +23,17 @@ export function listHolders(state: GameState, roles: readonly RoleId[]): PlayerS
   return listPlayers(state).filter((player) => player.roleId !== null && roles.includes(player.roleId))
 }
 
+// a new role starts fresh, while blessings, the cult and love stay with the person
+export function changeRole(state: GameState, id: string, roleId: RoleId): GameState {
+  return updatePlayer(state, id, {
+    roleId,
+    usedAbilities: [],
+    lastGuarded: undefined,
+    markedTarget: undefined,
+    cloneTarget: undefined,
+  })
+}
+
 export function updatePlayer(state: GameState, id: string, changes: Partial<PlayerState>): GameState {
   return { ...state, players: { ...state.players, [id]: { ...getPlayer(state, id), ...changes } } }
 }

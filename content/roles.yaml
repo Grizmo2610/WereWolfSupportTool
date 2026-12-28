@@ -358,3 +358,11 @@ saboteur:
       off: "Ván này: làng không được báo, và việc tráo diễn ra ngay trong đêm."
   wake: "Kẻ Phá Rối hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ hai người để tráo vai trò."
   sleep: "Kẻ Phá Rối hãy nhắm mắt lại và đi ngủ."
+
+# not a role: the second card of the two people Cupid ties together
+couple:
+  name: "Cặp đôi"
+  short: "Hai bạn sống chết cùng nhau."
+  skill: "Cupid đã ghép bạn với một người khác. Hai bạn nhận ra nhau trong đêm được ghép. Một người chết thì người kia chết theo ngay."
+  limit: "Bạn vẫn giữ vai trò và kỹ năng ở thẻ còn lại."
+  win: "Hai bạn thắng riêng nếu là hai người sống cuối cùng. Bạn vẫn có thể thắng theo vai trò của mình."

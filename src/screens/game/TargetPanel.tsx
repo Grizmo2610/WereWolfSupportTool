@@ -1,40 +1,67 @@
 import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
+import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { getActors, getInvalidReason, isActionComplete } from '../../core/night.ts'
+import { canConvert, getAskedNeighbors, getInvalidReason, isActionComplete } from '../../core/night.ts'
 import type { NightTurn } from '../../core/types.ts'
-import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { PlayerPicker } from './PlayerPicker.tsx'
 import { StickyActions } from './StickyActions.tsx'
 
-export function TargetPanel({ turn }: { turn: NightTurn }) {
+interface TargetPanelProps {
+  turn: NightTurn
+  onConfirm: (targetIds: string[], convert?: true) => void
+  onSkip: () => void
+}
+
+export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   const { night, common, invalid } = uiText
   const { state } = useGame()
-  const dispatch = useGameStore((store) => store.dispatch)
-  const [targetId, setTargetId] = useState<string | null>(null)
-  const actorIds = getActors(state, turn).map((player) => player.id)
-  const targetIds = targetId === null ? [] : [targetId]
+  const [targetIds, setTargetIds] = useState<string[]>([])
+  const [converting, setConverting] = useState(false)
+  const { targetCount } = turn
+  const [firstId] = targetIds
+  const askedIds = turn.id === 'detective' && firstId !== undefined ? getAskedNeighbors(state, firstId) : []
+
+  function toggle(id: string) {
+    if (targetIds.includes(id)) setTargetIds(targetIds.filter((other) => other !== id))
+    else setTargetIds([...targetIds, id].slice(-targetCount))
+  }
 
   return (
     <>
-      <h2 className="mb-3 text-base font-bold">{night.pick_target}</h2>
+      {canConvert(state, turn) && (
+        <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-2 p-4">
+          <input
+            type="checkbox"
+            checked={converting}
+            onChange={(event) => setConverting(event.target.checked)}
+            className="mt-0.5 size-6 shrink-0 accent-primary scheme-dark"
+          />
+          <span>
+            <span className="block font-semibold">{night.use_convert}</span>
+            <span className="mt-1 block text-sm text-text-2">{night.use_convert_hint}</span>
+          </span>
+        </label>
+      )}
+      <h2 className="mb-3 text-base font-bold">{targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })}</h2>
       <PlayerPicker
         selectedIds={targetIds}
+        relatedIds={askedIds}
         getProblem={(player) => {
           const reason = getInvalidReason(state, turn, player.id)
           return reason && invalid[reason]
         }}
-        onSelect={(id) => setTargetId(id === targetId ? null : id)}
+        getNote={(player) => (askedIds.includes(player.id) ? night.neighbor : undefined)}
+        onSelect={toggle}
       />
       <StickyActions>
-        <Button tone="secondary" onClick={() => dispatch({ type: 'skip_action', actorIds, data: { turn: turn.id } })}>
-          {night.skip}
-        </Button>
+        {!turn.required && <Button tone="secondary" onClick={onSkip}>{night.skip}</Button>}
         <Button
+          className={turn.required ? 'col-span-2' : ''}
           disabled={!isActionComplete(state, turn, { targetIds })}
-          onClick={() => dispatch({ type: 'night_action', actorIds, targetIds, data: { turn: turn.id } })}
+          onClick={() => onConfirm(targetIds, converting || undefined)}
         >
           {common.confirm}
         </Button>

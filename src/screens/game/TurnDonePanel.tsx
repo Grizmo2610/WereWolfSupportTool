@@ -1,11 +1,11 @@
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
-import { getSeerResultText } from '../../content/logText.ts'
-import { getRoleText } from '../../content/roles.ts'
+import { getResultText } from '../../content/logText.ts'
+import { getNarration } from '../../content/narration.ts'
 import { uiText } from '../../content/ui.ts'
-import { getSeerResult, isFakeTurn } from '../../core/night.ts'
-import { getPlayer } from '../../core/players.ts'
-import type { NightTurn } from '../../core/types.ts'
+import { getTurnResult, isFakeTurn, isPackSick, type TurnResult } from '../../core/night.ts'
+import { getPlayer, isWolf } from '../../core/players.ts'
+import type { GameState, NightTurn, TurnAction } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { Narration } from './Narration.tsx'
@@ -15,7 +15,7 @@ export function TurnDonePanel({ turn }: { turn: NightTurn }) {
   const { night } = uiText
   const { state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
-  const sleep = turn.roles[0] && getRoleText(turn.roles[0]).sleep
+  const { sleep } = getNarration(turn)
 
   return (
     <>
@@ -34,19 +34,26 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
   const { night } = uiText
   const { state } = useGame()
   const action = state.night?.actions[turn.id]
-  const nameOf = (id: string) => getPlayer(state, id).name
-  if (!action) return <p className="text-xl font-semibold">{night.skipped}</p>
+  const names = action?.targetIds.map((id) => getPlayer(state, id).name) ?? []
+  const [name = ''] = names
 
-  const [targetId] = action.targetIds
-  if (turn.id === 'seer' && targetId !== undefined) {
+  if (isPackSick(state, turn)) return <p className="text-xl font-semibold text-warning">{night.pack_sick}</p>
+  if (turn.kind === 'assign') return <p className="text-base text-text-2">{night.assigned}</p>
+  if (turn.kind === 'meet') return <p className="text-base text-text-2">{night.met}</p>
+  if (!action) return <p className="text-xl font-semibold">{night.skipped}</p>
+  if (action.targetIds.length === 0 && turn.kind === 'draw') return <p className="text-xl font-semibold">{night.no_wolf_left}</p>
+
+  const result = getTurnResult(state, turn.id, action.targetIds)
+  if (result) {
     return (
       <div className="rounded-2xl border border-line-strong bg-surface-2 px-6 py-10 text-center">
-        <p className="text-xl">{format(night.result, { name: nameOf(targetId) })}</p>
-        <p className="mt-2 font-display text-5xl font-extrabold">{getSeerResultText(getSeerResult(state, targetId))}</p>
+        <p className="text-xl text-balance">{format(RESULT_INTROS[result.kind], { name, names: names.join(', ') })}</p>
+        <p className="mt-2 font-display text-5xl font-extrabold text-balance wrap-anywhere">{getResultText(result) ?? name}</p>
       </div>
     )
   }
-  if (turn.id === 'witch') {
+  if (turn.kind === 'witch') {
+    const nameOf = (id: string) => getPlayer(state, id).name
     return (
       <div className="space-y-1 text-xl font-semibold">
         {action.save !== undefined && <p>{night.save}: {nameOf(action.save)}</p>}
@@ -54,5 +61,25 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
       </div>
     )
   }
-  return <p className="text-xl font-semibold">{format(night.chosen, { name: action.targetIds.map(nameOf).join(', ') })}</p>
+  return (
+    <>
+      <p className="text-xl font-semibold">{format(getChosenText(state, turn, action), { name: names.join(', ') })}</p>
+      {turn.id === 'cupid' && <p className="text-base text-text-2">{night.cupid_hint}</p>}
+    </>
+  )
+}
+
+const RESULT_INTROS: Record<TurnResult['kind'], string> = {
+  side: uiText.night.result,
+  role: uiText.night.result,
+  same_side: uiText.night.pair,
+  has_wolf: uiText.night.around,
+  wolf_name: uiText.night.one_wolf,
+}
+
+function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): string {
+  const { night } = uiText
+  const [targetId] = action.targetIds
+  if (turn.id === 'gambler' && targetId !== undefined) return isWolf(getPlayer(state, targetId)) ? night.gambler_hit : night.gambler_miss
+  return action.convert ? night.converting : night.chosen
 }

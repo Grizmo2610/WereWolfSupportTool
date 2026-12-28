@@ -1,0 +1,32 @@
+import { getPlayer, isInPlay } from './players.ts'
+import { getNeighbors } from './seats.ts'
+import type { Death, DeathCause, GameState } from './types.ts'
+
+// one cause per player: the first one that reaches them
+export type DeathCauses = Map<string, DeathCause>
+
+export function addDeath(state: GameState, causes: DeathCauses, id: string, cause: DeathCause, savedId?: string) {
+  if (id !== savedId && !causes.has(id) && getPlayer(state, id).life === 'alive') causes.set(id, cause)
+}
+
+// a Map also visits entries added while it is being read, so this runs until nobody new dies
+export function spreadDeaths(state: GameState, causes: DeathCauses, savedId?: string) {
+  for (const id of causes.keys()) {
+    const { roleId, markedTarget } = getPlayer(state, id)
+    const add = (otherId: string, cause: DeathCause) => addDeath(state, causes, otherId, cause, savedId)
+    state.couples.filter((couple) => couple.includes(id)).flat().forEach((lover) => add(lover, 'couple'))
+    if (roleId === 'hunter' && markedTarget !== undefined) add(markedTarget, 'hunter')
+    if (roleId === 'terrorist') {
+      const isStanding = (otherId: string) => isInPlay(getPlayer(state, otherId)) && !causes.has(otherId)
+      getNeighbors(state.seatOrder, id, isStanding).forEach((neighbor) => add(neighbor, 'terrorist'))
+    }
+  }
+}
+
+export function listDeaths(causes: DeathCauses): Death[] {
+  return [...causes].map(([playerId, cause]) => ({ playerId, cause }))
+}
+
+export function includesWolfCub(state: GameState, causes: DeathCauses): boolean {
+  return [...causes.keys()].some((id) => getPlayer(state, id).roleId === 'wolf_cub')
+}

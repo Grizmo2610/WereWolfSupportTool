@@ -1,4 +1,4 @@
-import type { RoleId } from '../core/roles/roleIds.ts'
+import type { CardId } from './roles.ts'
 
 const ART_FILES = import.meta.glob<string>('../../assets/roles/*.svg', {
   eager: true,
@@ -6,6 +6,6 @@ const ART_FILES = import.meta.glob<string>('../../assets/roles/*.svg', {
   import: 'default',
 })
 
-export function getRoleArt(roleId: RoleId): string | undefined {
-  return ART_FILES[`../../assets/roles/${roleId}.svg`]
+export function getRoleArt(cardId: CardId): string | undefined {
+  return ART_FILES[`../../assets/roles/${cardId}.svg`]
 }

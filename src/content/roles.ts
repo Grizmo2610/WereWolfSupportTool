@@ -2,6 +2,8 @@ import roles from '../../content/roles.yaml'
 import { getRoleOptions, type RuleOptionId, type RuleOptions } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
 
+export type CardId = RoleId | 'couple'
+
 export interface RoleText {
   name: string
   short: string
@@ -17,13 +19,14 @@ export interface RoleText {
 }
 
 // shape is checked by build/validateContent.ts when the file is loaded
-const ROLE_TEXTS = roles as Record<RoleId, RoleText>
+const ROLE_TEXTS = roles as Record<CardId, RoleText>
 
-export function getRoleText(roleId: RoleId): RoleText {
-  return ROLE_TEXTS[roleId]
+export function getRoleText(cardId: CardId): RoleText {
+  return ROLE_TEXTS[cardId]
 }
 
-export function getRoleNotes(roleId: RoleId, options: RuleOptions): string[] {
-  const notes = getRoleText(roleId).options
-  return getRoleOptions(roleId).flatMap((id) => notes?.[id]?.[options[id] ? 'on' : 'off'] ?? [])
+export function getRoleNotes(cardId: CardId, options: RuleOptions): string[] {
+  if (cardId === 'couple') return []
+  const notes = getRoleText(cardId).options
+  return getRoleOptions(cardId).flatMap((id) => notes?.[id]?.[options[id] ? 'on' : 'off'] ?? [])
 }

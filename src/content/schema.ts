@@ -1,7 +1,7 @@
 export const UI_SCHEMA = {
   app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
-  factions: ['village', 'wolf', 'neutral'],
+  factions: ['village', 'wolf', 'neutral', 'couple'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
   handover: [
     'host_hold', 'give_to', 'return_to', 'host', 'i_am', 'set_pass', 'set_pass_hint', 'pass_on', 'done', 'review',
@@ -25,22 +25,28 @@ export const UI_SCHEMA = {
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'dead', 'pending',
-    'home', 'edit_seats', 'log_empty',
+    'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed',
   ],
   night: [
     'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
     'pick_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped', 'result', 'result_wolf',
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
-    'no_victim', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
+    'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'converting',
+    'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
+    'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
-  invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned'],
+  invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'in_couple', 'in_cult'],
+  notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue'],
   day: [
     'wake', 'read_aloud', 'nobody_died', 'died', 'died_with_role', 'start_discussion', 'discussion',
     'start_vote', 'vote', 'vote_hint', 'nobody', 'lynch_title', 'lynch_message', 'lynch_nobody_message',
     'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
+    'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'saboteur_used', 'spared', 'waiting', 'waiting_hint', 'second_vote',
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
-  end: ['village', 'wolf', 'finish', 'cancelled', 'all_roles', 'alive'],
+  end: [
+    'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'village', 'wolf', 'also_wins', 'finish', 'cancelled', 'all_roles', 'alive',
+  ],
   player_cards: ['hold', 'details'],
   role_detail: ['skill', 'when', 'limit', 'win', 'notes'],
   gallery: ['single_card', 'two_cards'],
@@ -49,11 +55,11 @@ export const UI_SCHEMA = {
 export const LOG_SCHEMA = {
   sections: ['setup', 'night', 'day'],
   lines: [
-    'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'hidden_target', 'target_guard', 'target_seer', 'witch_save',
+    'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'hidden_target', 'target_guard', 'target_result', 'target_convert', 'witch_save',
     'witch_poison', 'skip', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
-    'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
+    'lynch_spared', 'lynch_followers', 'role_change', 'notice_done', 'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
   ],
-  causes: ['wolf', 'poison', 'lynch'],
+  causes: ['wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'lynch'],
 } as const
 
 export const CONTENT_SCHEMAS: Record<string, Record<string, readonly string[]>> = {

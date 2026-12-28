@@ -32,6 +32,10 @@ export function VotePanel() {
       <PlayerPicker
         selectedIds={targetIds}
         getProblem={(player) => (isInPlay(player) ? undefined : invalid.dead)}
+        getNote={(player) => {
+          const labels = [state.day?.muted.includes(player.id) && day.muted, state.day?.voteless.includes(player.id) && day.voteless]
+          return labels.filter(Boolean).join(', ') || undefined
+        }}
         onSelect={setChoice}
         extra={(
           <button

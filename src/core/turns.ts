@@ -1,0 +1,82 @@
+import { isInPlay, listHolders } from './players.ts'
+import { HIDDEN_ROLE_IDS, type RoleId } from './roles/roleIds.ts'
+import type { GameState, NightTurn, TurnId } from './types.ts'
+
+const PACK_ROLE_IDS: RoleId[] = ['werewolf', 'alpha_wolf', 'wolf_cub', 'lone_wolf', 'vegetarian_wolf', 'wolf_seer']
+
+const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
+  'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler',
+]
+
+const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
+  target('clone'),
+  target('cupid', { targetCount: 2 }),
+  { id: 'twin', roles: ['twin'], kind: 'meet', targetCount: 0 },
+  { id: 'grandmother', roles: ['grandmother'], kind: 'meet', targetCount: 0 },
+  { id: 'red_hood', roles: ['red_hood'], kind: 'meet', targetCount: 0 },
+  target('hunter', { required: true }),
+]
+
+const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
+  { id: 'wolf_pack', roles: PACK_ROLE_IDS, kind: 'target', targetCount: 1 },
+  target('guard'),
+  target('priest', { oncePerGame: true }),
+  target('seer'),
+  target('mystic_seer'),
+  target('wolf_seer'),
+  target('clairvoyant', { targetCount: 2 }),
+  target('detective', { oncePerGame: true }),
+  { id: 'witch', roles: ['witch'], kind: 'witch', targetCount: 1 },
+  target('huntress', { oncePerGame: true }),
+  target('solo_killer'),
+  target('vampire'),
+  target('cult_leader'),
+  { id: 'gambler', roles: ['gambler'], kind: 'draw', targetCount: 1 },
+  target('sorcerer'),
+  target('old_hag'),
+  target('saboteur', { targetCount: 2, oncePerGame: true }),
+  { id: 'red_hood', roles: ['red_hood'], kind: 'draw', targetCount: 1 },
+]
+
+function target(roleId: RoleId, extra: Partial<NightTurn> = {}): NightTurn {
+  return { id: roleId, roles: [roleId], kind: 'target', targetCount: 1, ...extra }
+}
+
+export function buildTurns(state: GameState): NightTurn[] {
+  const inGame = (roleId: RoleId) =>
+    !HIDDEN_ROLE_IDS.has(roleId) && (countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0)
+  return listTurns(state).map((turn) => ({ ...turn, roles: turn.roles.filter(inGame) })).filter((turn) => turn.roles.length > 0)
+}
+
+function listTurns(state: GameState): NightTurn[] {
+  if (state.round > 1) return EVERY_NIGHT_TURNS.filter((turn) => turn.id !== 'red_hood' || isGrandmotherDead(state))
+  const turns = [...FIRST_NIGHT_TURNS, ...EVERY_NIGHT_TURNS.filter((turn) => turn.kind !== 'draw')]
+  if (state.setup.mode === 'no-card') return turns
+
+  // with cards, a result that depends on every role has to wait until all of them are known
+  const late = listLateTurns(state)
+  return [
+    ...ASSIGN_ONLY_ROLE_IDS.map((id): NightTurn => ({ id, roles: [id], kind: 'assign', targetCount: 0 })),
+    ...turns.filter((turn) => !late.has(turn.id)),
+    ...turns.filter((turn) => late.has(turn.id)),
+  ]
+}
+
+function listLateTurns(state: GameState): ReadonlySet<TurnId> {
+  const late: TurnId[] = ['mystic_seer', 'clairvoyant']
+  return new Set(state.setup.options.seer_sees_neutral ? ['seer', 'wolf_seer', ...late] : late)
+}
+
+function isGrandmotherDead(state: GameState): boolean {
+  const holders = listHolders(state, ['grandmother'])
+  return holders.length > 0 && !holders.some(isInPlay)
+}
+
+export function countInDeck(state: GameState, roleId: RoleId): number {
+  return state.setup.roleCounts[roleId] ?? 0
+}
+
+// some roles only act on night 1, so a player who gets one later acts once right away
+export function getBonusTurn(roleId: RoleId): NightTurn | undefined {
+  return FIRST_NIGHT_TURNS.find((turn) => turn.kind === 'target' && turn.id === roleId)
+}

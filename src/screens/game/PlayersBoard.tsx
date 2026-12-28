@@ -17,6 +17,7 @@ export function PlayersBoard() {
               {player.name}
             </span>
             <LifeNote player={player} />
+            <PlayerLabels player={player} />
           </span>
           <span className="shrink-0 text-right text-sm text-text-2">
             {player.roleId ? getRoleText(player.roleId).name : uiText.host.unknown_role}
@@ -25,6 +26,20 @@ export function PlayersBoard() {
       ))}
     </ol>
   )
+}
+
+function PlayerLabels({ player }: { player: PlayerState }) {
+  const { host, day } = uiText
+  const { state } = useGame()
+  if (player.life === 'dead') return null
+  const labels = [
+    state.couples.some((couple) => couple.includes(player.id)) && host.in_couple,
+    player.inCult && host.in_cult,
+    player.blessed && host.blessed,
+    state.day?.muted.includes(player.id) && day.muted,
+    state.day?.voteless.includes(player.id) && day.voteless,
+  ].filter(Boolean)
+  return labels.length > 0 && <span className="block text-xs text-text-2">{labels.join(', ')}</span>
 }
 
 function LifeNote({ player }: { player: PlayerState }) {

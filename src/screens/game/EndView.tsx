@@ -5,10 +5,19 @@ import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { listPlayers } from '../../core/players.ts'
+import type { Winner } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
+import { AlsoWinners } from './WinnerPanel.tsx'
 
-const RESULT_STYLES = {
+const NEUTRAL_STYLE = 'border-neutral bg-neutral/10 text-neutral'
+const RESULT_STYLES: Record<Winner | 'cancelled', string> = {
+  couple: NEUTRAL_STYLE,
+  twin: NEUTRAL_STYLE,
+  fool: NEUTRAL_STYLE,
+  solo_killer: NEUTRAL_STYLE,
+  cult_leader: NEUTRAL_STYLE,
+  lone_wolf: 'border-wolf bg-wolf/10 text-wolf',
   village: 'border-village bg-village/10 text-village',
   wolf: 'border-wolf bg-wolf/10 text-wolf',
   cancelled: 'border-line-strong bg-surface-2 text-text',
@@ -25,6 +34,7 @@ export function EndView() {
       <h1 className={`mx-auto mb-6 max-w-3xl rounded-2xl border px-4 py-6 text-center font-display text-3xl font-extrabold sm:text-4xl ${RESULT_STYLES[result]}`}>
         {end[result]}
       </h1>
+      {state.status === 'finished' && <div className="mb-6"><AlsoWinners /></div>}
       <div className="mx-auto max-w-3xl space-y-8">
         <section>
           <h2 className="mb-2 text-xl font-bold">{end.all_roles}</h2>

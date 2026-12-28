@@ -2,10 +2,9 @@ import * as m from 'motion/react-m'
 import { useId, useLayoutEffect, useState } from 'react'
 
 import cardBack from '../../assets/card-back.svg?no-inline'
-import { getRoleText } from '../content/roles.ts'
+import { getRoleText, type CardId } from '../content/roles.ts'
 import { uiText } from '../content/ui.ts'
 import type { RuleOptions } from '../core/options.ts'
-import type { RoleId } from '../core/roles/roleIds.ts'
 import { Button } from './Button.tsx'
 import { RoleCardFace } from './RoleCardFace.tsx'
 import { RoleDetail } from './RoleDetail.tsx'
@@ -15,7 +14,7 @@ import './PlayerCards.css'
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 interface PlayerCardsProps {
-  roleIds: readonly RoleId[]
+  roleIds: readonly CardId[]
   options: RuleOptions
   doneLabel: string
   onDone: () => void
@@ -69,7 +68,7 @@ function PlayerCardView({ roleIds, options, doneLabel, onDone }: PlayerCardsProp
 type HoldHandlers = ReturnType<ReturnType<typeof useCardReveal>['getHoldHandlers']>
 
 function RevealCard({ roleId, open, reducedMotion, ...handlers }: {
-  roleId: RoleId
+  roleId: CardId
   open: boolean
   reducedMotion: boolean
 } & HoldHandlers) {

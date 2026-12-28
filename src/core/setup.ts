@@ -4,11 +4,9 @@ import type { GameMode, RoleCounts } from './types.ts'
 export const MIN_PLAYERS = 4
 export const MAX_PLAYERS = 24
 
-// roles join this list once their rules are in the engine
-const READY_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['villager', 'werewolf', 'seer', 'guard', 'witch'])
 const REPEATABLE_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['villager', 'werewolf'])
 
-export const SELECTABLE_ROLE_IDS = ROLE_IDS.filter((id) => READY_ROLE_IDS.has(id) && !HIDDEN_ROLE_IDS.has(id))
+export const SELECTABLE_ROLE_IDS = ROLE_IDS.filter((id) => !HIDDEN_ROLE_IDS.has(id))
 
 export type SetupProblem =
   | 'too_few_players'

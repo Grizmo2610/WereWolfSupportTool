@@ -16,7 +16,9 @@ import { HostBar } from './HostBar.tsx'
 import { NightSummary } from './NightSummary.tsx'
 import { NightTurnView } from './NightTurnView.tsx'
 import { PlayersBoard } from './PlayersBoard.tsx'
+import { BonusTurnView, RoleNoticeView } from './RoleNoticeView.tsx'
 import { StickyActions } from './StickyActions.tsx'
+import { WinnerPanel } from './WinnerPanel.tsx'
 
 export function GameScreen() {
   const { game, state } = useGame()
@@ -52,6 +54,10 @@ export function GameScreen() {
 
 function CurrentStep({ state }: { state: GameState }) {
   const turn = getCurrentTurn(state)
+  const [notice] = state.notices
+  if (state.night && state.winner) return <WinnerPanel winner={state.winner} />
+  if (state.bonus && !state.winner) return <BonusTurnView bonus={state.bonus} />
+  if (notice && !state.winner) return <RoleNoticeView notice={notice} />
   if (state.night && turn) return <NightTurnView night={state.night} turn={turn} />
   if (state.night) return <NightSummary />
   if (state.day) return <DayView day={state.day} />

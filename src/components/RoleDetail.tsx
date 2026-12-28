@@ -1,21 +1,16 @@
 import { useEffectEvent, useId, useLayoutEffect, useRef } from 'react'
 
+import { getCardSide } from '../content/cardSide.ts'
 import { getRoleArt } from '../content/roleArt.ts'
-import { getRoleNotes, getRoleText } from '../content/roles.ts'
+import { getRoleNotes, getRoleText, type CardId } from '../content/roles.ts'
 import { uiText } from '../content/ui.ts'
 import type { RuleOptions } from '../core/options.ts'
-import { getFaction, type Faction, type RoleId } from '../core/roles/roleIds.ts'
 import { Button } from './Button.tsx'
 
-const FACTION_CLASSES: Record<Faction, string> = {
-  village: 'text-village',
-  wolf: 'text-wolf',
-  neutral: 'text-neutral',
-}
 const DETAIL_SECTIONS = ['skill', 'when', 'limit', 'win'] as const
 
 interface RoleDetailProps {
-  roleIds: readonly RoleId[]
+  roleIds: readonly CardId[]
   options: RuleOptions
   onClose: () => void
 }
@@ -68,9 +63,9 @@ export function RoleDetail({ roleIds, options, onClose }: RoleDetailProps) {
   )
 }
 
-function RoleEntry({ roleId, options }: { roleId: RoleId; options: RuleOptions }) {
+function RoleEntry({ roleId, options }: { roleId: CardId; options: RuleOptions }) {
   const art = getRoleArt(roleId)
-  const faction = getFaction(roleId)
+  const side = getCardSide(roleId)
   const text = getRoleText(roleId)
   const notes = getRoleNotes(roleId, options).filter((note) => note.trim())
   const labels = uiText.role_detail
@@ -81,7 +76,7 @@ function RoleEntry({ roleId, options }: { roleId: RoleId; options: RuleOptions }
         {art && <img src={art} alt="" width={64} height={64} className="size-16 shrink-0 rounded-xl border border-line bg-card p-1.5 object-contain" />}
         <div className="min-w-0">
           <h2 className="font-display text-2xl font-extrabold">{text.name}</h2>
-          <p className={`text-sm font-bold ${FACTION_CLASSES[faction]}`}>{uiText.factions[faction]}</p>
+          <p className={`text-sm font-bold ${side.className}`}>{side.label}</p>
         </div>
       </header>
       {DETAIL_SECTIONS.map((section) => text[section]?.trim() && (

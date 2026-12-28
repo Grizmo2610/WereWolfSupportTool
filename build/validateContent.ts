@@ -26,8 +26,9 @@ function validateKeys(schema: Record<string, readonly string[]>, data: Fields): 
 }
 
 function validateRoles(roles: Fields): string[] {
-  const known: ReadonlySet<string> = new Set(ROLE_IDS)
-  const missing = ROLE_IDS.filter((id) => !(id in roles)).map((id) => `${id}: role is missing`)
+  const cardIds = [...ROLE_IDS, 'couple']
+  const known: ReadonlySet<string> = new Set(cardIds)
+  const missing = cardIds.filter((id) => !(id in roles)).map((id) => `${id}: role is missing`)
   const unknown = Object.keys(roles).filter((id) => !known.has(id)).map((id) => `${id}: unknown role`)
   return [...missing, ...unknown, ...Object.entries(roles).flatMap(([id, role]) => validateRole(id, role))]
 }

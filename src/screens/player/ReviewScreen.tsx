@@ -56,5 +56,7 @@ function PlayerReview({ playerId, onClose }: { playerId: string; onClose: () => 
       />
     )
   }
-  return roleId && <PlayerCards roleIds={[roleId]} options={game.options} doneLabel={handover.done} onDone={onClose} />
+  if (roleId === null) return null
+  const inCouple = state.couples.some((couple) => couple.includes(playerId))
+  return <PlayerCards roleIds={inCouple ? [roleId, 'couple'] : [roleId]} options={game.options} doneLabel={handover.done} onDone={onClose} />
 }
