@@ -45,8 +45,8 @@ export function HistoryScreen() {
     if (detailId !== undefined) lastOpenedId.current = detailId
     else if (lastOpenedId.current === undefined) return
     const row = detailId === undefined ? document.getElementById(`game-${lastOpenedId.current}`) : null
-    const target = row ?? heading.current
-    target?.focus()
+    if (row) row.focus()
+    else heading.current?.focus({ preventScroll: true })
   }, [detailId])
 
   function openGame(game: Game) {
