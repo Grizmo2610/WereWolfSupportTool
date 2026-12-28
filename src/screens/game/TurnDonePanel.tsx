@@ -4,7 +4,8 @@ import { getResultText } from '../../content/logText.ts'
 import { getNarration } from '../../content/narration.ts'
 import { uiText } from '../../content/ui.ts'
 import { getTurnResult, isFakeTurn, isPackSick, type TurnResult } from '../../core/night.ts'
-import { getPlayer, isWolf } from '../../core/players.ts'
+import { getPlayer } from '../../core/players.ts'
+import { isGamblerRight } from '../../core/resolver.ts'
 import type { GameState, NightTurn, TurnAction } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -80,6 +81,6 @@ const RESULT_INTROS: Record<TurnResult['kind'], string> = {
 function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): string {
   const { night } = uiText
   const [targetId] = action.targetIds
-  if (turn.id === 'gambler' && targetId !== undefined) return isWolf(getPlayer(state, targetId)) ? night.gambler_hit : night.gambler_miss
+  if (turn.id === 'gambler' && targetId !== undefined) return isGamblerRight(state, targetId) ? night.gambler_hit : night.gambler_miss
   return action.convert ? night.converting : night.chosen
 }

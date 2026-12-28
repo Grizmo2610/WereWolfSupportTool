@@ -2,6 +2,17 @@ import { isWolf, listPlayers } from './players.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import type { GameState, PlayerState, Winner } from './types.ts'
 
+// a new Cupid may still pair the last two players, which beats every other win
+export function awaitsLastCouple(state: GameState): boolean {
+  const living = listPlayers(state).filter((player) => player.life === 'alive')
+  const pairing = state.bonus?.turn.id === 'cupid' || state.notices.some((notice) => notice.roleId === 'cupid')
+  return pairing && living.length === 2 && !living.some(({ id }) => state.couples.some((couple) => couple.includes(id)))
+}
+
+export function settleWinner(state: GameState): GameState {
+  return { ...state, winner: awaitsLastCouple(state) ? null : findWinner(state) }
+}
+
 // checked from top to bottom, so the first match wins a tie
 export function findWinner(state: GameState, foolHanged = false): Winner | null {
   const living = listPlayers(state).filter((player) => player.life === 'alive')

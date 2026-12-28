@@ -104,6 +104,8 @@ export interface PlayerState {
 
 export interface Death {
   playerId: string
+  // the role held at the moment of death, since a swap can still change it afterwards
+  roleId: RoleId | null
   cause: DeathCause
 }
 

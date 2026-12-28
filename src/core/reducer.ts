@@ -8,7 +8,7 @@ import type { RoleId } from './roles/roleIds.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import { buildTurns, getBonusTurn } from './turns.ts'
 import type { DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TurnId } from './types.ts'
-import { findWinner } from './win.ts'
+import { awaitsLastCouple, findWinner, settleWinner } from './win.ts'
 
 export function createInitialState(setup: GameSetup): GameState {
   const dealt = setup.mode === 'no-card' ? dealRoles(setup) : new Map<string, RoleId>()
@@ -54,11 +54,11 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'next_turn':
       return openTurn(state, (state.night?.turnIndex ?? 0) + 1)
     case 'notice_done':
-      return closeNotice(state)
+      return settleAfterNotice(state, closeNotice(state))
     case 'bonus_action':
-      return { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null }
+      return settleAfterNotice(state, { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null })
     case 'bonus_skip':
-      return { ...state, bonus: null }
+      return settleAfterNotice(state, { ...state, bonus: null })
     case 'resolve_night':
       return finishNight(state)
     case 'start_discussion':
@@ -81,8 +81,7 @@ function startNight(state: GameState): GameState {
   if (state.drainedId !== null) next = killDuringDay(next, state.drainedId, 'vampire', 'pending')
   next = { ...passOnRoles(next, state.heirsWaiting), heirsWaiting: [] }
   if (state.pendingSwap) {
-    next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
-    next = { ...next, winner: findWinner(next) }
+    next = settleWinner({ ...swapRoles(next, state.pendingSwap), pendingSwap: null })
   }
   next = soberUp(next)
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
@@ -128,6 +127,10 @@ function closeNotice(state: GameState): GameState {
   return { ...state, notices, bonus: notice && turn ? { playerId: notice.playerId, turn } : null }
 }
 
+function settleAfterNotice(before: GameState, after: GameState): GameState {
+  return awaitsLastCouple(before) ? settleWinner(after) : after
+}
+
 function finishNight(state: GameState): GameState {
   const { state: resolved, deaths } = resolveNight(assignVillagers(state))
   const { sorcerer, old_hag: hag, saboteur } = state.night?.actions ?? {}
@@ -141,8 +144,7 @@ function finishNight(state: GameState): GameState {
     lynchesLeft: resolved.doubleLynchRound === state.round ? 2 : 1,
     lastLynch: null,
   }
-  const next: GameState = { ...resolved, phase: 'day', night: null, day }
-  return { ...next, winner: findWinner(next) }
+  return settleWinner({ ...resolved, phase: 'day', night: null, day })
 }
 
 // with cards, whoever nobody claimed by the end of night 1 holds a plain villager card
@@ -182,7 +184,7 @@ function killDuringDay(state: GameState, id: string, cause: DeathCause, life: 'd
   const causes: DeathCauses = new Map()
   addDeath(state, causes, id, cause)
   spreadDeaths(state, causes)
-  const deaths = listDeaths(causes)
+  const deaths = listDeaths(state, causes)
   const next = deaths.reduce(
     (current, { playerId }) => updatePlayer(current, playerId, { life: playerId === id ? life : 'pending' }),
     state,

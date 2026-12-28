@@ -23,8 +23,8 @@ export function spreadDeaths(state: GameState, causes: DeathCauses, savedId?: st
   }
 }
 
-export function listDeaths(causes: DeathCauses): Death[] {
-  return [...causes].map(([playerId, cause]) => ({ playerId, cause }))
+export function listDeaths(state: GameState, causes: DeathCauses): Death[] {
+  return [...causes].map(([playerId, cause]) => ({ playerId, roleId: getPlayer(state, playerId).roleId, cause }))
 }
 
 export function includesWolfCub(state: GameState, causes: DeathCauses): boolean {

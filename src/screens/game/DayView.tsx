@@ -115,11 +115,12 @@ function getLynchLine(state: GameState, { lastLynch }: DayState): string {
   if (!lastLynch || lastLynch.playerId === null) return nobody_hanged
   const { playerId } = lastLynch
   if (lastLynch.spared) return format(spared, { name: getPlayer(state, playerId).name })
-  return describeDeath(state, { playerId, cause: 'lynch' }, hanged, hanged_with_role)
+  return describeDeath(state, { playerId, roleId: getPlayer(state, playerId).roleId, cause: 'lynch' }, hanged, hanged_with_role)
 }
 
 function describeDeath(state: GameState, death: Death, plain: string, withRole: string): string {
-  const { name, roleId } = getPlayer(state, death.playerId)
+  const { name } = getPlayer(state, death.playerId)
+  const { roleId } = death
   const showRole = state.setup.options.reveal_role_on_death && roleId !== null
   return showRole ? format(withRole, { name, role: getRoleText(roleId).name }) : format(plain, { name })
 }

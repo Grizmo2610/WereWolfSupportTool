@@ -1,5 +1,5 @@
 import { addDeath, includesWolfCub, listDeaths, spreadDeaths, type DeathCauses } from './deaths.ts'
-import { ALPHA_CONVERT, POTION_POISON, POTION_SAVE } from './night.ts'
+import { ALPHA_CONVERT, findReadyAlpha, POTION_POISON, POTION_SAVE } from './night.ts'
 import { getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
 import type { Death, GameState, NightState } from './types.ts'
@@ -8,6 +8,7 @@ type NightActions = NightState['actions']
 
 interface NightOutcome {
   causes: DeathCauses
+  killedId?: string
   convertedId?: string
   doomedId?: string
 }
@@ -16,12 +17,12 @@ const DIRECT_KILLS = ['huntress', 'solo_killer'] as const
 
 export function resolveNight(state: GameState): { state: GameState; deaths: Death[] } {
   const actions = state.night?.actions ?? {}
-  const { causes, convertedId, doomedId } = judgeNight(state, actions)
-  const deaths = [...state.pendingDeaths, ...listDeaths(causes)]
+  const { causes, killedId, convertedId, doomedId } = judgeNight(state, actions)
+  const deaths = [...state.pendingDeaths, ...listDeaths(state, causes)]
 
   let next = rememberActions(spendAbilities(state, actions), actions)
   if (includesWolfCub(state, causes)) next = { ...next, doubleLynchRound: state.round }
-  if ([...causes].some(([id, cause]) => cause === 'wolf' && getPlayer(state, id).roleId === 'plague_bearer')) {
+  if (killedId !== undefined && causes.has(killedId) && getPlayer(state, killedId).roleId === 'plague_bearer') {
     next = { ...next, wolvesSickRound: state.round + 1 }
   }
   if (doomedId !== undefined) next = updatePlayer(next, doomedId, { doomedRound: state.round + 1 })
@@ -52,13 +53,19 @@ function judgeNight(state: GameState, actions: NightActions): NightOutcome {
   const [gamblerId] = actions.gambler?.actorIds ?? []
   const [betId] = actions.gambler?.targetIds ?? []
   if (gamblerId !== undefined && betId !== undefined) {
-    addDeath(state, causes, isWolf(getPlayer(state, betId)) ? betId : gamblerId, 'gambler', savedId)
+    addDeath(state, causes, isGamblerRight(state, betId) ? betId : gamblerId, 'gambler', savedId)
   }
   spreadDeaths(state, causes, savedId)
-  return { causes, convertedId: bite.convertedId, doomedId: bite.doomedId }
+  return { causes, ...bite }
 }
 
-function judgeBite(state: GameState, actions: NightActions, savedId: string | undefined) {
+// the bite comes first, so whoever it turns into a wolf already counts as one
+export function isGamblerRight(state: GameState, betId: string): boolean {
+  const actions = state.night?.actions ?? {}
+  return isWolf(getPlayer(state, betId)) || judgeBite(state, actions, actions.witch?.save).convertedId === betId
+}
+
+function judgeBite(state: GameState, actions: NightActions, savedId: string | undefined): Omit<NightOutcome, 'causes'> {
   const action = actions.wolf_pack
   const targetId = action?.targetIds[0]
   if (!action || targetId === undefined || targetId === savedId || isProtected(state, actions, targetId)) return {}
@@ -82,7 +89,7 @@ function spendAbilities(state: GameState, actions: NightActions): GameState {
   for (const turn of state.night?.turns ?? []) {
     if (turn.oncePerGame) spend(actions[turn.id]?.actorIds[0], turn.id)
   }
-  if (actions.wolf_pack?.convert) spend(listPlayers(state).find((player) => player.roleId === 'alpha_wolf')?.id, ALPHA_CONVERT)
+  if (actions.wolf_pack?.convert) spend(findReadyAlpha(state)?.id, ALPHA_CONVERT)
   const { witch } = actions
   if (witch?.poison !== undefined) spend(witch.actorIds[0], POTION_POISON)
   if (witch?.save !== undefined && isSavePotionSpent(state, actions, witch.save)) {
@@ -100,12 +107,13 @@ function isSavePotionSpent(state: GameState, actions: NightActions, savedId: str
 
 function rememberActions(state: GameState, actions: NightActions): GameState {
   let next = state
-  const [guardId] = actions.guard?.actorIds ?? []
   const [guardedId] = actions.guard?.targetIds ?? []
   const [blessedId] = actions.priest?.targetIds ?? []
   const [recruitId] = actions.cult_leader?.targetIds ?? []
-  if (guardId !== undefined && guardedId !== undefined) {
-    next = updatePlayer(next, guardId, { lastGuarded: { targetId: guardedId, round: state.round } })
+  if (guardedId !== undefined) {
+    for (const id of actions.guard?.actorIds ?? []) {
+      next = updatePlayer(next, id, { lastGuarded: { targetId: guardedId, round: state.round } })
+    }
   }
   if (blessedId !== undefined) next = updatePlayer(next, blessedId, { blessed: true })
   if (recruitId !== undefined) next = updatePlayer(next, recruitId, { inCult: true })

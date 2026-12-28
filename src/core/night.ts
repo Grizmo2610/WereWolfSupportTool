@@ -58,8 +58,11 @@ export function canUsePotion(witch: PlayerState, potion: string): boolean {
 }
 
 export function canConvert(state: GameState, turn: NightTurn): boolean {
-  return turn.id === 'wolf_pack' &&
-    getActors(state, turn).some((player) => player.roleId === 'alpha_wolf' && !player.usedAbilities.includes(ALPHA_CONVERT))
+  return turn.id === 'wolf_pack' && findReadyAlpha(state) !== undefined
+}
+
+export function findReadyAlpha(state: GameState): PlayerState | undefined {
+  return listHolders(state, ['alpha_wolf']).find((player) => isInPlay(player) && !player.usedAbilities.includes(ALPHA_CONVERT))
 }
 
 export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string): InvalidReason | undefined {
@@ -74,11 +77,10 @@ export function getInvalidReason(state: GameState, turn: NightTurn, targetId: st
 }
 
 function getGuardProblem(state: GameState, turn: NightTurn, targetId: string): InvalidReason | undefined {
-  const guard = getActors(state, turn)[0]
-  if (!guard) return undefined
-  if (guard.id === targetId && !state.setup.options.guard_self) return 'guard_self'
-  const { lastGuarded } = guard
-  const repeated = lastGuarded?.targetId === targetId && lastGuarded.round === state.round - 1
+  const guards = getActors(state, turn)
+  if (!state.setup.options.guard_self && guards.some((guard) => guard.id === targetId)) return 'guard_self'
+  const repeated = guards.some(({ lastGuarded }) =>
+    lastGuarded?.targetId === targetId && lastGuarded.round === state.round - 1)
   return repeated ? 'guarded_last_night' : undefined
 }
 
