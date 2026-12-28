@@ -4,9 +4,10 @@
 
 ### Thêm mới
 
-- Khung ứng dụng React chạy được trên máy, có màn Trang chủ (các nút chưa hoạt động) và các thành phần nền: nút, nút nhấn giữ, hộp xác nhận, thẻ role.
+- Khung ứng dụng React chạy được trên máy, có màn Trang chủ và các thành phần nền: nút, nút nhấn giữ, hộp xác nhận, thẻ role.
+- Chơi được một ván có bài từ đầu đến cuối với Dân thường, Sói, Tiên Tri, Bảo Vệ và Phù Thủy: tạo ván, gọi đêm, công bố, bỏ phiếu, thắng thua, log, hoàn tác, hủy ván. Ván được lưu trên máy sau mỗi thao tác.
 - Mô tả ngắn, mô tả chi tiết và lời dẫn cho 38 role trong `content/roles.yaml`, sửa được mà không cần đụng tới code.
-- Hình minh họa SVG cho 24 role đầu tiên theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
+- Hình minh họa SVG cho 31 role đầu tiên theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
 
 ### Tài liệu
 

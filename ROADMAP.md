@@ -41,7 +41,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Đợt 1: Dân thường, Sói, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid
 - [x] Đợt 2: Nữ Thợ Săn, Mục Sư, Thám Tử, Ngoại Cảm, Tiên Tri Bí Ẩn, Tiên Tri Tập Sự, Con Bạc, Bợm Nhậu
 - [x] Đợt 3: Người Bị Bệnh, Khủng Bố, Con Lai, Kẻ Bị Nguyền, Nhân Bản, Bà Ngoại, Khăn Đỏ, Song Sinh
-- [ ] Các đợt sau: 14 role còn lại, gồm Ma Cà Rồng đang ẩn
+- [x] Đợt 4: Pháp Sư, Mụ Già, Hoàng Tử, Thanh Niên Cứng, Sói Con, Sói Cô Độc, Sói Ăn Chay
+- [ ] Đợt 5: 7 role còn lại, gồm Ma Cà Rồng đang ẩn; vẽ lại Sói Cô Độc và Sói Ăn Chay
 - [ ] Mặt sau thẻ, logo và icon ứng dụng
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
 - [ ] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
@@ -50,7 +51,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 
 - [x] Mô tả ngắn, chi tiết và lời dẫn cho 38 role, có câu thay đổi theo luật đang bật
 - [x] Đối chiếu từng role với `03`
-- [ ] Mẫu câu log và phần đọc cho làng
+- [x] Mẫu câu log và phần đọc cho làng
 - [ ] Hướng dẫn chơi cho quản trò và cho người chơi
 - [ ] README theo bản offline; mục chưa có thông tin thì để trống
 
@@ -76,20 +77,20 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 
 ### 2.1 Lõi ván
 - [x] Event, reducer, phát lại, hoàn tác, ngẫu nhiên theo `seed`
-- [ ] Lưu IndexedDB bằng thư viện `idb` sau mỗi event, có `schemaVersion`
-- [ ] Store nối giao diện với lõi
+- [x] Lưu IndexedDB bằng thư viện `idb` sau mỗi event, có `schemaVersion`
+- [x] Store nối giao diện với lõi
 
 ### 2.2 Tạo ván
 - [ ] Chế độ, nhập tên, số lượng role, luật tùy chọn, thời gian; kiểm tra hợp lệ
 - [ ] **(Codex)** Kéo thả chỗ ngồi, nút lùi và tiến ghế, viền hai người ngồi cạnh
 
 ### 2.3 Đêm và ngày cơ bản
-- [ ] Lượt đêm, gán tên đêm 1, gọi giả, tóm tắt, **Chốt đêm**
-- [ ] Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Dân thường
-- [ ] Công bố sáng, treo người, thắng của Sói và Dân
+- [x] Lượt đêm, gán tên đêm 1, gọi giả, tóm tắt, **Chốt đêm**
+- [x] Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Dân thường
+- [x] Công bố sáng, treo người, thắng của Sói và Dân
 - [ ] **(Codex)** Đồng hồ thảo luận
 - [ ] **(Codex)** Màn Log và màn Kết thúc
-- [ ] Hủy ván
+- [x] Hủy ván
 
 **Kiểm tra:** A1, A3 đến A9; C1 đến C5, C16, C17, C22, C26; D1, D4, D9, D10, D14; G1, G2, G7, G8, G11; H1, H3, H12; K1, K3, K5.
 

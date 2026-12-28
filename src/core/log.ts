@@ -1,11 +1,13 @@
+import { getUndoEvent } from './game.ts'
 import { getSeerResult, type SeerResult } from './night.ts'
 import { getPlayer } from './players.ts'
-import { applyEvent, createInitialState } from './reducer.ts'
+import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import type { Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
 
 export type LogLine =
   | { kind: 'start_night'; round: number }
+  | { kind: 'resolve_night'; round: number }
   | { kind: 'assign'; roleId: RoleId; names: string[] }
   | { kind: 'target'; turn: TurnId; name: string; result?: SeerResult }
   | { kind: 'witch'; saved?: string; poisoned?: string }
@@ -93,4 +95,10 @@ function describeAction(
 
 function describeDeaths(deaths: Death[], nameOf: (id: string) => string) {
   return deaths.map(({ playerId, cause }) => ({ name: nameOf(playerId), cause }))
+}
+
+export function describeUndo(game: Game): LogLine | null {
+  const event = getUndoEvent(game)
+  if (event?.type === 'resolve_night') return { kind: event.type, round: event.round }
+  return event ? describeEvent(replay(game, game.events.slice(0, event.seq - 1)), event) : null
 }

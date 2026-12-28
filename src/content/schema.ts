@@ -1,0 +1,56 @@
+export const UI_SCHEMA = {
+  app: ['title', 'tagline', 'save_failed', 'load_failed'],
+  home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
+  factions: ['village', 'wolf', 'neutral'],
+  common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
+  handover: ['host_hold'],
+  setup: [
+    'title', 'step', 'mode_heading', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
+    'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
+    'roles_filled', 'rules_heading', 'time_heading', 'time_value', 'minute', 'start',
+  ],
+  problems: [
+    'too_few_players', 'too_many_players', 'empty_name', 'duplicate_name', 'no_wolf', 'too_many_roles',
+    'too_few_roles', 'twin_pair', 'grandmother_needs_red_hood', 'red_hood_needs_grandmother',
+  ],
+  rules: [
+    'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
+    'seer_sees_neutral', 'reveal_role_on_death', 'announce_saboteur',
+  ],
+  host: [
+    'night', 'day', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
+    'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'dead', 'pending',
+    'home',
+  ],
+  night: [
+    'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
+    'pick_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped', 'result', 'result_wolf',
+    'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
+    'no_victim', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
+  ],
+  invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned'],
+  day: [
+    'wake', 'read_aloud', 'nobody_died', 'died', 'died_with_role', 'start_discussion', 'discussion',
+    'start_vote', 'vote', 'vote_hint', 'nobody', 'lynch_title', 'lynch_message', 'lynch_nobody_message',
+    'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
+  ],
+  end: ['village', 'wolf', 'finish', 'cancelled', 'all_roles'],
+} as const
+
+export const LOG_SCHEMA = {
+  sections: ['setup', 'night', 'day'],
+  lines: [
+    'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'target_guard', 'target_seer', 'witch_save',
+    'witch_poison', 'skip', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
+    'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
+  ],
+  causes: ['wolf', 'poison', 'lynch'],
+} as const
+
+export const CONTENT_SCHEMAS: Record<string, Record<string, readonly string[]>> = {
+  'ui.yaml': UI_SCHEMA,
+  'log.yaml': LOG_SCHEMA,
+}
+
+type Schema = Record<string, readonly string[]>
+export type TextOf<S extends Schema> = { [Section in keyof S]: Record<S[Section][number], string> }

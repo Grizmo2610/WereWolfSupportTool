@@ -1,0 +1,83 @@
+import { Button } from '../../components/Button.tsx'
+import { format } from '../../content/format.ts'
+import { getRoleText } from '../../content/roles.ts'
+import { uiText } from '../../content/ui.ts'
+import { getPlayer } from '../../core/players.ts'
+import type { DayState, Death, GameState } from '../../core/types.ts'
+import { useGameStore } from '../../store/gameStore.ts'
+import { useGame } from '../../store/useGame.ts'
+import { DiscussionTimer } from './DiscussionTimer.tsx'
+import { Narration } from './Narration.tsx'
+import { StickyActions } from './StickyActions.tsx'
+import { VotePanel } from './VotePanel.tsx'
+import { WinnerPanel } from './WinnerPanel.tsx'
+
+export function DayView({ day }: { day: DayState }) {
+  const { host, day: text } = uiText
+  const { state } = useGame()
+  const dispatch = useGameStore((store) => store.dispatch)
+
+  return (
+    <section>
+      <h1 className="mb-5 font-display text-3xl font-extrabold">{format(host.day, { round: state.round })}</h1>
+      {day.step === 'announce' && (
+        <>
+          <ReadAloud lines={[text.wake, ...getDeathLines(state, day.announced)]} />
+          {!state.winner && (
+            <StickyActions>
+              <Button className="col-span-2" onClick={() => dispatch({ type: 'start_discussion' })}>{text.start_discussion}</Button>
+            </StickyActions>
+          )}
+        </>
+      )}
+      {day.step === 'discuss' && (
+        <>
+          <h2 className="mb-4 text-xl font-bold">{text.discussion}</h2>
+          <DiscussionTimer key={state.round} seconds={state.setup.discussionSeconds} />
+          <StickyActions>
+            <Button className="col-span-2" onClick={() => dispatch({ type: 'start_vote' })}>{text.start_vote}</Button>
+          </StickyActions>
+        </>
+      )}
+      {day.step === 'vote' && <VotePanel />}
+      {day.step === 'result' && (
+        <>
+          <ReadAloud lines={getLynchLines(state, day.lynched)} />
+          {!state.winner && (
+            <StickyActions>
+              <Button className="col-span-2" onClick={() => dispatch({ type: 'start_night' })}>{text.to_night}</Button>
+            </StickyActions>
+          )}
+        </>
+      )}
+      {state.winner && <WinnerPanel winner={state.winner} />}
+    </section>
+  )
+}
+
+function ReadAloud({ lines }: { lines: string[] }) {
+  return (
+    <div className="space-y-4">
+      <h2 className="text-sm font-semibold text-text-2">{uiText.day.read_aloud}</h2>
+      {lines.map((line) => <Narration key={line} text={line} />)}
+    </div>
+  )
+}
+
+function getDeathLines(state: GameState, deaths: Death[]): string[] {
+  const { nobody_died, died, died_with_role } = uiText.day
+  if (deaths.length === 0) return [nobody_died]
+  return deaths.map((death) => describeDeath(state, death, died, died_with_role))
+}
+
+function getLynchLines(state: GameState, deaths: Death[]): string[] {
+  const { nobody_hanged, hanged, hanged_with_role } = uiText.day
+  if (deaths.length === 0) return [nobody_hanged]
+  return deaths.map((death) => describeDeath(state, death, hanged, hanged_with_role))
+}
+
+function describeDeath(state: GameState, death: Death, plain: string, withRole: string): string {
+  const { name, roleId } = getPlayer(state, death.playerId)
+  const showRole = state.setup.options.reveal_role_on_death && roleId !== null
+  return showRole ? format(withRole, { name, role: getRoleText(roleId).name }) : format(plain, { name })
+}

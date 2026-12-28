@@ -1,10 +1,18 @@
+import { useState } from 'react'
+
 import { Button } from '../components/Button.tsx'
+import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { Page } from '../components/Page.tsx'
 import { getRoleArt } from '../content/roleArt.ts'
 import { uiText } from '../content/ui.ts'
+import { useGameStore } from '../store/gameStore.ts'
 
 export function HomeScreen() {
   const { app, home } = uiText
+  const open = useGameStore((store) => store.open)
+  const loaded = useGameStore((store) => store.loaded)
+  const hasActiveGame = useGameStore((store) => store.game?.status === 'active')
+  const [replacing, setReplacing] = useState(false)
 
   return (
     <Page>
@@ -15,12 +23,21 @@ export function HomeScreen() {
           <p className="mt-3 text-base text-balance text-text-2">{app.tagline}</p>
         </header>
         <nav className="flex w-full flex-col gap-3">
-          <Button disabled>{home.new_game}</Button>
-          <Button tone="secondary" disabled>{home.continue_game}</Button>
+          <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
+          <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
           <Button tone="secondary" disabled>{home.history}</Button>
-          <p className="text-center text-sm text-text-2">{home.no_active_game}</p>
+          {loaded && !hasActiveGame && <p className="text-center text-sm text-text-2">{home.no_active_game}</p>}
         </nav>
       </div>
+      {replacing && (
+        <ConfirmDialog
+          title={home.replace_title}
+          message={home.replace_message}
+          confirmLabel={home.new_game}
+          onCancel={() => setReplacing(false)}
+          onConfirm={() => open('setup')}
+        />
+      )}
     </Page>
   )
 }

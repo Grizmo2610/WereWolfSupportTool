@@ -2,6 +2,15 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/plus-jakarta-sans';
 
+/* Space Grotesk draws the dot below i and y under the next letter, so those letters come from the other font */
+@font-face {
+  font-family: 'Dotted I';
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+1ECA-1ECB, U+1EF4-1EF5;
+}
+
 @theme {
   --color-night: #05070b;
   --color-day: #0b1020;
@@ -25,7 +34,7 @@
   --color-wolf: #ff4d6d;
   --color-neutral: #a78bfa;
 
-  --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Dotted I', 'Space Grotesk Variable', system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 
   /* no text in the app is smaller than --text-xs */

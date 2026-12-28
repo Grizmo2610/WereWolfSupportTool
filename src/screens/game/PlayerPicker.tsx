@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react'
+
+import { PlayerGrid } from '../../components/PlayerGrid.tsx'
+import { PlayerTile } from '../../components/PlayerTile.tsx'
+import { uiText } from '../../content/ui.ts'
+import { isInPlay, listPlayers } from '../../core/players.ts'
+import type { PlayerState } from '../../core/types.ts'
+import { useGame } from '../../store/useGame.ts'
+
+interface PlayerPickerProps {
+  selectedIds: readonly string[]
+  getProblem: (player: PlayerState) => string | undefined
+  onSelect: (id: string) => void
+  extra?: ReactNode
+}
+
+export function PlayerPicker({ selectedIds, getProblem, onSelect, extra }: PlayerPickerProps) {
+  const { state } = useGame()
+
+  return (
+    <PlayerGrid>
+      {listPlayers(state).map((player, index) => {
+        const problem = getProblem(player)
+        const pendingNote = player.life === 'pending' ? uiText.host.pending : undefined
+        return (
+          <PlayerTile
+            key={player.id}
+            seat={index + 1}
+            name={player.name}
+            note={problem ?? pendingNote}
+            selected={selectedIds.includes(player.id)}
+            disabled={problem !== undefined}
+            dead={!isInPlay(player)}
+            onSelect={() => onSelect(player.id)}
+          />
+        )
+      })}
+      {extra}
+    </PlayerGrid>
+  )
+}
