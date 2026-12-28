@@ -21,7 +21,7 @@ type Panel = 'menu' | 'log' | 'players' | 'edit_seats' | 'reset_pass'
 export function HostBar() {
   const { host, handover } = uiText
   const { game, state } = useGame()
-  const { undo, dispatch, amend, leave } = useGameStore.getState()
+  const { undo, dispatch, handOver, leave } = useGameStore.getState()
   const [panel, setPanel] = useState<Panel | null>(null)
   const [cancelling, setCancelling] = useState(false)
   const undoLine = describeUndo(game)
@@ -43,10 +43,10 @@ export function HostBar() {
         <Drawer title={host.menu} onClose={close}>
           <div className="grid gap-3">
             <Button tone="secondary" onClick={() => setPanel('players')}>{host.players}</Button>
-            <Button tone="secondary" onClick={() => amend({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
+            <Button tone="secondary" onClick={() => void handOver({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
             {game.mode === 'no-card' && (
               <>
-                <Button tone="secondary" disabled={!game.dealt} onClick={() => amend({ handover: { screen: 'review' } })}>
+                <Button tone="secondary" disabled={!game.dealt} onClick={() => void handOver({ handover: { screen: 'review' } })}>
                   {handover.review}
                 </Button>
                 <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>

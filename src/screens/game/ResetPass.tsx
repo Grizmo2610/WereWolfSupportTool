@@ -40,7 +40,7 @@ export function ResetPass({ onClose }: { onClose: () => void }) {
           secondary={<Button tone="secondary" onClick={() => setPlayerId(null)}>{common.back}</Button>}
           onSubmit={async (value) => {
             await setPass(playerId, value)
-            setPlayerId(null)
+            setPlayerId((current) => (current === playerId ? null : current))
             return undefined
           }}
         />

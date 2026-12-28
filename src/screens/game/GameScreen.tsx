@@ -61,7 +61,7 @@ function CurrentStep({ state }: { state: GameState }) {
 function ReadyView() {
   const { host } = uiText
   const { game, state } = useGame()
-  const { dispatch, amend } = useGameStore.getState()
+  const { dispatch, handOver } = useGameStore.getState()
   const mustDeal = game.mode === 'no-card' && !game.dealt
 
   return (
@@ -70,7 +70,7 @@ function ReadyView() {
       <p className="mt-2 text-lg text-text-2">{mustDeal ? host.deal_hint : game.mode === 'no-card' ? host.dealt_hint : host.ready_hint}</p>
       <StickyActions>
         {mustDeal ? (
-          <Button className="col-span-2" onClick={() => amend({ handover: startDeal(state.seatOrder) })}>{host.start_deal}</Button>
+          <Button className="col-span-2" onClick={() => void handOver({ handover: startDeal(state.seatOrder) })}>{host.start_deal}</Button>
         ) : (
           <Button className="col-span-2" onClick={() => dispatch({ type: 'start_night' })}>
             {format(host.start_night, { round: 1 })}

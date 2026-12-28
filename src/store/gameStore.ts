@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { appendEvent, createGame, getGameState, undoLastStep } from '../core/game.ts'
 import { lockHandover } from '../core/handover.ts'
 import type { EventInput, Game, GameSetup, GameState } from '../core/types.ts'
-import { listGames, saveGames, StaleGameError } from '../storage/gameStorage.ts'
+import { listGames, readRevision, saveGames, StaleGameError } from '../storage/gameStorage.ts'
 import { createPasscode } from '../storage/passcode.ts'
 
 export type Screen = 'home' | 'setup' | 'game'
@@ -14,6 +14,8 @@ interface GameStore {
   game: Game | null
   state: GameState | null
   loaded: boolean
+  // the screen is covered while a handover is being saved or the saved version is being checked
+  covered: boolean
   problem: StorageProblem | null
   load: () => Promise<void>
   open: (screen: Screen) => void
@@ -21,12 +23,18 @@ interface GameStore {
   dispatch: (event: EventInput) => void
   undo: () => void
   amend: (changes: Partial<Pick<Game, 'handover' | 'dealt' | 'players'>>) => void
+  handOver: (changes: Pick<Game, 'handover' | 'dealt'>) => Promise<void>
   setPass: (playerId: string, pass: string) => Promise<void>
+  cover: () => void
+  checkSaved: () => Promise<void>
   leave: () => void
 }
 
 // writes run one after another, so an older version can never land on top of a newer one
 let lastWrite: Promise<void> = Promise.resolve()
+let handingOver = false
+let lastPassRequest = 0
+const otherTabs = new BroadcastChannel('werewolf-host')
 
 export const useGameStore = create<GameStore>()((set, get) => {
   const isOutdated = () => get().problem === 'changed_elsewhere'
@@ -36,13 +44,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
     try {
       await saveGames(games)
       set({ problem: null })
+      otherTabs.postMessage('saved')
     } catch (error) {
       set({ problem: error instanceof StaleGameError ? 'changed_elsewhere' : 'save_failed' })
     }
   }
 
   function change(game: Game, alsoSave: readonly Game[] = []) {
-    if (isOutdated()) return
+    if (isOutdated() || handingOver) return
     set({ game, state: getGameState(game) })
     lastWrite = lastWrite.then(() => write([...alsoSave, game]))
   }
@@ -52,6 +61,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     game: null,
     state: null,
     loaded: false,
+    covered: false,
     problem: null,
 
     load: async () => {
@@ -90,11 +100,41 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (game) change({ ...game, ...changes, revision: game.revision + 1 })
     },
 
-    // an empty pass removes the old one
+    // the next holder sees the phone only once the handover is saved, so a reload cannot go back past it
+    handOver: async (changes) => {
+      const { game } = get()
+      if (!game || isOutdated() || handingOver) return
+      const next = { ...game, ...changes, revision: game.revision + 1 }
+      handingOver = true
+      set({ covered: true })
+      lastWrite = lastWrite.then(() => write([next]))
+      await lastWrite
+      handingOver = false
+      set(isOutdated() ? { covered: false } : { game: next, state: getGameState(next), covered: false })
+    },
+
+    // an empty pass removes the old one; only the latest request counts
     setPass: async (playerId, pass) => {
+      const request = ++lastPassRequest
+      const gameId = get().game?.id
       const code = pass === '' ? { passHash: undefined, passSalt: undefined } : await createPasscode(pass)
+      if (request !== lastPassRequest || get().game?.id !== gameId) return
       const players = get().game?.players.map((player) => (player.id === playerId ? { ...player, ...code } : player))
       get().amend({ players })
+      await lastWrite
+    },
+
+    cover: () => {
+      if (get().game) set({ covered: true })
+    },
+
+    checkSaved: async () => {
+      await lastWrite
+      const id = get().game?.id
+      const saved = id === undefined ? 0 : await readRevision(id).catch(() => 0)
+      const { game } = get()
+      if (game && game.id === id && saved > game.revision) set({ problem: 'changed_elsewhere' })
+      if (!document.hidden && !handingOver) set({ covered: false })
     },
 
     leave: () => {
@@ -102,4 +142,11 @@ export const useGameStore = create<GameStore>()((set, get) => {
       set(finished ? { screen: 'home', game: null, state: null } : { screen: 'home' })
     },
   }
+})
+
+otherTabs.addEventListener('message', () => void useGameStore.getState().checkSaved())
+document.addEventListener('visibilitychange', () => {
+  const { cover, checkSaved } = useGameStore.getState()
+  if (document.hidden) cover()
+  else void checkSaved()
 })

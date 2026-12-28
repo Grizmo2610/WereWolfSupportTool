@@ -1,11 +1,11 @@
 export const UI_SCHEMA = {
-  app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere'],
+  app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
   factions: ['village', 'wolf', 'neutral'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
   handover: [
     'host_hold', 'give_to', 'return_to', 'host', 'i_am', 'set_pass', 'set_pass_hint', 'pass_on', 'done', 'review',
-    'review_hint', 'enter_pass', 'enter_pass_hint', 'wrong_pass', 'reset_pass', 'new_pass', 'new_pass_hint',
+    'review_hint', 'enter_pass', 'enter_pass_hint', 'wrong_pass', 'reset_pass', 'host_reset_hold', 'new_pass', 'new_pass_hint',
     'has_pass', 'no_pass',
   ],
   seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'none_selected', 'neighbor'],

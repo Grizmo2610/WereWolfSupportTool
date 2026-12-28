@@ -37,6 +37,10 @@ export async function saveGames(games: readonly Game[]): Promise<void> {
   await Promise.all([...games.map((game) => transaction.store.put(game)), transaction.done])
 }
 
+export async function readRevision(id: string): Promise<number> {
+  return (await (await getDatabase()).get('games', id))?.revision ?? 0
+}
+
 export async function listGames(): Promise<Game[]> {
   const games = await (await getDatabase()).getAllFromIndex('games', 'createdAt')
   // games saved before revisions existed count as the oldest version

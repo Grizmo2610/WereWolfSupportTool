@@ -45,6 +45,8 @@ export function PassForm({ name, label, hint, submitLabel, required = false, sec
           spellCheck={false}
           aria-describedby={noteId}
           aria-invalid={problem !== undefined}
+          onCopy={(event) => event.preventDefault()}
+          onCut={(event) => event.preventDefault()}
           onChange={(event) => setPass(event.target.value)}
           className="mt-2 min-h-14 w-full rounded-xl border border-line-strong bg-surface-2 px-4 text-xl [-webkit-text-security:disc]"
         />

@@ -1,6 +1,7 @@
 import { LazyMotion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 
+import { Button } from './components/Button.tsx'
 import { uiText } from './content/ui.ts'
 import { GameScreen } from './screens/game/GameScreen.tsx'
 import { HomeScreen } from './screens/HomeScreen.tsx'
@@ -17,6 +18,7 @@ const loadMotionFeatures = () => import('./motionFeatures.ts').then((module) => 
 export function App() {
   const screen = useGameStore((store) => store.screen)
   const problem = useGameStore((store) => store.problem)
+  const covered = useGameStore((store) => store.covered)
   const load = useGameStore((store) => store.load)
 
   useEffect(() => void load(), [load])
@@ -24,11 +26,20 @@ export function App() {
   if (GalleryScreen && window.location.hash === '#/gallery') {
     return <Suspense><GalleryScreen /></Suspense>
   }
+  if (problem === 'changed_elsewhere') {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-4 text-center">
+        <p role="alert" className="text-lg">{uiText.app.changed_elsewhere}</p>
+        <Button onClick={() => window.location.reload()}>{uiText.app.reload}</Button>
+      </main>
+    )
+  }
   const Screen = SCREENS[screen]
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       {problem && <p role="alert" className="bg-danger/20 px-4 py-3 text-center text-sm">{uiText.app[problem]}</p>}
-      <Screen />
+      {/* an open dialog does not inherit visibility, so it is covered on its own */}
+      <div className={covered ? 'invisible [&_dialog]:invisible' : undefined}><Screen /></div>
     </LazyMotion>
   )
 }
