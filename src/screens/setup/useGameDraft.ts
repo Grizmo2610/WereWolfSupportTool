@@ -18,7 +18,7 @@ function createPlayer(): DraftPlayer {
 }
 
 export function useGameDraft() {
-  const [mode] = useState<GameMode>('with-card')
+  const [mode, setMode] = useState<GameMode>('no-card')
   const [players, setPlayers] = useState(() => Array.from({ length: MIN_PLAYERS }, createPlayer))
   const [roleCounts, setRoleCounts] = useState(DEFAULT_ROLES)
   const [options, setOptions] = useState(DEFAULT_RULE_OPTIONS)
@@ -41,6 +41,7 @@ export function useGameDraft() {
 
   return {
     mode,
+    setMode,
     players,
     roleCounts,
     options,

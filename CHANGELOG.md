@@ -12,6 +12,8 @@
 - Đồng hồ thảo luận có tạm dừng, chạy tiếp, kết thúc sớm và báo khi sắp hết giờ.
 - Log chia theo từng đêm và ngày; màn Kết thúc hiện role và tình trạng của mọi người.
 - Nút bánh răng trên dòng của role khi tạo ván chứa tùy chọn riêng của role đó; bước luật chỉ còn luật chung.
+- Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
+- Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
 - Logo và mặt sau thẻ.
 
 ### Tài liệu

@@ -1,8 +1,10 @@
 import { create } from 'zustand'
 
 import { appendEvent, createGame, getGameState, undoLastStep } from '../core/game.ts'
+import { lockHandover } from '../core/handover.ts'
 import type { EventInput, Game, GameSetup, GameState } from '../core/types.ts'
 import { listGames, saveGames, StaleGameError } from '../storage/gameStorage.ts'
+import { createPasscode } from '../storage/passcode.ts'
 
 export type Screen = 'home' | 'setup' | 'game'
 type StorageProblem = 'save_failed' | 'load_failed' | 'changed_elsewhere'
@@ -18,6 +20,8 @@ interface GameStore {
   start: (setup: GameSetup) => void
   dispatch: (event: EventInput) => void
   undo: () => void
+  amend: (changes: Partial<Pick<Game, 'handover' | 'dealt' | 'players'>>) => void
+  setPass: (playerId: string, pass: string) => Promise<void>
   leave: () => void
 }
 
@@ -52,7 +56,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     load: async () => {
       try {
-        const game = (await listGames()).find((saved) => saved.status === 'active') ?? null
+        const saved = (await listGames()).find(({ status }) => status === 'active') ?? null
+        const game = saved?.handover ? { ...saved, handover: lockHandover(saved.handover) } : saved
         set({ game, state: game && getGameState(game), loaded: true })
       } catch {
         set({ loaded: true, problem: 'load_failed' })
@@ -78,6 +83,18 @@ export const useGameStore = create<GameStore>()((set, get) => {
     undo: () => {
       const { game } = get()
       if (game) change(undoLastStep(game))
+    },
+
+    amend: (changes) => {
+      const { game } = get()
+      if (game) change({ ...game, ...changes, revision: game.revision + 1 })
+    },
+
+    // an empty pass removes the old one
+    setPass: async (playerId, pass) => {
+      const code = pass === '' ? { passHash: undefined, passSalt: undefined } : await createPasscode(pass)
+      const players = get().game?.players.map((player) => (player.id === playerId ? { ...player, ...code } : player))
+      get().amend({ players })
     },
 
     leave: () => {

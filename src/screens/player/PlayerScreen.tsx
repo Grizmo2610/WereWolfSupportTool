@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react'
+
+import { GameRoles } from '../../components/GameRoles.tsx'
+import { uiText } from '../../content/ui.ts'
+import { lockHandover } from '../../core/handover.ts'
+import { ROLE_IDS } from '../../core/roles/roleIds.ts'
+import type { Handover } from '../../core/types.ts'
+import { useGameStore } from '../../store/gameStore.ts'
+import { useGame } from '../../store/useGame.ts'
+import { DealScreen } from './DealScreen.tsx'
+import { HandoverMessage } from './HandoverMessage.tsx'
+import { HostReturnButton } from './HostReturnButton.tsx'
+import { ReviewScreen } from './ReviewScreen.tsx'
+import { useBackGuard } from './useBackGuard.ts'
+
+export function PlayerScreen({ handover }: { handover: Handover }) {
+  const amend = useGameStore((store) => store.amend)
+  const [locks, setLocks] = useState(0)
+  const playerId = handover.screen === 'deal' ? handover.playerId : ''
+
+  useBackGuard(() => {
+    setLocks((count) => count + 1)
+    amend({ handover: lockHandover(handover) })
+  })
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [handover.screen, playerId])
+
+  return (
+    <main className="bg-surface">
+      <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-8">
+        <CurrentScreen key={`${handover.screen}-${playerId}-${locks}`} handover={handover} />
+      </div>
+    </main>
+  )
+}
+
+function CurrentScreen({ handover }: { handover: Handover }) {
+  const { game } = useGame()
+  const { handover: text, host } = uiText
+
+  switch (handover.screen) {
+    case 'deal':
+      return <DealScreen playerId={handover.playerId} />
+    case 'review':
+      return <ReviewScreen />
+    case 'roles':
+      return (
+        <section className="flex flex-1 flex-col">
+          <h1 className="mb-5 font-display text-3xl font-extrabold">{host.roles_in_game}</h1>
+          <GameRoles roleIds={ROLE_IDS.filter((id) => (game.roleCounts[id] ?? 0) > 0)} options={game.options} />
+          <HostReturnButton />
+        </section>
+      )
+    case 'return':
+      return (
+        <HandoverMessage label={text.return_to} name={text.host}>
+          <HostReturnButton />
+        </HandoverMessage>
+      )
+  }
+}

@@ -2,6 +2,7 @@ import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { MAX_PLAYERS, MIN_PLAYERS } from '../../core/setup.ts'
+import { ModePicker } from './ModePicker.tsx'
 import type { GameDraft } from './useGameDraft.ts'
 
 const NAME_MAX_LENGTH = 24
@@ -12,6 +13,7 @@ export function PlayersStep({ draft }: { draft: GameDraft }) {
 
   return (
     <section>
+      <ModePicker draft={draft} />
       <h2 className="text-lg font-bold">{setup.names_heading} ({players.length})</h2>
       <p className="mt-1 text-sm text-text-2">{setup.names_hint}</p>
       <ol className="mt-4 grid gap-2 sm:grid-cols-2">

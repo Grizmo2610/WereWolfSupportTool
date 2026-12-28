@@ -3,10 +3,14 @@ export const UI_SCHEMA = {
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
   factions: ['village', 'wolf', 'neutral'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
-  handover: ['host_hold'],
+  handover: [
+    'host_hold', 'give_to', 'return_to', 'host', 'i_am', 'set_pass', 'set_pass_hint', 'pass_on', 'done', 'review',
+    'review_hint', 'enter_pass', 'enter_pass_hint', 'wrong_pass', 'reset_pass', 'new_pass', 'new_pass_hint',
+    'has_pass', 'no_pass',
+  ],
   seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'none_selected', 'neighbor'],
   setup: [
-    'title', 'step', 'mode_heading', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
+    'title', 'step', 'mode_heading', 'mode_no_card', 'mode_no_card_hint', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
     'roles_filled', 'role_settings', 'rules_heading', 'time_heading', 'time_value', 'minute', 'start',
   ],
@@ -19,7 +23,7 @@ export const UI_SCHEMA = {
     'seer_sees_neutral', 'reveal_role_on_death', 'announce_saboteur',
   ],
   host: [
-    'night', 'day', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
+    'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'dead', 'pending',
     'home', 'edit_seats', 'log_empty',
   ],
@@ -37,6 +41,9 @@ export const UI_SCHEMA = {
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: ['village', 'wolf', 'finish', 'cancelled', 'all_roles', 'alive'],
+  player_cards: ['hold', 'details'],
+  role_detail: ['skill', 'when', 'limit', 'win', 'notes'],
+  gallery: ['single_card', 'two_cards'],
 } as const
 
 export const LOG_SCHEMA = {

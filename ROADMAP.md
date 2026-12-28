@@ -98,16 +98,16 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 3. Không bài và giữ kín role
 
 ### 3.1 Thẻ và phát role
-- [ ] Chọn chế độ khi tạo ván
+- [x] Chọn chế độ khi tạo ván
 - [x] Lõi chia role ngẫu nhiên theo `seed`, lưu pass dạng băm
-- [ ] **(Codex)** Thẻ úp, giữ để xem, lật thẻ, chế độ giảm chuyển động, thẻ khi xoay ngang
-- [ ] Tự úp khi mất focus hoặc ẩn tab, khóa nút 300ms, màn chi tiết
-- [ ] Phát role lần lượt, pass tùy chọn, đặt lại pass
+- [x] **(Codex)** Thẻ úp, giữ để xem, lật thẻ, chế độ giảm chuyển động, thẻ khi xoay ngang
+- [x] Tự úp khi mất focus hoặc ẩn tab, khóa nút 300ms, màn chi tiết
+- [x] Phát role lần lượt, pass tùy chọn, đặt lại pass
 
 ### 3.2 Xem lại và trang chung
-- [ ] Xem lại thẻ
-- [ ] **(Codex)** Các role trong ván
-- [ ] Tải lại trang, Back và Tiếp tục luôn về màn chuyển máy
+- [x] Xem lại thẻ
+- [x] **(Codex)** Các role trong ván
+- [x] Tải lại trang, Back và Tiếp tục luôn về màn chuyển máy
 
 **Kiểm tra:** A2; B1 đến B15, trừ B11 phần xem role mới và B13, để sang phần 4.
 

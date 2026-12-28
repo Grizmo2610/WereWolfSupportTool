@@ -43,6 +43,7 @@ export interface Game extends GameSetup {
   revision: number
   winner?: Winner
   handover?: Handover
+  dealt?: boolean
 }
 
 export type TurnId = 'wolf_pack' | RoleId

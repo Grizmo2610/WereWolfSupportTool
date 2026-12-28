@@ -4,10 +4,12 @@ import { Button } from '../../components/Button.tsx'
 import { Page } from '../../components/Page.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
+import { startDeal } from '../../core/handover.ts'
 import { getCurrentTurn, isResultShown } from '../../core/night.ts'
 import type { GameState } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
+import { PlayerScreen } from '../player/PlayerScreen.tsx'
 import { DayView } from './DayView.tsx'
 import { EndView } from './EndView.tsx'
 import { HostBar } from './HostBar.tsx'
@@ -25,6 +27,7 @@ export function GameScreen() {
     window.scrollTo(0, 0)
   }, [eventCount])
 
+  if (game.handover) return <PlayerScreen handover={game.handover} />
   if (state.status !== 'active') return <Page><EndView /></Page>
 
   return (
@@ -57,16 +60,22 @@ function CurrentStep({ state }: { state: GameState }) {
 
 function ReadyView() {
   const { host } = uiText
-  const dispatch = useGameStore((store) => store.dispatch)
+  const { game, state } = useGame()
+  const { dispatch, amend } = useGameStore.getState()
+  const mustDeal = game.mode === 'no-card' && !game.dealt
 
   return (
     <section>
-      <h1 className="font-display text-3xl font-extrabold">{host.ready}</h1>
-      <p className="mt-2 text-lg text-text-2">{host.ready_hint}</p>
+      <h1 className="font-display text-3xl font-extrabold">{mustDeal ? host.deal : host.ready}</h1>
+      <p className="mt-2 text-lg text-text-2">{mustDeal ? host.deal_hint : game.mode === 'no-card' ? host.dealt_hint : host.ready_hint}</p>
       <StickyActions>
-        <Button className="col-span-2" onClick={() => dispatch({ type: 'start_night' })}>
-          {format(host.start_night, { round: 1 })}
-        </Button>
+        {mustDeal ? (
+          <Button className="col-span-2" onClick={() => amend({ handover: startDeal(state.seatOrder) })}>{host.start_deal}</Button>
+        ) : (
+          <Button className="col-span-2" onClick={() => dispatch({ type: 'start_night' })}>
+            {format(host.start_night, { round: 1 })}
+          </Button>
+        )}
       </StickyActions>
     </section>
   )

@@ -33,7 +33,7 @@ export function Drawer({ title, children, onClose, confirm }: DrawerProps) {
     >
       <div className="flex h-full flex-col">
         <h2 id={titleId} className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3 text-xl font-bold">{title}</h2>
-        <m.div layoutScroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 outline-none">{children}</m.div>
+        <m.div layoutScroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-5 outline-none">{children}</m.div>
         <div className={`grid gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${confirm ? 'grid-cols-2' : ''}`}>
           <Button tone="secondary" className="w-full" onClick={onClose}>{uiText.common.close}</Button>
           {confirm}
