@@ -42,10 +42,10 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Đợt 2: Nữ Thợ Săn, Mục Sư, Thám Tử, Ngoại Cảm, Tiên Tri Bí Ẩn, Tiên Tri Tập Sự, Con Bạc, Bợm Nhậu
 - [x] Đợt 3: Người Bị Bệnh, Khủng Bố, Con Lai, Kẻ Bị Nguyền, Nhân Bản, Bà Ngoại, Khăn Đỏ, Song Sinh
 - [x] Đợt 4: Pháp Sư, Mụ Già, Hoàng Tử, Thanh Niên Cứng, Sói Con, Sói Cô Độc, Sói Ăn Chay
-- [ ] Đợt 5: 7 role còn lại, gồm Ma Cà Rồng đang ẩn; vẽ lại Sói Cô Độc và Sói Ăn Chay
+- [x] Đợt 5: Sói Tiên Tri, Bà Đồng, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, Ma Cà Rồng, Kẻ Phá Rối; vẽ lại Sói Cô Độc và Sói Ăn Chay
 - [ ] Mặt sau thẻ, logo và icon ứng dụng
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
-- [ ] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
+- [x] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
 
 ## Luồng nội dung
 
