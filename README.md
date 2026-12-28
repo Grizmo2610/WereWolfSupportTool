@@ -2,6 +2,16 @@
 
 <a id="readme-top"></a>
 
+# Werewolf — Bản hỗ trợ quản trò offline
+
+Web giúp quản trò điều khiển ván Ma Sói trực tiếp trên một thiết bị. Bản offline đang ở giai đoạn thiết kế, chưa có mã nguồn hoặc lệnh chạy ứng dụng.
+
+- [Tổng quan và phạm vi bản offline](design/00_overview_and_architecture.md)
+- [Hướng dẫn làm việc trong repo cho Codex và các agent](AGENTS.md)
+- [Kịch bản chạy thử khi có ứng dụng](design/10_test_scenarios.md)
+
+## Tài liệu lưu lại từ bản online cũ
+
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]

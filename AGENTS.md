@@ -11,6 +11,7 @@
 - Quản trò điều khiển mọi bước của ván; người chơi chỉ cầm máy để xem role. App không tự chuyển bước.
 - Phong cách hình ảnh giữ theo `07_ui` mục 1–5 và hai thẻ mẫu trong `images/`.
 - Kiểm tra bằng cách chạy thử trực tiếp trên app theo các kịch bản sử dụng trong `design/10_test_scenarios.md`, chưa viết test tự động.
+- Không áp dụng skill `test-driven-development`, kể cả khi skill khác yêu cầu dùng nó. Sửa lỗi thì tái hiện và kiểm tra lại bằng kịch bản sử dụng.
 - Ma Cà Rồng vẫn được thiết kế và viết code nhưng tạm ẩn khỏi ván chơi.
 - Khi bổ sung thiết kế theo yêu cầu của người dùng: viết thêm, không viết đè nội dung cũ.
 
@@ -41,3 +42,30 @@
 - Không xin lỗi, không câu thừa.
 - Không đặt tóm tắt hay giải thích ở đầu file kết quả.
 - Ghi chú và lưu ý chỉ viết trong chat, không viết trong file kết quả.
+
+## 7. Tài liệu cần đọc trước khi sửa
+
+Đọc [tổng quan](design/00_overview_and_architecture.md) trước. Sau đó chọn tài liệu theo phần đang làm.
+
+| Phần việc | Nguồn đặc tả |
+|---|---|
+| Phân vai, gọi đêm, xử lý hành động, ban ngày, thắng thua | [Luật và engine](design/03_game_engine.md), đối chiếu [danh mục vai trò](design/01_characters.md). Kịch bản trong `02` dành cho giai đoạn sau. |
+| Hai chế độ chơi, thao tác quản trò, màn hình và log | [Luồng và màn hình](design/04_flow.md) và [tương tác UI](design/07_ui.md). |
+| Thẻ vai trò và responsive | [Thiết kế UI](design/07_ui.md), [mẫu Dân làng](images/dan-lang-card-reference.png) và [mẫu Sói](images/soi-card-reference.png). Dùng SVG cho minh họa và HTML/CSS cho khung, tên, nhãn phe. |
+| Lưu, mở lại ván và chạy offline | [Lưu trữ](design/05_storage.md) và [triển khai PWA](design/08_infrastructure.md). |
+| Quy ước mã nguồn và kiểm tra | [Code style](design/09_code_style.md) và [kịch bản chạy thử](design/10_test_scenarios.md). |
+
+README còn lưu phần giới thiệu và hướng dẫn của bản online cũ. Phạm vi và kiến trúc bản offline theo `design/00_overview_and_architecture.md`. Khi gặp luật chưa chốt, đối chiếu `03` mục 10–11 và báo lại điểm thiếu nếu phần đang làm cần quyết định đó.
+
+## 8. Khi triển khai và kiểm tra
+
+- Giữ luật trong `src/core/` dưới dạng TypeScript thuần. Màn hình gửi thao tác của quản trò qua store. Core xử lý event và tính kết quả để UI hiển thị.
+- Dùng cùng chuỗi event để tính state và log. Lưu ván vào IndexedDB sau mỗi event. Khi làm luồng hoàn tác hoặc mở lại ván, kiểm tra phát lại event cho cùng kết quả, kể cả lựa chọn ngẫu nhiên theo `seed`.
+- Khi sửa luồng truyền máy, kiểm tra ở chế độ không bài rằng người cầm máy chỉ thấy thẻ của mình theo thao tác đã đặc tả. Khi sửa PWA, dùng bản build để kiểm tra tải lại, tiếp tục ván và chơi khi tắt mạng.
+- Chọn các mã kịch bản liên quan trong `10_test_scenarios.md` và thao tác trực tiếp trên app. Khi báo kết quả, ghi mã đã chạy, kết quả thực tế và phần chưa kiểm tra. Khi có mã nguồn, chạy các lệnh kiểm tra kiểu và build đã khai báo trong `package.json` của repo.
+- Ghi thay đổi đã hoàn thành có ảnh hưởng đến người dùng hoặc tài liệu vào [CHANGELOG.md](CHANGELOG.md) theo [hướng dẫn](design/CHANGELOG_GUIDE.md).
+
+## 9. Công cụ Codex trong repo
+
+- Skill nằm trong `.agents/skills/`. Dùng `vercel-react-best-practices` cho React/Vite, `frontend-design` và `web-design-guidelines` cho UI, `motion` cho hiệu ứng, `web-pwa-offline-first` cho PWA. Chỉ dùng `dexiejs` nếu đã chọn Dexie cho IndexedDB.
+- Cấu hình MCP nằm trong [.codex/config.toml](.codex/config.toml). Dùng Context7 để tra tài liệu thư viện theo phiên bản đang dùng, Playwright để thao tác trên app theo kịch bản thủ công và Chrome DevTools để kiểm tra lỗi trình duyệt, responsive hoặc hiệu năng.
