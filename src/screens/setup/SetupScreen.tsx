@@ -36,7 +36,7 @@ export function SetupScreen() {
   }
 
   const footer = (
-    <>
+    <div className="mx-auto max-w-3xl">
       {problems.length > 0 && (
         <ul role="status" className="mb-3 text-sm text-warning">
           {problems.map((problem) => <li key={problem}>{format(problemTexts[problem], { names: duplicates })}</li>)}
@@ -48,7 +48,7 @@ export function SetupScreen() {
           {isLast ? setup.start : common.next}
         </Button>
       </div>
-    </>
+    </div>
   )
 
   return (

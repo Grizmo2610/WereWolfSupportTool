@@ -12,7 +12,7 @@ export function ModePicker({ draft }: { draft: GameDraft }) {
   return (
     <fieldset className="mb-8">
       <legend className="mb-3 text-lg font-bold">{setup.mode_heading}</legend>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {modes.map(({ id, name, hint }) => (
           <label key={id} className="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-line bg-surface-2 p-4 has-checked:border-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
             <input

@@ -16,7 +16,7 @@ export function PlayersStep({ draft }: { draft: GameDraft }) {
       <ModePicker draft={draft} />
       <h2 className="text-lg font-bold">{setup.names_heading} ({players.length})</h2>
       <p className="mt-1 text-sm text-text-2">{setup.names_hint}</p>
-      <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+      <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {players.map((player, index) => {
           const seatName = format(common.seat, { seat: index + 1 })
           return (

@@ -7,8 +7,9 @@ interface StepperProps {
   onChange: (step: 1 | -1) => void
 }
 
+// sized in pixels, so a large system font does not push the buttons off a phone
 const BUTTON_CLASS =
-  'grid size-12 place-items-center rounded-xl border border-line-strong bg-elevated text-2xl font-semibold disabled:border-line disabled:text-text-2/50'
+  'grid size-[48px] place-items-center rounded-xl border border-line-strong bg-elevated text-2xl font-semibold disabled:border-line disabled:text-text-2/50'
 
 export function Stepper({ value, decreaseLabel, increaseLabel, canDecrease, canIncrease, onChange }: StepperProps) {
   return (
