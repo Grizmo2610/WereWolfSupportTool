@@ -1,0 +1,158 @@
+# Hướng dẫn chơi
+
+Tên nút và tên màn hình trên app được in đậm.
+
+## Cho quản trò
+
+Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người chơi cần xem thẻ hoặc đọc mô tả role. App nhắc việc, tính kết quả và ghi log, nhưng không tự chuyển bước, kể cả khi hết giờ.
+
+### Chuẩn bị
+
+- Từ 4 đến 24 người chơi, chưa kể quản trò.
+- Một điện thoại hoặc máy tính.
+- Cho mọi người ngồi thành vòng. Thứ tự ngồi ảnh hưởng tới Khủng Bố và Thám Tử.
+- Chọn cách phát vai trò:
+  - **Không bài:** app chia vai trò ngẫu nhiên, mọi người chuyền máy để xem.
+  - **Có bài:** bạn chia bài thật, người chơi tự xem bài của mình. Đêm 1 bạn ghi vai trò vào tên.
+
+### Tạo ván
+
+Ở trang chủ bấm **Ván mới**. Nếu đang có ván dở, app hỏi lại trước. Tạo ván mới thì ván cũ được lưu với trạng thái đã hủy.
+
+1. Chọn **Không bài** hoặc **Có bài**, nhập tên người chơi. Bấm **Thêm người chơi** để thêm ô. Tên không được để trống hoặc trùng nhau. Bấm **Tiếp theo**.
+2. Xếp chỗ ngồi cho đúng vòng ngoài đời: nhấn giữ để kéo, hoặc chọn một người rồi bấm **Lùi một ghế**, **Tiến một ghế**. Người cuối ngồi cạnh người đầu.
+3. Chọn số lượng từng role.
+   - Cần ít nhất 1 Sói. Song Sinh phải đủ 2 người. Bà Ngoại và Khăn Đỏ phải đi cùng nhau.
+   - **Không bài:** tổng số role phải bằng số người chơi, kể cả Dân thường.
+   - **Có bài:** nếu thiếu, app tự thêm Dân thường cho đủ.
+   - Role có tùy chọn riêng thì có nút bánh răng trên dòng của role đó sau khi bạn thêm role.
+4. Chọn **Thời gian thảo luận** và **Luật chung** (có lộ role khi chết hay không), rồi bấm **Bắt đầu ván**.
+
+### Phát vai trò (chế độ không bài)
+
+1. Bấm **Bắt đầu phát**. Màn hình hiện **Đưa máy cho** kèm tên.
+2. Người đó nhận máy, bấm **Tôi là** (tên mình), đặt pass nếu muốn, rồi xem thẻ.
+3. Xem xong họ bấm **Chuyển máy** và đưa cho người có tên hiện tiếp theo.
+4. Sau người cuối, màn hình hiện **Trả máy cho Quản trò**. Bạn nhấn giữ nút **Quản trò: giữ để mở** để về bảng quản trò.
+
+Pass không bắt buộc. Nếu tải lại app giữa lúc phát bài và người đã đặt pass quên pass, đưa máy cho bạn và nhấn giữ **Quản trò: giữ để đặt lại pass**.
+
+Quên pass lúc xem lại thẻ: người chơi bấm **Quay lại** rồi trả máy. Bạn về bảng quản trò, mở nút ☰, chọn **Đặt lại pass**, chọn tên và nhập pass mới. Để trống thì bỏ pass.
+
+### Đêm 1 và các đêm sau
+
+Bảo cả làng nhắm mắt, rồi bấm **Bắt đầu đêm 1**. Mỗi role có một lượt riêng:
+
+1. Đọc to lời dẫn hiện trên màn hình để gọi role đó dậy.
+2. Họ chỉ tay vào mục tiêu. Bạn bấm tên rồi **Xác nhận**, hoặc **Bỏ qua** nếu họ không dùng kỹ năng. Tên mờ là mục tiêu không chọn được.
+3. Nếu lượt có kết quả (soi, Ngoại Cảm, Thám Tử, Khăn Đỏ), báo riêng cho người chơi bằng ký hiệu tay hoặc quay màn hình cho họ xem. Không nói thành tiếng.
+4. Đọc lời dẫn cho role đó đi ngủ, rồi bấm **Lượt kế**.
+
+Một số lượt khác đi:
+
+- **Có bài, đêm 1:** ai mở mắt thì bấm tên người đó, rồi bấm **Gán** (tên role). Người chưa được gán là Dân thường.
+- **Đàn Sói:** khi còn Sói Đầu Đàn chưa dùng kỹ năng, có ô **Dùng kỹ năng Sói Đầu Đàn**.
+- **Phù Thủy:** chọn **Cứu** hoặc **Độc** rồi chọn người.
+- **Con Bạc, và Khăn Đỏ khi Bà Ngoại đã chết:** bấm **Xem kết quả**, app tự chọn ngẫu nhiên. Kết quả của Con Bạc không cần báo cho người chơi.
+- **Cupid:** sau khi chọn, chạm vai hai người để họ mở mắt nhận ra nhau.
+- **Bà Ngoại và Khăn Đỏ (đêm 1):** Bà Ngoại mở mắt trước và giữ nguyên, Khăn Đỏ mở mắt sau.
+- **Thợ Săn:** chỉ gọi ở đêm 1 và bắt buộc chọn một người.
+
+**Gọi giả:** role đã chết hoặc hết kỹ năng vẫn được gọi, màn hình ghi **Gọi giả**. Vẫn đọc lời dẫn và chờ như thật, rồi bấm **Lượt kế**.
+
+**Hoàn tác:** nút **Hoàn tác** ở đầu màn hình ghi rõ bước sắp bỏ. Bấm nhiều lần để lùi nhiều bước. Kết quả ngẫu nhiên không đổi khi bạn hoàn tác rồi làm lại.
+
+**Chốt đêm:** hết các lượt, app hiện tóm tắt. Kiểm tra lại, bấm **Chốt đêm** và xác nhận.
+
+### Khi có người đổi vai trò
+
+App hiện **Có người đổi vai trò** kèm tên và vai trò mới.
+
+1. Chạm vai để đánh thức người đó, không đọc tên hay vai trò.
+2. Bấm **Cho xem role mới** và đưa máy. Họ bấm **Tôi là** (tên mình), nhập pass nếu có, xem thẻ rồi bấm **Xong**.
+3. Nhận lại máy, nhấn giữ **Quản trò: giữ để mở**.
+
+Nếu đã báo theo cách khác, bấm **Đã báo xong**. Ai vừa nhận Thợ Săn, Cupid hoặc Nhân Bản sẽ được dùng kỹ năng một lần ngay, app mở lượt đó cho bạn.
+
+### Ban ngày
+
+1. Gọi cả làng dậy và đọc phần **Đọc cho cả làng**. Xem thêm **Lưu ý hôm nay**: ai không được nói, ai không được vote, có được treo 2 người không.
+2. Bấm **Bắt đầu thảo luận**, rồi **Bật đồng hồ**. Có thể **Tạm dừng**, **Chạy tiếp** hoặc **Kết thúc sớm**.
+3. Bấm **Sang bỏ phiếu** khi bạn muốn. Cả làng vote ngoài đời.
+4. Bấm người bị treo hoặc **Không ai**, bấm **Xác nhận** và xác nhận lần nữa.
+5. Đọc kết quả. Ngày được treo 2 người thì bấm **Bỏ phiếu lần hai**. Sau đó bấm **Sang đêm**.
+
+Người chết theo sau khi treo được hiện là **Chờ công bố**. Chỉ bạn biết, sáng hôm sau mới đọc. Trong đêm họ vẫn được gọi dậy và dùng kỹ năng như người sống.
+
+### Kết thúc, hủy ván, mở lại
+
+- Có phe thắng: đọc kết quả rồi bấm **Kết thúc ván**. Màn kết thúc hiện vai trò của mọi người và log.
+- Muốn dừng giữa chừng: mở ☰, bấm **Hủy ván** và xác nhận.
+- Lỡ đóng app: mở lại và bấm **Tiếp tục**. Ván được lưu sau mỗi thao tác. Nếu lúc đóng máy đang ở tay người chơi, app hiện màn đưa máy hoặc trả máy chứ không mở thẳng bảng quản trò. Đồng hồ thảo luận không được lưu, bạn bật lại.
+- **Lịch sử** (đang được làm): danh sách các ván, mở log để xem và xóa ván.
+
+Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Bảng quản trò và log lộ vai trò của mọi người, đừng để người chơi nhìn thấy.
+
+### Cài app và chơi khi mất mạng
+
+- Mở bản web đã phát hành một lần khi có mạng, sau đó chơi được khi tắt mạng.
+- Muốn có biểu tượng trên màn hình chính, chọn mục cài đặt ứng dụng hoặc thêm vào màn hình chính trong menu trình duyệt.
+- Khi có bản mới, trang chủ hiện nút **Cập nhật và tải lại** nếu không có ván đang chơi.
+- Ván chỉ nằm trên máy và trình duyệt đã dùng. Xóa dữ liệu trình duyệt là mất ván.
+
+## Cho người chơi
+
+### Xem thẻ
+
+1. Nhận máy, bấm **Tôi là** (tên bạn). Che màn hình khỏi người bên cạnh.
+2. Giữ ngón tay trên thẻ để xem vai trò, phe và mô tả ngắn.
+3. Thả tay là thẻ úp lại. Muốn xem lại thì giữ tiếp.
+4. Cần đọc kỹ hơn thì bấm **Xem chi tiết**, đọc xong bấm **Đóng**.
+5. Bấm **Chuyển máy** rồi đưa máy theo màn hình.
+
+### Giữ bí mật
+
+- Không cho ai xem thẻ, không đọc vai trò thành tiếng khi đang cầm máy.
+- Đặt pass nếu muốn chỉ mình bạn xem lại được thẻ. Đừng dùng pass của tài khoản thật.
+- Cầm máy xong thì đưa đúng người màn hình yêu cầu, không bấm gì thêm.
+
+### Xem lại thẻ (chế độ không bài)
+
+Nhờ quản trò mở **Xem lại thẻ**. Chọn tên mình, nhập pass nếu có, giữ thẻ để xem, rồi bấm **Xong** và trả máy. Nếu bạn thuộc một cặp đôi thì có 2 thẻ, giữ thẻ nào xem thẻ đó và cần xem cả hai trước khi bấm **Xong**.
+
+Muốn biết các role trong ván làm được gì, nhờ quản trò mở **Các role trong ván**. Trang này giải thích từng role, không cho biết ai giữ role nào.
+
+### Khi vai trò của bạn thay đổi
+
+Quản trò chạm vai bạn. Mở mắt, nhận máy, không nói gì. Xem thẻ mới như lúc đầu, bấm **Xong** và trả máy. Từ lúc này bạn chơi theo vai trò mới, kể cả phe và điều kiện thắng.
+
+### Cách thắng
+
+Phe và điều kiện thắng của bạn ghi trong **Xem chi tiết**.
+
+| Ai thắng | Điều kiện |
+|---|---|
+| Dân làng | Hết Sói và không còn Sát Nhân Đơn Độc |
+| Sói | Số Sói bằng hoặc nhiều hơn số người không phải Sói |
+| Sói Cô Độc | Phe Sói đạt điều kiện thắng khi Sói Cô Độc là Sói duy nhất |
+| Cặp đôi | Là 2 người sống cuối cùng |
+| Song Sinh | Là 2 người sống cuối cùng |
+| Kẻ Chán Đời | Bị treo |
+| Sát Nhân Đơn Độc | Sống sót cuối cùng, hoặc chỉ còn mình và 1 người khác |
+| Chủ Giáo Phái | Mọi người còn sống đều trong giáo phái |
+| Kẻ Phá Rối | Còn sống khi ván kết thúc thì thắng cùng phe thắng |
+
+Nhiều điều kiện đạt cùng lúc thì ưu tiên Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, rồi đến Sói Cô Độc, Sói, Dân làng.
+
+## Tình huống thường gặp
+
+| Tình huống | Cách xử lý |
+|---|---|
+| Quản trò bấm nhầm | Bấm **Hoàn tác** |
+| Người chơi quên pass | Quản trò chọn **Đặt lại pass** trong ☰ |
+| Có người đổi chỗ ngồi | ☰, **Sửa chỗ ngồi**, xếp lại rồi **Xác nhận**. Không làm được khi đang giữa lượt đêm |
+| Nút **Xem lại thẻ** bị mờ | Phát xong vai trò và báo xong các vai trò mới rồi thử lại |
+| Không bấm được **Tiếp theo** khi tạo ván | Đọc dòng cảnh báo ngay phía trên nút |
+| App báo ván đã đổi ở tab khác | Bấm **Tải lại**, chỉ dùng một tab |
+| App báo không lưu được ván | Chơi tiếp được, nhưng đừng tải lại trang |
+| Đưa máy nhầm người khi phát bài | Người nhầm không bấm gì, chuyển máy cho đúng tên trên màn hình |

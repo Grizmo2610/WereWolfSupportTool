@@ -2,13 +2,98 @@
 
 <a id="readme-top"></a>
 
-# Werewolf — Bản hỗ trợ quản trò offline
+# Ma Sói: trợ lý cho quản trò
 
-Web giúp quản trò điều khiển ván Ma Sói trực tiếp trên một thiết bị. Bản offline đang ở giai đoạn thiết kế, chưa có mã nguồn hoặc lệnh chạy ứng dụng.
+Web giúp quản trò điều khiển ván Ma Sói trực tiếp trên một thiết bị, không cần sổ ghi chép. Chỉ có frontend, dữ liệu ván nằm trên máy, chơi được khi tắt mạng. Giao diện tiếng Việt.
 
-- [Tổng quan và phạm vi bản offline](design/00_overview_and_architecture.md)
-- [Hướng dẫn làm việc trong repo cho Codex và các agent](AGENTS.md)
-- [Kịch bản chạy thử khi có ứng dụng](design/10_test_scenarios.md)
+## Tính năng chính
+
+- Hai chế độ: **Không bài** (app chia vai trò, truyền máy để xem) và **Có bài** (chia bài thật, quản trò gán vai trò trong đêm 1).
+- 4 đến 24 người chơi, 37 vai trò, có luật tùy chọn.
+- Gọi đêm theo thứ tự kèm lời dẫn, gọi giả, tính người chết và phe thắng.
+- Ban ngày: công bố, đồng hồ thảo luận, ghi kết quả bỏ phiếu.
+- Log theo từng đêm và ngày, hoàn tác từng bước.
+- Thẻ vai trò giữ để xem, có pass riêng cho từng người.
+- Lưu ván sau mỗi thao tác, cài được lên màn hình chính (PWA).
+
+Lịch sử ván đang được làm.
+
+## Hình ảnh
+
+<!-- TODO: screenshots -->
+
+## Yêu cầu
+
+- Node.js 20.19 trở lên (nhánh 20), hoặc 22.13 trở lên.
+- npm.
+
+## Chạy ứng dụng
+
+```bash
+npm install
+npm run dev
+```
+
+| Lệnh | Việc làm |
+|---|---|
+| `npm run dev` | Chạy bản phát triển |
+| `npm run build` | Kiểm tra kiểu và build vào `dist/` |
+| `npm run preview` | Chạy thử bản đã build, dùng để kiểm tra chơi offline |
+| `npm run typecheck` | Kiểm tra kiểu TypeScript |
+| `npm run lint` | Kiểm tra bằng ESLint |
+
+Trên điện thoại cần mở app qua HTTPS. Địa chỉ HTTP trong mạng nội bộ không đủ vì trình duyệt chặn các hàm mã hóa và service worker mà app cần.
+
+## Cấu trúc thư mục
+
+```
+assets/       logo, mặt sau thẻ, icon, hình role
+build/        plugin đọc và kiểm tra content/*.yaml
+content/      chữ hiển thị trên app
+design/       tài liệu thiết kế
+docs/         tài liệu cho người dùng
+src/
+  core/       luật chơi, TypeScript thuần
+  storage/    lưu ván vào IndexedDB, pass
+  store/      Zustand, nối giao diện với core
+  screens/    các màn hình
+  components/ thành phần giao diện
+  content/    đọc nội dung và hình role
+  styles/     CSS
+```
+
+## Sửa nội dung và hình
+
+- `content/ui.yaml`: tên nút, tiêu đề, thông báo.
+- `content/roles.yaml`: tên, mô tả, lời dẫn của từng role.
+- `content/log.yaml`: các dòng log.
+
+Giữ nguyên tên khóa và các chỗ điền như `{name}`. Nội dung được kiểm tra khi chạy `npm run dev` hoặc `npm run build`, sai thì app báo lỗi.
+
+Hình role nằm ở `assets/roles/<mã_role>.svg`, mã trùng với khóa trong `content/roles.yaml`. Thay hình thì giữ nguyên tên file.
+
+## Tài liệu
+
+- [Hướng dẫn chơi](docs/huong-dan-choi.md)
+- [Tổng quan và kiến trúc](design/00_overview_and_architecture.md)
+- [Luật và engine](design/03_game_engine.md)
+- [Luồng và màn hình](design/04_flow.md)
+- [Kịch bản chạy thử](design/10_test_scenarios.md)
+- [Kế hoạch và tiến độ](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Hướng dẫn làm việc trong repo cho agent](AGENTS.md)
+
+## Demo
+
+Chưa có thông tin.
+
+## Giấy phép
+
+Chưa có thông tin.
+
+## Liên hệ
+
+Chưa có thông tin.
 
 ## Tài liệu lưu lại từ bản online cũ
 
