@@ -1,11 +1,8 @@
+import { RULE_OPTION_IDS } from '../src/core/options.ts'
 import { ROLE_IDS } from '../src/core/roles/roleIds.ts'
 
 const REQUIRED_ROLE_FIELDS = ['name', 'short', 'skill', 'win']
-const OPTIONAL_ROLE_FIELDS = ['when', 'limit', 'wake', 'sleep']
-const OPTION_IDS = [
-  'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
-  'seer_sees_neutral', 'reveal_role_on_death', 'announce_saboteur',
-]
+const OPTIONAL_ROLE_FIELDS = ['when', 'limit', 'wake', 'sleep', 'wake_first', 'sleep_first']
 const SHORT_MAX_LENGTH = 90
 
 type Fields = Record<string, unknown>
@@ -47,7 +44,7 @@ function validateOptions(id: string, options: unknown): string[] {
   if (!isFields(options)) return [`${id}.options: must be a map`]
   return Object.entries(options).flatMap(([option, text]) => {
     const path = `${id}.options.${option}`
-    if (!OPTION_IDS.includes(option)) return [`${path}: unknown rule option`]
+    if (!RULE_OPTION_IDS.some((id) => id === option)) return [`${path}: unknown rule option`]
     return isFields(text) && isText(text.on) && isText(text.off) ? [] : [`${path}: needs on and off text`]
   })
 }

@@ -174,21 +174,23 @@ clone:
 
 grandmother:
   name: "Bà Ngoại"
-  short: "Bạn đi cùng Khăn Đỏ. Sau khi bạn chết, mỗi đêm Khăn Đỏ biết một Sói."
-  skill: "Bạn không có kỹ năng riêng. Cái chết của bạn giúp Khăn Đỏ bắt đầu tìm ra Sói."
+  short: "Bạn và Khăn Đỏ biết nhau từ đêm đầu. Khi bạn chết, mỗi đêm Khăn Đỏ biết một Sói."
+  skill: "Đêm đầu tiên, bạn và Khăn Đỏ mở mắt nhận ra nhau. Cái chết của bạn giúp Khăn Đỏ bắt đầu tìm ra Sói."
   when: "Chỉ thức dậy vào đêm đầu tiên."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
-  wake: "Bà Ngoại hãy thức dậy để quản trò nhận ra bạn."
-  sleep: "Bà Ngoại hãy nhắm mắt lại và đi ngủ."
+  wake: "Bà Ngoại hãy thức dậy và tiếp tục mở mắt."
+  sleep: "Bà Ngoại chưa nhắm mắt, hãy chờ Khăn Đỏ."
 
 red_hood:
   name: "Khăn Đỏ"
-  short: "Sau khi Bà Ngoại chết, mỗi đêm bạn được biết danh tính của một Sói."
-  skill: "Lúc đầu bạn chưa có kỹ năng. Khi Bà Ngoại đã chết, mỗi đêm quản trò cho bạn biết một người là Sói."
+  short: "Bạn và Bà Ngoại biết nhau từ đêm đầu. Khi Bà Ngoại chết, mỗi đêm bạn biết một Sói."
+  skill: "Đêm đầu tiên, bạn và Bà Ngoại mở mắt nhận ra nhau. Khi Bà Ngoại đã chết, mỗi đêm quản trò cho bạn biết một người là Sói."
   when: "Mỗi đêm, kể từ khi cái chết của Bà Ngoại được công bố."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Khăn Đỏ hãy thức dậy. Hãy nhìn quản trò để nhận tin của đêm nay."
   sleep: "Khăn Đỏ hãy nhắm mắt lại và đi ngủ."
+  wake_first: "Khăn Đỏ hãy thức dậy. Bà Ngoại và Khăn Đỏ hãy nhìn nhau để nhận ra nhau."
+  sleep_first: "Bà Ngoại và Khăn Đỏ hãy nhắm mắt lại và đi ngủ."
 
 twin:
   name: "Song Sinh"
@@ -349,7 +351,7 @@ saboteur:
   skill: "Hai người bị chọn đổi cả vai trò, phe và điều kiện thắng. Họ nhận vai trò mới với kỹ năng như mới."
   when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
   limit: "Chỉ dùng một lần và không được chọn chính mình."
-  win: "Luật hiện chưa có điều kiện thắng riêng cho vai trò này."
+  win: "Bạn thắng cùng phe thắng nếu còn sống khi ván kết thúc, dù đó là phe nào."
   options:
     announce_saboteur:
       on: "Ván này: sáng hôm sau làng được báo kỹ năng đã được dùng, và việc tráo diễn ra vào đầu đêm kế tiếp."

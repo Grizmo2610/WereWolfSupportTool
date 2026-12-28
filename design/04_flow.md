@@ -48,6 +48,7 @@ Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ t
 
 - Lượt không chỉ chọn mục tiêu: Phù Thủy chọn **Cứu** hoặc **Độc** theo số bình còn lại và luật đang bật; Sói Đầu Đàn có nút **Dùng kỹ năng**; Kẻ Phá Rối chọn 2 người, không chọn được mình; Con Bạc do app chọn ngẫu nhiên, quản trò chỉ bấm xác nhận.
 - Sau lượt Cupid, quản trò chạm vai hai người được chọn để họ mở mắt nhận ra nhau.
+- Đêm 1, quản trò gọi Bà Ngoại mở mắt và giữ nguyên, rồi gọi Khăn Đỏ mở mắt để hai người nhận ra nhau, sau đó cho cả hai ngủ.
 - Người có nhãn "Chờ công bố" vẫn được gọi dậy và chọn được như người còn sống (`03` mục 5).
 - Gọi giả: màn ghi rõ "Gọi giả" và chỉ có nút **Lượt kế**. Quản trò vẫn đọc lời dẫn và chờ như lượt thật.
 - Hết các lượt thì hiện tóm tắt. Quản trò kiểm tra, hoàn tác nếu bấm nhầm, rồi bấm **Chốt đêm**.

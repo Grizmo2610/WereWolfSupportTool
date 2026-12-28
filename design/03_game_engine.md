@@ -8,7 +8,7 @@ Role đã chết hoặc hết kỹ năng vẫn **gọi giả**. Role không có 
 
 **Đầu đêm (từ đêm 2):** Kẻ Phá Rối đổi role nếu đã dùng kỹ năng đêm trước và bật thông báo (mục 8), kiểm tra thắng, rồi xét Bợm Nhậu tỉnh rượu.
 
-**Chỉ đêm 1:** Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ, Thợ Săn (bắt buộc đánh dấu 1 người). Các đêm sau không gọi những lượt này, kể cả gọi giả; riêng Khăn Đỏ theo dòng cuối của bảng dưới. Chế độ có bài gọi thêm mọi role không thức đêm (trừ Dân thường) để gán tên.
+**Chỉ đêm 1:** Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ, Thợ Săn (bắt buộc đánh dấu 1 người). Các đêm sau không gọi những lượt này, kể cả gọi giả; riêng Khăn Đỏ theo dòng cuối của bảng dưới. Bà Ngoại và Khăn Đỏ nhận ra nhau ở đêm 1: Bà Ngoại mở mắt trước và giữ nguyên, Khăn Đỏ mở mắt sau, hai người nhìn nhau rồi cùng nhắm mắt. Chế độ có bài gọi thêm mọi role không thức đêm (trừ Dân thường) để gán tên.
 
 **Mỗi đêm:**
 
@@ -89,6 +89,8 @@ Kiểm tra sau khi xử lý hết chuỗi chết của mỗi đêm hoặc mỗi 
 | Sói | Số Sói ≥ số người không phải Sói |
 | Dân | Hết Sói, không còn Sát Nhân và Ma Cà Rồng |
 
+Kẻ Phá Rối còn sống khi ván kết thúc thì thắng cùng phe thắng, dù phe nào thắng. Người chết theo đang chờ công bố tính là đã chết, như khi kiểm tra thắng. Kẻ Phá Rối không làm ván kết thúc.
+
 ## 7. Bợm Nhậu
 Từ đêm 2, mỗi đêm 30% tỉnh rượu, một lần duy nhất. Có thể nhận:
 - Dân thường, Tiên Tri, Tiên Tri Bí Ẩn, Ngoại Cảm, Thám Tử, Bảo Vệ, Mục Sư, Phù Thủy, Thợ Săn, Nữ Thợ Săn.
@@ -126,6 +128,8 @@ Mỗi ván có một `seed`. Kết quả = hàm của (seed, số đêm, mục �
 - Nhận role Thợ Săn hoặc Cupid sau đêm 1 vẫn được dùng kỹ năng một lần (mục 13).
 - Sát Nhân Đơn Độc giết được mọi người, kể cả Sói.
 - Sói bỏ qua thì không có ai chết vì đòn Sói; các đòn khác vẫn có tác dụng. Đây là luật cố định.
+- Kẻ Phá Rối còn sống khi ván kết thúc thì thắng cùng phe thắng (mục 6).
+- Bà Ngoại và Khăn Đỏ mở mắt nhận ra nhau ở đêm 1 (mục 2).
 
 Còn chờ:
 - Điều kiện thắng của Ma Cà Rồng (mục 11).

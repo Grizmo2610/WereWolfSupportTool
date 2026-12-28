@@ -144,7 +144,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 6. Kiểm tra toàn bộ
 
 ### 6.1 Luật và luồng
-- [ ] Chạy lại đủ 147 kịch bản, ghi kết quả từng mã
+- [ ] Chạy lại đủ 150 kịch bản, ghi kết quả từng mã
 - [ ] Sửa lỗi, chạy lại mã lỗi và các mã liên quan
 
 ### 6.2 Kiểm tra bằng mắt

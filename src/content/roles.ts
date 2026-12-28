@@ -1,5 +1,6 @@
 import roles from '../../content/roles.yaml'
 
+import type { RuleOptionId } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
 
 export interface RoleText {
@@ -11,7 +12,9 @@ export interface RoleText {
   limit?: string
   wake?: string
   sleep?: string
-  options?: Record<string, { on: string; off: string }>
+  wake_first?: string
+  sleep_first?: string
+  options?: Partial<Record<RuleOptionId, { on: string; off: string }>>
 }
 
 // shape is checked by build/validateContent.ts when the file is loaded

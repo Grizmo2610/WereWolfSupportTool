@@ -77,6 +77,7 @@ Dùng ván mẫu.
 | C26 | Ván mẫu | Đêm 1 Sói cắn An. Bấm **Chốt đêm** rồi hủy ở bước xác nhận. Bấm lại và xác nhận | Hủy: vẫn ở tóm tắt, lựa chọn cắn An còn nguyên. Xác nhận: An chết, log ghi một lần |
 | C27 | An là Tiên Tri, Bình là Ngoại Cảm, Chi là Kẻ Chán Đời. Bật "Tiên Tri thấy phe Trung lập" | Đêm 1 An soi Chi, Bình chọn Chi và Hà. Đêm 2 An soi Hà | An: "Trung lập", rồi "Dân làng". Bình: khác phe. Khi tắt luật này thì An thấy Chi là "Dân làng" và Bình được báo cùng phe |
 | C28 | An là Sát Nhân Đơn Độc | Đêm 1 Sói bỏ qua, An chọn Dũng | Chọn được Dũng. Dũng chết, ván chưa kết thúc |
+| C29 | An là Bà Ngoại, Bình là Khăn Đỏ | Chơi lượt của hai role ở đêm 1, sang đêm 2 | Lời dẫn đêm 1 cho Bà Ngoại giữ mắt mở, gọi Khăn Đỏ dậy để hai người nhận ra nhau, rồi cho cả hai ngủ. App không hiện Sói nào. Đêm 2 không có lượt của hai role này |
 
 ## 5. Bình cứu
 Dùng ván mẫu, Chi là Phù Thủy. Mỗi dòng là một ván riêng.
@@ -196,6 +197,8 @@ Dùng ván nhỏ, trừ khi ghi khác.
 | H17 | Làm H1 đến lúc app báo thắng | Bấm **Kết thúc ván**, rồi về Trang chủ, mở Lịch sử | Màn Kết thúc có phe thắng, role của mọi người và log chia theo đêm, ngày. Ván có trong Lịch sử với cùng log |
 | H18 | An là Khủng Bố | Ngày 1 treo An | Bình và Dũng chết theo, còn Chi. Dân thắng và kết thúc ngay trong ngày 1. App không báo Sói thắng |
 | H19 | 5 người: An, Bình, Chi, Dũng, Hà. An là Khủng Bố, Dũng là Sói | Ngày 1 treo An | Bình và Hà chết theo, còn Chi và Dũng. Sói thắng và kết thúc ngay trong ngày 1 |
+| H20 | An là Kẻ Phá Rối | Đêm 1 Sói và An bỏ qua. Ngày 1 treo Dũng | Dân thắng, màn Kết thúc ghi An thắng cùng |
+| H21 | An là Kẻ Phá Rối | Đêm 1 Sói cắn An. Ngày 1 treo Dũng | Dân thắng, An không thắng cùng vì đã chết |
 
 ## 10. Hoàn tác, lưu và mở lại
 Dùng ván mẫu.

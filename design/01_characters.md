@@ -25,7 +25,7 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 | Halfbreed | Con Lai | Dân làng thật, nhưng Tiên Tri điều tra thấy là Sói. |
 | Cursed | Kẻ Bị Nguyền | Dân làng bình thường; nếu bị Sói cắn chết, chuyển thành Sói thay vì chết. Được bảo vệ hoặc được cứu thì vẫn là Kẻ Bị Nguyền. Chết vì nguyên nhân khác thì chết luôn. |
 | Clone | Nhân Bản | Đêm 1 chọn mục tiêu; nếu mục tiêu chết, kế thừa role của họ với kỹ năng như mới. |
-| Grandmother | Bà Ngoại | Dân làng bình thường, được ghép cặp với Khăn Đỏ. |
+| Grandmother | Bà Ngoại | Dân làng bình thường, được ghép cặp với Khăn Đỏ. Hai người nhận ra nhau từ đêm 1. |
 | Red Hood | Khăn Đỏ | Sau khi Bà Ngoại chết, mỗi đêm biết được danh tính của 1 con Sói. |
 | Twins (×2) | Song Sinh | Nhận ra nhau từ đêm 1; thắng riêng nếu là cặp sống sót cuối cùng. |
 | Sorcerer | Pháp Sư | Mỗi đêm im lặng hóa 1 người — hôm sau người đó không được nói (vẫn được bỏ phiếu). |
@@ -59,7 +59,7 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 | Solo Killer | Sát Nhân Đơn Độc | Giết 1 người/đêm, kể cả Sói; thắng khi là người sống sót duy nhất. |
 | Cult Leader | Chủ Giáo Phái | Mỗi đêm chiêu mộ 1 người vào giáo phái; thắng khi tất cả người sống đều là thành viên. |
 | Vampire | Ma Cà Rồng | Hút máu 1 người/đêm — cái chết chỉ được công bố sau khi cuộc họp ngày hôm sau kết thúc; vẫn có thể được cứu. *Tạm ẩn, chưa chọn được khi tạo ván (xem `03` mục 11).* |
-| Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. |
+| Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. |
 
 ---
 
