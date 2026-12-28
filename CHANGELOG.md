@@ -24,6 +24,7 @@
 - Logo và mặt sau thẻ.
 - Nền chuyển dần giữa đêm và ngày, đốm ma trơi ở Trang chủ và ban đêm; tắt khi máy bật giảm chuyển động. Trên máy tính, chỗ ngồi xếp thành vòng.
 - Tải lại trang khi người chơi đang cầm máy thì vào thẳng màn khóa, không qua Trang chủ.
+- Không lưu được lúc chuyển máy thì máy vẫn ở người đang cầm và báo lỗi; bấm lại để thử lần nữa.
 
 ### Tài liệu
 
