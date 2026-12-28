@@ -1,17 +1,20 @@
+import { dealRoles } from './deal.ts'
 import { buildTurns, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
 import { listPlayers, updatePlayer } from './players.ts'
 import { resolveNight } from './resolver.ts'
+import type { RoleId } from './roles/roleIds.ts'
 import type { DayState, GameEvent, GameSetup, GameState, NightState } from './types.ts'
 import { findWinner } from './win.ts'
 
 export function createInitialState(setup: GameSetup): GameState {
+  const dealt = setup.mode === 'no-card' ? dealRoles(setup) : new Map<string, RoleId>()
   const seated = [...setup.players].sort((first, second) => first.seat - second.seat)
   return {
     setup,
     phase: 'setup',
     round: 0,
     players: Object.fromEntries(
-      seated.map(({ id, name }) => [id, { id, name, roleId: null, life: 'alive', usedAbilities: [] }]),
+      seated.map(({ id, name }) => [id, { id, name, roleId: dealt.get(id) ?? null, life: 'alive', usedAbilities: [] }]),
     ),
     seatOrder: seated.map((player) => player.id),
     night: null,
@@ -66,7 +69,7 @@ function openTurn(state: GameState, turnIndex: number): GameState {
   return turn ? updateNight(next, { stage: getOpeningStage(next, turn) }) : next
 }
 
-function assignRole(state: GameState, roleId: NonNullable<GameState['players'][string]['roleId']>, ids: string[]): GameState {
+function assignRole(state: GameState, roleId: RoleId, ids: string[]): GameState {
   const next = ids.reduce((current, id) => updatePlayer(current, id, { roleId }), state)
   const turn = getCurrentTurn(next)
   if (!turn) return next

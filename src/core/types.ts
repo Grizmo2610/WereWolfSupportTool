@@ -13,6 +13,8 @@ export interface Player {
   id: string
   name: string
   seat: number
+  passHash?: string
+  passSalt?: string
 }
 
 export interface GameSetup {
@@ -24,6 +26,13 @@ export interface GameSetup {
   discussionSeconds: number
 }
 
+// saved with the game, so a reload while a player holds the phone never opens the host board
+export type Handover =
+  | { screen: 'deal'; playerId: string }
+  | { screen: 'review' }
+  | { screen: 'roles' }
+  | { screen: 'return' }
+
 export interface Game extends GameSetup {
   schemaVersion: number
   id: string
@@ -33,6 +42,7 @@ export interface Game extends GameSetup {
   // grows with every change, undo included, so storage can tell which copy is newer
   revision: number
   winner?: Winner
+  handover?: Handover
 }
 
 export type TurnId = 'wolf_pack' | RoleId
