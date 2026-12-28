@@ -3,6 +3,22 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 type HoldSource = `pointer:${number}` | `key:${string}`
 
 const HOLD_KEYS = [' ', 'Enter']
+const RELEASE_EVENTS = ['pointerup', 'pointercancel', 'keyup'] as const
+const LATE_CLICK_MS = 400
+
+// the screen changes while the finger is still down, so lifting it must not press what appears there
+function ignoreRelease() {
+  const stopClick = (event: MouseEvent) => {
+    event.preventDefault()
+    event.stopPropagation()
+  }
+  const finish = () => {
+    RELEASE_EVENTS.forEach((type) => window.removeEventListener(type, finish, true))
+    window.setTimeout(() => window.removeEventListener('click', stopClick, true), LATE_CLICK_MS)
+  }
+  window.addEventListener('click', stopClick, true)
+  RELEASE_EVENTS.forEach((type) => window.addEventListener(type, finish, true))
+}
 
 export function useHold(durationMs: number, onHold: () => void) {
   const [holding, setHolding] = useState(false)
@@ -21,6 +37,7 @@ export function useHold(durationMs: number, onHold: () => void) {
     setHolding(true)
     timer.current = window.setTimeout(() => {
       cancel()
+      ignoreRelease()
       onHold()
     }, durationMs)
   }
