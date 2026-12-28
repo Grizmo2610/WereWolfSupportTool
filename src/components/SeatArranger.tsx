@@ -1,11 +1,12 @@
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import { format } from '../content/format.ts'
 import { uiText } from '../content/ui.ts'
 import { getNeighbors, moveSeat } from '../core/seats.ts'
 import { Button } from './Button.tsx'
+import { getSeatRingStyle, SPARSE_RING_LIMIT } from './seatRing.ts'
 import { useSeatDrag } from './useSeatDrag.ts'
 
 export interface SeatPlayer {
@@ -50,29 +51,34 @@ export function SeatArranger({ players, onChange }: SeatArrangerProps) {
     <div className="space-y-3">
       <p className="text-sm text-text-2">{seats.instructions}</p>
       <div className="sticky top-0 z-10 flex flex-col gap-2 rounded-xl border border-line bg-elevated p-2 sm:flex-row sm:items-center sm:justify-between">
-        <p role="status" className="px-1 text-sm font-semibold">
+        <p role="status" className="px-1 text-sm font-semibold lg:min-w-0 lg:wrap-anywhere">
           {selected ? format(seats.selected, { name: selected.name, seat: selected.seat }) : seats.none_selected}
         </p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2 lg:shrink-0">
           <Button tone="secondary" className="px-2!" disabled={!canMove} onClick={() => moveSelected(-1)}>{seats.previous}</Button>
           <Button tone="secondary" className="px-2!" disabled={!canMove} onClick={() => moveSelected(1)}>{seats.next}</Button>
         </div>
       </div>
-      <ol ref={grid} className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-        {preview.map((id) => {
+      <ol
+        ref={grid}
+        className="seat-arrangement grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3"
+        data-dense={players.length > SPARSE_RING_LIMIT || undefined}
+        style={{ '--seat-count': players.length } as CSSProperties}
+      >
+        {preview.map((id, index) => {
           const player = byId.get(id)!
           const isSelected = selectedId === id
           const isNeighbor = neighbors.includes(id)
           const isLifted = drag?.id === id
 
           return (
-            <li key={id} className={isLifted ? 'rounded-xl border border-dashed border-primary bg-primary/10' : ''}>
+            <li key={id} style={getSeatRingStyle(index, players.length)} className={isLifted ? 'rounded-xl border border-dashed border-primary bg-primary/10' : ''}>
               <m.button
                 type="button"
                 layout={reducedMotion ? false : 'position'}
                 layoutDependency={layoutOrder}
                 aria-pressed={isSelected}
-                className={`flex h-full min-h-24 w-full cursor-grab flex-col items-start justify-center rounded-xl border-2 px-3 py-2 text-left select-none [-webkit-touch-callout:none] active:cursor-grabbing ${isSelected ? 'border-primary bg-primary/10' : isNeighbor ? 'border-primary bg-surface-2' : 'border-line bg-surface-2 hover:border-line-strong'} ${isLifted ? 'invisible' : ''}`}
+                className={`flex h-full min-h-24 w-full cursor-grab flex-col items-start justify-center rounded-xl border-2 px-3 py-2 text-left select-none [-webkit-touch-callout:none] active:cursor-grabbing lg:min-h-0 lg:items-center lg:px-1 lg:py-0.5 lg:text-center ${isSelected ? 'border-primary bg-primary/10 lg:bg-primary/20' : isNeighbor ? 'border-primary bg-surface-2' : 'border-line bg-surface-2 hover:border-line-strong'} ${isLifted ? 'invisible' : ''}`}
                 onPointerDown={(event) => start(event, id, player.seat - 1)}
                 onContextMenu={(event) => event.preventDefault()}
                 onClick={(event) => {
@@ -90,7 +96,7 @@ export function SeatArranger({ players, onChange }: SeatArrangerProps) {
       {lifted && drag && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-50 flex min-h-24 flex-col justify-center rounded-xl border-2 border-primary bg-elevated px-3 py-2 shadow-xl shadow-night/60"
+          className="pointer-events-none fixed z-50 flex min-h-24 flex-col justify-center rounded-xl border-2 border-primary bg-elevated px-3 py-2 shadow-xl shadow-night/60 lg:h-20 lg:min-h-0 lg:items-center lg:px-1 lg:py-0.5 lg:text-center"
           style={{ left: drag.left, top: drag.top, width: drag.width }}
         >
           <SeatLabel player={lifted} count={players.length} />
@@ -107,16 +113,16 @@ function SeatLabel({ player, count }: { player: SeatPlayer & { seat: number }; c
 
   return (
     <>
-      <span className={`flex items-center gap-2 text-sm font-semibold ${color}`}>
+      <span className={`flex items-center gap-2 text-sm font-semibold lg:leading-5 ${color}`}>
         {format(uiText.common.seat, { seat })}
         {isEndpoint && (
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 text-primary">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 text-primary lg:hidden">
             <path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.5-5.5L12 6.5m2 4.5a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.5 5.5L12 17.5" />
           </svg>
         )}
       </span>
-      <span className="max-w-full font-semibold wrap-anywhere">{name}</span>
-      {seat === count && count > 1 && <span className="text-xs text-primary">{uiText.seats.wrap}</span>}
+      <span title={name} className={`max-w-full font-semibold wrap-anywhere lg:text-sm lg:leading-4 ${player.isAlive ? 'lg:line-clamp-3' : 'lg:line-clamp-2'}`}>{name}</span>
+      {seat === count && count > 1 && <span className="text-xs text-primary lg:hidden">{uiText.seats.wrap}</span>}
     </>
   )
 }

@@ -15,6 +15,7 @@ import { EndView } from './EndView.tsx'
 import { HostBar } from './HostBar.tsx'
 import { NightSummary } from './NightSummary.tsx'
 import { NightTurnView } from './NightTurnView.tsx'
+import { PhaseBackdrop } from './PhaseBackdrop.tsx'
 import { PlayersBoard } from './PlayersBoard.tsx'
 import { BonusTurnView, RoleNoticeView } from './RoleNoticeView.tsx'
 import { StickyActions } from './StickyActions.tsx'
@@ -31,24 +32,24 @@ export function GameScreen() {
 
   if (game.handover) return <PlayerScreen handover={game.handover} />
   if (state.status !== 'active') return <Page><EndView /></Page>
+  const resultShown = isResultShown(state)
+  const showWisps = state.phase === 'night' && !resultShown && !state.notices.length && !state.winner
 
   return (
-    <div className={state.phase === 'day' ? 'bg-day' : 'bg-night'}>
-      <Page>
-        <HostBar />
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
-          <aside className="hidden lg:block">
-            {!isResultShown(state) && (
-              <>
-                <h2 className="mb-2 text-lg font-bold">{uiText.host.players}</h2>
-                <PlayersBoard />
-              </>
-            )}
-          </aside>
-          <CurrentStep key={stepEvent?.seq} state={state} />
-        </div>
-      </Page>
-    </div>
+    <Page backdrop={<PhaseBackdrop key={game.id} phase={state.phase} showWisps={showWisps} />}>
+      <HostBar />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <aside className="hidden lg:block">
+          {!resultShown && (
+            <>
+              <h2 className="mb-2 text-lg font-bold">{uiText.host.players}</h2>
+              <PlayersBoard />
+            </>
+          )}
+        </aside>
+        <CurrentStep key={stepEvent?.seq} state={state} />
+      </div>
+    </Page>
   )
 }
 

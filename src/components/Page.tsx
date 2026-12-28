@@ -3,11 +3,13 @@ import type { ReactNode } from 'react'
 interface PageProps {
   children: ReactNode
   footer?: ReactNode
+  backdrop?: ReactNode
 }
 
-export function Page({ children, footer }: PageProps) {
+export function Page({ children, footer, backdrop }: PageProps) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex min-h-dvh flex-col${backdrop ? ' relative isolate' : ''}`}>
+      {backdrop}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-6 sm:px-8">
         {children}
       </main>

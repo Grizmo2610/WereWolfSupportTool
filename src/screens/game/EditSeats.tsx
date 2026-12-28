@@ -25,6 +25,7 @@ export function EditSeats({ onClose }: { onClose: () => void }) {
 
   return (
     <Drawer
+      wide
       title={uiText.host.edit_seats}
       onClose={onClose}
       confirm={<Button className="w-full" disabled={!changed} onClick={confirm}>{uiText.common.confirm}</Button>}

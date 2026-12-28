@@ -4,6 +4,7 @@ import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { Page } from '../components/Page.tsx'
 import { UpdateNotice } from '../components/UpdateNotice.tsx'
+import { Wisps } from '../components/Wisps.tsx'
 import { getRoleArt } from '../content/roleArt.ts'
 import { uiText } from '../content/ui.ts'
 import { useGameStore } from '../store/gameStore.ts'
@@ -16,7 +17,7 @@ export function HomeScreen() {
   const [replacing, setReplacing] = useState(false)
 
   return (
-    <Page>
+    <Page backdrop={<Wisps />}>
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-md flex-col items-center justify-center gap-10 landscape:max-lg:max-w-3xl landscape:max-lg:flex-row">
         <header className="text-center">
           <img src={getRoleArt('werewolf')} alt="" className="mx-auto w-[min(11rem,38vh)]" />

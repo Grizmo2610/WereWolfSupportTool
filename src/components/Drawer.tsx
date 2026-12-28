@@ -9,9 +9,10 @@ interface DrawerProps {
   children: ReactNode
   onClose: () => void
   confirm?: ReactNode
+  wide?: boolean
 }
 
-export function Drawer({ title, children, onClose, confirm }: DrawerProps) {
+export function Drawer({ title, children, onClose, confirm, wide }: DrawerProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -25,7 +26,7 @@ export function Drawer({ title, children, onClose, confirm }: DrawerProps) {
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className="mr-0 ml-auto h-dvh max-h-none w-full max-w-md bg-surface text-text backdrop:bg-night/80"
+      className={`mr-0 ml-auto h-dvh max-h-none w-full max-w-md bg-surface text-text backdrop:bg-night/80 ${wide ? 'lg:max-w-[52rem]' : ''}`}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
