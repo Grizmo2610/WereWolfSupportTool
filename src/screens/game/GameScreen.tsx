@@ -36,7 +36,7 @@ export function GameScreen() {
     <div className={state.phase === 'day' ? 'bg-day' : 'bg-night'}>
       <Page>
         <HostBar />
-        <div className="grid gap-10 lg:grid-cols-[18rem_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <aside className="hidden lg:block">
             {!isResultShown(state) && (
               <>
