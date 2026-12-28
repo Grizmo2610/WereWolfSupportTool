@@ -6,64 +6,77 @@ Tạo ván → Phát/gán role → [Đêm → Sáng → Thảo luận → Treo] 
 ## 2. Thứ tự gọi ban đêm
 Role đã chết hoặc hết kỹ năng vẫn **gọi giả**. Role không có trong ván thì không gọi.
 
-**Đầu đêm (từ đêm 2):** xét Bợm Nhậu tỉnh rượu.
+**Đầu đêm (từ đêm 2):** Kẻ Phá Rối đổi role nếu đã dùng kỹ năng đêm trước và bật thông báo (mục 8), kiểm tra thắng, rồi xét Bợm Nhậu tỉnh rượu.
 
-**Chỉ đêm 1:** Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ. Chế độ có bài gọi thêm mọi role không thức đêm (trừ Dân thường) để gán tên.
+**Chỉ đêm 1:** Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ, Thợ Săn (bắt buộc đánh dấu 1 người). Các đêm sau không gọi những lượt này, kể cả gọi giả; riêng Khăn Đỏ theo dòng cuối của bảng dưới. Chế độ có bài gọi thêm mọi role không thức đêm (trừ Dân thường) để gán tên.
 
 **Mỗi đêm:**
 
 | # | Role | Mục tiêu / hành động | Giới hạn |
 |---|---|---|---|
 | 1 | Đàn Sói | 1 người không phải Sói (Sói Ăn Chay không chọn) | |
-| 1a | Sói Đầu Đàn | Biến mục tiêu thành Sói thay vì giết | 1 lần |
+| 1a | Sói Đầu Đàn | Biến mục tiêu thành Sói thay vì giết | 1 lần, bị chặn vẫn mất lượt |
 | 2 | Bảo Vệ | 1 người, được tự bảo vệ | Không 2 đêm liền |
 | 3 | Mục Sư | 1 người miễn đòn Sói đến hết ván | 1 lần |
 | 4 | Tiên Tri, Tiên Tri Bí Ẩn, Sói Tiên Tri | Soi 1 người | |
 | 5 | Ngoại Cảm | 2 người, cùng phe hay không | |
-| 6 | Thám Tử | 1 người (hoặc hàng xóm sống gần nhất) có phải Sói | 1 lần |
-| 7 | Phù Thủy | Cứu hoặc độc 1 người | 1 bình mỗi loại |
+| 6 | Thám Tử | Chọn 1 người: trong 3 người gồm người đó và 2 hàng xóm (mục 12) có Sói hay không | 1 lần |
+| 7 | Phù Thủy | Cứu 1 người khỏi mọi nguyên nhân chết trong đêm, hoặc độc 1 người | 1 bình mỗi loại |
 | 8 | Nữ Thợ Săn | Giết 1 người | 1 lần |
-| 9 | Thợ Săn | Đánh dấu 1 người | |
-| 10 | Sát Nhân Đơn Độc | Giết 1 người | |
-| 11 | Ma Cà Rồng | Hút máu 1 người | |
-| 12 | Chủ Giáo Phái | Chiêu mộ 1 người | |
-| 13 | Con Bạc (từ đêm 2) | App chọn ngẫu nhiên: trúng Sói thì người đó chết, trượt thì Con Bạc chết | |
-| 14 | Pháp Sư | 1 người bị cấm nói hôm sau | |
-| 15 | Mụ Già | 1 người không nói, không vote hôm sau | |
-| 16 | Kẻ Phá Rối | Kích hoạt đổi role 2 người ngẫu nhiên | 1 lần |
-| 17 | Khăn Đỏ (khi Bà Ngoại đã chết) | App cho biết 1 Sói | |
+| 9 | Sát Nhân Đơn Độc | Giết 1 người, kể cả Sói | |
+| 10 | Ma Cà Rồng (tạm ẩn) | Hút máu 1 người | |
+| 11 | Chủ Giáo Phái | Chiêu mộ 1 người | |
+| 12 | Con Bạc (từ đêm 2) | App chọn ngẫu nhiên: trúng Sói thì người đó chết, trượt thì Con Bạc chết | |
+| 13 | Pháp Sư | 1 người bị cấm nói hôm sau | |
+| 14 | Mụ Già | 1 người không nói, không vote hôm sau | |
+| 15 | Kẻ Phá Rối | Chọn 2 người để đổi role cho nhau, không được chọn mình | 1 lần |
+| 16 | Khăn Đỏ (khi Bà Ngoại đã chết) | App cho biết 1 Sói | |
 
 Tiên Tri Tập Sự và Bà Đồng chỉ nhận kỹ năng soi khi Tiên Tri thật chết.
 
 ## 3. Kết quả soi
-- Tiên Tri, Sói Tiên Tri: "Sói" hoặc "Không phải Sói". Trung lập là "Không phải Sói"; Con Lai là "Sói".
+- Tiên Tri, Sói Tiên Tri: "Sói" hoặc "Dân làng". Con Lai là "Sói". Trung lập là "Dân làng"; bật "Tiên Tri thấy phe Trung lập" (mục 8) thì hiện "Trung lập".
 - Tiên Tri Bí Ẩn: đúng tên role.
 - Ngoại Cảm: so sánh theo cách Tiên Tri nhìn thấy.
+- Thám Tử: "Có Sói" nếu ít nhất 1 trong 3 người là Sói, ngược lại là "Không có Sói". Không cho biết là ai. Tính theo role thật, nên Con Lai không phải Sói.
 
 ## 4. Chốt đêm (thứ tự xử lý)
-1. Áp dụng bảo vệ (Bảo Vệ, Mục Sư).
-2. Đòn Sói. Bỏ qua nếu Sói đang nhiễm bệnh hoặc mục tiêu được bảo vệ.
+1. Áp dụng bảo vệ (Bảo Vệ, Mục Sư) và bình cứu. Người được cứu không chết ở mọi bước bên dưới, kể cả chết dây chuyền. Cứu Thanh Niên Cứng ngay đêm bị cắn thì hủy luôn cái chết trễ.
+2. Đòn Sói. Bỏ qua nếu Sói đang nhiễm bệnh hoặc mục tiêu được bảo vệ. Mục tiêu được cứu thì không chết và không đổi role.
    - Kẻ Bị Nguyền: thành Sói.
-   - Sói Đầu Đàn kích hoạt: mục tiêu thành Sói.
+   - Sói Đầu Đàn kích hoạt: mục tiêu thành Sói. Mục tiêu được bảo vệ hoặc được cứu thì không đổi role, Sói Đầu Đàn vẫn mất lượt kỹ năng.
    - Thanh Niên Cứng: chết trễ 1 đêm.
    - Người Bị Bệnh chết: Sói mất lượt cắn đêm sau.
-3. Bình cứu, rồi các đòn khác (độc, Nữ Thợ Săn, Sát Nhân, Con Bạc). Ma Cà Rồng ghi "chờ chết".
+3. Các đòn khác (độc, Nữ Thợ Săn, Sát Nhân, Con Bạc). Ma Cà Rồng ghi "chờ chết".
 4. Chết dây chuyền, lặp đến khi không còn ai mới: cặp đôi, mục tiêu của Thợ Săn, 2 hàng xóm sống của Khủng Bố.
-5. Kế thừa: Tiên Tri Tập Sự, Bà Đồng, Nhân Bản. Hồn Ma chết ở đêm 1.
-6. Kẻ Phá Rối đổi role, quản trò lật thẻ mới cho từng người.
-7. Kiểm tra thắng.
+   - Kẻ Bị Nguyền chết vì nguyên nhân khác đòn Sói: chết luôn, không thành Sói.
+5. Kế thừa: Tiên Tri Tập Sự, Bà Đồng, Nhân Bản. Nhân Bản nhận role với kỹ năng như mới.
+6. Kẻ Phá Rối đổi role nếu tắt thông báo, quản trò cho từng người xem thẻ mới. Nếu bật thông báo thì đổi vào đầu đêm sau.
+   - Role, phe và điều kiện thắng đổi theo. Kỹ năng của role nhận được như mới, ví dụ Phù Thủy có lại đủ 2 bình.
+   - Một người chết trước khi đổi: vẫn đổi. Người sống nhận role của người đã chết; người chết nhận role cũ của người sống và vẫn chết. Cả hai đều chết thì không có gì xảy ra.
+   - Người nhận role chỉ gọi ở đêm 1 sau lượt đó: xem mục 13.
+7. Kiểm tra thắng, một lần, sau khi đã xử lý hết các bước trên.
 
 Nhiều nguyên nhân chết cùng lúc: ghi một nguyên nhân.
 
 ## 5. Ban ngày
 - Vote ngoài đời; quản trò bấm người bị treo hoặc "Không ai".
+- Treo người cũng xử lý hết chuỗi chết dây chuyền (mục 4 bước 4) rồi mới kiểm tra thắng.
+  - Có phe thắng: báo kết quả và kết thúc ván ngay.
+  - Chưa ai thắng: ván tiếp tục. Người bị treo được công bố ngay; người chết theo đã tính là chết nhưng đến sáng hôm sau mới công bố, cùng người chết trong đêm.
+- Người chờ công bố được coi như còn sống cho đến khi công bố, trừ khi kiểm tra thắng (tính là đã chết):
+  - Đêm đó vẫn được gọi dậy và kỹ năng vẫn có tác dụng, không phải gọi giả.
+  - Vẫn bị chọn làm mục tiêu được, hoặc bị treo ở lượt thứ hai của ngày treo 2 người. Lượt đó coi như phí, không có tác dụng gì thêm.
+  - Vẫn tính là hàng xóm (mục 12).
+  - Người kế thừa chỉ nhận role sau khi cái chết được công bố.
+- Kẻ Phá Rối đã dùng kỹ năng và bật thông báo: sáng hôm sau quản trò báo cho cả làng là kỹ năng đã được dùng, không nói đổi ai.
 - Hoàng Tử: lần đầu bị treo thì lộ bài, không chết.
 - Kẻ Chán Đời bị treo: thắng, hết ván.
 - Sói Con chết: hôm sau được treo 2 người.
 - Ma Cà Rồng: nạn nhân chết sau buổi họp nếu Phù Thủy không cứu.
 
 ## 6. Điều kiện thắng
-Kiểm tra sau mỗi lần chết. Thắng cùng lúc thì ưu tiên từ trên xuống.
+Kiểm tra sau khi xử lý hết chuỗi chết của mỗi đêm hoặc mỗi lần treo, không kiểm tra giữa chuỗi. Kiểm tra thêm một lần ở đầu đêm nếu Kẻ Phá Rối vừa đổi role. Thắng cùng lúc thì ưu tiên từ trên xuống.
 
 | Ai thắng | Điều kiện |
 |---|---|
@@ -90,14 +103,47 @@ Role độc nhất đã có trong ván (kể cả người giữ đã chết) kh
 | Cứu nhầm vẫn mất bình | Bật |
 | Dùng 2 bình một đêm | Tắt |
 | Bảo Vệ tự bảo vệ (không 2 đêm liền) | Bật |
-| Tiên Tri thấy trung lập là "Không phải Sói" | Bật |
+| Tiên Tri thấy phe Trung lập (tắt thì hiện "Dân làng") | Tắt |
 | Lộ role khi chết | Tắt |
-| Sói không chốt thì không ai chết | Bật |
+| Thông báo khi Kẻ Phá Rối dùng kỹ năng (bật thì đổi role vào đầu đêm sau, tắt thì đổi ngay đêm đó) | Tắt |
 
 ## 9. Ngẫu nhiên
 Mỗi ván có một `seed`. Kết quả = hàm của (seed, số đêm, mục đích), nên hoàn tác rồi làm lại không "quay" được kết quả khác.
 
-## 10. Giả định cần kiểm tra
-- Bình cứu chống được đòn Sói và Ma Cà Rồng, không chống độc hay đòn khác.
-- Khủng Bố và Thám Tử tính hàng xóm **còn sống** gần nhất.
+## 10. Luật đã chốt và điểm còn chờ
+Đã chốt:
+- Bình cứu cứu được mọi nguyên nhân chết trong đêm: đòn Sói, độc, Nữ Thợ Săn, Sát Nhân, Con Bạc, Ma Cà Rồng, chết trễ và chết dây chuyền.
 - Bảo Vệ và Mục Sư chỉ chống đòn Sói.
+- Khủng Bố và Thám Tử tính người ngồi gần nhất theo thứ tự ghế ở mục 12.
+- Kẻ Bị Nguyền chỉ thành Sói khi đòn Sói đáng lẽ giết được. Chết vì bất kỳ nguyên nhân nào khác thì chết luôn, không có tùy chọn đổi luật này. Được bảo vệ hoặc được cứu thì vẫn là Kẻ Bị Nguyền. Mục tiêu của Sói Đầu Đàn cũng theo quy tắc này.
+- Thám Tử hỏi chung cho 3 người: người được chọn và 2 hàng xóm.
+- Kiểm tra thắng sau khi xử lý hết chuỗi chết. Người chết theo vào ban ngày được công bố sáng hôm sau, trừ khi ván kết thúc ngay (mục 5).
+- Sói Đầu Đàn dùng kỹ năng lên người được bảo vệ hoặc được cứu thì vẫn mất lượt kỹ năng.
+- Thợ Săn chỉ được gọi ở đêm 1 và bắt buộc đánh dấu.
+- Người chờ công bố được coi như còn sống cho đến khi công bố (mục 5).
+- Nhân Bản và người bị Kẻ Phá Rối đổi role nhận kỹ năng như mới.
+- Kẻ Phá Rối tự chọn 2 người, không chọn được mình. Đổi role là đổi cả phe và điều kiện thắng. Một trong hai người chết trước khi đổi thì vẫn đổi (mục 4 bước 6).
+- Nhận role Thợ Săn hoặc Cupid sau đêm 1 vẫn được dùng kỹ năng một lần (mục 13).
+- Sát Nhân Đơn Độc giết được mọi người, kể cả Sói.
+- Sói bỏ qua thì không có ai chết vì đòn Sói; các đòn khác vẫn có tác dụng. Đây là luật cố định.
+
+Còn chờ:
+- Điều kiện thắng của Ma Cà Rồng (mục 11).
+
+## 11. Role tạm ẩn
+- Ma Cà Rồng dành cho một kịch bản khác. Vẫn thiết kế và viết code đầy đủ, nhưng chưa đưa vào chơi.
+- Metadata của role có cờ `hidden`. Role ẩn không hiện khi tạo ván, không vào trang "Các role trong ván", không được gọi đêm và không thể nhận ngẫu nhiên.
+- Điều kiện thắng của Ma Cà Rồng được chốt cùng kịch bản đó.
+
+## 12. Thứ tự ghế
+- Người chơi ngồi thành vòng khép kín: người ở ghế cuối ngồi cạnh người ở ghế đầu.
+- Hàng xóm là người **còn sống** gần nhất ở mỗi bên. Gặp người đã chết thì đi tiếp cùng chiều. Người chờ công bố từ trước (mục 5) vẫn tính là còn sống. Hai bên gặp cùng một người thì chỉ tính một lần.
+- Khủng Bố nổ: hàng xóm đã chết vì đòn khác trong cùng đêm thì bỏ qua, tính người còn sống kế tiếp. Hàng xóm được bình cứu thì sống và không tính sang người kế.
+- Cấu trúc dữ liệu: mảng id theo thứ tự ghế, hàng xóm tính bằng chỉ số vòng `(i ± 1 + n) % n`. Mảng cho đúng tính chất của danh sách liên kết vòng, dễ lưu, dễ kéo thả và dễ hoàn tác hơn.
+- Đổi chỗ giữa ván là một event `reorder_seats` chứa thứ tự mới, chỉ có tác dụng từ lúc đổi và hoàn tác được.
+
+## 13. Nhận role chỉ gọi ở đêm 1
+Áp dụng khi nhận role sau lượt gọi đêm 1, dù qua Nhân Bản, Kẻ Phá Rối hay Bợm Nhậu tỉnh rượu.
+- Thợ Săn, Cupid, Nhân Bản: được dùng kỹ năng một lần ngay sau khi xem role mới, trước khi ván đi tiếp.
+- Thợ Săn: dấu của người giữ role trước không còn hiệu lực, chỉ tính dấu mới.
+- Cupid: cặp cũ giữ nguyên. Chỉ ghép được 2 người còn sống và đang không thuộc cặp nào. Không đủ 2 người như vậy thì bỏ qua lượt.

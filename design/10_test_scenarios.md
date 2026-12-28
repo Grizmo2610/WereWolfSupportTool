@@ -1,0 +1,215 @@
+# 10 - Kịch bản test
+
+## 1. Cách dùng
+- Làm trực tiếp trên app như một quản trò thật. Mỗi kịch bản là một ván mới, trừ khi ghi khác.
+- **Ván mẫu:** chế độ có bài để tự gán được role. 8 người theo thứ tự ghế: An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh. Dũng là Sói. Luật tùy chọn để mặc định.
+- **Ván nhỏ:** như ván mẫu nhưng chỉ có 4 người đầu: An, Bình, Chi, Dũng.
+- Người không được ghi role là Dân thường. Lượt không được nhắc tới thì bấm **Bỏ qua**. Ngày không được nhắc tới thì chọn "Không ai".
+- Đêm 1 của chế độ có bài: gán tên cho mọi role ghi ở cột Chuẩn bị, kể cả role chưa dùng kỹ năng đêm đó. Role không thức đêm thì gán tên rồi sang lượt kế.
+- Chọn mục tiêu xong luôn bấm **Xác nhận**. Các đòn trong đêm chỉ có kết quả sau **Chốt đêm**.
+- Kịch bản cần so sánh một luật tùy chọn khi tắt và khi bật thì chơi hai ván riêng, đặt luật trước khi bắt đầu.
+- Đạt khi mọi kết quả mong đợi đều đúng và log ghi đúng những gì đã xảy ra.
+
+## 2. Tạo ván và chỗ ngồi
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| A1 | Màn Tạo ván, đang hợp lệ | Lần lượt đổi một thứ rồi trả lại: hai người trùng tên; không có Sói; 1 Song Sinh; có Bà Ngoại mà không có Khăn Đỏ; có Khăn Đỏ mà không có Bà Ngoại | Mỗi lần đều báo đúng lỗi và không cho bắt đầu |
+| A2 | Không bài, 8 người | Chọn 7 role, rồi 8, rồi 9 | Chỉ khi đủ 8 role mới bắt đầu được |
+| A3 | Có bài, 8 người | Chọn 1 Sói, 1 Tiên Tri. Ở ván khác chọn 9 role | 2 role: bắt đầu được, 6 người còn lại được tính là Dân thường. 9 role: không bắt đầu được |
+| A4 | Ván mẫu, chưa bắt đầu | Kéo Dũng vào giữa An và Bình | Thứ tự: An, Dũng, Bình, Chi, Hà, Khoa, Lan, Minh. Số ghế cập nhật ngay |
+| A5 | Tiếp A4 | Chọn An, rồi chọn Minh | An: Minh và Dũng được viền. Minh: Lan và An được viền |
+| A6 | Tiếp A4 | Chọn Dũng, bấm nút tiến một ghế hai lần | Thứ tự về lại An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh |
+| A7 | Màn Tạo ván | Tìm Ma Cà Rồng trong danh sách role | Không có. Bắt đầu ván thì trang "Các role trong ván" và lượt đêm cũng không có |
+| A8 | Màn Tạo ván trên điện thoại, 12 người | Kéo người ở ghế 1 xuống sát mép dưới rồi thả ở ghế cuối | Lưới tự cuộn, các ô khác dạt ra, số ghế cập nhật khi thả. Ô cuối ghi "Cạnh ghế 1". Màu lặp lại sau 8 người nhưng luôn kèm số ghế |
+| A9 | Màn Tạo ván, bước luật | Xem danh sách luật tùy chọn | Có "Tiên Tri thấy phe Trung lập" và "Thông báo khi Kẻ Phá Rối dùng kỹ năng", cả hai đang tắt. Không có luật cho Kẻ Bị Nguyền chết vì nguyên nhân khác thành Sói, không có luật "Sói không chốt thì không ai chết" |
+
+## 3. Phát role và giữ kín role
+Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu, có 1 Sói, 1 Tiên Tri và 6 Dân thường, trừ khi ghi khác.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| B1 | Máy đang ở lượt của An | An giữ thẻ rồi thả tay | Đang giữ: hiện tên role, phe, mô tả ngắn, không có nút. Thả tay: thẻ úp, hiện **Xem chi tiết** và **Chuyển máy** |
+| B2 | Lượt của An, chưa xem thẻ | Nhìn màn hình | Chưa có hai nút |
+| B3 | An đã xem thẻ | Bấm **Xem chi tiết**, rồi **Đóng** | Màn chi tiết không có nút **Chuyển máy**. Đóng thì về thẻ úp |
+| B4 | An đang giữ thẻ | Chuyển sang app khác rồi quay lại | Thẻ đã úp |
+| B5 | An đang mở màn chi tiết | Chuyển sang app khác rồi quay lại | Màn chi tiết đã đóng, thẻ úp |
+| B6 | An đã chuyển máy, Bình đang xem thẻ | Tải lại trang, bấm Tiếp tục nếu app về Trang chủ. Làm lại với nút Back | Cả hai lần đều về màn "Đưa máy cho Bình". Không thấy thẻ của An hay Bình, không vào được bảng quản trò |
+| B7 | Minh là người cuối, đã xem thẻ | Bấm **Chuyển máy** | Hiện "Trả máy cho quản trò". Chạm nhanh không mở được bảng, giữ 1 giây mới mở |
+| B8 | An có đặt pass | Quản trò mở Xem lại thẻ, chọn An, nhập sai rồi nhập đúng | Sai: không xem được. Đúng: xem được, nút là **Xong** và đưa về danh sách tên |
+| B9 | An đã đặt pass rồi quên | Quản trò đặt lại pass cho An. An thử pass cũ rồi pass mới | Pass cũ không xem được. Pass mới xem được thẻ, role không đổi |
+| B10 | Đang trong ván | Quản trò mở "Các role trong ván" và đưa máy. Mở chi tiết một role rồi **Đóng** | Có mọi role đã chọn kèm mô tả, chia theo phe. Đóng thì về lại danh sách. Không có tên người chơi hay ai còn sống. Phải nhấn giữ mới về bảng |
+| B11 | Người chơi đang cầm máy ở một trong ba màn: Xem lại thẻ, Các role trong ván, xem role mới (làm F1) | Ở từng màn, thử tải lại trang, bấm Back, và mở lại app rồi bấm Tiếp tục | Luôn về màn "Đưa máy cho..." hoặc "Trả máy cho quản trò". Không hiện thẻ và không mở thẳng bảng quản trò |
+| B12 | An là Dân thường, Bình là Sói | Lần lượt xem thẻ của từng người, thả tay và bấm ngay vào chỗ nút, rồi bấm lại sau nửa giây | Bấm ngay khi vừa thả thì không có gì xảy ra. Mặt sau thẻ, màu và vị trí hai nút giống nhau ở cả hai người |
+| B13 | Có Cupid. Đêm 1 ghép An với Hà | Mở Xem lại thẻ, chọn An, giữ từng thẻ, mở **Xem chi tiết**, rồi **Xong** | Có 2 thẻ, giữ thẻ nào chỉ mở thẻ đó. Màn chi tiết giải thích cả hai. **Xong** về danh sách tên |
+| B14 | Có Bảo Vệ. Một ván bật, một ván tắt "Bảo Vệ tự bảo vệ" | Mở chi tiết Bảo Vệ ở mỗi ván | Mô tả ghi đúng theo luật của ván đó |
+| B15 | Lượt của An | Xoay ngang điện thoại rồi giữ thẻ. Trên máy tính thì giữ phím cách. Bật giảm chuyển động rồi giữ thẻ | Thẻ co theo chiều cao, mô tả vẫn chỉ hiện khi giữ. Phím cách mở thẻ, thả ra thì úp. Khi giảm chuyển động, thẻ đổi mặt ngay |
+
+## 4. Ban đêm
+Dùng ván mẫu.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| C1 | Bình là Tiên Tri | Đêm 1 bắt đầu | App gọi Sói rồi Tiên Tri. Mỗi role phải gán đủ tên mới đi tiếp. Người chưa gán là Dân thường |
+| C2 | Bình là Tiên Tri | Đêm 1 Sói cắn Bình. Sang đêm 2 | Vẫn có lượt Tiên Tri, ghi "Gọi giả" và chỉ có nút **Lượt kế** |
+| C3 | Ván mẫu | Đêm 1 Sói bỏ qua | Không ai chết |
+| C4 | Bình là Bảo Vệ | Đêm 1 Sói cắn An, Bình che An. Sang đêm 2 | Đêm 1 không ai chết. Đêm 2 tên An bị mờ trong lượt Bảo Vệ |
+| C5 | Bình là Bảo Vệ, Chi là Phù Thủy | Bình che An, Chi độc An | An chết vì độc |
+| C6 | Bình là Mục Sư, Chi là Nữ Thợ Săn | Đêm 1 Bình chọn An. Đêm 2 Sói cắn An. Đêm 3 Chi giết An. Sang đêm 4 | Đêm 2 An sống và lượt Mục Sư là gọi giả. Đêm 3 An chết. Đêm 4 lượt Nữ Thợ Săn là gọi giả |
+| C7 | Bình là Con Lai, Chi là Kẻ Chán Đời, An là Tiên Tri | Đêm 1 soi Dũng, đêm 2 soi Bình, đêm 3 soi Chi | "Sói", "Sói", "Dân làng" |
+| C8 | An là Tiên Tri Bí Ẩn, Bình là Con Lai | Đêm 1 soi Bình | Hiện đúng "Con Lai" |
+| C9 | An là Ngoại Cảm, Bình là Con Lai | Đêm 1 chọn Dũng và Bình. Đêm 2 chọn Dũng và Chi | Đêm 1 cùng phe. Đêm 2 khác phe |
+| C10 | Bình là Thanh Niên Cứng | Đêm 1 Sói cắn Bình. Đêm 2 Sói bỏ qua | Sáng 1 Bình còn sống. Sáng 2 Bình chết |
+| C11 | Bình là Người Bị Bệnh | Đêm 1 Sói cắn Bình. Sang đêm 2. Đêm 3 Sói cắn An | Sáng 1 Bình chết. Đêm 2 Sói không cắn được, không ai chết. Sáng 3 An chết |
+| C12 | Bình là Pháp Sư, Chi là Mụ Già | Đêm 1 Bình chọn An, Chi chọn Hà | Ngày 1: An có nhãn "Cấm nói". Hà có nhãn "Cấm nói" và "Không vote". Ngày 2 các nhãn đó hết |
+| C13 | Bình là Con Bạc | Đêm 1 gán Bình. Đêm 2 bấm xác nhận ở lượt Con Bạc, rồi **Chốt đêm** | Đêm 1 chỉ gán tên, app không chọn ai. Đêm 2 app chọn ngẫu nhiên: trúng Dũng thì Dũng chết và Dân thắng, trượt thì Bình chết và ván tiếp tục |
+| C14 | Dũng là Sói Đầu Đàn, Bình là Bảo Vệ | Đêm 1 Dũng chọn An và bật **Dùng kỹ năng**, Bình che An. Sang đêm 2 | An sống và không thành Sói. Đêm 2 không còn dùng được kỹ năng này |
+| C15 | An là Bà Ngoại, Bình là Khăn Đỏ | Đêm 1 Sói cắn An. Sang đêm 2 | Đêm 2 có lượt Khăn Đỏ, app hiện Dũng là Sói |
+| C16 | Bình là Bảo Vệ | Đêm 1 Sói cắn Bình, Bình tự che. Sang đêm 2. Ở ván khác tắt "Bảo Vệ tự bảo vệ" | Bật: Bình sống, đêm 2 tên Bình bị mờ trong lượt Bảo Vệ. Tắt: tên Bình bị mờ ngay từ đêm 1 |
+| C17 | Đang giữa lượt Sói ở đêm 1 | Tìm cách sửa chỗ ngồi. Thử lại ở ngày 1 | Giữa lượt Sói không sửa được. Ngày 1 sửa được |
+| C18 | An là Thám Tử | Đêm 1 chọn Chi, xác nhận. Sang đêm 2 | Khi chọn Chi, Bình và Dũng được viền theo. Kết quả "Có Sói", vì Dũng ngồi cạnh Chi. Không nói là ai. Đêm 2 lượt Thám Tử là gọi giả |
+| C19 | An là Thám Tử, Bình là Con Lai | Đêm 1 chọn Bình | "Không có Sói": An, Bình, Chi đều không phải Sói |
+| C20 | An là Thám Tử | Đêm 1 Sói cắn Chi, An bỏ qua. Đêm 2 An chọn Bình | "Có Sói", vì Chi đã chết nên tính sang Dũng |
+| C21 | Minh là Sói thay cho Dũng, Hà là Thám Tử | Đêm 1 chọn An | "Có Sói", vì Minh ở ghế cuối ngồi cạnh An |
+| C22 | Chi là Phù Thủy | Sói bỏ qua, Chi độc An | An chết vì độc. Sói bỏ qua không chặn các đòn khác |
+| C23 | Có 2 Sói là Dũng và Khoa, Hà là Hoàng Tử | Đêm 1 gán Dũng, rồi Khoa, rồi thử chọn Dũng làm mục tiêu | Bộ đếm hiện "Sói 1/2" rồi "Sói 2/2", đủ 2 mới được chọn mục tiêu. Dũng và Khoa bị mờ. Hà được gán tên nhưng không có thao tác kỹ năng |
+| C24 | Dũng là Sói, Khoa là Sói Ăn Chay, Hà là Sói Tiên Tri, Bình là Con Lai, Chi là Kẻ Chán Đời | Đêm 1 và 2 Sói bỏ qua. Hà soi Bình đêm 1, soi Chi đêm 2 | Dũng, Khoa, Hà đều bị mờ khi chọn người để cắn. Kết quả soi: "Sói", rồi "Dân làng" |
+| C25 | An và Bình là Song Sinh | Chơi đêm 1, sang đêm 2 | Đêm 1 có lượt Song Sinh, gán đủ 2 người mới đi tiếp. Đêm 2 không còn lượt này |
+| C26 | Ván mẫu | Đêm 1 Sói cắn An. Bấm **Chốt đêm** rồi hủy ở bước xác nhận. Bấm lại và xác nhận | Hủy: vẫn ở tóm tắt, lựa chọn cắn An còn nguyên. Xác nhận: An chết, log ghi một lần |
+| C27 | An là Tiên Tri, Bình là Ngoại Cảm, Chi là Kẻ Chán Đời. Bật "Tiên Tri thấy phe Trung lập" | Đêm 1 An soi Chi, Bình chọn Chi và Hà. Đêm 2 An soi Hà | An: "Trung lập", rồi "Dân làng". Bình: khác phe. Khi tắt luật này thì An thấy Chi là "Dân làng" và Bình được báo cùng phe |
+| C28 | An là Sát Nhân Đơn Độc | Đêm 1 Sói bỏ qua, An chọn Dũng | Chọn được Dũng. Dũng chết, ván chưa kết thúc |
+
+## 5. Bình cứu
+Dùng ván mẫu, Chi là Phù Thủy. Mỗi dòng là một ván riêng.
+
+| Mã | Chuẩn bị | Thao tác trong đêm | Kết quả mong đợi |
+|---|---|---|---|
+| D1 | | Sói cắn An, Chi cứu An | Không ai chết |
+| D2 | Bình là Nữ Thợ Săn | Sói cắn Minh, Chi cứu An, Bình giết An | Minh chết, An sống |
+| D3 | Bình là Sát Nhân Đơn Độc | Sói cắn Minh, Chi cứu An, Bình giết An | Minh chết, An sống |
+| D4 | Bật "Dùng 2 bình một đêm" | Chi cứu An và độc An | An sống, cả hai bình đều hết |
+| D5 | Bình là Cupid, ghép An với Hà | Sói cắn An, Chi cứu Hà | An chết, Hà sống |
+| D6 | Bình là Con Bạc | Đêm 2 Chi cứu Bình, Con Bạc trượt | Bình sống. Nếu Con Bạc trúng Sói thì làm lại bằng ván mới |
+| D7 | Bình là Thanh Niên Cứng | Đêm 1 Sói cắn Bình. Đêm 2 Chi cứu Bình | Bình không chết ở đêm 2 |
+| D8 | Bình là Người Bị Bệnh | Đêm 1 Sói cắn Bình, Chi cứu Bình | Bình sống, đêm 2 Sói vẫn cắn được |
+| D9 | | Đêm 1 Sói cắn An, Chi cứu Hà. Sang đêm 2. Chơi hai ván, bật rồi tắt "Cứu nhầm vẫn mất bình" | An chết ở cả hai ván. Đêm 2 nút **Cứu** bị mờ khi bật luật, còn dùng được khi tắt |
+| D10 | Hai ván: tắt rồi bật "Phù Thủy được báo người bị cắn" | Sói cắn An, sang lượt Phù Thủy | Tắt: không hiện ai bị cắn. Bật: hiện An bị cắn |
+| D11 | Bình là Thanh Niên Cứng | Đêm 1 Sói cắn Bình, Chi cứu Bình. Sang đêm 2, Sói bỏ qua | Bình sống qua cả hai đêm |
+| D12 | An là Khủng Bố | Sói cắn An, Chi cứu Bình | An và Minh chết, Bình sống. Chi không bị tính thay cho Bình |
+| D13 | An là Thợ Săn | Sói cắn An, Chi cứu Hà, An đánh dấu Hà | An chết, Hà sống |
+| D14 | Luật mặc định | Đêm 1 Chi cứu An, rồi thử độc Hà. Đêm 2 Chi độc Hà | Đêm 1 không dùng được bình thứ hai. Đêm 2 bình độc vẫn còn và Hà chết |
+| D15 | An là Kẻ Bị Nguyền, Bình là Tiên Tri | Đêm 1 Sói cắn An, Chi cứu An. Đêm 2 Bình soi An | An sống, vẫn là Kẻ Bị Nguyền. Kết quả soi là "Dân làng" |
+| D16 | Dũng là Sói Đầu Đàn | Đêm 1 Dũng chọn An và bật **Dùng kỹ năng**, Chi cứu An. Sang đêm 2 | An sống, giữ role cũ. Đêm 2 không còn dùng được kỹ năng này |
+
+## 6. Chết dây chuyền và hàng xóm
+Dùng ván mẫu.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| E1 | An là Khủng Bố | Đêm 1 Sói cắn An | An, Bình và Minh chết: ghế cuối nằm cạnh ghế đầu |
+| E2 | An là Khủng Bố | Đêm 1 Sói cắn Bình. Đêm 2 Sói cắn An | Đêm 2 An, Chi và Minh chết: bỏ qua Bình đã chết |
+| E3 | An là Khủng Bố | Ngày 1 bấm **Sửa chỗ ngồi**, kéo Hà vào giữa An và Bình, xác nhận. Đêm 2 Sói cắn An | An, Hà và Minh chết. Bình sống |
+| E4 | An là Khủng Bố, ván mới | Ngày 1 sửa chỗ như E3 rồi hoàn tác ngay. Đêm 2 Sói cắn An | Sau hoàn tác, thứ tự về như ban đầu. An, Bình và Minh chết |
+| E5 | An là Cupid, ghép Bình với Hà | Đêm 1 Sói cắn Bình | Bình và Hà chết |
+| E6 | An là Thợ Săn | Đêm 1 An đánh dấu Hà, Sói cắn An | An và Hà chết |
+| E7 | An là Thợ Săn, Chi là Cupid ghép Bình với Hà | Đêm 1 An đánh dấu Bình, Sói cắn An | An, Bình và Hà chết. Mỗi người chỉ hiện một nguyên nhân |
+| E8 | An là Khủng Bố, Hà là Phù Thủy | Đêm 1 Sói cắn An, Hà độc Bình | An, Bình, Chi và Minh chết: Bình đã chết vì độc nên tính sang Chi |
+| E9 | An là Khủng Bố | Ngày 1 treo An. Sang ngày 2 | An, Bình và Minh chết. Ngày 1 phần đọc cho làng chỉ có An, Bình và Minh có nhãn "Chờ công bố". Sáng 2 đọc tên Bình và Minh |
+| E10 | Bình là Phù Thủy | Đêm 1 Sói cắn An, Bình độc An | An chết, phần kết quả chỉ ghi một nguyên nhân. Log vẫn có cả hai hành động |
+| E11 | An là Thợ Săn | Đêm 1 An đánh dấu Hà, Sói bỏ qua. Ngày 1 treo An. Sang ngày 2 | An và Hà chết. Ngày 1 chỉ đọc An, sáng 2 đọc Hà |
+| E12 | An là Thợ Săn | Đêm 1 tìm nút **Bỏ qua** ở lượt Thợ Săn, rồi đánh dấu Hà, Sói bỏ qua. Đêm 2 Sói cắn An | Đêm 1 không có nút **Bỏ qua**. Đêm 2 không có lượt Thợ Săn, kể cả gọi giả. An và Hà chết |
+| E13 | An là Khủng Bố, Bình là Tiên Tri | Ngày 1 treo An. Đêm 2 Bình soi Dũng | Bình có nhãn "Chờ công bố" nhưng đêm 2 vẫn có lượt thật, kết quả là "Sói". Sáng 2 đọc tên Bình và Minh |
+| E14 | An là Khủng Bố | Ngày 1 treo An. Đêm 2 Sói cắn Bình | Chọn được Bình. Sáng 2 chỉ đọc tên Bình và Minh, không ai chết thêm |
+| E15 | An là Khủng Bố, Bình là Tiên Tri, Chi là Tiên Tri Tập Sự | Ngày 1 treo An. Đêm 2 Bình soi Hà. Đêm 3 Chi soi Dũng | Đêm 2 Bình còn được soi, Chi chưa được soi. Sáng 2 đọc tên Bình và Minh. Đêm 3 Chi soi ra "Sói" |
+
+## 7. Đổi role giữa ván
+Dùng ván mẫu.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| F1 | An là Kẻ Bị Nguyền, Bình là Tiên Tri | Đêm 1 Sói cắn An. Đêm 2 Bình soi An | Đêm 1 không ai chết, app báo An thành Sói và có nút **Cho xem role mới**. Đêm 2 kết quả là "Sói" |
+| F2 | An là Kẻ Bị Nguyền, Bình là Bảo Vệ | Sói cắn An, Bình che An | An vẫn là Kẻ Bị Nguyền |
+| F3 | Dũng là Sói Đầu Đàn | Đêm 1 chọn An và bật **Dùng kỹ năng**. Sang đêm 2 | An sống và thành Sói. Đêm 2 không dùng lại được kỹ năng này |
+| F4 | An là Tiên Tri, Bình là Tiên Tri Tập Sự | Đêm 1 Sói cắn An. Đêm 2 Bình soi Dũng | Đêm 1 Bình chỉ được gán tên, chưa được soi. App báo sau **Chốt đêm**. Đêm 2 kết quả là "Sói" |
+| F5 | An là Tiên Tri, Bình là Tiên Tri Tập Sự | Ngày 1 treo An. Sang đêm 2 | App báo ở đầu đêm 2, không báo giữa ban ngày. Bình được soi |
+| F6 | An là Tiên Tri, Bình là Bà Đồng | Đêm 1 Sói cắn An. Đêm 2 Bình soi Chi | Đêm 1 Bình chưa được soi. App báo Bình thành Sói Tiên Tri. Đêm 2 kết quả là "Dân làng" |
+| F7 | An là Nhân Bản, Bình là Bảo Vệ | Đêm 1 An chọn Bình, Sói cắn Bình | App báo An thành Bảo Vệ. Đêm 2 An được chọn người để che |
+| F8 | An là Kẻ Phá Rối, Bình là Tiên Tri. Tắt "Thông báo khi Kẻ Phá Rối dùng kỹ năng" | Đêm 1 An thử chọn chính mình, rồi chọn Bình và Hà. Đêm 2 Hà soi Dũng | Ô của An bị mờ, chọn đủ 2 người mới xác nhận được. Sau **Chốt đêm** app báo Bình thành Dân thường, Hà thành Tiên Tri, từng người xem riêng thẻ mới. Sáng 1 không có thông báo cho làng. Đêm 2 kết quả soi là "Sói", lượt Kẻ Phá Rối là gọi giả |
+| F9 | An là Bợm Nhậu, Bình là Tiên Tri, Chi là Bảo Vệ | Đêm 1 Sói cắn Bình, các đêm sau bỏ qua. Chơi đến khi app báo An tỉnh rượu, rồi thêm 2 đêm nữa. Quá đêm 10 chưa tỉnh thì ghi "chưa quan sát được" và chơi ván mới | Không tỉnh ở đêm 1. Role mới nằm trong danh sách ở `03` mục 7, không phải Tiên Tri hay Bảo Vệ. Không đổi role lần hai |
+| F10 | Làm F1 đến bước **Cho xem role mới** | Đưa máy, xem thẻ, bấm **Xong** | Hiện "Trả máy cho quản trò", phải nhấn giữ mới về bảng |
+| F11 | An là Kẻ Bị Nguyền, Bình là Phù Thủy | Đêm 1 Sói bỏ qua, Bình độc An | An chết, không thành Sói |
+| F12 | An là Kẻ Bị Nguyền, Bình là Cupid ghép An với Hà | Đêm 1 Sói cắn Hà | An và Hà chết. An không thành Sói |
+| F13 | An là Kẻ Bị Nguyền | Ngày 1 treo An | An chết, không thành Sói |
+| F14 | An là Kẻ Bị Nguyền, Bình là Khủng Bố | Đêm 1 Sói cắn Bình | An, Bình và Chi chết. An không thành Sói |
+| F15 | An là Kẻ Bị Nguyền, Bình là Khủng Bố | Ngày 1 treo Bình. Sang ngày 2 | An, Bình và Chi chết. An không thành Sói. Sáng 2 mới đọc tên An và Chi |
+| F16 | An là Kẻ Bị Nguyền, Bình là Phù Thủy | Đêm 1 Sói cắn An, Bình độc An | An chết |
+| F17 | Như F8 nhưng bật "Thông báo khi Kẻ Phá Rối dùng kỹ năng" | Đêm 1 An chọn Bình và Hà. Chơi hết ngày 1. Đêm 2 Hà soi Dũng | Sáng 1 app nhắc báo cho làng là kỹ năng đã được dùng, không nói đổi ai. Trong ngày 1 Bình vẫn là Tiên Tri. Đầu đêm 2 app báo đổi role rồi mới gọi các lượt. Hà soi ra "Sói" |
+| F18 | An là Kẻ Phá Rối, Chi là Tiên Tri. Tắt thông báo | Đêm 1 An chọn Bình và Dũng. Đêm 2 Chi soi Dũng, Sói bỏ qua. Ngày 2 treo Bình | Bình thành Sói, Dũng thành Dân thường. Kết quả soi Dũng là "Dân làng". Treo Bình thì Dân thắng |
+| F19 | An là Kẻ Phá Rối, Chi là Phù Thủy. Tắt thông báo | Đêm 1 Chi cứu Lan, An chọn Chi và Hà. Xem lượt Phù Thủy ở đêm 2 | Hà là Phù Thủy và có đủ 2 bình |
+| F20 | An là Nhân Bản, Chi là Phù Thủy | Đêm 1 An chọn Chi, Sói cắn Chi, Chi cứu Lan. Xem lượt Phù Thủy ở đêm 2 | Chi chết, An thành Phù Thủy và có đủ 2 bình |
+| F21 | An là Kẻ Phá Rối, Bình là Tiên Tri. Tắt thông báo | Đêm 1 Sói cắn Bình, An chọn Bình và Hà. Đêm 2 Hà soi Dũng | Bình chết. Hà thành Tiên Tri, chỉ Hà được gọi dậy xem thẻ mới. Đêm 2 kết quả là "Sói" |
+| F22 | Như F21 nhưng bật thông báo | Đêm 1 Sói bỏ qua, An chọn Bình và Hà. Ngày 1 treo Bình. Đêm 2 Hà soi Dũng | Đầu đêm 2 Hà thành Tiên Tri, Bình vẫn chết. Kết quả soi là "Sói" |
+| F23 | An là Kẻ Phá Rối, Bình là Phù Thủy. Tắt thông báo | Đêm 1 Sói bỏ qua, Bình độc Dũng, An chọn Dũng và Hà | Dũng chết, Hà thành Sói. App không báo Dân thắng, ván tiếp tục |
+| F24 | An là Kẻ Phá Rối, Bình là Phù Thủy. Tắt thông báo | Đêm 1 Sói cắn Hà, Bình độc Lan, An chọn Hà và Lan | Hà và Lan chết. App không báo ai đổi role |
+| F25 | An là Kẻ Phá Rối, Bình là Thợ Săn. Tắt thông báo | Đêm 1 Bình đánh dấu Lan, Sói bỏ qua, An chọn Bình và Hà. Hà xem thẻ mới rồi đánh dấu Minh. Ngày 1 treo Hà. Sang ngày 2 | App mở lượt đánh dấu cho Hà ngay sau khi xem thẻ. Hà và Minh chết, Lan sống |
+| F26 | An là Kẻ Phá Rối, Bình là Cupid. Tắt thông báo | Đêm 1 Bình ghép Chi với Lan, Sói bỏ qua, An chọn Bình và Hà. Hà xem thẻ mới, thử chọn Chi, rồi ghép Khoa với Minh. Ngày 1 treo Khoa. Sang ngày 2 | Chi và Lan bị mờ, ghi "Đang có cặp". Khoa và Minh chết, Chi và Lan còn sống và vẫn là một cặp |
+| F27 | Ván nhỏ. An là Kẻ Phá Rối, Bình là Cupid. Tắt thông báo | Đêm 1 Bình ghép Chi với Dũng, Sói cắn An, An chọn Bình và Chi | An chết, Chi thành Cupid. Chỉ còn Bình chưa có cặp nên app báo không đủ người và bỏ qua lượt ghép. Ván tiếp tục |
+
+## 8. Ban ngày
+Dùng ván mẫu.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| G1 | Ngày 1 | Bật đồng hồ, tạm dừng, chạy tiếp, để hết giờ | Tạm dừng thì số đứng yên. Sắp hết giờ thì đổi màu cảnh báo. Hết giờ chỉ báo, đứng ở 0:00, không tự sang bước vote |
+| G2 | Ngày 1 | Chọn "Không ai", xác nhận | Không ai chết, có nút **Sang đêm** |
+| G3 | An là Hoàng Tử | Ngày 1 treo An. Ngày 2 treo An lần nữa | Ngày 1 An lộ bài và sống. Ngày 2 An chết |
+| G4 | An là Sói Con | Ngày 1 treo An. Ngày 2 treo Bình rồi Chi. Sang ngày 3 | Ngày 2 app nhắc được treo 2 người, xử lý xong Bình mới tới lượt thứ hai, Bình bị mờ. Ngày 3 chỉ treo 1 người |
+| G5 | An là Sói Con, Bình là Kẻ Chán Đời | Ngày 1 treo An. Ngày 2 treo Bình | Kẻ Chán Đời thắng ngay, không treo người thứ hai |
+| G6 | An là Cupid, ghép Bình với Hà | Ngày 1 treo Bình. Sang ngày 2 | Bình và Hà chết. Ngày 1 chỉ đọc Bình, sáng 2 đọc Hà |
+| G7 | Hai ván: tắt rồi bật "Lộ role khi chết" | Đêm 1 Sói cắn An, xem phần đọc cho làng | Tắt: không có role. Bật: có role của An |
+| G8 | Ngày 1 | Bật đồng hồ rồi kết thúc sớm | Đồng hồ dừng. App chờ quản trò, không tự chọn ai và không tự sang đêm |
+| G9 | 5 người: An, Bình, Chi, Dũng, Hà. An là Sói Con, Dũng là Sói, Chi là Phù Thủy | Đêm 1 Sói cắn Hà, Chi độc An. Ngày 1 treo Bình | Ngày 1 app nhắc được treo 2 người. Treo Bình xong Sói thắng ngay, không có lượt treo thứ hai |
+| G10 | An là Sói Con | Ngày 1 treo An. Ngày 2 lượt đầu chọn "Không ai", lượt sau treo Chi | Chọn "Không ai" xong vẫn còn lượt thứ hai. Chi chết |
+| G11 | Ngày 1 | Chọn Bình, bấm **Xác nhận** rồi hủy ở bước xác nhận. Đổi sang "Không ai" và xác nhận | Bình còn sống, log không ghi treo Bình |
+| G12 | An là Sói Con, Bình là Khủng Bố | Ngày 1 treo An. Ngày 2 treo Bình, rồi treo Chi. Sang ngày 3 | Chi và Minh chết theo Bình, có nhãn "Chờ công bố". Lượt thứ hai vẫn chọn được Chi và không ai chết thêm. Sáng 3 đọc tên Minh |
+
+## 9. Điều kiện thắng
+Dùng ván nhỏ, trừ khi ghi khác.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| H1 | | Ngày 1 treo Dũng | Dân thắng |
+| H2 | Ván mẫu, An là Sát Nhân Đơn Độc | Ngày 1 treo Dũng | Ván chưa kết thúc |
+| H3 | | Đêm 1 Sói cắn An. Ngày 1 treo Bình | Sói thắng khi còn Chi và Dũng |
+| H4 | An là Kẻ Bị Nguyền | Đêm 1 Sói cắn An | Sói thắng ngay khi **Chốt đêm** dù không ai chết |
+| H5 | Dũng là Sói Cô Độc | Như H3 | Sói Cô Độc thắng |
+| H6 | An là Kẻ Chán Đời | Ngày 1 treo An | Kẻ Chán Đời thắng |
+| H7 | An là Kẻ Chán Đời | Đêm 1 Sói cắn An | An chết, không thắng, ván tiếp tục |
+| H8 | Chi là Cupid, ghép An với Dũng | Đêm 1 Sói cắn Bình. Ngày 1 treo Chi | Cặp đôi thắng, không phải Sói |
+| H9 | An và Bình là Song Sinh | Ngày 1 treo Chi. Ngày 2 treo Dũng | Song Sinh thắng, không phải Dân |
+| H10 | An là Sát Nhân Đơn Độc | Đêm 1 An giết Bình. Ngày 1 treo Chi | Sát Nhân thắng, không phải Sói |
+| H11 | An là Chủ Giáo Phái | Đêm 1, 2, 3 lần lượt chiêu mộ Bình, Chi, Dũng | Chốt đêm 1 và 2 chưa ai thắng. Chủ Giáo Phái thắng khi **Chốt đêm** 3 |
+| H12 | Làm H1 đến lúc app báo thắng | Bấm hoàn tác thay vì **Kết thúc ván** | Dũng sống lại, về bước chọn người bị treo |
+| H13 | An là Khủng Bố | Đêm 1 Sói cắn An | An, Bình và Dũng chết, còn Chi. Dân thắng |
+| H14 | 5 người: An, Bình, Chi, Dũng, Hà. An là Sói Cô Độc, Dũng là Sói | Đêm 1 Sói cắn Hà | Còn 2 Sói và 2 người khác. Sói thắng, không phải Sói Cô Độc |
+| H15 | An và Bình là Song Sinh, Chi là Cupid ghép An với Bình | Đêm 1 Sói cắn Chi. Ngày 1 treo Dũng | Cặp đôi thắng, không phải Song Sinh hay Dân |
+| H16 | An là Sát Nhân Đơn Độc, Bình là Phù Thủy | Đêm 1 Sói cắn Bình, Bình độc Dũng, An giết Chi | Chỉ còn An. Sát Nhân thắng |
+| H17 | Làm H1 đến lúc app báo thắng | Bấm **Kết thúc ván**, rồi về Trang chủ, mở Lịch sử | Màn Kết thúc có phe thắng, role của mọi người và log chia theo đêm, ngày. Ván có trong Lịch sử với cùng log |
+| H18 | An là Khủng Bố | Ngày 1 treo An | Bình và Dũng chết theo, còn Chi. Dân thắng và kết thúc ngay trong ngày 1. App không báo Sói thắng |
+| H19 | 5 người: An, Bình, Chi, Dũng, Hà. An là Khủng Bố, Dũng là Sói | Ngày 1 treo An | Bình và Hà chết theo, còn Chi và Dũng. Sói thắng và kết thúc ngay trong ngày 1 |
+
+## 10. Hoàn tác, lưu và mở lại
+Dùng ván mẫu.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| K1 | Bình là Tiên Tri. Đêm 1 đã xác nhận Sói cắn An, đang ở lượt Tiên Tri | Xem nút **Hoàn tác** rồi bấm. Xác nhận Sói cắn Bình, bỏ qua Tiên Tri, **Chốt đêm** | Nút ghi rõ thao tác sắp bỏ. Bình chết, An sống. Log chỉ có Bình |
+| K2 | Bình là Con Bạc, đã xong lượt đêm 2, chưa **Chốt đêm** | Ghi lại tên app chọn. Hoàn tác lượt Con Bạc rồi làm lại, 3 lần | Lần nào cũng ra đúng tên đó |
+| K3 | Bình là Tiên Tri. Đêm 1 Sói đã cắn An, đang ở lượt Tiên Tri | Tải lại trang, bấm Tiếp tục. Bỏ qua Tiên Tri, **Chốt đêm** | Về đúng lượt Tiên Tri. Chốt đêm thì An chết |
+| K4 | Đã cài app và mở một lần | Đóng app, tắt mạng, mở lại, chơi hết một ván, mở Lịch sử | Mở và chơi được bình thường. Ván có trong Lịch sử khi vẫn tắt mạng |
+| K5 | Đang trong ván | Bấm **Hủy ván** rồi thoát khỏi bước xác nhận. Bấm lại và xác nhận | Thoát: ván còn nguyên. Xác nhận: ván nằm trong Lịch sử với trạng thái đã hủy |
+| K6 | Có ván đã kết thúc | Mở từ Lịch sử, rồi xóa | Xem được log nhưng không sửa được. Xóa xong thì mất khỏi danh sách |
+
+## 11. Kịch bản chờ chốt
+| Mã | Nội dung | Đang chờ |
+|---|---|---|
+| X1 | Ma Cà Rồng hút máu, công bố sau buổi họp, điều kiện thắng | Kịch bản riêng của Ma Cà Rồng |

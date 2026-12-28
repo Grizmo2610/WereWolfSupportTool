@@ -1,32 +1,74 @@
 # 04 - Luồng & Màn hình
 
 ## 1. Màn hình
-| Màn | Nội dung |
-|---|---|
-| Trang chủ | Ván mới, Tiếp tục, Lịch sử |
-| Tạo ván | Chế độ → tên theo thứ tự ghế → số lượng role → luật và thời gian |
-| Phát role | Không bài |
-| Gán role | Có bài, lồng trong đêm 1 |
-| Bảng quản trò | Đêm, ngày, vòng ghế, nút Log và Hoàn tác |
-| Xem lại thẻ | Tách riêng cho người chơi |
-| Kết thúc | Phe thắng, toàn bộ role, log |
-| Lịch sử | Danh sách ván, mở log từng ván |
+| Màn | Ai cầm máy | Nội dung |
+|---|---|---|
+| Trang chủ | Quản trò | Ván mới, Tiếp tục, Lịch sử |
+| Tạo ván | Quản trò | Chế độ → tên và thứ tự ghế (kéo thả) → số lượng role → luật và thời gian |
+| Phát role | Người chơi, lần lượt | Không bài |
+| Gán role | Quản trò | Có bài, lồng trong đêm 1 |
+| Bảng quản trò | Quản trò | Đêm, ngày, vòng ghế, role của từng người, nút Log, Hoàn tác, Xem lại thẻ, Các role trong ván, Sửa chỗ ngồi, Hủy ván |
+| Xem lại thẻ | Người chơi | Không bài, tách riêng khỏi bảng quản trò |
+| Chi tiết role | Người đang cầm máy | Giải thích một role, mở từ thẻ hoặc từ trang Các role trong ván |
+| Các role trong ván | Quản trò hoặc người chơi | Giải thích mọi role đang dùng, không gắn với tên ai |
+| Kết thúc | Quản trò | Phe thắng, toàn bộ role, log |
+| Lịch sử | Quản trò | Danh sách ván, mở log từng ván |
 
-Kiểm tra khi tạo ván: tên không trùng; tổng role bằng số người (có bài: phần thiếu là Dân thường); có ít nhất 1 Sói; Song Sinh đủ 2; Bà Ngoại đi cùng Khăn Đỏ.
+Kiểm tra khi tạo ván: tên không trùng; tổng role bằng số người (có bài: phần thiếu là Dân thường); có ít nhất 1 Sói; Song Sinh đủ 2; Bà Ngoại đi cùng Khăn Đỏ. Role tạm ẩn (`03` mục 11) không hiện trong danh sách chọn.
+
+### Sắp xếp chỗ ngồi
+- Quản trò nhập tên rồi kéo thả cho đúng thứ tự mọi người đang ngồi ngoài đời. App nhắc kiểm tra thứ tự trước khi bắt đầu, vì Khủng Bố và Thám Tử phụ thuộc vào chỗ ngồi.
+- Thứ tự là vòng khép kín: người cuối ngồi cạnh người đầu.
+- Có người đổi chỗ giữa ván: quản trò bấm **Sửa chỗ ngồi** ở bảng quản trò, kéo thả rồi xác nhận. Không sửa được khi đang giữa một lượt đêm.
+
+### Quản trò điều khiển ván
+- Quản trò không chơi, và giữ máy trừ những lúc người chơi cần xem role. Mọi thao tác điều khiển ván do quản trò bấm; người chơi chỉ ra hiệu hoặc nói.
+- App nhắc việc, tính kết quả và ghi log. App không tự chuyển bước, kể cả khi hết giờ.
+- Người chơi chỉ cầm máy ở màn Phát role, Xem lại thẻ, Các role trong ván và khi được cho xem role mới (mục 4). Các màn này không có nút của quản trò và không lộ thông tin của người khác.
+- Từ màn của người chơi về bảng quản trò phải **nhấn giữ**. Nếu tải lại trang, bấm Back hoặc bấm Tiếp tục trong lúc người chơi cầm máy, app mở màn "Đưa máy cho..." hoặc "Trả máy cho quản trò", không mở thẳng bảng quản trò.
+- Bảng quản trò hiện role của mọi người, nên không đưa cho người chơi xem.
 
 ## 2. Phát role (không bài)
-"Đưa máy cho An" → đặt pass (tùy chọn) → giữ để lật, thả để úp → người kế → trả máy cho quản trò.
+1. Quản trò bấm bắt đầu phát, app hiện "Đưa máy cho An".
+2. An nhận máy, đặt pass (tùy chọn), rồi xem thẻ theo mục 7.
+3. An bấm **Chuyển máy**, app hiện "Đưa máy cho" người kế.
+4. Người cuối bấm **Chuyển máy** thì app hiện "Trả máy cho quản trò". Quản trò nhấn giữ để vào bảng quản trò, rồi bấm bắt đầu đêm 1.
 
-Xem lại: chọn tên → nhập pass → giữ để xem. Cặp đôi thấy 2 thẻ, giữ thẻ nào xem thẻ đó. Quản trò **nhấn giữ** mới thoát về bảng quản trò. Quên pass: quản trò đặt lại.
+Xem lại: quản trò mở màn Xem lại thẻ rồi đưa máy → người chơi chọn tên → nhập pass (nếu có) → giữ để xem. Cặp đôi thấy 2 thẻ, giữ thẻ nào xem thẻ đó. Quản trò **nhấn giữ** mới thoát về bảng quản trò. Quên pass: quản trò đặt lại.
 
 ## 3. Gán role (có bài)
-Người chơi chia bài. Đêm 1 app gọi từng role, quản trò bấm vào tên, đủ số lượng mới đi tiếp. Còn lại là Dân thường.
+Người chơi chia bài và tự xem bài của mình. Đêm 1 app nhắc quản trò gọi từng role; ai mở mắt thì quản trò bấm vào tên, đủ số lượng mới đi tiếp. Role có hành động đêm 1 thì làm luôn lượt của mình theo mục 4; role khác chỉ cần gán tên rồi ngủ. Còn lại là Dân thường.
 
 ## 4. Ban đêm
-Một màn cho mỗi lượt: tên role, lời dẫn, lưới người chơi, nút Xác nhận / Bỏ qua. Mục tiêu không hợp lệ bị mờ. Hết các lượt thì hiện tóm tắt và nút **Chốt đêm**.
+Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ tự ở `03` mục 2:
+1. App hiện tên role, người đang giữ role (có bài, đêm 1: gán tên trước theo mục 3) và lời dẫn. Quản trò đọc lời dẫn, gọi role đó dậy.
+2. Người chơi chỉ tay vào mục tiêu. Quản trò bấm tên trong lưới người chơi rồi **Xác nhận**, hoặc **Bỏ qua** nếu không dùng kỹ năng. Thợ Săn chỉ được gọi ở đêm 1 và phải đánh dấu, không có **Bỏ qua**. Mục tiêu không hợp lệ bị mờ.
+3. Lượt có kết quả (các role soi, Ngoại Cảm, Thám Tử, Con Bạc, Khăn Đỏ): app hiện kết quả cho quản trò. Trừ Con Bạc, quản trò báo riêng cho người chơi bằng ký hiệu tay hoặc quay màn hình kết quả cho xem, không nói thành tiếng.
+4. Quản trò gọi role đó ngủ, bấm **Lượt kế**.
+
+- Lượt không chỉ chọn mục tiêu: Phù Thủy chọn **Cứu** hoặc **Độc** theo số bình còn lại và luật đang bật; Sói Đầu Đàn có nút **Dùng kỹ năng**; Kẻ Phá Rối chọn 2 người, không chọn được mình; Con Bạc do app chọn ngẫu nhiên, quản trò chỉ bấm xác nhận.
+- Sau lượt Cupid, quản trò chạm vai hai người được chọn để họ mở mắt nhận ra nhau.
+- Người có nhãn "Chờ công bố" vẫn được gọi dậy và chọn được như người còn sống (`03` mục 5).
+- Gọi giả: màn ghi rõ "Gọi giả" và chỉ có nút **Lượt kế**. Quản trò vẫn đọc lời dẫn và chờ như lượt thật.
+- Hết các lượt thì hiện tóm tắt. Quản trò kiểm tra, hoàn tác nếu bấm nhầm, rồi bấm **Chốt đêm**.
+- Có người đổi role: app báo cho quản trò ai đổi và đổi thành gì. Đổi trong đêm thì báo ngay sau khi xét hoặc sau **Chốt đêm**, trước khi cả làng dậy; đổi vào ban ngày, hoặc Kẻ Phá Rối đổi khi bật thông báo, thì báo đầu đêm kế tiếp. Kế thừa từ người chờ công bố thì báo sau khi đã công bố, ở đầu đêm kế tiếp. Quản trò chạm vai để đánh thức người đó, không đọc tên hay role, bấm **Cho xem role mới** rồi đưa máy; người chơi xem thẻ theo mục 7. Áp dụng cho cả hai chế độ. Người đã chết không được gọi dậy xem role mới.
+- Role mới là Thợ Săn, Cupid hoặc Nhân Bản: sau khi người chơi trả máy, app mở luôn lượt của role đó một lần (`03` mục 13). Cupid không đủ 2 người để ghép thì app báo và bỏ qua lượt.
 
 ## 5. Ban ngày
-Ai chết → hiệu ứng trong ngày → đồng hồ thảo luận → bấm người bị treo hoặc "Không ai" → kiểm tra thắng.
+1. Quản trò gọi cả làng dậy. App hiện ai chết, gồm người chết trong đêm và người chết theo từ hôm trước chưa công bố; quản trò đọc cho cả làng. Nạn nhân đang chờ chết của Ma Cà Rồng chỉ hiện cho quản trò, chưa đọc. Chỉ đọc role khi bật "Lộ role khi chết".
+2. App nhắc hiệu ứng trong ngày: ai không được nói, ai không được vote, hôm nay có được treo 2 người không. Nếu bật thông báo và đêm qua Kẻ Phá Rối đã dùng kỹ năng, app nhắc quản trò báo cho cả làng, không nói đổi ai.
+3. Quản trò bật đồng hồ thảo luận, có thể tạm dừng hoặc kết thúc sớm. Hết giờ app chỉ báo, quản trò quyết định khi nào vote.
+4. Cả làng vote ngoài đời. Quản trò bấm người bị treo hoặc "Không ai", rồi **Xác nhận**.
+5. App xử lý hết chuỗi chết theo rồi kiểm tra thắng, và hiện kết quả: người chết, người chết theo, hoặc Hoàng Tử lộ bài và không chết.
+   - Có phe thắng: quản trò đọc kết quả và kết thúc ván.
+   - Chưa ai thắng: quản trò chỉ đọc người bị treo. Người chết theo hiện cho riêng quản trò với nhãn "Chờ công bố" và được đọc vào sáng hôm sau.
+   - Ngày được treo 2 người mà chưa ai thắng thì lặp lại bước 4–5 một lần, không tính người đã chết. Người chờ công bố vẫn chọn được, nhưng lượt đó coi như phí.
+6. Nạn nhân của Ma Cà Rồng (nếu có) chết lúc này, sau buổi họp. Quản trò công bố.
+7. Chưa ai thắng thì quản trò bấm **Sang đêm**.
+
+App kiểm tra thắng khi **Chốt đêm**, kể cả đêm không ai chết, và sau mỗi lần treo khi đã xử lý hết chuỗi chết theo, và ở đầu đêm nếu Kẻ Phá Rối vừa đổi role. Khi có phe thắng, app báo cho quản trò; quản trò bấm **Kết thúc ván** để sang màn Kết thúc, hoặc hoàn tác nếu đã bấm nhầm.
+
+Hủy ván: quản trò bấm **Hủy ván** ở bảng quản trò và xác nhận. Ván được lưu với trạng thái đã hủy.
 
 ## 6. Log
 Mở được bất cứ lúc nào từ bảng quản trò, nhóm theo đêm và ngày.
@@ -39,3 +81,33 @@ Mở được bất cứ lúc nào từ bảng quản trò, nhóm theo đêm và
 - Phù Thủy: ném độc Dũng
 => An chết (Sói cắn), Dũng chết (bình độc)
 ```
+
+## 7. Mô tả role cho người chơi
+Áp dụng khi người chơi đang cầm máy.
+
+### Xem thẻ: lúc phát role, xem lại và nhận role mới
+1. **Giữ thẻ:** hiện tên role, phe và mô tả ngắn 1–2 câu. Trên thẻ không có nút nào.
+2. **Thả tay:** thẻ úp lại. Từ lần xem đầu tiên, bên dưới thẻ úp hiện hai nút **Xem chi tiết** và **Chuyển máy**. Vẫn giữ thẻ để xem lại được.
+3. **Xem chi tiết:** mở màn riêng, không cần giữ tay. Bấm **Đóng** thì về lại thẻ úp (mở từ trang "Các role trong ván" thì về lại danh sách role).
+4. **Chuyển máy:** chỉ bấm được khi thẻ đang úp và màn chi tiết đã đóng.
+
+- Khi xem lại, nút **Chuyển máy** đổi thành **Xong** và đưa về danh sách tên. Khi nhận role mới, **Xong** đưa về màn "Trả máy cho quản trò". Quản trò vẫn nhấn giữ mới về bảng quản trò.
+- Hai nút giống nhau với mọi role, để người ngồi cạnh không đoán được.
+- Mất focus hoặc ẩn tab thì màn chi tiết tự đóng, về thẻ úp.
+- Tải lại trang hoặc bấm Back không mở lại thẻ hay màn chi tiết của người trước.
+- Cặp đôi có 2 thẻ: màn chi tiết giải thích cả hai.
+
+### Trang "Các role trong ván"
+Dùng cho cả hai chế độ, cần nhất ở chế độ có bài vì app chưa biết ai giữ role nào cho đến khi gán ở đêm 1.
+- Liệt kê các role đã chọn khi tạo ván, kể cả Dân thường được tự thêm cho đủ người, chia theo phe. Mỗi dòng có mô tả ngắn, bấm vào để đọc chi tiết.
+- Không hiện tên người chơi, không cho biết ai giữ role nào hay ai còn sống.
+- Danh sách giữ nguyên suốt ván, kể cả khi có người đổi role.
+- Quản trò mở từ bảng quản trò rồi đưa máy cho người chơi đọc. Quản trò nhấn giữ mới quay lại bảng.
+
+### Nội dung mô tả
+| Phần | Gồm | Nguồn |
+|---|---|---|
+| Mô tả ngắn | 1–2 câu về việc role làm được | `01`, chỉnh theo `03` ở chỗ khác nhau |
+| Chi tiết | Cách dùng kỹ năng, thời điểm, giới hạn, điều kiện thắng | Viết mới theo `03` |
+
+Nếu luật tùy chọn của ván làm thay đổi kỹ năng thì cả hai phần mô tả ghi theo luật đang bật.

@@ -28,6 +28,7 @@ interface GameEvent {
 }
 ```
 
+- `seat` là vị trí lúc bắt đầu ván, tính từ 0; màn hình hiện `seat + 1`. Đổi chỗ giữa ván lưu bằng event `reorder_seats`, `data` chứa mảng id theo thứ tự mới.
 - Lưu ngay sau mỗi event, tải lại trang không mất ván.
 - State và log đều suy ra từ `events`, không lưu bản sao.
 - Ván đã xong chỉ đọc. Có thể xóa từng ván.

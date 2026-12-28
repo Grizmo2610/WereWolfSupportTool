@@ -7,13 +7,13 @@ Hai chế độ:
 - **Không bài:** người chơi truyền máy để nhận và xem lại role.
 - **Có bài:** chia bài thật, quản trò gán role vào tên khi gọi.
 
-Phạm vi bản đầu: đủ role trong `01`, log, hoàn tác, lịch sử ván. Chưa làm: kịch bản (`02`), nhiều thiết bị, tài khoản.
+Phạm vi bản đầu: đủ role trong `01` (Ma Cà Rồng viết code nhưng tạm ẩn, xem `03` mục 11), log, hoàn tác, lịch sử ván. Chưa làm: kịch bản (`02`), nhiều thiết bị, tài khoản.
 
 ## 2. Bộ tài liệu
 | File | Nội dung | So với bản online |
 |---|---|---|
 | `00` | Tổng quan, công nghệ | Viết lại |
-| `01` | Nhân vật | Giữ nguyên |
+| `01` | Nhân vật | Bỏ Hồn Ma, tạm ẩn Ma Cà Rồng |
 | `02` | Kịch bản (để sau) | Giữ nguyên |
 | `03` | Luật và engine | Viết lại |
 | `04_flow` | Luồng và màn hình | Mới, thay `04_auth` |
@@ -21,6 +21,7 @@ Phạm vi bản đầu: đủ role trong `01`, log, hoàn tác, lịch sử ván
 | `07` | Giao diện, màu, hiệu ứng | Viết lại |
 | `08` | Triển khai | Viết lại |
 | `09` | Code style | Giữ nguyên |
+| `10` | Kịch bản test theo cách sử dụng | Mới |
 
 Bỏ `06_websocket` vì không có server. Khi `01` hoặc `02` khác `03`, làm theo `03`.
 
