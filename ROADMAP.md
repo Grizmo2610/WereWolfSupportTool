@@ -74,7 +74,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 2. Ván cơ bản chạy từ đầu đến cuối (có bài)
 
 ### 2.1 Lõi ván
-- [ ] Event, reducer, phát lại, hoàn tác, ngẫu nhiên theo `seed`
+- [x] Event, reducer, phát lại, hoàn tác, ngẫu nhiên theo `seed`
 - [ ] Lưu IndexedDB bằng thư viện `idb` sau mỗi event, có `schemaVersion`
 - [ ] Store nối giao diện với lõi
 
