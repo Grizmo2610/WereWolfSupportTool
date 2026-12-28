@@ -1,5 +1,5 @@
 import { getUndoEvent } from './game.ts'
-import { getSeerResult, type SeerResult } from './night.ts'
+import { getCurrentTurn, getSeerResult, type SeerResult } from './night.ts'
 import { getPlayer } from './players.ts'
 import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
@@ -10,6 +10,7 @@ export type LogLine =
   | { kind: 'resolve_night'; round: number }
   | { kind: 'assign'; roleId: RoleId; names: string[] }
   | { kind: 'target'; turn: TurnId; name: string; result?: SeerResult }
+  | { kind: 'hidden_target'; turn: TurnId }
   | { kind: 'witch'; saved?: string; poisoned?: string }
   | { kind: 'skip'; turn: TurnId }
   | { kind: 'deaths'; deaths: { name: string; cause: DeathCause }[] }
@@ -100,5 +101,11 @@ function describeDeaths(deaths: Death[], nameOf: (id: string) => string) {
 export function describeUndo(game: Game): LogLine | null {
   const event = getUndoEvent(game)
   if (event?.type === 'resolve_night') return { kind: event.type, round: event.round }
+  if (event?.type === 'night_action' && isVictimHidden(game)) return { kind: 'hidden_target', turn: event.data.turn }
   return event ? describeEvent(replay(game, game.events.slice(0, event.seq - 1)), event) : null
+}
+
+function isVictimHidden(game: Game): boolean {
+  const state = replay(game, game.events)
+  return getCurrentTurn(state)?.id === 'witch' && state.night?.stage !== 'done' && !game.options.witch_sees_victim
 }

@@ -4,7 +4,7 @@ import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.
 export const SCHEMA_VERSION = 1
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
-  return { ...setup, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [] }
+  return { ...setup, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
 export function getGameState(game: Game): GameState {
@@ -39,5 +39,5 @@ function findUndoIndex(game: Game): number {
 
 function withEvents(game: Game, events: GameEvent[]): Game {
   const { status, winner } = replay(game, events)
-  return { ...game, events, status, winner: winner ?? undefined }
+  return { ...game, events, revision: game.revision + 1, status, winner: winner ?? undefined }
 }

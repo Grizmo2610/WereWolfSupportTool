@@ -1,5 +1,5 @@
 export const UI_SCHEMA = {
-  app: ['title', 'tagline', 'save_failed', 'load_failed'],
+  app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
   factions: ['village', 'wolf', 'neutral'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
@@ -40,7 +40,7 @@ export const UI_SCHEMA = {
 export const LOG_SCHEMA = {
   sections: ['setup', 'night', 'day'],
   lines: [
-    'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'target_guard', 'target_seer', 'witch_save',
+    'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'hidden_target', 'target_guard', 'target_seer', 'witch_save',
     'witch_poison', 'skip', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
     'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
   ],

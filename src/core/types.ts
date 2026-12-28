@@ -30,6 +30,8 @@ export interface Game extends GameSetup {
   status: GameStatus
   createdAt: string
   events: GameEvent[]
+  // grows with every change, undo included, so storage can tell which copy is newer
+  revision: number
   winner?: Winner
 }
 

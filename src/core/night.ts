@@ -80,6 +80,12 @@ export function getSeerResult(state: GameState, targetId: string): SeerResult {
   return faction === 'neutral' && !state.setup.options.seer_sees_neutral ? 'village' : faction
 }
 
+// the host may turn a result towards one player, so nothing private may share the screen with it
+export function isResultShown(state: GameState): boolean {
+  const turn = getCurrentTurn(state)
+  return state.night?.stage === 'done' && turn?.id === 'seer' && state.night.actions.seer !== undefined
+}
+
 export function getWolfTarget(state: GameState): string | undefined {
   return state.night?.actions.wolf_pack?.targetIds[0]
 }

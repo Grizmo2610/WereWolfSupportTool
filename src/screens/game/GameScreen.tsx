@@ -4,7 +4,7 @@ import { Button } from '../../components/Button.tsx'
 import { Page } from '../../components/Page.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { getCurrentTurn } from '../../core/night.ts'
+import { getCurrentTurn, isResultShown } from '../../core/night.ts'
 import type { GameState } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -44,11 +44,6 @@ export function GameScreen() {
       </Page>
     </div>
   )
-}
-
-// the host may turn a result towards one player, so nobody else's role can be on screen with it
-function isResultShown(state: GameState): boolean {
-  return state.night?.stage === 'done' && getCurrentTurn(state) !== undefined
 }
 
 function CurrentStep({ state }: { state: GameState }) {

@@ -2,10 +2,10 @@ import { create } from 'zustand'
 
 import { appendEvent, createGame, getGameState, undoLastStep } from '../core/game.ts'
 import type { EventInput, Game, GameSetup, GameState } from '../core/types.ts'
-import { listGames, saveGame } from '../storage/gameStorage.ts'
+import { listGames, saveGames, StaleGameError } from '../storage/gameStorage.ts'
 
 export type Screen = 'home' | 'setup' | 'game'
-type StorageProblem = 'save_failed' | 'load_failed'
+type StorageProblem = 'save_failed' | 'load_failed' | 'changed_elsewhere'
 
 interface GameStore {
   screen: Screen
@@ -25,16 +25,22 @@ interface GameStore {
 let lastWrite: Promise<void> = Promise.resolve()
 
 export const useGameStore = create<GameStore>()((set, get) => {
-  function persist(game: Game) {
-    lastWrite = lastWrite
-      .then(() => saveGame(game))
-      .then(() => set({ problem: null }))
-      .catch(() => set({ problem: 'save_failed' }))
+  const isOutdated = () => get().problem === 'changed_elsewhere'
+
+  async function write(games: readonly Game[]) {
+    if (isOutdated()) return
+    try {
+      await saveGames(games)
+      set({ problem: null })
+    } catch (error) {
+      set({ problem: error instanceof StaleGameError ? 'changed_elsewhere' : 'save_failed' })
+    }
   }
 
-  function change(game: Game) {
+  function change(game: Game, alsoSave: readonly Game[] = []) {
+    if (isOutdated()) return
     set({ game, state: getGameState(game) })
-    persist(game)
+    lastWrite = lastWrite.then(() => write([...alsoSave, game]))
   }
 
   return {
@@ -57,8 +63,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     start: (setup) => {
       const { game, state } = get()
-      if (game?.status === 'active' && state) persist(appendEvent(game, state, { type: 'cancel_game' }))
-      change(createGame(setup, crypto.randomUUID(), new Date().toISOString()))
+      const replaced = game?.status === 'active' && state ? [appendEvent(game, state, { type: 'cancel_game' })] : []
+      change(createGame(setup, crypto.randomUUID(), new Date().toISOString()), replaced)
       set({ screen: 'game' })
     },
 

@@ -24,13 +24,23 @@ function getDatabase() {
   return database
 }
 
-export async function saveGame(game: Game): Promise<void> {
-  await (await getDatabase()).put('games', game)
+export class StaleGameError extends Error {}
+
+export async function saveGames(games: readonly Game[]): Promise<void> {
+  const transaction = (await getDatabase()).transaction('games', 'readwrite')
+  const saved = await Promise.all(games.map((game) => transaction.store.get(game.id)))
+  if (games.some((game, index) => (saved[index]?.revision ?? 0) >= game.revision)) {
+    transaction.abort()
+    await transaction.done.catch(() => undefined)
+    throw new StaleGameError('Another tab has saved a newer version of this game')
+  }
+  await Promise.all([...games.map((game) => transaction.store.put(game)), transaction.done])
 }
 
 export async function listGames(): Promise<Game[]> {
   const games = await (await getDatabase()).getAllFromIndex('games', 'createdAt')
-  return games.filter((game) => game.schemaVersion === SCHEMA_VERSION).reverse()
+  // games saved before revisions existed count as the oldest version
+  return games.filter((game) => game.schemaVersion === SCHEMA_VERSION).map((game) => ({ ...game, revision: game.revision ?? 0 })).reverse()
 }
 
 export async function deleteGame(id: string): Promise<void> {

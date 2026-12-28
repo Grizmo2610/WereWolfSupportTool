@@ -39,6 +39,8 @@ export function getLogText(line: LogLine): string {
       const result = line.result ? getSeerResultText(line.result) : ''
       return format(template, { role: getTurnName(line.turn), name: line.name, result })
     }
+    case 'hidden_target':
+      return format(lines.hidden_target, { role: getTurnName(line.turn) })
     case 'witch':
       return [
         line.saved && format(lines.witch_save, { name: line.saved }),

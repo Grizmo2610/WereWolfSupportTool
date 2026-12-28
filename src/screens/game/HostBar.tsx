@@ -10,6 +10,7 @@ import { format } from '../../content/format.ts'
 import { getLogText } from '../../content/logText.ts'
 import { uiText } from '../../content/ui.ts'
 import { describeUndo } from '../../core/log.ts'
+import { isResultShown } from '../../core/night.ts'
 import { ROLE_IDS } from '../../core/roles/roleIds.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -21,7 +22,7 @@ const MENU_PANELS = ['players', 'roles_in_game'] as const
 
 export function HostBar() {
   const { host } = uiText
-  const { game } = useGame()
+  const { game, state } = useGame()
   const { undo, dispatch, leave } = useGameStore.getState()
   const [panel, setPanel] = useState<Panel | null>(null)
   const [cancelling, setCancelling] = useState(false)
@@ -33,8 +34,12 @@ export function HostBar() {
       <Button tone="secondary" className="order-last w-full py-2 text-sm sm:order-none sm:w-auto sm:min-w-0 sm:flex-1" disabled={!undoLine} onClick={undo}>
         {undoLine ? format(host.undo, { step: getLogText(undoLine) }) : host.nothing_to_undo}
       </Button>
-      <Button tone="secondary" className="flex-1 sm:flex-none" onClick={() => setPanel('log')}>{host.log}</Button>
-      <Button tone="secondary" aria-label={host.menu} onClick={() => setPanel('menu')}>&#9776;</Button>
+      {!isResultShown(state) && (
+        <>
+          <Button tone="secondary" className="flex-1 sm:flex-none" onClick={() => setPanel('log')}>{host.log}</Button>
+          <Button tone="secondary" aria-label={host.menu} onClick={() => setPanel('menu')}>&#9776;</Button>
+        </>
+      )}
 
       {panel === 'menu' && (
         <Drawer title={host.menu} onClose={close}>
