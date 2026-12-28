@@ -4,7 +4,7 @@
 
 ### Thêm mới
 
-- Hình minh họa SVG cho Tiên Tri và Sói Đầu Đàn theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
+- Hình minh họa SVG cho Tiên Tri, Sói Đầu Đàn, Dân thường, Sói, Bảo Vệ, Phù Thủy, Thợ Săn và Cupid theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
 
 ### Tài liệu
 

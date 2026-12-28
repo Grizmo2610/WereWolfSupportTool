@@ -38,7 +38,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Luồng hình
 
 - [x] Duyệt phong cách bằng Tiên Tri và Sói Đầu Đàn
-- [ ] Đợt 1: Dân thường, Sói, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid
+- [x] Đợt 1: Dân thường, Sói, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid
 - [ ] Đợt 2 đến 6: 30 role còn lại, gồm Ma Cà Rồng đang ẩn
 - [ ] Mặt sau thẻ, logo và icon ứng dụng
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
