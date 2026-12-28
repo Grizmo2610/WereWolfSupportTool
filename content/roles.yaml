@@ -107,7 +107,7 @@ hunter:
   name: "Thợ Săn"
   short: "Đêm đầu, bạn đánh dấu một người. Khi bạn chết, người đó chết theo."
   skill: "Vào đêm đầu tiên, bạn chọn một người chơi bất kỳ để đánh dấu. Dấu ấn này sẽ tồn tại đến hết ván đấu và người bị đánh dấu sẽ chết ngay khi bạn bỏ mạng."
-  when: "Dùng vào đêm đầu tiên của ván chơi."
+  when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
   limit: "Bắt buộc đánh dấu đúng một người và không đổi được."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Thợ Săn hãy thức dậy, chọn một người chơi để đánh dấu sống chết cùng bạn."
@@ -134,7 +134,7 @@ cupid:
   name: "Cupid"
   short: "Đêm đầu, bạn ghép hai người thành một cặp. Một người chết thì người kia chết theo."
   skill: "Vào đêm đầu tiên, bạn chọn hai người chơi bất kỳ để liên kết họ thành một cặp đôi. Khi một trong hai người chết, người còn lại cũng sẽ chết theo ngay lập tức."
-  when: "Chỉ dùng vào đêm đầu tiên của ván chơi."
+  when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
   limit: "Chỉ ghép một cặp. Hai người trong cặp thắng riêng nếu là hai người sống cuối cùng."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Cupid hãy thức dậy, chọn hai người chơi để liên kết họ thành cặp đôi."
@@ -166,7 +166,7 @@ clone:
   name: "Nhân Bản"
   short: "Đêm đầu, bạn chọn một người. Khi người đó chết, bạn nhận vai trò của họ."
   skill: "Đêm đầu tiên, bạn chọn một người làm hình mẫu. Khi cái chết của người đó được công bố, bạn nhận vai trò và phe của họ với kỹ năng như mới."
-  when: "Dùng vào đêm đầu tiên để chọn mục tiêu kế thừa."
+  when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
   limit: "Chỉ được chọn một lần."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc. Sau khi nhận vai trò mới, bạn thắng theo vai trò đó."
   wake: "Nhân Bản hãy thức dậy, chọn một người chơi để kế thừa vai trò khi họ qua đời."
@@ -247,7 +247,7 @@ gambler:
 drunkard:
   name: "Bợm Nhậu"
   short: "Bạn chơi như Dân thường, nhưng từ đêm 2 có thể nhận một vai trò mới."
-  skill: "Đầu mỗi đêm từ đêm thứ hai, bạn có 30% cơ hội tỉnh rượu. Khi tỉnh, bạn nhận ngẫu nhiên một vai trò mới thuộc phe Dân làng và quản trò cho bạn xem thẻ mới."
+  skill: "Đầu mỗi đêm từ đêm thứ hai, bạn có 30% cơ hội tỉnh rượu và nhận ngẫu nhiên một vai trò phe Dân làng chưa có trong ván. Hết vai trò phù hợp thì bạn thành Dân thường."
   when: "Tự động xảy ra vào đầu đêm, từ đêm thứ hai."
   limit: "Chỉ tỉnh rượu một lần trong cả ván."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
@@ -279,7 +279,7 @@ wolf_cub:
 
 lone_wolf:
   name: "Sói Cô Độc"
-  short: "Bạn săn mồi cùng đàn Sói, nhưng thắng một mình nếu là Sói cuối cùng còn sống."
+  short: "Bạn săn mồi cùng đàn Sói, nhưng thắng một mình nếu là Sói duy nhất khi phe Sói thắng."
   skill: "Bạn thức dậy và chọn mục tiêu như một Sói bình thường."
   when: "Mỗi đêm, trong lượt của đàn Sói."
   win: "Bạn thắng một mình nếu phe Sói đủ điều kiện thắng và bạn là Sói duy nhất còn sống. Nếu còn Sói khác, phe Sói cùng thắng."
@@ -347,9 +347,9 @@ vampire:
 
 saboteur:
   name: "Kẻ Phá Rối"
-  short: "Bạn săn mồi cùng đàn Sói, nhưng thắng một mình nếu là Sói duy nhất khi phe Sói thắng."
-  skill: "Đầu mỗi đêm từ đêm thứ hai, bạn có 30% cơ hội tỉnh rượu và nhận ngẫu nhiên một vai trò phe Dân làng chưa có trong ván. Hết vai trò phù hợp thì bạn thành Dân thường."
-  when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
+  short: "Một lần trong ván, bạn chọn hai người khác để tráo vai trò của họ cho nhau."
+  skill: "Hai người bị chọn đổi cả vai trò, phe và điều kiện thắng. Họ nhận vai trò mới với kỹ năng như mới."
+  when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
   limit: "Chỉ dùng một lần và không được chọn chính mình. Một người chết trước khi đổi thì vẫn đổi, cả hai chết thì không có gì xảy ra."
   win: "Bạn thắng cùng phe thắng nếu còn sống khi ván kết thúc, dù đó là phe nào."
   options:

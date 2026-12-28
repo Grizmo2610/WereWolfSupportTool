@@ -1,5 +1,5 @@
 import roles from '../../content/roles.yaml'
-import type { RuleOptionId } from '../core/options.ts'
+import { getRoleOptions, type RuleOptionId, type RuleOptions } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
 
 export interface RoleText {
@@ -21,4 +21,9 @@ const ROLE_TEXTS = roles as Record<RoleId, RoleText>
 
 export function getRoleText(roleId: RoleId): RoleText {
   return ROLE_TEXTS[roleId]
+}
+
+export function getRoleNotes(roleId: RoleId, options: RuleOptions): string[] {
+  const notes = getRoleText(roleId).options
+  return getRoleOptions(roleId).flatMap((id) => notes?.[id]?.[options[id] ? 'on' : 'off'] ?? [])
 }
