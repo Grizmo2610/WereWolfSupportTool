@@ -63,6 +63,12 @@ Tiên Tri Tập Sự và Bà Đồng chỉ nhận kỹ năng soi khi Tiên Tri t
 
 Nhiều nguyên nhân chết cùng lúc: ghi một nguyên nhân.
 
+Làm rõ thêm:
+- Người vừa bị biến thành Sói ở bước 2 đã tính là Sói khi xét Con Bạc ở bước 3.
+- Người vừa nhận Cupid khi chỉ còn 2 người sống được ghép đôi trước, sau đó mới kiểm tra thắng.
+- Hai người sống cùng giữ một role (do kế thừa hoặc đổi role) thức cùng lúc và chọn chung một mục tiêu. Kỹ năng dùng 1 lần tính cho từng người.
+- Lộ role khi chết: đọc role lúc chết, không phải role sau khi Kẻ Phá Rối đổi.
+
 ## 5. Ban ngày
 - Vote ngoài đời; quản trò bấm người bị treo hoặc "Không ai".
 - Treo người cũng xử lý hết chuỗi chết dây chuyền (mục 4 bước 4) rồi mới kiểm tra thắng.
