@@ -4,6 +4,7 @@ type HoldSource = `pointer:${number}` | `key:${string}`
 
 const HOLD_KEYS = [' ', 'Enter']
 const RELEASE_EVENTS = ['pointerup', 'pointercancel', 'keyup'] as const
+const PRESS_EVENTS = ['pointerdown', 'keydown'] as const
 const LATE_CLICK_MS = 400
 
 // the screen changes while the finger is still down, so lifting it must not press what appears there
@@ -12,9 +13,15 @@ function ignoreRelease() {
     event.preventDefault()
     event.stopPropagation()
   }
+  // a new press belongs to the screen that is showing now
+  const allowClicks = () => {
+    window.removeEventListener('click', stopClick, true)
+    PRESS_EVENTS.forEach((type) => window.removeEventListener(type, allowClicks, true))
+  }
   const finish = () => {
     RELEASE_EVENTS.forEach((type) => window.removeEventListener(type, finish, true))
-    window.setTimeout(() => window.removeEventListener('click', stopClick, true), LATE_CLICK_MS)
+    PRESS_EVENTS.forEach((type) => window.addEventListener(type, allowClicks, true))
+    window.setTimeout(allowClicks, LATE_CLICK_MS)
   }
   window.addEventListener('click', stopClick, true)
   RELEASE_EVENTS.forEach((type) => window.addEventListener(type, finish, true))
