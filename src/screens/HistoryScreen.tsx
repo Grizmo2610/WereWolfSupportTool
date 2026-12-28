@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
@@ -24,6 +24,8 @@ export function HistoryScreen() {
   const [deleting, setDeleting] = useState(false)
   const detail = selected?.game.id !== activeId ? selected : null
   const detailId = detail?.game.id
+  const lastOpenedId = useRef<string | undefined>(undefined)
+  const heading = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let current = true
@@ -40,6 +42,11 @@ export function HistoryScreen() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    if (detailId !== undefined) lastOpenedId.current = detailId
+    else if (lastOpenedId.current === undefined) return
+    const row = detailId === undefined ? document.getElementById(`game-${lastOpenedId.current}`) : null
+    const target = row ?? heading.current
+    target?.focus()
   }, [detailId])
 
   function openGame(game: Game) {
@@ -87,7 +94,7 @@ export function HistoryScreen() {
         </div>
         {deleting && <p role="status" className="mx-auto mb-4 max-w-3xl text-text-2">{history.deleting}</p>}
         {problem && <p role="alert" className="mx-auto mb-4 max-w-3xl text-danger">{history[problem]}</p>}
-        <GameResult game={detail.game} state={detail.state} />
+        <div ref={heading} tabIndex={-1} className="outline-none"><GameResult game={detail.game} state={detail.state} /></div>
         {confirming && (
           <ConfirmDialog
             title={history.delete_title}
@@ -108,7 +115,7 @@ export function HistoryScreen() {
     <Page>
       <section className="mx-auto max-w-3xl">
         <Button tone="secondary" onClick={() => open('home')}>{host.home}</Button>
-        <h1 className="mt-6 mb-4 font-display text-3xl font-extrabold">{home.history}</h1>
+        <div ref={heading} tabIndex={-1} className="mt-6 mb-4 outline-none"><h1 className="font-display text-3xl font-extrabold">{home.history}</h1></div>
         {problem && <p role="alert" className="mb-4 text-danger">{history[problem]}</p>}
         {games === null && !problem && <p role="status" className="text-text-2">{history.loading}</p>}
         {visibleGames?.length === 0 && <p role="status" className="text-text-2">{history.empty}</p>}
@@ -118,7 +125,7 @@ export function HistoryScreen() {
               const result = game.status === 'cancelled' ? end.cancelled : game.winner ? end[game.winner] : history.finished
               return (
                 <li key={game.id}>
-                  <Button tone="secondary" className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 text-start touch-manipulation" onClick={() => openGame(game)}>
+                  <Button id={`game-${game.id}`} tone="secondary" className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 text-start touch-manipulation" onClick={() => openGame(game)}>
                     <span>{result}</span>
                     <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-normal text-text-2">
                       <time dateTime={game.createdAt}>{GAME_DATE.format(new Date(game.createdAt))}</time>

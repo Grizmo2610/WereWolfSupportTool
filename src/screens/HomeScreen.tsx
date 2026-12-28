@@ -27,7 +27,7 @@ export function HomeScreen() {
         <nav className="flex w-full flex-col gap-3">
           <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
           <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
-          <Button tone="secondary" onClick={() => open('history')}>{home.history}</Button>
+          <Button tone="secondary" disabled={!loaded} onClick={() => open('history')}>{home.history}</Button>
           {/* an update may change the rules, so a game in progress is finished first */}
           <UpdateNotice postponed={!loaded || hasActiveGame} />
           {loaded && !hasActiveGame && <p className="text-center text-sm text-text-2">{home.no_active_game}</p>}

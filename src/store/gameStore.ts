@@ -32,6 +32,9 @@ interface GameStore {
 
 // writes run one after another, so an older version can never land on top of a newer one
 let lastWrite: Promise<void> = Promise.resolve()
+// a failed write stays here and is saved together with the next change
+const unsaved = new Map<string, Game>()
+const storedIds = new Set<string>()
 let handingOver = false
 let lastPassRequest = 0
 const otherTabs = new BroadcastChannel('werewolf-host')
@@ -43,10 +46,15 @@ export function waitForGameSaves(): Promise<void> {
 export const useGameStore = create<GameStore>()((set, get) => {
   const isOutdated = () => get().problem === 'changed_elsewhere'
 
-  async function write(games: readonly Game[]) {
-    if (isOutdated()) return
+  async function writeUnsaved() {
+    const games = [...unsaved.values()]
+    if (isOutdated() || games.length === 0) return
     try {
-      await saveGames(games)
+      await saveGames(games, storedIds)
+      for (const game of games) {
+        storedIds.add(game.id)
+        if (unsaved.get(game.id) === game) unsaved.delete(game.id)
+      }
       set({ problem: null })
       otherTabs.postMessage('saved')
     } catch (error) {
@@ -54,10 +62,16 @@ export const useGameStore = create<GameStore>()((set, get) => {
     }
   }
 
+  function save(games: readonly Game[]) {
+    for (const game of games) unsaved.set(game.id, game)
+    lastWrite = lastWrite.then(writeUnsaved)
+    return lastWrite
+  }
+
   function change(game: Game, alsoSave: readonly Game[] = []) {
     if (isOutdated() || handingOver) return
     set({ game, state: getGameState(game) })
-    lastWrite = lastWrite.then(() => write([...alsoSave, game]))
+    void save([...alsoSave, game])
   }
 
   return {
@@ -72,7 +86,10 @@ export const useGameStore = create<GameStore>()((set, get) => {
       try {
         const saved = (await listGames()).find(({ status }) => status === 'active') ?? null
         const game = saved?.handover ? { ...saved, handover: lockHandover(saved.handover) } : saved
+        if (game) storedIds.add(game.id)
         set({ game, state: game && getGameState(game), loaded: true })
+        // home would let the player holding the phone replace the game and read it in the history
+        if (game?.handover) set({ screen: 'game' })
       } catch {
         set({ loaded: true, problem: 'load_failed' })
       }
@@ -111,8 +128,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const next = { ...game, ...changes, revision: game.revision + 1 }
       handingOver = true
       set({ covered: true })
-      lastWrite = lastWrite.then(() => write([next]))
-      await lastWrite
+      await save([next])
       handingOver = false
       set(isOutdated() ? { covered: false } : { game: next, state: getGameState(next), covered: false })
     },
@@ -135,9 +151,13 @@ export const useGameStore = create<GameStore>()((set, get) => {
     checkSaved: async () => {
       await lastWrite
       const id = get().game?.id
-      const saved = id === undefined ? 0 : await readRevision(id).catch(() => 0)
-      const { game } = get()
-      if (game && game.id === id && saved > game.revision) set({ problem: 'changed_elsewhere' })
+      if (id !== undefined) {
+        const wasStored = storedIds.has(id)
+        const saved = await readRevision(id).catch(() => 0)
+        const { game } = get()
+        const isDeleted = saved === undefined && wasStored
+        if (game?.id === id && (isDeleted || (saved ?? 0) > game.revision)) set({ problem: 'changed_elsewhere' })
+      }
       if (!document.hidden && !handingOver) set({ covered: false })
     },
 

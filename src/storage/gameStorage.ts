@@ -26,10 +26,15 @@ function getDatabase() {
 
 export class StaleGameError extends Error {}
 
-export async function saveGames(games: readonly Game[]): Promise<void> {
+// a stored game that is gone was deleted in another tab, so it must not come back
+export async function saveGames(games: readonly Game[], storedIds: ReadonlySet<string>): Promise<void> {
   const transaction = (await getDatabase()).transaction('games', 'readwrite')
   const saved = await Promise.all(games.map((game) => transaction.store.get(game.id)))
-  if (games.some((game, index) => (saved[index]?.revision ?? 0) >= game.revision)) {
+  const isStale = games.some((game, index) => {
+    const stored = saved[index]
+    return stored ? (stored.revision ?? 0) >= game.revision : storedIds.has(game.id)
+  })
+  if (isStale) {
     transaction.abort()
     await transaction.done.catch(() => undefined)
     throw new StaleGameError('Another tab has saved a newer version of this game')
@@ -37,8 +42,13 @@ export async function saveGames(games: readonly Game[]): Promise<void> {
   await Promise.all([...games.map((game) => transaction.store.put(game)), transaction.done])
 }
 
-export async function readRevision(id: string): Promise<number> {
-  return (await (await getDatabase()).get('games', id))?.revision ?? 0
+export async function readRevision(id: string): Promise<number | undefined> {
+  const game = await (await getDatabase()).get('games', id)
+  return game && (game.revision ?? 0)
+}
+
+export async function hasActiveGame(): Promise<boolean> {
+  return (await listGames()).some(({ status }) => status === 'active')
 }
 
 export async function listGames(): Promise<Game[]> {
