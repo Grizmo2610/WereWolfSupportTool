@@ -22,6 +22,8 @@
 - Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
 - Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
 - Logo và mặt sau thẻ.
+- Nền chuyển dần giữa đêm và ngày, đốm ma trơi ở Trang chủ và ban đêm; tắt khi máy bật giảm chuyển động. Trên máy tính, chỗ ngồi xếp thành vòng.
+- Tải lại trang khi người chơi đang cầm máy thì vào thẳng màn khóa, không qua Trang chủ.
 
 ### Tài liệu
 

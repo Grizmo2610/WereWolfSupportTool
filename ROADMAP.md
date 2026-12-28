@@ -139,8 +139,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Kiểm tra: H17, K6
 
 ### 5.2 Hiệu ứng và bố cục
-- [ ] **(Codex)** Chuyển đêm và ngày, đốm ma trơi, chế độ giảm chuyển động
-- [ ] **(Codex)** Vòng ghế trên máy tính
+- [x] **(Codex)** Chuyển đêm và ngày, đốm ma trơi, chế độ giảm chuyển động
+- [x] **(Codex)** Vòng ghế trên máy tính
 
 ### 5.3 Chạy offline
 - [x] Cài lên màn hình chính, lưu sẵn toàn bộ tài nguyên, hỏi trước khi cập nhật
