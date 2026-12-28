@@ -8,10 +8,14 @@
 - Chơi được một ván có bài từ đầu đến cuối với Dân thường, Sói, Tiên Tri, Bảo Vệ và Phù Thủy: tạo ván, gọi đêm, công bố, bỏ phiếu, thắng thua, log, hoàn tác, hủy ván. Ván được lưu trên máy sau mỗi thao tác.
 - Mô tả ngắn, mô tả chi tiết và lời dẫn cho 38 role trong `content/roles.yaml`, sửa được mà không cần đụng tới code.
 - Hình minh họa SVG cho đủ 38 role theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
+- Sắp xếp chỗ ngồi bằng cách nhấn giữ rồi kéo, hoặc bằng nút lùi và tiến một ghế; sửa được cả giữa ván khi không có lượt đêm đang mở.
+- Đồng hồ thảo luận có tạm dừng, chạy tiếp, kết thúc sớm và báo khi sắp hết giờ.
+- Log chia theo từng đêm và ngày; màn Kết thúc hiện role và tình trạng của mọi người.
+- Nút bánh răng trên dòng của role khi tạo ván chứa tùy chọn riêng của role đó; bước luật chỉ còn luật chung.
+- Logo và mặt sau thẻ.
 
 ### Tài liệu
 
-- Tùy chọn riêng của từng role chuyển vào nút bánh răng trên dòng của role khi tạo ván; bước luật chỉ còn luật chung.
 - Chốt luật: Kẻ Phá Rối thắng cùng phe thắng nếu còn sống khi ván kết thúc; Bà Ngoại và Khăn Đỏ nhận ra nhau từ đêm 1. Bổ sung kịch bản C29, H20 và H21.
 - Thêm `ROADMAP.md` với các phần việc, phân công giữa Claude Code và Codex, cùng mã kịch bản kiểm tra của từng phần.
 - Đặc tả web Ma Sói chạy offline trên một thiết bị, gồm luật chơi, luồng thao tác của quản trò và lưu ván trên thiết bị.

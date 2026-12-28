@@ -12,7 +12,7 @@ export function Page({ children, footer }: PageProps) {
         {children}
       </main>
       {footer && (
-        <footer className="sticky bottom-0 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <footer className="sticky bottom-0 z-20 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto max-w-6xl">{footer}</div>
         </footer>
       )}

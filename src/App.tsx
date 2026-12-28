@@ -1,3 +1,4 @@
+import { LazyMotion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 
 import { uiText } from './content/ui.ts'
@@ -11,6 +12,7 @@ const GalleryScreen = import.meta.env.DEV
   : undefined
 
 const SCREENS = { home: HomeScreen, setup: SetupScreen, game: GameScreen }
+const loadMotionFeatures = () => import('./motionFeatures.ts').then((module) => module.default)
 
 export function App() {
   const screen = useGameStore((store) => store.screen)
@@ -24,9 +26,9 @@ export function App() {
   }
   const Screen = SCREENS[screen]
   return (
-    <>
+    <LazyMotion features={loadMotionFeatures} strict>
       {problem && <p role="alert" className="bg-danger/20 px-4 py-3 text-center text-sm">{uiText.app[problem]}</p>}
       <Screen />
-    </>
+    </LazyMotion>
   )
 }

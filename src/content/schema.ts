@@ -4,7 +4,7 @@ export const UI_SCHEMA = {
   factions: ['village', 'wolf', 'neutral'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
   handover: ['host_hold'],
-  seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'neighbor'],
+  seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'none_selected', 'neighbor'],
   setup: [
     'title', 'step', 'mode_heading', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',

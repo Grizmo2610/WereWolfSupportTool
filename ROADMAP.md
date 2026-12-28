@@ -43,7 +43,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Đợt 3: Người Bị Bệnh, Khủng Bố, Con Lai, Kẻ Bị Nguyền, Nhân Bản, Bà Ngoại, Khăn Đỏ, Song Sinh
 - [x] Đợt 4: Pháp Sư, Mụ Già, Hoàng Tử, Thanh Niên Cứng, Sói Con, Sói Cô Độc, Sói Ăn Chay
 - [x] Đợt 5: Sói Tiên Tri, Bà Đồng, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, Ma Cà Rồng, Kẻ Phá Rối; vẽ lại Sói Cô Độc và Sói Ăn Chay
-- [ ] Mặt sau thẻ, logo và icon ứng dụng
+- [x] Mặt sau thẻ và logo
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
 - [x] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
 
@@ -81,22 +81,25 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Store nối giao diện với lõi
 
 ### 2.2 Tạo ván
-- [ ] Chế độ, nhập tên, số lượng role, luật tùy chọn, thời gian; kiểm tra hợp lệ
-- [ ] **(Codex)** Kéo thả chỗ ngồi, nút lùi và tiến ghế, viền hai người ngồi cạnh
+- [x] Nhập tên, số lượng role, luật chung, thời gian; kiểm tra hợp lệ
+- [x] Nút bánh răng cho cài đặt riêng của từng role
+- [x] **(Codex)** Kéo thả chỗ ngồi, nút lùi và tiến ghế, viền hai người ngồi cạnh
 
 ### 2.3 Đêm và ngày cơ bản
 - [x] Lượt đêm, gán tên đêm 1, gọi giả, tóm tắt, **Chốt đêm**
 - [x] Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Dân thường
 - [x] Công bố sáng, treo người, thắng của Sói và Dân
-- [ ] **(Codex)** Đồng hồ thảo luận
-- [ ] **(Codex)** Màn Log và màn Kết thúc
+- [x] **(Codex)** Đồng hồ thảo luận
+- [x] **(Codex)** Màn Log và màn Kết thúc
 - [x] Hủy ván
 
-**Kiểm tra:** A1, A3 đến A9; C1 đến C5, C16, C17, C22, C26; D1, D4, D9, D10, D14; G1, G2, G7, G8, G11; H1, H3, H12; K1, K3, K5.
+**Kiểm tra:** A1, A3 đến A9; C1 đến C5, C16, C17, C22, C26; D1, D4, D9, D10, D14; G1, G2, G7, G8, G11; H1, H3, H12; K1, K3, K5. Phần xem lại ván đã hủy của K5 chạy ở phần 5, khi có màn Lịch sử.
 
 ## Phần 3. Không bài và giữ kín role
 
 ### 3.1 Thẻ và phát role
+- [ ] Chọn chế độ khi tạo ván
+- [x] Lõi chia role ngẫu nhiên theo `seed`, lưu pass dạng băm
 - [ ] **(Codex)** Thẻ úp, giữ để xem, lật thẻ, chế độ giảm chuyển động, thẻ khi xoay ngang
 - [ ] Tự úp khi mất focus hoặc ẩn tab, khóa nút 300ms, màn chi tiết
 - [ ] Phát role lần lượt, pass tùy chọn, đặt lại pass

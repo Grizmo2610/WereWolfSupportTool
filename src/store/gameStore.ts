@@ -70,7 +70,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     dispatch: (event) => {
       const { game, state } = get()
-      if (game && state) change(appendEvent(game, state, event))
+      if (!game || !state) return
+      const updated = appendEvent(game, state, event)
+      if (updated !== game) change(updated)
     },
 
     undo: () => {

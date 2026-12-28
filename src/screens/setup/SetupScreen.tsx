@@ -9,10 +9,12 @@ import { useGameStore } from '../../store/gameStore.ts'
 import { PlayersStep } from './PlayersStep.tsx'
 import { RolesStep } from './RolesStep.tsx'
 import { RulesStep } from './RulesStep.tsx'
+import { SeatsStep } from './SeatsStep.tsx'
 import { useGameDraft, type GameDraft } from './useGameDraft.ts'
 
 const STEPS = [
   { Step: PlayersStep, getProblems: (draft: GameDraft) => draft.nameProblems },
+  { Step: SeatsStep, getProblems: (draft: GameDraft) => draft.nameProblems },
   { Step: RolesStep, getProblems: (draft: GameDraft) => draft.roleProblems },
   { Step: RulesStep, getProblems: () => [] },
 ]

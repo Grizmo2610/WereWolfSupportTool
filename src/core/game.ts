@@ -1,4 +1,5 @@
 import { replay } from './reducer.ts'
+import { isSeatOrderAllowed } from './seats.ts'
 import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.ts'
 
 export const SCHEMA_VERSION = 1
@@ -12,6 +13,7 @@ export function getGameState(game: Game): GameState {
 }
 
 export function appendEvent(game: Game, state: GameState, input: EventInput): Game {
+  if (input.type === 'reorder_seats' && !isSeatOrderAllowed(state, input.data.seatOrder)) return game
   const event: GameEvent = {
     actorIds: [],
     targetIds: [],

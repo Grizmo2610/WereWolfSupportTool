@@ -34,6 +34,7 @@ seats:
   previous: "Lùi một ghế"
   next: "Tiến một ghế"
   selected: "{name} · Ghế {seat}"
+  none_selected: "Chưa chọn ai"
   neighbor: "Người ngồi cạnh"
 setup:
   title: "Ván mới"

@@ -19,6 +19,7 @@ import { StickyActions } from './StickyActions.tsx'
 export function GameScreen() {
   const { game, state } = useGame()
   const eventCount = game.events.length
+  const stepEvent = game.events.findLast((event) => event.type !== 'reorder_seats')
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -39,7 +40,7 @@ export function GameScreen() {
               </>
             )}
           </aside>
-          <CurrentStep key={eventCount} state={state} />
+          <CurrentStep key={stepEvent?.seq} state={state} />
         </div>
       </Page>
     </div>

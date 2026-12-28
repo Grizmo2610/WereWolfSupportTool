@@ -3,6 +3,7 @@ import { buildTurns, getCurrentTurn, getOpeningStage, getRoleToAssign } from './
 import { listPlayers, updatePlayer } from './players.ts'
 import { resolveNight } from './resolver.ts'
 import type { RoleId } from './roles/roleIds.ts'
+import { isSeatOrderAllowed } from './seats.ts'
 import type { DayState, GameEvent, GameSetup, GameState, NightState } from './types.ts'
 import { findWinner } from './win.ts'
 
@@ -49,7 +50,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'lynch':
       return lynch(state, event.targetIds[0])
     case 'reorder_seats':
-      return { ...state, seatOrder: event.data.seatOrder }
+      return isSeatOrderAllowed(state, event.data.seatOrder) ? { ...state, seatOrder: event.data.seatOrder } : state
     case 'end_game':
       return { ...state, status: 'finished' }
     case 'cancel_game':
