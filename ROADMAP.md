@@ -46,8 +46,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 
 ## Luồng nội dung
 
-- [ ] Mô tả ngắn, chi tiết và lời dẫn cho 38 role, có câu thay đổi theo luật đang bật
-- [ ] Đối chiếu từng role với `03`
+- [x] Mô tả ngắn, chi tiết và lời dẫn cho 38 role, có câu thay đổi theo luật đang bật
+- [x] Đối chiếu từng role với `03`
 - [ ] Mẫu câu log và phần đọc cho làng
 - [ ] Hướng dẫn chơi cho quản trò và cho người chơi
 - [ ] README theo bản offline; mục chưa có thông tin thì để trống
@@ -55,18 +55,18 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 1. Dựng khung
 
 ### 1.1 Khởi tạo dự án
-- [ ] Tạo dự án React, Vite, TypeScript ở gốc repo, thêm Zustand, TailwindCSS và Framer Motion
-- [ ] Bật kiểm tra kiểu chặt, thêm lệnh `dev`, `typecheck`, `lint`, `build`
-- [ ] Tạo cây thư mục theo `00` mục 4
+- [x] Tạo dự án React, Vite, TypeScript ở gốc repo, thêm Zustand, TailwindCSS và Framer Motion
+- [x] Bật kiểm tra kiểu chặt, thêm lệnh `dev`, `typecheck`, `lint`, `build`
+- [x] Tạo cây thư mục theo `00` mục 4
 
 ### 1.2 Nền giao diện
-- [ ] Token màu, cỡ chữ, khoảng cách theo `07`; chữ nhỏ nhất 14px, lời dẫn từ 20px
-- [ ] Đóng gói font Space Grotesk và Plus Jakarta Sans có tiếng Việt
-- [ ] Khung trang, nút, hộp xác nhận, nút nhấn giữ 1 giây
+- [x] Token màu, cỡ chữ, khoảng cách theo `07`; chữ nhỏ nhất 14px, lời dẫn từ 20px
+- [x] Đóng gói font Space Grotesk và Plus Jakarta Sans có tiếng Việt
+- [x] Khung trang, nút, hộp xác nhận, nút nhấn giữ 1 giây
 
 ### 1.3 Nội dung tách khỏi code
-- [ ] Định dạng YAML trong `content/` cho role, lời dẫn, mẫu log và hướng dẫn
-- [ ] Nạp nội dung lúc build, thiếu mục hoặc sai định dạng thì báo lỗi rõ
+- [x] Định dạng YAML trong `content/` cho role, lời dẫn, mẫu log và hướng dẫn
+- [x] Nạp nội dung lúc build, thiếu mục hoặc sai định dạng thì báo lỗi rõ
 
 **Xong khi:** app mở được, build sạch, trang mẫu đọc rõ ở điện thoại, tablet và máy tính.
 

@@ -1,0 +1,29 @@
+export const VILLAGE_ROLE_IDS = [
+  'villager', 'seer', 'apprentice_seer', 'mystic_seer', 'clairvoyant', 'detective', 'guard',
+  'priest', 'witch', 'hunter', 'huntress', 'plague_bearer', 'cupid', 'terrorist', 'halfbreed',
+  'cursed', 'clone', 'grandmother', 'red_hood', 'twin', 'sorcerer', 'old_hag', 'prince',
+  'tough_youth', 'gambler', 'drunkard',
+] as const
+
+export const WOLF_ROLE_IDS = [
+  'werewolf', 'alpha_wolf', 'wolf_cub', 'lone_wolf', 'vegetarian_wolf', 'wolf_seer', 'medium',
+] as const
+
+export const NEUTRAL_ROLE_IDS = [
+  'fool', 'solo_killer', 'cult_leader', 'vampire', 'saboteur',
+] as const
+
+export const ROLE_IDS = [...VILLAGE_ROLE_IDS, ...WOLF_ROLE_IDS, ...NEUTRAL_ROLE_IDS] as const
+
+export type RoleId = (typeof ROLE_IDS)[number]
+export type Faction = 'village' | 'wolf' | 'neutral'
+
+const wolfRoles: ReadonlySet<string> = new Set(WOLF_ROLE_IDS)
+const neutralRoles: ReadonlySet<string> = new Set(NEUTRAL_ROLE_IDS)
+
+export function getFaction(roleId: RoleId): Faction {
+  if (wolfRoles.has(roleId)) return 'wolf'
+  return neutralRoles.has(roleId) ? 'neutral' : 'village'
+}
+
+export const HIDDEN_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['vampire'])

@@ -1,0 +1,18 @@
+app:
+  title: "Ma Sói"
+  tagline: "Trợ lý cho quản trò, chơi cả khi không có mạng"
+home:
+  new_game: "Ván mới"
+  continue_game: "Tiếp tục"
+  history: "Lịch sử"
+  no_active_game: "Chưa có ván nào đang chơi"
+factions:
+  village: "Phe Dân làng"
+  wolf: "Phe Sói"
+  neutral: "Phe Trung lập"
+common:
+  confirm: "Xác nhận"
+  cancel: "Quay lại"
+  close: "Đóng"
+handover:
+  host_hold: "Quản trò: giữ để mở"
