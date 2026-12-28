@@ -8,6 +8,7 @@
 
 ### Tài liệu
 
+- Thêm `ROADMAP.md` với các phần việc, phân công giữa Claude Code và Codex, cùng mã kịch bản kiểm tra của từng phần.
 - Đặc tả web Ma Sói chạy offline trên một thiết bị, gồm luật chơi, luồng thao tác của quản trò và lưu ván trên thiết bị.
 - Bổ sung thiết kế thẻ vai trò, mẫu Dân làng và Sói, cùng kịch bản chạy thử thủ công.
 - Chốt thời điểm kiểm tra thắng và công bố người chết theo, cùng luật của Sói Đầu Đàn, Thợ Săn, Sát Nhân, Tiên Tri và Kẻ Bị Nguyền; bỏ hai luật tùy chọn không còn dùng.

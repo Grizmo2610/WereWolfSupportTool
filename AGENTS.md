@@ -3,7 +3,7 @@
 ## 1. PROJECT CONTEXT
 - Web hỗ trợ quản trò điều khiển ván Ma Sói trực tiếp trên một thiết bị, chạy offline, chỉ có frontend.
 - Hai chế độ: không bài (truyền máy xem role) và có bài (quản trò gán role vào tên trong đêm 1).
-- Trạng thái: đang ở giai đoạn thiết kế, chưa có mã nguồn.
+- Trạng thái: đang viết mã nguồn theo `ROADMAP.md`.
 - Tech stack đề xuất: React, Vite, TypeScript, Zustand, TailwindCSS, Framer Motion, IndexedDB, PWA.
 - Tài liệu nằm trong `design/`, bắt đầu từ `00_overview_and_architecture.md`. Khi `01` hoặc `02` khác `03` thì theo `03`.
 - `05_database.md` và `06_websocket.md` thuộc bản online cũ, không áp dụng cho bản này.
@@ -26,8 +26,18 @@
 | Cập nhật luật bình cứu, thứ tự ghế, role tạm ẩn | done |
 | Chốt luật Kẻ Bị Nguyền và Thám Tử | done |
 | Viết kịch bản test theo cách sử dụng (`10_test_scenarios.md`) | done |
-| Viết nội dung mô tả chi tiết cho từng role | not started |
-| Lập kế hoạch và viết mã nguồn | not started |
+| Lập kế hoạch, chia phần và phân công (`ROADMAP.md`) | done |
+| Luồng hình: SVG role, icon | in progress |
+| Luồng nội dung: mô tả role, lời dẫn, hướng dẫn chơi | not started |
+| Phần 1: dựng khung | in progress |
+| Phần 2: ván cơ bản, chế độ có bài | not started |
+| Phần 3: chế độ không bài, giữ kín role | not started |
+| Phần 4: đủ role và luật | not started |
+| Phần 5: lịch sử, hiệu ứng, chạy offline | not started |
+| Phần 6: kiểm tra toàn bộ | not started |
+| Phần 7: đưa lên mạng | not started |
+
+Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
 
 ## 3. ROLES
 - Writer: chỉ thực hiện trong phạm vi đã duyệt.
