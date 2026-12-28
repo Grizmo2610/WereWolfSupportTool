@@ -80,3 +80,14 @@ README còn lưu phần giới thiệu và hướng dẫn của bản online cũ
 
 - Skill nằm trong `.agents/skills/`. Dùng `vercel-react-best-practices` cho React/Vite, `frontend-design` và `web-design-guidelines` cho UI, `motion` cho hiệu ứng, `web-pwa-offline-first` cho PWA. Chỉ dùng `dexiejs` nếu đã chọn Dexie cho IndexedDB.
 - Cấu hình MCP nằm trong [.codex/config.toml](.codex/config.toml). Dùng Context7 để tra tài liệu thư viện theo phiên bản đang dùng, Playwright để thao tác trên app theo kịch bản thủ công và Chrome DevTools để kiểm tra lỗi trình duyệt, responsive hoặc hiệu năng.
+
+## 10. Khi gần hết hạn mức
+
+Trước mỗi phần và trước khi giao việc cho Codex, kiểm tra hạn mức còn lại.
+
+- **Claude còn dưới 30% hạn mức tuần:** commit ở trạng thái chạy được, ghi tiến độ vào `ROADMAP.md` rồi dừng tới khi hạn mức làm mới.
+- **Codex còn dưới 10%:** chỉ tạm dừng luồng của Codex, các luồng khác tiếp tục theo `ROADMAP.md`. Codex có hạn mức trở lại thì giao việc tiếp.
+- **Việc ưu tiên thấp nhất:** chỉ làm khi mọi việc còn lại trong kế hoạch đều phải chờ Codex, theo thứ tự:
+  1. Thêm hình nền, hoàn thiện logo, sắp xếp lại mã nguồn, chia `assets/` thành thư mục theo loại như role, logo, hình nền.
+  2. Làm xong mà Codex vẫn chưa có hạn mức thì viết lại tài liệu cho rõ và dễ theo dõi hơn.
+- Commit nhỏ, mỗi commit một việc, tiêu đề nói rõ thay đổi gì. Không sửa lại các commit đã push.
