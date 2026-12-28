@@ -52,8 +52,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Mô tả ngắn, chi tiết và lời dẫn cho 38 role, có câu thay đổi theo luật đang bật
 - [x] Đối chiếu từng role với `03`
 - [x] Mẫu câu log và phần đọc cho làng
-- [ ] Hướng dẫn chơi cho quản trò và cho người chơi
-- [ ] README theo bản offline; mục chưa có thông tin thì để trống
+- [x] Hướng dẫn chơi cho quản trò và cho người chơi
+- [x] README theo bản offline; mục chưa có thông tin thì để trống
 
 ## Phần 1. Dựng khung
 
