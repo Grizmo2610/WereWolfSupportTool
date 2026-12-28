@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Button } from './components/Button.tsx'
 import { uiText } from './content/ui.ts'
 import { GameScreen } from './screens/game/GameScreen.tsx'
+import { HistoryScreen } from './screens/HistoryScreen.tsx'
 import { HomeScreen } from './screens/HomeScreen.tsx'
 import { SetupScreen } from './screens/setup/SetupScreen.tsx'
 import { useGameStore } from './store/gameStore.ts'
@@ -12,7 +13,7 @@ const GalleryScreen = import.meta.env.DEV
   ? lazy(() => import('./screens/GalleryScreen.tsx').then((module) => ({ default: module.GalleryScreen })))
   : undefined
 
-const SCREENS = { home: HomeScreen, setup: SetupScreen, game: GameScreen }
+const SCREENS = { home: HomeScreen, setup: SetupScreen, game: GameScreen, history: HistoryScreen }
 const loadMotionFeatures = () => import('./motionFeatures.ts').then((module) => module.default)
 
 export function App() {

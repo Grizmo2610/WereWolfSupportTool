@@ -1,7 +1,6 @@
+import { AlsoWinners } from '../../components/AlsoWinners.tsx'
 import { Button } from '../../components/Button.tsx'
-import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { listAlsoWinners } from '../../core/win.ts'
 import type { Winner } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -20,6 +19,7 @@ const WINNER_CLASSES: Record<Winner, string> = {
 }
 
 export function WinnerPanel({ winner }: { winner: Winner }) {
+  const { state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
 
   return (
@@ -27,16 +27,10 @@ export function WinnerPanel({ winner }: { winner: Winner }) {
       <p className={`mt-8 rounded-2xl border-2 px-4 py-6 text-center font-display text-3xl font-extrabold ${WINNER_CLASSES[winner]}`}>
         {uiText.end[winner]}
       </p>
-      <AlsoWinners />
+      <AlsoWinners state={state} />
       <StickyActions>
         <Button className="col-span-2" onClick={() => dispatch({ type: 'end_game' })}>{uiText.end.finish}</Button>
       </StickyActions>
     </>
   )
-}
-
-export function AlsoWinners() {
-  const { state } = useGame()
-  const names = listAlsoWinners(state).map((player) => player.name).join(', ')
-  return names !== '' && <p className="mt-4 text-center text-lg font-semibold">{format(uiText.end.also_wins, { names })}</p>
 }
