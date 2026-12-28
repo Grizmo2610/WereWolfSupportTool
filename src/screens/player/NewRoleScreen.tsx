@@ -1,20 +1,21 @@
 import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
-import { PlayerCards } from '../../components/PlayerCards.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { getPlayer } from '../../core/players.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { HandoverMessage } from './HandoverMessage.tsx'
+import { HostReturnButton } from './HostReturnButton.tsx'
+import { LockedCards } from './LockedCards.tsx'
 
 export function NewRoleScreen({ playerId }: { playerId: string }) {
   const { handover } = uiText
-  const { game, state } = useGame()
+  const { state } = useGame()
   const { dispatch, handOver } = useGameStore.getState()
   const [ready, setReady] = useState(false)
-  const { name, roleId } = getPlayer(state, playerId)
+  const { name } = getPlayer(state, playerId)
 
   function finish() {
     dispatch({ type: 'notice_done', targetIds: [playerId] })
@@ -28,5 +29,5 @@ export function NewRoleScreen({ playerId }: { playerId: string }) {
       </HandoverMessage>
     )
   }
-  return roleId && <PlayerCards roleIds={[roleId]} options={game.options} doneLabel={handover.done} onDone={finish} />
+  return <LockedCards playerId={playerId} leave={<HostReturnButton />} onDone={finish} />
 }
