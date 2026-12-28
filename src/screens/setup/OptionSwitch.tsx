@@ -11,7 +11,7 @@ export function OptionSwitch({ id, draft }: { id: RuleOptionId; draft: GameDraft
         role="switch"
         checked={draft.options[id]}
         onChange={() => draft.toggleOption(id)}
-        className="size-6 shrink-0 accent-primary [color-scheme:dark]"
+        className="size-6 shrink-0 accent-primary"
       />
     </label>
   )

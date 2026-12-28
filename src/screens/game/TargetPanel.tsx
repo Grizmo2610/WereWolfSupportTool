@@ -37,7 +37,7 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
             type="checkbox"
             checked={converting}
             onChange={(event) => setConverting(event.target.checked)}
-            className="mt-0.5 size-6 shrink-0 accent-primary scheme-dark"
+            className="mt-0.5 size-6 shrink-0 accent-primary"
           />
           <span>
             <span className="block font-semibold">{night.use_convert}</span>

@@ -53,6 +53,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     background: var(--color-night);
     color: var(--color-text);
     font-family: var(--font-sans);

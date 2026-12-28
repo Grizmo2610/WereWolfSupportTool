@@ -20,7 +20,7 @@ export function ModePicker({ draft }: { draft: GameDraft }) {
               name="mode"
               checked={draft.mode === id}
               onChange={() => draft.setMode(id)}
-              className="mt-0.5 size-5 shrink-0 accent-primary [color-scheme:dark]"
+              className="mt-0.5 size-5 shrink-0 accent-primary"
             />
             <span>
               <span className="block font-semibold">{name}</span>
