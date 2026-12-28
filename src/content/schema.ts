@@ -1,5 +1,5 @@
 export const UI_SCHEMA = {
-  app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload'],
+  app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload', 'update_ready', 'update'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
   factions: ['village', 'wolf', 'neutral', 'couple'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],

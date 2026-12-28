@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { Page } from '../components/Page.tsx'
+import { UpdateNotice } from '../components/UpdateNotice.tsx'
 import { getRoleArt } from '../content/roleArt.ts'
 import { uiText } from '../content/ui.ts'
 import { useGameStore } from '../store/gameStore.ts'
@@ -26,6 +27,8 @@ export function HomeScreen() {
           <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
           <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
           <Button tone="secondary" disabled>{home.history}</Button>
+          {/* an update may change the rules, so a game in progress is finished first */}
+          <UpdateNotice postponed={!loaded || hasActiveGame} />
           {loaded && !hasActiveGame && <p className="text-center text-sm text-text-2">{home.no_active_game}</p>}
         </nav>
       </div>

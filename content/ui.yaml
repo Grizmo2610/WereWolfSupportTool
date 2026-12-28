@@ -5,6 +5,8 @@ app:
   load_failed: "Không đọc được ván đã lưu trên máy này."
   changed_elsewhere: "Ván này vừa được thay đổi ở một tab khác. Hãy tải lại trang để chơi tiếp."
   reload: "Tải lại"
+  update_ready: "Đã có bản mới của app."
+  update: "Cập nhật và tải lại"
 home:
   new_game: "Ván mới"
   continue_game: "Tiếp tục"

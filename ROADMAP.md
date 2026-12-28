@@ -143,7 +143,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [ ] **(Codex)** Vòng ghế trên máy tính
 
 ### 5.3 Chạy offline
-- [ ] Cài lên màn hình chính, lưu sẵn toàn bộ tài nguyên, hỏi trước khi cập nhật
+- [x] Cài lên màn hình chính, lưu sẵn toàn bộ tài nguyên, hỏi trước khi cập nhật
 - [ ] Kiểm tra trên bản build: K3, K4
 
 ## Phần 6. Kiểm tra toàn bộ
