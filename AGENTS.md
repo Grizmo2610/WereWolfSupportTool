@@ -27,7 +27,7 @@
 | Chốt luật Kẻ Bị Nguyền và Thám Tử | done |
 | Viết kịch bản test theo cách sử dụng (`10_test_scenarios.md`) | done |
 | Lập kế hoạch, chia phần và phân công (`ROADMAP.md`) | done |
-| Luồng hình: SVG role, icon | in progress |
+| Luồng hình: SVG role, icon | done |
 | Luồng nội dung: mô tả role, lời dẫn, hướng dẫn chơi | done |
 | Phần 1: dựng khung | done |
 | Phần 2: ván cơ bản, chế độ có bài | done |

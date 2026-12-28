@@ -44,7 +44,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Đợt 4: Pháp Sư, Mụ Già, Hoàng Tử, Thanh Niên Cứng, Sói Con, Sói Cô Độc, Sói Ăn Chay
 - [x] Đợt 5: Sói Tiên Tri, Bà Đồng, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, Ma Cà Rồng, Kẻ Phá Rối; vẽ lại Sói Cô Độc và Sói Ăn Chay
 - [x] Mặt sau thẻ, logo và thẻ Cặp đôi
-- [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
+- [x] Xuất PNG cho thẻ (`assets/cards/`) và các cỡ icon mà điện thoại, máy tính cần
 - [x] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
 
 ## Luồng nội dung
