@@ -34,7 +34,7 @@
 | Phần 3: chế độ không bài, giữ kín role | done |
 | Phần 4: đủ role và luật | done |
 | Phần 5: lịch sử, hiệu ứng, chạy offline | done |
-| Phần 6: kiểm tra toàn bộ | in progress |
+| Phần 6: kiểm tra toàn bộ | done |
 | Phần 7: đưa lên mạng | not started |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.

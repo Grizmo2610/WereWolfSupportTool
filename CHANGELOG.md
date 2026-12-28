@@ -27,6 +27,7 @@
 
 ### Tài liệu
 
+- Thêm bảng kết quả chạy đủ 150 kịch bản trong `docs/ket-qua-kiem-tra.md`.
 - Chốt luật: Kẻ Phá Rối thắng cùng phe thắng nếu còn sống khi ván kết thúc; Bà Ngoại và Khăn Đỏ nhận ra nhau từ đêm 1. Bổ sung kịch bản C29, H20 và H21.
 - Thêm `ROADMAP.md` với các phần việc, phân công giữa Claude Code và Codex, cùng mã kịch bản kiểm tra của từng phần.
 - Đặc tả web Ma Sói chạy offline trên một thiết bị, gồm luật chơi, luồng thao tác của quản trò và lưu ván trên thiết bị.

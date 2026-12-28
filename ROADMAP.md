@@ -149,13 +149,13 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 6. Kiểm tra toàn bộ
 
 ### 6.1 Luật và luồng
-- [ ] Chạy lại đủ 150 kịch bản, ghi kết quả từng mã
-- [ ] Sửa lỗi, chạy lại mã lỗi và các mã liên quan
+- [x] Chạy lại đủ 150 kịch bản, ghi kết quả từng mã ([bảng kết quả](docs/ket-qua-kiem-tra.md))
+- [x] Sửa lỗi, chạy lại mã lỗi và các mã liên quan
 
 ### 6.2 Kiểm tra bằng mắt
-- [ ] Chụp mọi màn ở điện thoại dọc nhỏ và thường, điện thoại ngang, tablet, máy tính
-- [ ] Xem từng ảnh: chữ đè nhau, bị cắt, quá nhỏ, khó đọc trên nền, bố cục lệch, nút bị che
-- [ ] Thử tên dài, 24 người, mô tả dài nhất và cỡ chữ hệ thống lớn
+- [x] Chụp mọi màn ở điện thoại dọc nhỏ và thường, điện thoại ngang, tablet, máy tính
+- [x] Xem từng ảnh: chữ đè nhau, bị cắt, quá nhỏ, khó đọc trên nền, bố cục lệch, nút bị che
+- [x] Thử tên dài, 24 người, mô tả dài nhất và cỡ chữ hệ thống lớn
 
 ## Phần 7. Đưa lên mạng
 - [ ] Hazel đăng nhập Cloudflare, triển khai bản build
