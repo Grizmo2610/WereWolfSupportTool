@@ -6,7 +6,7 @@
 
 - Khung ứng dụng React chạy được trên máy, có màn Trang chủ (các nút chưa hoạt động) và các thành phần nền: nút, nút nhấn giữ, hộp xác nhận, thẻ role.
 - Mô tả ngắn, mô tả chi tiết và lời dẫn cho 38 role trong `content/roles.yaml`, sửa được mà không cần đụng tới code.
-- Hình minh họa SVG cho 16 role đầu tiên theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
+- Hình minh họa SVG cho 24 role đầu tiên theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
 
 ### Tài liệu
 

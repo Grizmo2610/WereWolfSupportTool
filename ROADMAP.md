@@ -40,7 +40,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Duyệt phong cách bằng Tiên Tri và Sói Đầu Đàn
 - [x] Đợt 1: Dân thường, Sói, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid
 - [x] Đợt 2: Nữ Thợ Săn, Mục Sư, Thám Tử, Ngoại Cảm, Tiên Tri Bí Ẩn, Tiên Tri Tập Sự, Con Bạc, Bợm Nhậu
-- [ ] Các đợt sau: 22 role còn lại, gồm Ma Cà Rồng đang ẩn
+- [x] Đợt 3: Người Bị Bệnh, Khủng Bố, Con Lai, Kẻ Bị Nguyền, Nhân Bản, Bà Ngoại, Khăn Đỏ, Song Sinh
+- [ ] Các đợt sau: 14 role còn lại, gồm Ma Cà Rồng đang ẩn
 - [ ] Mặt sau thẻ, logo và icon ứng dụng
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
 - [ ] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
