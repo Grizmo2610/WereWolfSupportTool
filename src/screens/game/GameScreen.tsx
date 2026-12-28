@@ -33,7 +33,8 @@ export function GameScreen() {
   if (game.handover) return <PlayerScreen handover={game.handover} />
   if (state.status !== 'active') return <Page><EndView /></Page>
   const resultShown = isResultShown(state)
-  const showWisps = state.phase === 'night' && !resultShown && !state.notices.length && !state.winner
+  // wisps follow public information only, so they do not give away a private role change
+  const showWisps = state.phase === 'night' && !resultShown
 
   return (
     <Page backdrop={<PhaseBackdrop key={game.id} phase={state.phase} showWisps={showWisps} />}>

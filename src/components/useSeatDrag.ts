@@ -44,7 +44,7 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void, onLift: 
       if (point === lastPoint && scrollPosition === lastScroll) return
       lastPoint = point
       lastScroll = scrollPosition
-      const target = findClosestSeat(list, point)
+      const target = findSeat(list, point) ?? from
       setDrag({ id, target, left: point.x - offset.x, top: point.y - offset.y, width: bounds.width })
     }
 
@@ -74,7 +74,7 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void, onLift: 
 
     function onRelease(release: PointerEvent) {
       if (release.pointerId !== pointerId) return
-      if (lifted) onDrop(from, findClosestSeat(list, pointOf(release)))
+      if (lifted) onDrop(from, findSeat(list, pointOf(release)) ?? from)
       stop()
     }
 
@@ -117,13 +117,16 @@ function pointOf(event: { clientX: number; clientY: number }): Point {
   return { x: event.clientX, y: event.clientY }
 }
 
-function findClosestSeat(grid: HTMLOListElement, point: Point): number {
-  let closest = 0
+// a point more than half a seat away from every seat is on none of them, such as the middle of the ring
+function findSeat(grid: HTMLOListElement, point: Point): number | undefined {
+  let closest: number | undefined
   let distance = Infinity
   Array.from(grid.children).forEach((seat, index) => {
     const { left, top, width, height } = seat.getBoundingClientRect()
-    const next = Math.hypot(point.x - (left + width / 2), point.y - (top + height / 2))
-    if (next < distance) {
+    const x = Math.abs(point.x - (left + width / 2))
+    const y = Math.abs(point.y - (top + height / 2))
+    const next = Math.hypot(x, y)
+    if (next < distance && x <= width && y <= height) {
       distance = next
       closest = index
     }
