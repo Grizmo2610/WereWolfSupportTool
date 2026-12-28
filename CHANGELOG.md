@@ -2,6 +2,10 @@
 
 ## Chưa phát hành
 
+### Thêm mới
+
+- Hình minh họa SVG cho Tiên Tri và Sói Đầu Đàn theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
+
 ### Tài liệu
 
 - Đặc tả web Ma Sói chạy offline trên một thiết bị, gồm luật chơi, luồng thao tác của quản trò và lưu ván trên thiết bị.

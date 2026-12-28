@@ -10,6 +10,7 @@
 - Tài liệu và UI viết tiếng Việt; code và comment viết tiếng Anh. Chi tiết trong `09_code_style.md`.
 - Quản trò điều khiển mọi bước của ván; người chơi chỉ cầm máy để xem role. App không tự chuyển bước.
 - Phong cách hình ảnh giữ theo `07_ui` mục 1–5 và hai thẻ mẫu trong `images/`.
+- Tài nguyên thật của app (SVG role, icon) nằm trong `assets/`, hình role ở `assets/roles/<tên_role>.svg`. `images/` chỉ chứa ảnh mẫu và ảnh demo.
 - Kiểm tra bằng cách chạy thử trực tiếp trên app theo các kịch bản sử dụng trong `design/10_test_scenarios.md`, chưa viết test tự động.
 - Không áp dụng skill `test-driven-development`, kể cả khi skill khác yêu cầu dùng nó. Sửa lỗi thì tái hiện và kiểm tra lại bằng kịch bản sử dụng.
 - Ma Cà Rồng vẫn được thiết kế và viết code nhưng tạm ẩn khỏi ván chơi.
