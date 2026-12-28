@@ -18,6 +18,7 @@
 - Thêm các cách thắng của Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái và Sói Cô Độc. Kẻ Phá Rối còn sống thì thắng cùng.
 - Cài được lên màn hình chính và chơi trọn ván khi tắt mạng. Có bản mới thì app hỏi ở Trang chủ, chỉ khi không có ván đang chơi.
 - Có hướng dẫn chơi cho quản trò và người chơi trong `docs/huong-dan-choi.md`, README viết lại theo bản offline.
+- Có Lịch sử các ván đã kết thúc hoặc đã hủy, xem lại vai trò, log và xóa từng ván.
 - Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
 - Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
 - Logo và mặt sau thẻ.

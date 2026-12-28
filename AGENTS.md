@@ -28,12 +28,12 @@
 | Viết kịch bản test theo cách sử dụng (`10_test_scenarios.md`) | done |
 | Lập kế hoạch, chia phần và phân công (`ROADMAP.md`) | done |
 | Luồng hình: SVG role, icon | in progress |
-| Luồng nội dung: mô tả role, lời dẫn, hướng dẫn chơi | in progress |
+| Luồng nội dung: mô tả role, lời dẫn, hướng dẫn chơi | done |
 | Phần 1: dựng khung | done |
 | Phần 2: ván cơ bản, chế độ có bài | done |
 | Phần 3: chế độ không bài, giữ kín role | done |
-| Phần 4: đủ role và luật | in progress |
-| Phần 5: lịch sử, hiệu ứng, chạy offline | not started |
+| Phần 4: đủ role và luật | done |
+| Phần 5: lịch sử, hiệu ứng, chạy offline | in progress |
 | Phần 6: kiểm tra toàn bộ | not started |
 | Phần 7: đưa lên mạng | not started |
 

@@ -43,7 +43,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Đợt 3: Người Bị Bệnh, Khủng Bố, Con Lai, Kẻ Bị Nguyền, Nhân Bản, Bà Ngoại, Khăn Đỏ, Song Sinh
 - [x] Đợt 4: Pháp Sư, Mụ Già, Hoàng Tử, Thanh Niên Cứng, Sói Con, Sói Cô Độc, Sói Ăn Chay
 - [x] Đợt 5: Sói Tiên Tri, Bà Đồng, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, Ma Cà Rồng, Kẻ Phá Rối; vẽ lại Sói Cô Độc và Sói Ăn Chay
-- [x] Mặt sau thẻ và logo
+- [x] Mặt sau thẻ, logo và thẻ Cặp đôi
 - [ ] Xuất PNG cho thẻ và các cỡ icon mà điện thoại, máy tính cần
 - [x] So cả bộ cạnh nhau, sửa hình dễ nhầm với role khác
 
@@ -135,8 +135,8 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 ## Phần 5. Hoàn thiện
 
 ### 5.1 Lịch sử và ván đã xong
-- [ ] **(Codex)** Danh sách ván, xem log, xóa từng ván
-- [ ] Kiểm tra: H17, K6
+- [x] **(Codex)** Danh sách ván, xem log, xóa từng ván
+- [x] Kiểm tra: H17, K6
 
 ### 5.2 Hiệu ứng và bố cục
 - [ ] **(Codex)** Chuyển đêm và ngày, đốm ma trơi, chế độ giảm chuyển động
@@ -144,7 +144,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 
 ### 5.3 Chạy offline
 - [x] Cài lên màn hình chính, lưu sẵn toàn bộ tài nguyên, hỏi trước khi cập nhật
-- [ ] Kiểm tra trên bản build: K3, K4
+- [x] Kiểm tra trên bản build: K3, K4
 
 ## Phần 6. Kiểm tra toàn bộ
 

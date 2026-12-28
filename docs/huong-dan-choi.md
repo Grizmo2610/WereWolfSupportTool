@@ -89,7 +89,7 @@ Người chết theo sau khi treo được hiện là **Chờ công bố**. Ch�
 - Có phe thắng: đọc kết quả rồi bấm **Kết thúc ván**. Màn kết thúc hiện vai trò của mọi người và log.
 - Muốn dừng giữa chừng: mở ☰, bấm **Hủy ván** và xác nhận.
 - Lỡ đóng app: mở lại và bấm **Tiếp tục**. Ván được lưu sau mỗi thao tác. Nếu lúc đóng máy đang ở tay người chơi, app hiện màn đưa máy hoặc trả máy chứ không mở thẳng bảng quản trò. Đồng hồ thảo luận không được lưu, bạn bật lại.
-- **Lịch sử** (đang được làm): danh sách các ván, mở log để xem và xóa ván.
+- **Lịch sử** ở trang chủ có các ván đã kết thúc hoặc đã hủy. Mở một ván để xem vai trò và log, hoặc bấm **Xóa ván**. Ván đang chơi không hiện ở đây để giữ kín vai trò.
 
 Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Bảng quản trò và log lộ vai trò của mọi người, đừng để người chơi nhìn thấy.
 

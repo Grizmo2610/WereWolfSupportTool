@@ -14,9 +14,8 @@ Web giúp quản trò điều khiển ván Ma Sói trực tiếp trên một thi
 - Ban ngày: công bố, đồng hồ thảo luận, ghi kết quả bỏ phiếu.
 - Log theo từng đêm và ngày, hoàn tác từng bước.
 - Thẻ vai trò giữ để xem, có pass riêng cho từng người.
+- Lịch sử các ván đã xong, xem lại vai trò và log.
 - Lưu ván sau mỗi thao tác, cài được lên màn hình chính (PWA).
-
-Lịch sử ván đang được làm.
 
 ## Hình ảnh
 
