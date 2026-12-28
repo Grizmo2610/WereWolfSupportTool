@@ -14,7 +14,7 @@ import { WinnerPanel } from './WinnerPanel.tsx'
 
 export function DayView({ day }: { day: DayState }) {
   const { host, day: text } = uiText
-  const { state } = useGame()
+  const { game, state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
 
   return (
@@ -33,7 +33,7 @@ export function DayView({ day }: { day: DayState }) {
       {day.step === 'discuss' && (
         <>
           <h2 className="mb-4 text-xl font-bold">{text.discussion}</h2>
-          <DiscussionTimer key={state.round} seconds={state.setup.discussionSeconds} />
+          <DiscussionTimer id={`${game.id}-${state.round}`} seconds={state.setup.discussionSeconds} />
           <StickyActions>
             <Button className="col-span-2" onClick={() => dispatch({ type: 'start_vote' })}>{text.start_vote}</Button>
           </StickyActions>

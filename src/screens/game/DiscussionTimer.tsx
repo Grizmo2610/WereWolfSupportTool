@@ -5,9 +5,9 @@ import { useDiscussionTimer } from './useDiscussionTimer.ts'
 const SECONDS_PER_MINUTE = 60
 const WARNING_SECONDS = 30
 
-export function DiscussionTimer({ seconds }: { seconds: number }) {
+export function DiscussionTimer({ id, seconds }: { id: string; seconds: number }) {
   const { timer } = uiText
-  const { status, remainingSeconds, run, stop } = useDiscussionTimer(seconds)
+  const { status, remainingSeconds, run, stop } = useDiscussionTimer(id, seconds)
   const minutes = Math.floor(remainingSeconds / SECONDS_PER_MINUTE)
   const rest = String(remainingSeconds % SECONDS_PER_MINUTE).padStart(2, '0')
   const canStop = status === 'running' || status === 'paused'

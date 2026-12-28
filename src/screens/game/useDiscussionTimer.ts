@@ -1,14 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect } from 'react'
+
+import { useTimerStore } from '../../store/timerStore.ts'
 
 const MS_PER_SECOND = 1000
 const EXPIRY_VIBRATION_MS = 300
 
-type TimerState =
-  | { status: 'idle' | 'paused' | 'ended' | 'expired'; remaining: number }
-  | { status: 'running'; remaining: number; deadline: number }
-
-export function useDiscussionTimer(seconds: number) {
-  const [timer, setTimer] = useState<TimerState>({ status: 'idle', remaining: seconds * MS_PER_SECOND })
+export function useDiscussionTimer(key: string, seconds: number) {
+  const saved = useTimerStore((store) => (store.key === key ? store.timer : null))
+  const save = useTimerStore((store) => store.setTimer)
+  const timer = saved ?? { status: 'idle' as const, remaining: seconds * MS_PER_SECOND }
+  const setTimer = useCallback((next: Parameters<typeof save>[1]) => save(key, next), [save, key])
+  const expire = useCallback(() => {
+    setTimer({ status: 'expired', remaining: 0 })
+    navigator.vibrate?.(EXPIRY_VIBRATION_MS)
+  }, [setTimer])
   const deadline = timer.status === 'running' ? timer.deadline : null
 
   useEffect(() => {
@@ -36,12 +41,7 @@ export function useDiscussionTimer(seconds: number) {
       window.clearTimeout(timeout)
       document.removeEventListener('visibilitychange', tick)
     }
-  }, [deadline])
-
-  function expire() {
-    setTimer({ status: 'expired', remaining: 0 })
-    navigator.vibrate?.(EXPIRY_VIBRATION_MS)
-  }
+  }, [deadline, setTimer, expire])
 
   function run() {
     setTimer({ status: 'running', remaining: timer.remaining, deadline: Date.now() + timer.remaining })
