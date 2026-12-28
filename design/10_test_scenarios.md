@@ -21,7 +21,7 @@
 | A6 | Tiếp A4 | Chọn Dũng, bấm nút tiến một ghế hai lần | Thứ tự về lại An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh |
 | A7 | Màn Tạo ván | Tìm Ma Cà Rồng trong danh sách role | Không có. Bắt đầu ván thì trang "Các role trong ván" và lượt đêm cũng không có |
 | A8 | Màn Tạo ván trên điện thoại, 12 người | Kéo người ở ghế 1 xuống sát mép dưới rồi thả ở ghế cuối | Lưới tự cuộn, các ô khác dạt ra, số ghế cập nhật khi thả. Ô cuối ghi "Cạnh ghế 1". Màu lặp lại sau 8 người nhưng luôn kèm số ghế |
-| A9 | Màn Tạo ván, bước luật | Xem danh sách luật tùy chọn | Có "Tiên Tri thấy phe Trung lập" và "Thông báo khi Kẻ Phá Rối dùng kỹ năng", cả hai đang tắt. Không có luật cho Kẻ Bị Nguyền chết vì nguyên nhân khác thành Sói, không có luật "Sói không chốt thì không ai chết" |
+| A9 | Màn Tạo ván | Ở bước role: xem dòng Tiên Tri, Phù Thủy, Bảo Vệ và Kẻ Phá Rối khi số lượng là 0, thêm từng role rồi bấm bánh răng. Xem dòng Dân thường. Sang bước luật | Số lượng 0 thì không có bánh răng, thêm role thì có, Dân thường không bao giờ có. "Tiên Tri thấy phe Trung lập" và "Thông báo khi Kẻ Phá Rối dùng kỹ năng" nằm trong cài đặt của role và đang tắt. Bước luật chỉ còn "Lộ role khi chết" và thời gian. Không có luật cho Kẻ Bị Nguyền chết vì nguyên nhân khác thành Sói, không có luật "Sói không chốt thì không ai chết" |
 
 ## 3. Phát role và giữ kín role
 Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu, có 1 Sói, 1 Tiên Tri và 6 Dân thường, trừ khi ghi khác.

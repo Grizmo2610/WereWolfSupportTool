@@ -4,7 +4,7 @@
 | Màn | Ai cầm máy | Nội dung |
 |---|---|---|
 | Trang chủ | Quản trò | Ván mới, Tiếp tục, Lịch sử |
-| Tạo ván | Quản trò | Chế độ → tên và thứ tự ghế (kéo thả) → số lượng role → luật và thời gian |
+| Tạo ván | Quản trò | Chế độ → tên và thứ tự ghế (kéo thả) → số lượng role, kèm cài đặt của từng role → luật chung và thời gian |
 | Phát role | Người chơi, lần lượt | Không bài |
 | Gán role | Quản trò | Có bài, lồng trong đêm 1 |
 | Bảng quản trò | Quản trò | Đêm, ngày, vòng ghế, role của từng người, nút Log, Hoàn tác, Xem lại thẻ, Các role trong ván, Sửa chỗ ngồi, Hủy ván |
@@ -15,6 +15,11 @@
 | Lịch sử | Quản trò | Danh sách ván, mở log từng ván |
 
 Kiểm tra khi tạo ván: tên không trùng; tổng role bằng số người (có bài: phần thiếu là Dân thường); có ít nhất 1 Sói; Song Sinh đủ 2; Bà Ngoại đi cùng Khăn Đỏ. Role tạm ẩn (`03` mục 11) không hiện trong danh sách chọn.
+
+### Cài đặt của từng role
+- Role có tùy chọn riêng (`03` mục 8) thì hiện nút bánh răng trên dòng của role đó, sau khi đã thêm role vào ván. Bớt hết role thì nút ẩn.
+- Bấm bánh răng thì các tùy chọn mở ra ngay dưới dòng, bấm lại thì đóng. Role không có tùy chọn thì không có nút.
+- Bước luật chỉ còn luật chung và thời gian thảo luận.
 
 ### Sắp xếp chỗ ngồi
 - Quản trò nhập tên rồi kéo thả cho đúng thứ tự mọi người đang ngồi ngoài đời. App nhắc kiểm tra thứ tự trước khi bắt đầu, vì Khủng Bố và Thám Tử phụ thuộc vào chỗ ngồi.

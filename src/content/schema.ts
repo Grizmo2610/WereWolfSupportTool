@@ -4,10 +4,11 @@ export const UI_SCHEMA = {
   factions: ['village', 'wolf', 'neutral'],
   common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
   handover: ['host_hold'],
+  seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'neighbor'],
   setup: [
     'title', 'step', 'mode_heading', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
-    'roles_filled', 'rules_heading', 'time_heading', 'time_value', 'minute', 'start',
+    'roles_filled', 'role_settings', 'rules_heading', 'time_heading', 'time_value', 'minute', 'start',
   ],
   problems: [
     'too_few_players', 'too_many_players', 'empty_name', 'duplicate_name', 'no_wolf', 'too_many_roles',
@@ -20,7 +21,7 @@ export const UI_SCHEMA = {
   host: [
     'night', 'day', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'dead', 'pending',
-    'home',
+    'home', 'edit_seats', 'log_empty',
   ],
   night: [
     'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
@@ -34,7 +35,8 @@ export const UI_SCHEMA = {
     'start_vote', 'vote', 'vote_hint', 'nobody', 'lynch_title', 'lynch_message', 'lynch_nobody_message',
     'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
   ],
-  end: ['village', 'wolf', 'finish', 'cancelled', 'all_roles'],
+  timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
+  end: ['village', 'wolf', 'finish', 'cancelled', 'all_roles', 'alive'],
 } as const
 
 export const LOG_SCHEMA = {

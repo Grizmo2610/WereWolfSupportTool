@@ -26,6 +26,15 @@ common:
   increase: "Thêm {name}"
 handover:
   host_hold: "Quản trò: giữ để mở"
+seats:
+  heading: "Sắp xếp chỗ ngồi"
+  reminder: "Kiểm tra thứ tự theo vòng ngồi thực tế. Kỹ năng của Khủng Bố và Thám Tử phụ thuộc vào chỗ ngồi."
+  instructions: "Nhấn giữ để kéo, hoặc chọn người chơi rồi lùi hay tiến một ghế."
+  wrap: "Cạnh ghế 1"
+  previous: "Lùi một ghế"
+  next: "Tiến một ghế"
+  selected: "{name} · Ghế {seat}"
+  neighbor: "Người ngồi cạnh"
 setup:
   title: "Ván mới"
   step: "Bước {step}/{total}"
@@ -40,7 +49,8 @@ setup:
   roles_heading: "Vai trò trong ván"
   roles_total: "Đã chọn {count}/{total}"
   roles_filled: "Thêm {count} Dân thường cho đủ người."
-  rules_heading: "Luật tùy chọn"
+  role_settings: "Cài đặt {name}"
+  rules_heading: "Luật chung"
   time_heading: "Thời gian thảo luận"
   time_value: "{minutes} phút"
   minute: "một phút"
@@ -83,6 +93,8 @@ host:
   dead: "Đã chết"
   pending: "Chờ công bố"
   home: "Về trang chủ"
+  edit_seats: "Sửa chỗ ngồi"
+  log_empty: "Chưa có diễn biến nào."
 night:
   wolf_pack: "Đàn Sói"
   turn_count: "Lượt {turn}/{total}"
@@ -137,9 +149,17 @@ day:
   hanged_with_role: "{name} đã bị treo. Vai trò: {role}."
   nobody_hanged: "Hôm nay không ai bị treo."
   to_night: "Sang đêm"
+timer:
+  start: "Bật đồng hồ"
+  pause: "Tạm dừng"
+  resume: "Chạy tiếp"
+  finish: "Kết thúc sớm"
+  expired: "Hết giờ thảo luận"
+  ended: "Đã kết thúc thảo luận"
 end:
   village: "Dân làng thắng"
   wolf: "Phe Sói thắng"
   finish: "Kết thúc ván"
   cancelled: "Ván đã hủy"
   all_roles: "Vai trò của mọi người"
+  alive: "Còn sống"

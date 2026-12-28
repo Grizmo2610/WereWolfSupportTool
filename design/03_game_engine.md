@@ -109,6 +109,13 @@ Role độc nhất đã có trong ván (kể cả người giữ đã chết) kh
 | Lộ role khi chết | Tắt |
 | Thông báo khi Kẻ Phá Rối dùng kỹ năng (bật thì đổi role vào đầu đêm sau, tắt thì đổi ngay đêm đó) | Tắt |
 
+Tùy chọn của riêng role nằm trong cài đặt của role đó khi tạo ván (`04_flow` mục 1), không nằm trong luật chung:
+- Phù Thủy: được báo người bị cắn, cứu nhầm vẫn mất bình, dùng 2 bình một đêm.
+- Bảo Vệ: tự bảo vệ.
+- Tiên Tri, Sói Tiên Tri, Ngoại Cảm: thấy phe Trung lập. Đây là một cài đặt dùng chung, đổi ở role nào cũng như nhau.
+- Kẻ Phá Rối: thông báo khi dùng kỹ năng.
+- Luật chung: lộ role khi chết.
+
 ## 9. Ngẫu nhiên
 Mỗi ván có một `seed`. Kết quả = hàm của (seed, số đêm, mục đích), nên hoàn tác rồi làm lại không "quay" được kết quả khác.
 
