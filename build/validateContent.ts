@@ -1,3 +1,4 @@
+import { UI_SCHEMA } from '../src/content/uiSchema.ts'
 import { RULE_OPTION_IDS } from '../src/core/options.ts'
 import { ROLE_IDS } from '../src/core/roles/roleIds.ts'
 
@@ -10,7 +11,18 @@ type Fields = Record<string, unknown>
 export function validateContent(file: string, data: unknown): string[] {
   if (!isFields(data)) return ['file must contain a map of keys']
   if (file === 'roles.yaml') return validateRoles(data)
+  if (file === 'ui.yaml') return validateKeys(UI_SCHEMA, data)
   return findNonText(data, '')
+}
+
+function validateKeys(schema: Record<string, readonly string[]>, data: Fields): string[] {
+  const expected = Object.entries(schema).flatMap(([section, keys]) => keys.map((key) => `${section}.${key}`))
+  const actual = Object.entries(data).flatMap(([section, keys]) =>
+    isFields(keys) ? Object.keys(keys).map((key) => `${section}.${key}`) : [section],
+  )
+  const missing = expected.filter((path) => !actual.includes(path)).map((path) => `${path}: missing`)
+  const unknown = actual.filter((path) => !expected.includes(path)).map((path) => `${path}: unknown key`)
+  return [...missing, ...unknown, ...findNonText(data, '')]
 }
 
 function validateRoles(roles: Fields): string[] {

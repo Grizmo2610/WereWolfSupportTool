@@ -18,12 +18,12 @@ export const ROLE_IDS = [...VILLAGE_ROLE_IDS, ...WOLF_ROLE_IDS, ...NEUTRAL_ROLE_
 export type RoleId = (typeof ROLE_IDS)[number]
 export type Faction = 'village' | 'wolf' | 'neutral'
 
-const wolfRoles: ReadonlySet<string> = new Set(WOLF_ROLE_IDS)
-const neutralRoles: ReadonlySet<string> = new Set(NEUTRAL_ROLE_IDS)
+const WOLF_ROLES: ReadonlySet<string> = new Set(WOLF_ROLE_IDS)
+const NEUTRAL_ROLES: ReadonlySet<string> = new Set(NEUTRAL_ROLE_IDS)
 
 export function getFaction(roleId: RoleId): Faction {
-  if (wolfRoles.has(roleId)) return 'wolf'
-  return neutralRoles.has(roleId) ? 'neutral' : 'village'
+  if (WOLF_ROLES.has(roleId)) return 'wolf'
+  return NEUTRAL_ROLES.has(roleId) ? 'neutral' : 'village'
 }
 
 export const HIDDEN_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['vampire'])

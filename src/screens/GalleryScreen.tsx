@@ -7,7 +7,7 @@ import { Page } from '../components/Page.tsx'
 import { RoleCardFace } from '../components/RoleCardFace.tsx'
 import { getRoleText } from '../content/roles.ts'
 import { uiText } from '../content/ui.ts'
-import { ROLE_IDS } from '../core/roles/roleIds.ts'
+import { HIDDEN_ROLE_IDS, ROLE_IDS } from '../core/roles/roleIds.ts'
 
 export function GalleryScreen() {
   const [confirming, setConfirming] = useState(false)
@@ -23,7 +23,7 @@ export function GalleryScreen() {
         <Button disabled>{uiText.home.new_game}</Button>
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">
-        {ROLE_IDS.map((roleId) => <RoleCardFace key={roleId} roleId={roleId} />)}
+        {ROLE_IDS.filter((id) => !HIDDEN_ROLE_IDS.has(id)).map((roleId) => <RoleCardFace key={roleId} roleId={roleId} />)}
       </div>
       {confirming && (
         <ConfirmDialog

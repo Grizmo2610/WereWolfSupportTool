@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useHold } from './useHold.ts'
 
 const HOLD_MS = 1000
+const RING_SIZE = 32
+const RING_STROKE = 3
 const RING_RADIUS = 13
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
+
+const RING_PROPS = { cx: RING_SIZE / 2, cy: RING_SIZE / 2, r: RING_RADIUS, fill: 'none', strokeWidth: RING_STROKE }
 
 interface HoldButtonProps {
   label: string
@@ -10,52 +14,19 @@ interface HoldButtonProps {
 }
 
 export function HoldButton({ label, onHold }: HoldButtonProps) {
-  const [holding, setHolding] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-
-  function start() {
-    window.clearTimeout(timer.current)
-    setHolding(true)
-    timer.current = window.setTimeout(() => {
-      setHolding(false)
-      onHold()
-    }, HOLD_MS)
-  }
-
-  function stop() {
-    window.clearTimeout(timer.current)
-    setHolding(false)
-  }
-
-  function startFromKeyboard(event: KeyboardEvent) {
-    if (event.key !== ' ' && event.key !== 'Enter') return
-    event.preventDefault()
-    if (!event.repeat) start()
-  }
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const { holding, handlers } = useHold(HOLD_MS, onHold)
 
   return (
     <button
       type="button"
-      className="flex min-h-14 w-full touch-none items-center justify-center gap-3 rounded-xl border border-line-strong bg-elevated px-5 text-base font-semibold select-none"
-      onPointerDown={start}
-      onPointerUp={stop}
-      onPointerLeave={stop}
-      onPointerCancel={stop}
-      onKeyDown={startFromKeyboard}
-      onKeyUp={stop}
-      onBlur={stop}
+      className={`flex min-h-14 w-full touch-none items-center justify-center gap-3 rounded-xl border bg-elevated px-5 text-base font-semibold select-none ${holding ? 'border-primary' : 'border-line-strong'}`}
       onContextMenu={(event) => event.preventDefault()}
+      {...handlers}
     >
-      <svg viewBox="0 0 32 32" className="size-8 -rotate-90" aria-hidden="true">
-        <circle cx="16" cy="16" r={RING_RADIUS} fill="none" strokeWidth="3" className="stroke-line-strong" />
+      <svg viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`} className="size-8 -rotate-90 motion-reduce:hidden" aria-hidden="true">
+        <circle {...RING_PROPS} className="stroke-line-strong" />
         <circle
-          cx="16"
-          cy="16"
-          r={RING_RADIUS}
-          fill="none"
-          strokeWidth="3"
+          {...RING_PROPS}
           strokeDasharray={RING_LENGTH}
           className="stroke-primary"
           style={{

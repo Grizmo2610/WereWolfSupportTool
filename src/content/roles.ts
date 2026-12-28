@@ -1,5 +1,4 @@
 import roles from '../../content/roles.yaml'
-
 import type { RuleOptionId } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
 
@@ -18,8 +17,8 @@ export interface RoleText {
 }
 
 // shape is checked by build/validateContent.ts when the file is loaded
-const roleTexts = roles as Record<RoleId, RoleText>
+const ROLE_TEXTS = roles as Record<RoleId, RoleText>
 
 export function getRoleText(roleId: RoleId): RoleText {
-  return roleTexts[roleId]
+  return ROLE_TEXTS[roleId]
 }

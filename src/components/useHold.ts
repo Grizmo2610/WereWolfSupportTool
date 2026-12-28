@@ -1,0 +1,73 @@
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+
+type HoldSource = `pointer:${number}` | `key:${string}`
+
+const HOLD_KEYS = [' ', 'Enter']
+
+export function useHold(durationMs: number, onHold: () => void) {
+  const [holding, setHolding] = useState(false)
+  const source = useRef<HoldSource | null>(null)
+  const timer = useRef<number | undefined>(undefined)
+
+  function cancel() {
+    window.clearTimeout(timer.current)
+    source.current = null
+    setHolding(false)
+  }
+
+  function start(newSource: HoldSource) {
+    if (source.current !== null) return
+    source.current = newSource
+    setHolding(true)
+    timer.current = window.setTimeout(() => {
+      cancel()
+      onHold()
+    }, durationMs)
+  }
+
+  function cancelFrom(endedSource: HoldSource) {
+    if (source.current === endedSource) cancel()
+  }
+
+  // touch keeps sending events to the pressed button, so leaving it is only visible in the coordinates
+  function cancelOutside(event: PointerEvent<HTMLElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    const insideX = event.clientX >= box.left && event.clientX <= box.right
+    const insideY = event.clientY >= box.top && event.clientY <= box.bottom
+    if (!insideX || !insideY) cancelFrom(`pointer:${event.pointerId}`)
+  }
+
+  useEffect(() => {
+    function cancelHold() {
+      window.clearTimeout(timer.current)
+      source.current = null
+      setHolding(false)
+    }
+    window.addEventListener('blur', cancelHold)
+    document.addEventListener('visibilitychange', cancelHold)
+    return () => {
+      window.clearTimeout(timer.current)
+      window.removeEventListener('blur', cancelHold)
+      document.removeEventListener('visibilitychange', cancelHold)
+    }
+  }, [])
+
+  const handlers = {
+    onPointerDown: (event: PointerEvent<HTMLElement>) => {
+      if (event.button === 0) start(`pointer:${event.pointerId}`)
+    },
+    onPointerMove: cancelOutside,
+    onPointerUp: (event: PointerEvent) => cancelFrom(`pointer:${event.pointerId}`),
+    onPointerLeave: (event: PointerEvent) => cancelFrom(`pointer:${event.pointerId}`),
+    onPointerCancel: (event: PointerEvent) => cancelFrom(`pointer:${event.pointerId}`),
+    onKeyDown: (event: KeyboardEvent) => {
+      if (!HOLD_KEYS.includes(event.key)) return
+      event.preventDefault()
+      if (!event.repeat) start(`key:${event.key}`)
+    },
+    onKeyUp: (event: KeyboardEvent) => cancelFrom(`key:${event.key}`),
+    onBlur: cancel,
+  }
+
+  return { holding, handlers }
+}

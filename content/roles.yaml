@@ -347,10 +347,10 @@ vampire:
 
 saboteur:
   name: "Kẻ Phá Rối"
-  short: "Một lần trong ván, bạn chọn hai người khác để tráo vai trò của họ cho nhau."
-  skill: "Hai người bị chọn đổi cả vai trò, phe và điều kiện thắng. Họ nhận vai trò mới với kỹ năng như mới."
-  when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
-  limit: "Chỉ dùng một lần và không được chọn chính mình."
+  short: "Bạn săn mồi cùng đàn Sói, nhưng thắng một mình nếu là Sói duy nhất khi phe Sói thắng."
+  skill: "Đầu mỗi đêm từ đêm thứ hai, bạn có 30% cơ hội tỉnh rượu và nhận ngẫu nhiên một vai trò phe Dân làng chưa có trong ván. Hết vai trò phù hợp thì bạn thành Dân thường."
+  when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
+  limit: "Chỉ dùng một lần và không được chọn chính mình. Một người chết trước khi đổi thì vẫn đổi, cả hai chết thì không có gì xảy ra."
   win: "Bạn thắng cùng phe thắng nếu còn sống khi ván kết thúc, dù đó là phe nào."
   options:
     announce_saboteur:
