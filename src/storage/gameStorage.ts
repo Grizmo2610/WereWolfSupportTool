@@ -30,10 +30,14 @@ function getDatabase() {
 
 // brings back games that the system cleared from the browser storage
 async function restoreBackups(db: IDBPDatabase<GameDatabase>) {
-  for (const backup of await platform.readBackups()) {
-    const stored = await db.get('games', backup.id)
-    if (!stored || (stored.revision ?? 0) < (backup.revision ?? 0)) await db.put('games', backup)
+  const backups = await platform.readBackups()
+  if (backups.length === 0) return
+  const transaction = db.transaction('games', 'readwrite')
+  for (const backup of backups) {
+    const stored = await transaction.store.get(backup.id)
+    if (!stored || (stored.revision ?? 0) < (backup.revision ?? 0)) await transaction.store.put(backup)
   }
+  await transaction.done
 }
 
 export class StaleGameError extends Error {}
@@ -72,7 +76,8 @@ export async function listGames(): Promise<Game[]> {
 }
 
 export async function deleteGame(id: string): Promise<void> {
+  const db = await getDatabase()
   // the copy goes first, otherwise it could bring the deleted game back
   await platform.deleteBackup(id)
-  await (await getDatabase()).delete('games', id)
+  await db.delete('games', id)
 }

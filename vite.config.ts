@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import tailwindcss from '@tailwindcss/vite'
@@ -18,6 +19,16 @@ export default defineConfig(({ mode }) => ({
     yamlContent(),
     react(),
     tailwindcss(),
+    mode === 'app' && {
+      name: 'android-webview-update',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'webview-update.html',
+          source: readFileSync(new URL('./build/android/webview-update.html', import.meta.url)),
+        })
+      },
+    },
     VitePWA({
       disable: mode === 'app',
       registerType: 'prompt',

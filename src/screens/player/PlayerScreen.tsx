@@ -20,11 +20,13 @@ export function PlayerScreen({ handover }: { handover: Handover }) {
   const [locks, setLocks] = useState(0)
   const playerId = 'playerId' in handover ? handover.playerId : ''
 
-  usePrivateScreen()
-  useBackGuard(() => {
+  function lockCards() {
     setLocks((count) => count + 1)
     amend({ handover: lockHandover(handover) })
-  })
+  }
+
+  usePrivateScreen(true, lockCards)
+  useBackGuard(lockCards)
 
   useEffect(() => {
     window.scrollTo(0, 0)

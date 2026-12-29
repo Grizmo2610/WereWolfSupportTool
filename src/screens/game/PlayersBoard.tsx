@@ -19,7 +19,7 @@ export function PlayersBoard() {
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(() => new Set())
   const players = listPlayers(state)
   const allFlipped = flipped.size === players.length
-  usePrivateScreen(flipped.size > 0)
+  usePrivateScreen(true, () => setFlipped(new Set()))
 
   function flip(id: string) {
     const next = new Set(flipped)

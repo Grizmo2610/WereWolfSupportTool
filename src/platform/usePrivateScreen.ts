@@ -1,11 +1,17 @@
-import { useEffect } from 'react'
+import { useEffectEvent, useLayoutEffect } from 'react'
 
 import { platform } from '#platform'
 
-export function usePrivateScreen(isPrivate = true) {
-  useEffect(() => {
+export function usePrivateScreen(isPrivate: boolean, onPause: () => void) {
+  const lock = useEffectEvent(onPause)
+
+  useLayoutEffect(() => {
     if (!isPrivate) return
     platform.setPrivate(true)
-    return () => platform.setPrivate(false)
+    const stopListening = platform.listenForPause(() => lock())
+    return () => {
+      stopListening()
+      platform.setPrivate(false)
+    }
   }, [isPrivate])
 }

@@ -5,7 +5,12 @@ const config: CapacitorConfig = {
   appName: 'Ma Sói',
   webDir: 'dist-app',
   backgroundColor: '#05070b',
-  plugins: { SystemBars: { style: 'DARK' } },
+  android: { minWebViewVersion: 111, minHuaweiWebViewVersion: 111 },
+  server: { errorPath: 'webview-update.html' },
+  plugins: {
+    App: { disableBackButtonHandler: true },
+    SystemBars: { style: 'DARK' },
+  },
 }
 
 export default config
