@@ -40,7 +40,7 @@
 | Phần 8: góp ý cho bản demo | chờ Hazel |
 | Phần 9: app Android mở được | in progress |
 | Phần 10: chạy đúng như một app điện thoại | in progress |
-| Phần 11: xuất APK và thử máy thật | in progress |
+| Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
 

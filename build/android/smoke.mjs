@@ -389,6 +389,8 @@ async function api35Checks() {
 
 try {
   mkdirSync(output, { recursive: true })
+  // Fresh emulator images may still be in setup mode, which blocks switching to the launcher.
+  bestEffort(() => adb('shell', 'settings put global device_provisioned 1; settings put secure user_setup_complete 1'))
   await check('APK installed', () => adb('install', '-r', apk))
   await check('App opened without crashing', async () => {
     try {

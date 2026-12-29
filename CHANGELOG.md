@@ -12,6 +12,7 @@
 - Ghi bản sao ván vào tệp tạm trước khi thay bản cũ và báo lỗi nếu không xóa được bản sao.
 - Khóa lại màn hình người chơi khi app xuống nền và giữ chế độ chặn chụp màn hình trong ngăn kéo Người chơi.
 - Sửa cấu hình giao diện khởi động Android để dùng các tài nguyên có trong dự án.
+- Sửa cách máy ảo xác nhận nút Back đưa app xuống nền và trang cập nhật WebView xuất hiện. Khi kiểm tra thất bại, GitHub Actions hiện thông tin chẩn đoán ngay trong chú thích.
 
 ### Tài liệu
 

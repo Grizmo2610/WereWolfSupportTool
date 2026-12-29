@@ -221,6 +221,7 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 
 ### 11.2 Kiểm tra trên máy ảo và xuất APK
 - [x] Thêm workflow tạo APK thử và kịch bản kiểm tra trên máy ảo API 35 và 26
+- [x] Cập nhật cách kiểm tra Back và trang cập nhật WebView, thêm chẩn đoán vào chú thích GitHub Actions
 - [ ] Chạy nhóm A, B, K và L trên hai máy ảo
 - [ ] Khóa ký app, không đưa lên git
 - [ ] APK 0.2.0 đã ký, cài thử đúng file đó
