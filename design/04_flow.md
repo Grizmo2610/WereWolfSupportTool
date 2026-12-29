@@ -118,3 +118,15 @@ Dùng cho cả hai chế độ, cần nhất ở chế độ có bài vì app ch
 | Chi tiết | Cách dùng kỹ năng, thời điểm, giới hạn, điều kiện thắng | Viết mới theo `03` |
 
 Nếu luật tùy chọn của ván làm thay đổi kỹ năng thì cả hai phần mô tả ghi theo luật đang bật.
+
+## 8. Nút Back trong app Android
+Bổ sung 29/12/2026, chỉ áp dụng cho bản app.
+
+| Đang ở | Back làm gì |
+|---|---|
+| Người chơi cầm máy, kể cả khi màn chi tiết đang mở | Về màn "Đưa máy cho..." hoặc "Trả máy cho quản trò" |
+| Hộp xác nhận, ngăn kéo | Đóng, như bấm Hủy |
+| Tạo ván | Lùi một bước; ở bước đầu thì về Trang chủ |
+| Bảng quản trò | Về Trang chủ, ván giữ nguyên |
+| Lịch sử | Từ chi tiết về danh sách, từ danh sách về Trang chủ |
+| Trang chủ | Đưa app xuống nền |

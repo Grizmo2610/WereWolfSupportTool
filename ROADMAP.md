@@ -169,3 +169,60 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Chạy thử trên bản mạng: A1–A9, A11, B16, chơi trọn ván khi tắt mạng
 - [ ] Cài thử trên điện thoại thật, chơi một ván khi tắt mạng
 - [x] Ghi phiên bản 0.1.0 và ngày phát hành vào `CHANGELOG.md`
+
+## Phần 8. Góp ý cho bản demo (để sau)
+
+Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sách điểm muốn sửa; các phần 9 đến 11 không phải chờ.
+
+## Phần 9. App Android mở được
+
+### 9.1 Chuẩn bị máy
+- [ ] Android Studio, Android SDK 37, Gradle và máy ảo đặt ở ổ E
+- [ ] Một máy ảo Android 8 và một máy ảo Android mới nhất
+
+### 9.2 Thêm Capacitor
+- [x] Cài Capacitor 9, cấu hình, thư mục `android/`, lệnh `npm run build:app`
+- [x] Bản build app bỏ service worker, bản web giữ nguyên
+- [x] `src/platform/` có nhánh cho web và cho app
+- [x] Icon, màn mở đầu và tên app từ logo
+
+### 9.3 Kiểm tra nền tảng
+- [ ] Lưu ván, pass, font, hình SVG và hiệu ứng chạy đúng trong app
+- [ ] Bản web vẫn chạy đúng K3, K4
+
+## Phần 10. Chạy đúng như một app điện thoại
+
+### 10.1 Giữ kín role
+- [ ] Che nội dung trong danh sách app gần đây, chặn chụp màn hình khi người chơi cầm máy hoặc có thẻ đang mở
+- [ ] Úp thẻ khi có cuộc gọi, kéo thanh thông báo, chuyển app hoặc khóa máy
+- [ ] App bị đóng rồi mở lại thì về màn khóa
+
+### 10.2 Nút và cử chỉ Back
+- [ ] Back theo từng màn như `04_flow` mục 8
+
+### 10.3 Lưu ván an toàn
+- [ ] Bản sao trong vùng file riêng của app, khôi phục khi IndexedDB trống hoặc cũ hơn
+- [ ] Thử đóng app giữa lúc lưu và cài đè phiên bản mới
+
+### 10.4 Màn hình và cảm giác bấm
+- [ ] Giữ màn hình sáng khi có ván đang chơi, rung khi hết giờ thảo luận
+- [ ] Tai thỏ, thanh hệ thống và bàn phím không che nút hay chữ
+- [ ] Màn dọc, ngang, máy tính bảng, cỡ chữ hệ thống lớn
+
+**Kiểm tra:** L1 đến L10.
+
+## Phần 11. Xuất APK và thử máy thật
+
+### 11.1 Kịch bản và tài liệu
+- [x] Kịch bản cho app: `10_test_scenarios.md` mục 12
+- [ ] Bổ sung Capacitor vào `00`, `04`, `05`, `08`, README và hướng dẫn cài
+
+### 11.2 Kiểm tra trên máy ảo và xuất APK
+- [ ] Chạy nhóm A, B, K và L trên hai máy ảo
+- [ ] Khóa ký app, không đưa lên git
+- [ ] APK 0.2.0 đã ký, cài thử đúng file đó
+
+### 11.3 Hazel thử trên điện thoại
+- [ ] Đưa APK lên GitHub Releases, đánh dấu bản thử
+- [ ] Chơi một ván khi tắt mạng
+- [ ] Sửa lỗi gặp phải, xuất APK cài đè được

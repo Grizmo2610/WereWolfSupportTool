@@ -37,6 +37,10 @@
 | Phần 6: kiểm tra toàn bộ | done |
 | Sửa theo góp ý: xếp chỗ, giấu role, hiệu ứng mềm | done |
 | Phần 7: đưa lên mạng | in progress |
+| Phần 8: góp ý cho bản demo | chờ Hazel |
+| Phần 9: app Android mở được | in progress |
+| Phần 10: chạy đúng như một app điện thoại | in progress |
+| Phần 11: xuất APK và thử máy thật | not started |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
 

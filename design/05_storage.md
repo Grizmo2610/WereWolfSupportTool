@@ -34,3 +34,11 @@ interface GameEvent {
 - Ván đã xong chỉ đọc. Có thể xóa từng ván.
 - Pass lưu dạng hash có salt. Chỉ để chống nhìn trộm, không phải bảo mật thật.
 - Xóa dữ liệu trình duyệt sẽ mất lịch sử.
+
+## Bản sao trong app Android
+Bổ sung 29/12/2026.
+
+- Sau mỗi lần lưu vào IndexedDB, app ghi thêm mỗi ván một file JSON trong vùng riêng của app. Hệ thống có thể dọn IndexedDB khi máy gần đầy.
+- Mở app: ván nào thiếu trong IndexedDB hoặc có `revision` cũ hơn thì lấy lại từ bản sao.
+- Xóa ván thì xóa bản sao trước, để ván không quay lại.
+- Ghi bản sao hỏng không tính là lưu hỏng. Gỡ app thì mất cả hai.

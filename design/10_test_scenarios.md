@@ -220,3 +220,20 @@ Dùng ván mẫu.
 | Mã | Nội dung | Đang chờ |
 |---|---|---|
 | X1 | Ma Cà Rồng hút máu, công bố sau buổi họp, điều kiện thắng | Kịch bản riêng của Ma Cà Rồng |
+
+## 12. App Android
+
+Chạy trên bản APK. Bổ sung 29/12/2026.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| L1 | Mới cài app, máy tắt mạng từ đầu | Mở app, tạo ván, chơi hết một ván, mở Lịch sử | Chơi được bình thường, ván có trong Lịch sử |
+| L2 | Người chơi đang cầm máy | Mở danh sách app gần đây, rồi thử chụp màn hình | Không thấy nội dung màn, ảnh chụp bị chặn |
+| L3 | Người chơi đang giữ thẻ, rồi đang mở màn chi tiết | Kéo thanh thông báo, về màn hình chính, khóa máy | Lần nào thẻ cũng úp, màn chi tiết đóng |
+| L4 | Bình đang xem thẻ | Đóng hẳn app rồi mở lại | Về màn "Đưa máy cho Bình" |
+| L5 | Ở từng màn trong `04_flow` mục 8 | Bấm Back | Đúng như bảng |
+| L6 | Có ván đang chơi | Xóa IndexedDB, giữ file của app, mở lại | Ván còn nguyên, chơi tiếp được |
+| L7 | Có ván đã kết thúc | Xóa ván trong Lịch sử, đóng hẳn app rồi mở lại | Ván không quay lại |
+| L8 | Có ván đang chơi | Cài APK mới đè lên | Tiếp tục được ván |
+| L9 | Đặt thời gian tắt màn hình 15 giây | Để yên ở bảng quản trò, rồi ở Trang chủ | Trong ván màn vẫn sáng, ở Trang chủ thì tắt |
+| L10 | Máy có thanh điều hướng và tai thỏ | Đi qua các màn ở dọc và ngang, nhập tên với bàn phím mở | Không nút hay chữ nào bị che |
