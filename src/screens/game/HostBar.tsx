@@ -1,9 +1,11 @@
+import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
 import { Drawer } from '../../components/Drawer.tsx'
 import { LogView } from '../../components/LogView.tsx'
+import { MotionSwitch } from '../../components/MotionSwitch.tsx'
 import { format } from '../../content/format.ts'
 import { getLogText } from '../../content/logText.ts'
 import { uiText } from '../../content/ui.ts'
@@ -39,41 +41,45 @@ export function HostBar() {
         </>
       )}
 
-      {panel === 'menu' && (
-        <Drawer title={host.menu} onClose={close}>
-          <div className="grid gap-3">
-            <Button tone="secondary" onClick={() => setPanel('players')}>{host.players}</Button>
-            <Button tone="secondary" onClick={() => void handOver({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
-            {game.mode === 'no-card' && (
-              <>
-                <Button tone="secondary" disabled={!game.dealt || state.notices.length > 0} onClick={() => void handOver({ handover: { screen: 'review' } })}>
-                  {handover.review}
-                </Button>
-                <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>
-              </>
-            )}
-            <Button tone="secondary" disabled={!canReorderSeats(state)} onClick={() => setPanel('edit_seats')}>
-              {host.edit_seats}
-            </Button>
-            <Button tone="secondary" onClick={leave}>{host.home}</Button>
-            <Button tone="danger" className="mt-6" onClick={() => setCancelling(true)}>{host.cancel_game}</Button>
-          </div>
-        </Drawer>
-      )}
-      {panel === 'log' && <Drawer title={host.log} onClose={close}><LogView game={game} /></Drawer>}
-      {panel === 'players' && <Drawer title={host.players} onClose={close}><PlayersBoard /></Drawer>}
-      {panel === 'edit_seats' && canReorderSeats(state) && <EditSeats onClose={close} />}
-      {panel === 'reset_pass' && <ResetPass onClose={close} />}
-      {cancelling && (
-        <ConfirmDialog
-          title={host.cancel_title}
-          message={host.cancel_message}
-          confirmLabel={host.cancel_game}
-          danger
-          onCancel={() => setCancelling(false)}
-          onConfirm={() => dispatch({ type: 'cancel_game' })}
-        />
-      )}
+      <AnimatePresence>
+        {panel === 'menu' && (
+          <Drawer key="menu" title={host.menu} onClose={close}>
+            <div className="grid gap-3">
+              <Button tone="secondary" onClick={() => setPanel('players')}>{host.players}</Button>
+              <Button tone="secondary" onClick={() => void handOver({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
+              {game.mode === 'no-card' && (
+                <>
+                  <Button tone="secondary" disabled={!game.dealt || state.notices.length > 0} onClick={() => void handOver({ handover: { screen: 'review' } })}>
+                    {handover.review}
+                  </Button>
+                  <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>
+                </>
+              )}
+              <Button tone="secondary" disabled={!canReorderSeats(state)} onClick={() => setPanel('edit_seats')}>
+                {host.edit_seats}
+              </Button>
+              <MotionSwitch />
+              <Button tone="secondary" onClick={leave}>{host.home}</Button>
+              <Button tone="danger" className="mt-6" onClick={() => setCancelling(true)}>{host.cancel_game}</Button>
+            </div>
+          </Drawer>
+        )}
+        {panel === 'log' && <Drawer key="log" title={host.log} onClose={close}><LogView game={game} /></Drawer>}
+        {panel === 'players' && <Drawer key="players" title={host.players} onClose={close}><PlayersBoard /></Drawer>}
+        {panel === 'edit_seats' && canReorderSeats(state) && <EditSeats key="edit_seats" onClose={close} />}
+        {panel === 'reset_pass' && <ResetPass key="reset_pass" onClose={close} />}
+        {cancelling && (
+          <ConfirmDialog
+            key="cancel"
+            title={host.cancel_title}
+            message={host.cancel_message}
+            confirmLabel={host.cancel_game}
+            danger
+            onCancel={() => setCancelling(false)}
+            onConfirm={() => dispatch({ type: 'cancel_game' })}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

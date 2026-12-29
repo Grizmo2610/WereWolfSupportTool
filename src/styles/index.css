@@ -11,6 +11,8 @@
   unicode-range: U+1ECA-1ECB, U+1EF4-1EF5;
 }
 
+@custom-variant motion-reduce (&:where([data-motion='reduced'] *));
+
 @theme {
   --color-night: #05070b;
   --color-day: #0b1020;
@@ -47,6 +49,9 @@
   --text-narration: 1.375rem;
   --text-narration--line-height: 2rem;
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --breakpoint-sm: 37.5rem;
   --breakpoint-lg: 60rem;
 }
@@ -69,10 +74,11 @@
     outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  [data-motion='reduced'] {
     *,
     *::before,
-    *::after {
+    *::after,
+    *::backdrop {
       animation-duration: 0.01ms !important;
       transition-duration: 0s !important;
     }
@@ -141,57 +147,95 @@
     animation-play-state: paused;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  [data-motion='reduced'] {
     .phase-day { transition: none; }
     .phase-accent { visibility: hidden; }
     .wisps { display: none; }
   }
 }
 
-@layer utilities {
-  @variant lg {
-    .seat-arrangement {
-      --seat-width: 5.75rem;
-      --seat-height: 5rem;
-      --seat-inset: 0.25rem;
-      position: relative;
-      display: block;
-      height: max(18rem, calc(10rem + var(--seat-count) * 1.6rem));
-    }
+@layer components {
+  .drawer {
+    translate: 100% 0;
+    transition: translate 280ms var(--ease-out), display 280ms allow-discrete, overlay 280ms allow-discrete;
+  }
 
-    .seat-arrangement[data-dense] {
-      height: 42rem;
-    }
+  .drawer[open] {
+    translate: none;
+    transition-duration: 480ms;
+    transition-timing-function: var(--ease-drawer);
 
-    .seat-arrangement::before {
-      position: absolute;
-      inset: calc(var(--seat-height) / 2 + var(--seat-inset)) calc(var(--seat-width) / 2 + var(--seat-inset));
-      border: 1px solid var(--color-line-strong);
-      border-radius: 50%;
-      pointer-events: none;
-      content: '';
-    }
+    @starting-style { translate: 100% 0; }
+  }
 
-    .seat-arrangement[data-dense]::before {
-      border-radius: 27% / 24%;
-    }
+  .popup {
+    opacity: 0;
+    scale: 0.96;
+    transition: opacity 180ms var(--ease-out), scale 180ms var(--ease-out), display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
 
-    .seat-arrangement > li {
-      position: absolute;
-      left: calc(50% + var(--seat-x) * (50% - var(--seat-width) / 2 - var(--seat-inset)));
-      top: calc(50% + var(--seat-y) * (50% - var(--seat-height) / 2 - var(--seat-inset)));
-      width: var(--seat-width);
-      height: var(--seat-height);
-      translate: -50% -50%;
-    }
+  .popup[open] {
+    opacity: 1;
+    scale: none;
+    transition-duration: 260ms;
 
-    .seat-arrangement > li:focus-within {
-      z-index: 1;
-    }
+    @starting-style { opacity: 0; scale: 0.96; }
+  }
 
-    .seat-arrangement button {
-      scroll-margin-block: 5rem;
-    }
+  :is(.drawer, .popup)::backdrop {
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out), display 280ms allow-discrete, overlay 280ms allow-discrete;
+  }
+
+  :is(.drawer, .popup)[open]::backdrop {
+    opacity: 1;
+
+    @starting-style { opacity: 0; }
+  }
+
+  .collapse-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 320ms var(--ease-drawer), opacity 240ms var(--ease-out);
+  }
+
+  .collapse-panel[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* the turn back is shorter, so a face is not left in view after the finger lifts */
+  .flip-card {
+    position: relative;
+    height: 100%;
+    transform: perspective(1200px) rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .flip-card[data-open] {
+    transform: perspective(1200px) rotateY(180deg);
+    transition: transform 560ms var(--ease-drawer);
+  }
+
+  .flip-card-side {
+    height: 100%;
+    backface-visibility: hidden;
+  }
+
+  .flip-card-face {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  /* opacity only: a moved parent would carry the fixed bar at the bottom with it */
+  .soft-in {
+    min-width: 0;
+    transition: opacity 320ms var(--ease-out);
+
+    @starting-style { opacity: 0; }
   }
 }
 

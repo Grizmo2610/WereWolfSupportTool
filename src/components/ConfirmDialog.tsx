@@ -1,7 +1,8 @@
-import { useId, useLayoutEffect, useRef } from 'react'
+import { useId } from 'react'
 
 import { uiText } from '../content/ui.ts'
 import { Button } from './Button.tsx'
+import { useDialog } from './useDialog.ts'
 
 interface ConfirmDialogProps {
   title: string
@@ -13,23 +14,16 @@ interface ConfirmDialogProps {
 }
 
 export function ConfirmDialog({ title, message, confirmLabel, danger = false, onConfirm, onCancel }: ConfirmDialogProps) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  const dialog = useDialog()
   const titleId = useId()
   const messageId = useId()
-
-  // closing before the node leaves the page lets the browser return focus to the opener
-  useLayoutEffect(() => {
-    const element = dialog.current
-    element?.showModal()
-    return () => element?.close()
-  }, [])
 
   return (
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
       aria-describedby={messageId}
-      className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-surface-2 p-6 text-text backdrop:bg-night/80"
+      className="popup fixed inset-0 m-auto h-fit w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-surface-2 p-6 text-text backdrop:bg-night/80"
       onCancel={(event) => {
         event.preventDefault()
         onCancel()

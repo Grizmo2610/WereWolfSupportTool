@@ -1,48 +1,86 @@
+import { useState } from 'react'
+
+import { Button } from '../../components/Button.tsx'
+import { CardBack } from '../../components/CardBack.tsx'
+import { FlipCard } from '../../components/FlipCard.tsx'
+import { format } from '../../content/format.ts'
+import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
 import { useGame } from '../../store/useGame.ts'
 
+// every card starts face down, so opening the board shows nobody's role
 export function PlayersBoard() {
+  const { host } = uiText
   const { state } = useGame()
+  const [flipped, setFlipped] = useState<ReadonlySet<string>>(() => new Set())
+  const players = listPlayers(state)
+  const allFlipped = flipped.size === players.length
+
+  function flip(id: string) {
+    const next = new Set(flipped)
+    if (!next.delete(id)) next.add(id)
+    setFlipped(next)
+  }
 
   return (
-    <ol className="divide-y divide-line">
-      {listPlayers(state).map((player, index) => (
-        <li key={player.id} className="flex items-baseline gap-3 py-2.5">
-          <span className="w-6 shrink-0 text-right text-sm text-text-2">{index + 1}</span>
-          <span className="min-w-0 flex-1">
-            <span className={`block font-semibold break-words ${player.life === 'dead' ? 'text-text-2 line-through' : ''}`}>
-              {player.name}
-            </span>
-            <LifeNote player={player} />
-            <PlayerLabels player={player} />
-          </span>
-          <span className="shrink-0 text-right text-sm text-text-2">
-            {player.roleId ? getRoleText(player.roleId).name : uiText.host.unknown_role}
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="space-y-4">
+      <p className="text-sm text-text-2">{host.flip_hint}</p>
+      <ol className="grid grid-cols-3 gap-x-3 gap-y-4">
+        {players.map((player, index) => (
+          <li key={player.id} className="min-w-0">
+            <button
+              type="button"
+              aria-pressed={flipped.has(player.id)}
+              aria-label={format(host.flip_card, { name: player.name })}
+              onClick={() => flip(player.id)}
+              className="block aspect-[2/3] w-full rounded-xl transition-[scale] duration-150 ease-out active:scale-[0.97]"
+            >
+              <FlipCard open={flipped.has(player.id)} back={<CardBack />} face={<RoleFace player={player} />} />
+            </button>
+            <p className={`mt-1.5 text-center text-sm font-semibold wrap-anywhere ${player.life === 'dead' ? 'text-text-2 line-through' : ''}`}>
+              <span className="font-normal text-text-2">{index + 1}</span> {player.name}
+            </p>
+            <PublicNotes player={player} />
+          </li>
+        ))}
+      </ol>
+      <Button tone="secondary" className="w-full" onClick={() => setFlipped(new Set(allFlipped ? [] : players.map(({ id }) => id)))}>
+        {allFlipped ? host.cover_all : host.flip_all}
+      </Button>
+    </div>
   )
 }
 
-function PlayerLabels({ player }: { player: PlayerState }) {
-  const { host, day } = uiText
+function RoleFace({ player }: { player: PlayerState }) {
+  const { host } = uiText
   const { state } = useGame()
-  if (player.life === 'dead') return null
-  const labels = [
+  const art = player.roleId && getRoleArt(player.roleId)
+  const secrets = player.life === 'dead' ? [] : [
     state.couples.some((couple) => couple.includes(player.id)) && host.in_couple,
     player.inCult && host.in_cult,
     player.blessed && host.blessed,
+  ].filter(Boolean)
+
+  return (
+    <span className="flex h-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-card-line bg-card p-1 text-center">
+      {art && <img src={art} alt="" className="min-h-0 w-3/4 flex-1 object-contain" />}
+      <span className="text-xs leading-4 font-bold">{player.roleId ? getRoleText(player.roleId).name : host.unknown_role}</span>
+      {secrets.length > 0 && <span className="text-xs leading-4 text-neutral">{secrets.join(', ')}</span>}
+    </span>
+  )
+}
+
+function PublicNotes({ player }: { player: PlayerState }) {
+  const { host, day } = uiText
+  const { state } = useGame()
+  if (player.life === 'dead') return <p className="text-center text-xs text-danger">{host.dead}</p>
+  const notes = [
+    player.life === 'pending' && host.pending,
     state.day?.muted.includes(player.id) && day.muted,
     state.day?.voteless.includes(player.id) && day.voteless,
   ].filter(Boolean)
-  return labels.length > 0 && <span className="block text-xs text-text-2">{labels.join(', ')}</span>
-}
-
-function LifeNote({ player }: { player: PlayerState }) {
-  if (player.life === 'alive') return null
-  return <span className="block text-xs text-danger">{player.life === 'dead' ? uiText.host.dead : uiText.host.pending}</span>
+  return notes.length > 0 && <p className="text-center text-xs text-text-2">{notes.join(', ')}</p>
 }

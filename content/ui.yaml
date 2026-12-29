@@ -33,6 +33,7 @@ factions:
   neutral: "Phe Trung lập"
   couple: "Thắng riêng"
 common:
+  motion: "Hiệu ứng chuyển động"
   confirm: "Xác nhận"
   cancel: "Quay lại"
   close: "Đóng"
@@ -65,13 +66,8 @@ handover:
 seats:
   heading: "Sắp xếp chỗ ngồi"
   reminder: "Kiểm tra thứ tự theo vòng ngồi thực tế. Kỹ năng của Khủng Bố và Thám Tử phụ thuộc vào chỗ ngồi."
-  instructions: "Nhấn giữ để kéo, hoặc chọn người chơi rồi lùi hay tiến một ghế."
+  instructions: "Kéo ô để đổi chỗ. Trên điện thoại, kéo ở dấu chấm góc ô."
   wrap: "Cạnh ghế 1"
-  previous: "Lùi một ghế"
-  next: "Tiến một ghế"
-  selected: "{name} · Ghế {seat}"
-  none_selected: "Chưa chọn ai"
-  neighbor: "Người ngồi cạnh"
 setup:
   title: "Ván mới"
   step: "Bước {step}/{total}"
@@ -133,6 +129,10 @@ host:
   cancel_title: "Hủy ván này?"
   cancel_message: "Ván dừng tại đây và được lưu vào Lịch sử với trạng thái đã hủy."
   unknown_role: "Chưa rõ"
+  flip_hint: "Chạm vào thẻ để lật. Chỉ quản trò được xem."
+  flip_card: "Lật thẻ của {name}"
+  flip_all: "Lật tất cả"
+  cover_all: "Úp tất cả"
   dead: "Đã chết"
   pending: "Chờ công bố"
   home: "Về trang chủ"

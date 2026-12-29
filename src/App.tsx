@@ -1,4 +1,4 @@
-import { LazyMotion } from 'motion/react'
+import { LazyMotion, MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 
 import { Button } from './components/Button.tsx'
@@ -8,6 +8,7 @@ import { HistoryScreen } from './screens/HistoryScreen.tsx'
 import { HomeScreen } from './screens/HomeScreen.tsx'
 import { SetupScreen } from './screens/setup/SetupScreen.tsx'
 import { useGameStore } from './store/gameStore.ts'
+import { useMotionStore } from './store/motionStore.ts'
 
 const GalleryScreen = import.meta.env.DEV
   ? lazy(() => import('./screens/GalleryScreen.tsx').then((module) => ({ default: module.GalleryScreen })))
@@ -21,6 +22,7 @@ export function App() {
   const problem = useGameStore((store) => store.problem)
   const covered = useGameStore((store) => store.covered)
   const load = useGameStore((store) => store.load)
+  const reducedMotion = useMotionStore((store) => store.reduced)
 
   useEffect(() => void load(), [load])
 
@@ -38,9 +40,11 @@ export function App() {
   const Screen = SCREENS[screen]
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      {problem && <p role="alert" className="bg-danger/20 px-4 py-3 text-center text-sm">{uiText.app[problem]}</p>}
-      {/* an open dialog does not inherit visibility, so it is covered on its own */}
-      <div className={covered ? 'invisible [&_dialog]:invisible' : undefined}><Screen /></div>
+      <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
+        {problem && <p role="alert" className="bg-danger/20 px-4 py-3 text-center text-sm">{uiText.app[problem]}</p>}
+        {/* an open dialog does not inherit visibility, so it is covered on its own */}
+        <div className={covered ? 'invisible [&_dialog]:invisible' : undefined}><Screen /></div>
+      </MotionConfig>
     </LazyMotion>
   )
 }

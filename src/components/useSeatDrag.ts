@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
-const HOLD_MS = 300
-const MOVE_TOLERANCE = 8
+import { useMotionStore } from '../store/motionStore.ts'
+
+const TOUCH_HOLD_MS = 150
+const MOUSE_TOLERANCE = 4
+const TOUCH_TOLERANCE = 8
+const SETTLE_MS = 240
 // reaches past the fixed bars that cover the top and bottom of the screen
 const MAX_SCROLL_EDGE = 150
 const MAX_SCROLL_STEP = 16
@@ -11,81 +15,106 @@ type Point = { x: number; y: number }
 interface SeatDrag {
   id: string
   target: number
-  left: number
-  top: number
   width: number
+  height: number
 }
 
-export function useSeatDrag(onDrop: (from: number, to: number) => void, onLift: (id: string) => void) {
+export function useSeatDrag(onDrop: (from: number, to: number) => void) {
   const grid = useRef<HTMLOListElement>(null)
+  const lifted = useRef<HTMLDivElement>(null)
+  const position = useRef<Point>({ x: 0, y: 0 })
   const stopGesture = useRef<(() => void) | null>(null)
-  const suppressClick = useRef(false)
+  const settling = useRef<Animation | null>(null)
   const [drag, setDrag] = useState<SeatDrag | null>(null)
 
   useEffect(() => () => stopGesture.current?.(), [])
 
-  function start(event: ReactPointerEvent<HTMLButtonElement>, id: string, from: number) {
+  // the tile follows the pointer without a render, so it never trails behind
+  function place(point: Point) {
+    position.current = point
+    if (lifted.current) lifted.current.style.transform = toTransform(point)
+  }
+
+  function attach(element: HTMLDivElement | null) {
+    lifted.current = element
+    if (element) element.style.transform = toTransform(position.current)
+  }
+
+  function start(event: ReactPointerEvent<HTMLElement>, id: string, from: number, atOnce: boolean) {
     if (!grid.current || !event.isPrimary || event.button !== 0 || stopGesture.current) return
+    // a tile can be picked up again before the last one has landed
+    if (settling.current) {
+      settling.current.onfinish = null
+      settling.current = null
+      setDrag(null)
+    }
     const list = grid.current
-    suppressClick.current = false
+    const isMouse = event.pointerType === 'mouse'
     const pointerId = event.pointerId
     const origin = pointOf(event)
-    const bounds = event.currentTarget.getBoundingClientRect()
+    const bounds = list.children[from]!.getBoundingClientRect()
     const offset = { x: origin.x - bounds.left, y: origin.y - bounds.top }
     const scroller = getScrollContainer(list)
     let point = origin
-    let lastPoint: Point | null = null
-    let lastScroll = -1
-    let lifted = false
+    let target = from
+    let isLifted = false
     let frame = 0
 
-    function update() {
-      const scrollPosition = scroller?.scrollTop ?? window.scrollY
-      if (point === lastPoint && scrollPosition === lastScroll) return
-      lastPoint = point
-      lastScroll = scrollPosition
-      const target = findSeat(list, point) ?? from
-      setDrag({ id, target, left: point.x - offset.x, top: point.y - offset.y, width: bounds.width })
-    }
-
-    function scroll() {
+    function follow() {
       scrollAtEdge(scroller, point.y)
-      update()
-      frame = requestAnimationFrame(scroll)
+      place({ x: point.x - offset.x, y: point.y - offset.y })
+      const next = findClosestSeat(list, point)
+      if (next !== target) {
+        target = next
+        setDrag({ id, target, width: bounds.width, height: bounds.height })
+      }
+      frame = requestAnimationFrame(follow)
     }
 
-    const timer = window.setTimeout(() => {
-      lifted = true
-      suppressClick.current = true
-      onLift(id)
-      update()
-      frame = requestAnimationFrame(scroll)
-    }, HOLD_MS)
+    function lift() {
+      if (isLifted) return
+      isLifted = true
+      place({ x: point.x - offset.x, y: point.y - offset.y })
+      setDrag({ id, target, width: bounds.width, height: bounds.height })
+      frame = requestAnimationFrame(follow)
+    }
+
+    const timer = isMouse || atOnce ? undefined : window.setTimeout(lift, TOUCH_HOLD_MS)
+    if (!isMouse && atOnce) lift()
 
     function onMove(move: PointerEvent) {
       if (move.pointerId !== pointerId) return
       point = pointOf(move)
-      if (!lifted && Math.hypot(point.x - origin.x, point.y - origin.y) > MOVE_TOLERANCE) stop()
+      if (isLifted) return
+      const distance = Math.hypot(point.x - origin.x, point.y - origin.y)
+      if (isMouse && distance > MOUSE_TOLERANCE) lift()
+      else if (!isMouse && distance > TOUCH_TOLERANCE) stop()
     }
 
     function onTouchMove(move: TouchEvent) {
-      if (lifted && move.cancelable) move.preventDefault()
+      if (isLifted && move.cancelable) move.preventDefault()
     }
 
     function onRelease(release: PointerEvent) {
       if (release.pointerId !== pointerId) return
-      if (lifted) onDrop(from, findSeat(list, pointOf(release)) ?? from)
+      if (isLifted) onDrop(from, target)
       stop()
     }
 
-    function onCancel(cancel: PointerEvent) {
-      if (cancel.pointerId === pointerId) stop()
+    function cancel() {
+      target = from
+      if (isLifted) setDrag({ id, target, width: bounds.width, height: bounds.height })
+      stop()
+    }
+
+    function onCancel(event: PointerEvent) {
+      if (event.pointerId === pointerId) cancel()
     }
 
     function onEscape(key: KeyboardEvent) {
-      if (key.key !== 'Escape' || !lifted) return
+      if (key.key !== 'Escape' || !isLifted) return
       key.preventDefault()
-      stop()
+      cancel()
     }
 
     function stop() {
@@ -95,10 +124,10 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void, onLift: 
       window.removeEventListener('pointerup', onRelease)
       window.removeEventListener('pointercancel', onCancel)
       window.removeEventListener('keydown', onEscape)
-      window.removeEventListener('blur', stop)
+      window.removeEventListener('blur', cancel)
       list.removeEventListener('touchmove', onTouchMove)
       stopGesture.current = null
-      if (lifted) setDrag(null)
+      if (isLifted) settle(list.children[target])
     }
 
     stopGesture.current = stop
@@ -106,27 +135,46 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void, onLift: 
     window.addEventListener('pointerup', onRelease)
     window.addEventListener('pointercancel', onCancel)
     window.addEventListener('keydown', onEscape)
-    window.addEventListener('blur', stop)
+    window.addEventListener('blur', cancel)
     list.addEventListener('touchmove', onTouchMove, { passive: false })
   }
 
-  return { grid, drag, start, suppressClick }
+  function settle(seat: Element | undefined) {
+    const element = lifted.current
+    if (!element || !seat) {
+      setDrag(null)
+      return
+    }
+    const { left, top } = seat.getBoundingClientRect()
+    const animation = element.animate(
+      [{ transform: toTransform(position.current) }, { transform: `translate3d(${left}px, ${top}px, 0)` }],
+      { duration: useMotionStore.getState().reduced ? 0 : SETTLE_MS, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' },
+    )
+    settling.current = animation
+    animation.onfinish = () => {
+      settling.current = null
+      setDrag(null)
+    }
+  }
+
+  return { grid, attach, drag, start }
+}
+
+function toTransform({ x, y }: Point): string {
+  return `translate3d(${x}px, ${y}px, 0) scale(1.04)`
 }
 
 function pointOf(event: { clientX: number; clientY: number }): Point {
   return { x: event.clientX, y: event.clientY }
 }
 
-// a point more than half a seat away from every seat is on none of them, such as the middle of the ring
-function findSeat(grid: HTMLOListElement, point: Point): number | undefined {
-  let closest: number | undefined
+function findClosestSeat(grid: HTMLOListElement, point: Point): number {
+  let closest = 0
   let distance = Infinity
   Array.from(grid.children).forEach((seat, index) => {
     const { left, top, width, height } = seat.getBoundingClientRect()
-    const x = Math.abs(point.x - (left + width / 2))
-    const y = Math.abs(point.y - (top + height / 2))
-    const next = Math.hypot(x, y)
-    if (next < distance && x <= width && y <= height) {
+    const next = Math.hypot(point.x - (left + width / 2), point.y - (top + height / 2))
+    if (next < distance) {
       distance = next
       closest = index
     }

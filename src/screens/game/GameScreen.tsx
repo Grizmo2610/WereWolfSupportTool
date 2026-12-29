@@ -16,7 +16,7 @@ import { HostBar } from './HostBar.tsx'
 import { NightSummary } from './NightSummary.tsx'
 import { NightTurnView } from './NightTurnView.tsx'
 import { PhaseBackdrop } from './PhaseBackdrop.tsx'
-import { PlayersBoard } from './PlayersBoard.tsx'
+import { PlayersPanel } from './PlayersPanel.tsx'
 import { BonusTurnView, RoleNoticeView } from './RoleNoticeView.tsx'
 import { StickyActions } from './StickyActions.tsx'
 import { WinnerPanel } from './WinnerPanel.tsx'
@@ -41,14 +41,9 @@ export function GameScreen() {
       <HostBar />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside className="hidden lg:block">
-          {!resultShown && (
-            <>
-              <h2 className="mb-2 text-lg font-bold">{uiText.host.players}</h2>
-              <PlayersBoard />
-            </>
-          )}
+          {!resultShown && <PlayersPanel />}
         </aside>
-        <CurrentStep key={stepEvent?.seq} state={state} />
+        <div key={stepEvent?.seq} className="soft-in"><CurrentStep state={state} /></div>
       </div>
     </Page>
   )

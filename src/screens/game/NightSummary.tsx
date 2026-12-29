@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
@@ -26,15 +27,17 @@ export function NightSummary() {
       <StickyActions>
         <Button className="col-span-2" onClick={() => setConfirming(true)}>{night.resolve}</Button>
       </StickyActions>
-      {confirming && (
-        <ConfirmDialog
-          title={format(night.resolve_title, { round: state.round })}
-          message={night.resolve_message}
-          confirmLabel={night.resolve}
-          onCancel={() => setConfirming(false)}
-          onConfirm={() => dispatch({ type: 'resolve_night' })}
-        />
-      )}
+      <AnimatePresence>
+        {confirming && (
+          <ConfirmDialog
+            title={format(night.resolve_title, { round: state.round })}
+            message={night.resolve_message}
+            confirmLabel={night.resolve}
+            onCancel={() => setConfirming(false)}
+            onConfirm={() => dispatch({ type: 'resolve_night' })}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

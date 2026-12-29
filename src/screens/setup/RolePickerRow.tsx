@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 
+import { Collapse } from '../../components/Collapse.tsx'
 import { GearIcon } from '../../components/GearIcon.tsx'
 import { RoleRow } from '../../components/RoleRow.tsx'
 import { Stepper } from '../../components/Stepper.tsx'
@@ -27,7 +28,7 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
       aria-expanded={open}
       aria-controls={settingsId}
       onClick={() => setOpen(!open)}
-      className={`grid size-12 shrink-0 place-items-center rounded-xl border bg-elevated ${open ? 'border-primary text-primary' : 'border-line-strong text-text-2'}`}
+      className={`grid size-12 shrink-0 place-items-center rounded-xl border bg-elevated transition-colors duration-200 [&>svg]:transition-[rotate] [&>svg]:duration-300 ${open ? 'border-primary text-primary [&>svg]:rotate-90' : 'border-line-strong text-text-2'}`}
     >
       <GearIcon />
     </button>
@@ -37,10 +38,12 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
     <RoleRow
       roleId={roleId}
       aside={gear}
-      details={open && optionIds.length > 0 && (
-        <div id={settingsId} className="mt-3 space-y-2">
-          {optionIds.map((id) => <OptionSwitch key={id} id={id} draft={draft} />)}
-        </div>
+      details={optionIds.length > 0 && (
+        <Collapse id={settingsId} open={open}>
+          <div className="space-y-2 pt-3">
+            {optionIds.map((id) => <OptionSwitch key={id} id={id} draft={draft} />)}
+          </div>
+        </Collapse>
       )}
     >
       <Stepper

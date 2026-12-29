@@ -58,7 +58,7 @@ export function SetupScreen() {
           <h1 className="font-display text-3xl font-extrabold">{setup.title}</h1>
           <p className="shrink-0 text-sm text-text-2">{format(setup.step, { step: index + 1, total: STEPS.length })}</p>
         </header>
-        <Step draft={draft} />
+        <div key={index} className="soft-in"><Step draft={draft} /></div>
       </div>
     </Page>
   )

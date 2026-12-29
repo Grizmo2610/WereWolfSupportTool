@@ -16,7 +16,7 @@ export function Button({ tone = 'primary', className = '', type = 'button', ...r
   return (
     <button
       type={type}
-      className={`min-h-12 rounded-xl px-5 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-surface-2 disabled:text-text-2/75 ${TONE_CLASSES[tone]} ${className}`}
+      className={`min-h-12 rounded-xl px-5 py-3 text-base font-semibold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-surface-2 disabled:text-text-2/75 ${TONE_CLASSES[tone]} ${className}`}
       {...rest}
     />
   )

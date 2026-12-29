@@ -1,8 +1,9 @@
 import * as m from 'motion/react-m'
-import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 import { uiText } from '../content/ui.ts'
 import { Button } from './Button.tsx'
+import { useDialog } from './useDialog.ts'
 
 interface DrawerProps {
   title: string
@@ -13,20 +14,14 @@ interface DrawerProps {
 }
 
 export function Drawer({ title, children, onClose, confirm, wide }: DrawerProps) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  const dialog = useDialog()
   const titleId = useId()
-
-  useLayoutEffect(() => {
-    const element = dialog.current
-    element?.showModal()
-    return () => element?.close()
-  }, [])
 
   return (
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className={`mr-0 ml-auto h-dvh max-h-none w-full max-w-md bg-surface text-text backdrop:bg-night/80 ${wide ? 'lg:max-w-[52rem]' : ''}`}
+      className={`drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-surface text-text shadow-2xl shadow-night backdrop:bg-night/80 ${wide ? 'lg:max-w-3xl' : ''}`}
       onCancel={(event) => {
         event.preventDefault()
         onClose()

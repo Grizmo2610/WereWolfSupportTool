@@ -14,6 +14,8 @@ type HoldHandlers = Pick<ComponentProps<'button'>,
 
 export function useCardReveal() {
   const [heldIndex, setHeldIndex] = useState<number | null>(null)
+  // leaving the app hides the face without waiting for the card to turn back
+  const [hideAtOnce, setHideAtOnce] = useState(false)
   const [seenCards, setSeenCards] = useState<ReadonlySet<number>>(() => new Set())
   const [actionsLocked, setActionsLocked] = useState(false)
   const held = useRef<CardHold | null>(null)
@@ -25,6 +27,7 @@ export function useCardReveal() {
     if (held.current || document.hidden) return false
     held.current = { index, source }
     setHeldIndex(index)
+    setHideAtOnce(false)
     setSeenCards((seen) => seen.has(index) ? seen : new Set([...seen, index]))
     return true
   }
@@ -55,12 +58,16 @@ export function useCardReveal() {
     const area = stage.current
     const preventScroll = (event: WheelEvent) => event.preventDefault()
     area?.addEventListener('wheel', preventScroll, { passive: false })
-    window.addEventListener('blur', release)
-    document.addEventListener('visibilitychange', release)
+    const hide = () => {
+      setHideAtOnce(true)
+      release()
+    }
+    window.addEventListener('blur', hide)
+    document.addEventListener('visibilitychange', hide)
     return () => {
       area?.removeEventListener('wheel', preventScroll)
-      window.removeEventListener('blur', release)
-      document.removeEventListener('visibilitychange', release)
+      window.removeEventListener('blur', hide)
+      document.removeEventListener('visibilitychange', hide)
       window.clearTimeout(unlockTimer.current)
     }
   }, [])
@@ -100,5 +107,5 @@ export function useCardReveal() {
     }
   }
 
-  return { stage, heldIndex, seenCards, actionsLocked, getHoldHandlers, canAct }
+  return { stage, heldIndex, hideAtOnce, seenCards, actionsLocked, getHoldHandlers, canAct }
 }

@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '../components/Button.tsx'
@@ -95,16 +96,18 @@ export function HistoryScreen() {
         {deleting && <p role="status" className="mx-auto mb-4 max-w-3xl text-text-2">{history.deleting}</p>}
         {problem && <p role="alert" className="mx-auto mb-4 max-w-3xl text-danger">{history[problem]}</p>}
         <div ref={heading} tabIndex={-1} className="outline-none"><GameResult game={detail.game} state={detail.state} /></div>
-        {confirming && (
-          <ConfirmDialog
-            title={history.delete_title}
-            message={history.delete_message}
-            confirmLabel={history.delete}
-            danger
-            onCancel={() => setConfirming(false)}
-            onConfirm={() => void removeGame()}
-          />
-        )}
+        <AnimatePresence>
+          {confirming && (
+            <ConfirmDialog
+              title={history.delete_title}
+              message={history.delete_message}
+              confirmLabel={history.delete}
+              danger
+              onCancel={() => setConfirming(false)}
+              onConfirm={() => void removeGame()}
+            />
+          )}
+        </AnimatePresence>
       </Page>
     )
   }

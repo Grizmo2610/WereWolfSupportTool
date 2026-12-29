@@ -6,13 +6,13 @@ export const UI_SCHEMA = {
     'deleting', 'read_failed', 'detail_failed', 'delete_failed',
   ],
   factions: ['village', 'wolf', 'neutral', 'couple'],
-  common: ['confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
+  common: ['motion', 'confirm', 'cancel', 'close', 'next', 'back', 'seat', 'decrease', 'increase'],
   handover: [
     'host_hold', 'give_to', 'return_to', 'host', 'i_am', 'set_pass', 'set_pass_hint', 'pass_on', 'done', 'review',
     'review_hint', 'enter_pass', 'enter_pass_hint', 'wrong_pass', 'reset_pass', 'host_reset_hold', 'new_pass', 'new_pass_hint',
     'has_pass', 'no_pass',
   ],
-  seats: ['heading', 'reminder', 'instructions', 'wrap', 'previous', 'next', 'selected', 'none_selected', 'neighbor'],
+  seats: ['heading', 'reminder', 'instructions', 'wrap'],
   setup: [
     'title', 'step', 'mode_heading', 'mode_no_card', 'mode_no_card_hint', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
@@ -28,7 +28,7 @@ export const UI_SCHEMA = {
   ],
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
-    'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'dead', 'pending',
+    'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
     'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed',
   ],
   night: [

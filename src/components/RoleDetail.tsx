@@ -40,7 +40,7 @@ export function RoleDetail({ roleIds, options, onClose }: RoleDetailProps) {
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-surface text-text"
+      className="popup fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-surface text-text"
       onCancel={(event) => {
         event.preventDefault()
         onClose()

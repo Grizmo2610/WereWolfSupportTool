@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
@@ -51,14 +52,16 @@ export function VotePanel() {
       <StickyActions>
         <Button className="col-span-2" disabled={choice === null} onClick={() => setConfirming(true)}>{common.confirm}</Button>
       </StickyActions>
-      {confirming && (
-        <ConfirmDialog
-          title={day.lynch_title}
-          message={message}
-          onCancel={() => setConfirming(false)}
-          onConfirm={() => dispatch({ type: 'lynch', targetIds })}
-        />
-      )}
+      <AnimatePresence>
+        {confirming && (
+          <ConfirmDialog
+            title={day.lynch_title}
+            message={message}
+            onCancel={() => setConfirming(false)}
+            onConfirm={() => dispatch({ type: 'lynch', targetIds })}
+          />
+        )}
+      </AnimatePresence>
     </>
   )
 }
