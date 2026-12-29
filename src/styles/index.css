@@ -155,6 +155,11 @@
 }
 
 @layer components {
+  :is(.drawer, .popup):not([open]),
+  :is(.drawer, .popup):not([open])::backdrop {
+    pointer-events: none;
+  }
+
   .drawer {
     translate: 100% 0;
     transition: translate 280ms var(--ease-out), display 280ms allow-discrete, overlay 280ms allow-discrete;

@@ -45,6 +45,7 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void) {
     // a tile can be picked up again before the last one has landed
     if (settling.current) {
       settling.current.onfinish = null
+      settling.current.cancel()
       settling.current = null
       setDrag(null)
     }
@@ -63,7 +64,7 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void) {
     function follow() {
       scrollAtEdge(scroller, point.y)
       place({ x: point.x - offset.x, y: point.y - offset.y })
-      const next = findClosestSeat(list, point)
+      const next = findSeat(list, point) ?? from
       if (next !== target) {
         target = next
         setDrag({ id, target, width: bounds.width, height: bounds.height })
@@ -97,7 +98,12 @@ export function useSeatDrag(onDrop: (from: number, to: number) => void) {
 
     function onRelease(release: PointerEvent) {
       if (release.pointerId !== pointerId) return
-      if (isLifted) onDrop(from, target)
+      if (isLifted) {
+        // the pointer may have moved since the last frame
+        target = findSeat(list, pointOf(release)) ?? from
+        setDrag({ id, target, width: bounds.width, height: bounds.height })
+        onDrop(from, target)
+      }
       stop()
     }
 
@@ -168,7 +174,13 @@ function pointOf(event: { clientX: number; clientY: number }): Point {
   return { x: event.clientX, y: event.clientY }
 }
 
-function findClosestSeat(grid: HTMLOListElement, point: Point): number {
+// a drop further than one seat outside the grid changes nothing
+function findSeat(grid: HTMLOListElement, point: Point): number | undefined {
+  const area = grid.getBoundingClientRect()
+  const margin = grid.children[0]!.getBoundingClientRect().height
+  if (point.x < area.left - margin || point.x > area.right + margin || point.y < area.top - margin || point.y > area.bottom + margin) {
+    return undefined
+  }
   let closest = 0
   let distance = Infinity
   Array.from(grid.children).forEach((seat, index) => {

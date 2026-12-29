@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { useMotionStore } from '../store/motionStore.ts'
 import { useLinger } from './useLinger.ts'
 
 // the face leaves the page as soon as the card has turned back
@@ -15,7 +16,8 @@ interface FlipCardProps {
 
 export function FlipCard({ open, back, face, faceId, hideAtOnce = false }: FlipCardProps) {
   const lingering = useLinger(open, TURN_BACK_MS)
-  const shown = open || (lingering && !hideAtOnce)
+  const reducedMotion = useMotionStore((store) => store.reduced)
+  const shown = open || (lingering && !hideAtOnce && !reducedMotion)
 
   return (
     <div className="flip-card" data-open={open || undefined}>
