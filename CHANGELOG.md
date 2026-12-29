@@ -37,5 +37,3 @@
 - Bổ sung thiết kế thẻ vai trò, mẫu Dân làng và Sói, cùng kịch bản chạy thử thủ công.
 - Chốt thời điểm kiểm tra thắng và công bố người chết theo, cùng luật của Sói Đầu Đàn, Thợ Săn, Sát Nhân, Tiên Tri và Kẻ Bị Nguyền; bỏ hai luật tùy chọn không còn dùng.
 - Kẻ Phá Rối tự chọn hai người để đổi role và có tùy chọn thông báo cho làng; bổ sung luật cho người chết chưa công bố và kỹ năng khi nhận role mới, kể cả Thợ Săn và Cupid nhận role sau đêm 1.
-
-[Hướng dẫn viết changelog](design/CHANGELOG_GUIDE.md)
