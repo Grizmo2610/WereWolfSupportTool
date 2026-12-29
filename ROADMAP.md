@@ -230,3 +230,5 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [ ] Đưa APK lên GitHub Releases, đánh dấu bản thử
 - [ ] Chơi một ván khi tắt mạng
 - [ ] Sửa lỗi gặp phải, xuất APK cài đè được
+
+2026-12-29: nhánh `android-app` build APK debug trên GitHub (run 52463822786), kịch bản máy ảo Android 35 và 26 đạt. Còn lại: thử trên điện thoại thật (bước 6), khóa ký và phát hành 0.2.0 (bước 7).
