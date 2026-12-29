@@ -22,7 +22,7 @@
     <a href="design/00_overview_and_architecture.md"><strong>Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/Grizmo2610/WereWolfSupportTool">View Demo</a>
+    <a href="https://werewolfsupporttool.pages.dev">View Demo</a>
     &middot;
     <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=bug&template=bug-report.md">Report Bug</a>
     &middot;
@@ -34,7 +34,7 @@
 
 ## About The Project
 
-[![Product Name Screen Shot][product-screenshot]](https://github.com/Grizmo2610/WereWolfSupportTool)
+[![Product Name Screen Shot][product-screenshot]](https://werewolfsupporttool.pages.dev)
 
 **Ma Sói** replaces the host's notebook in a face-to-face game of Werewolf. The app calls each role in order with narration to read aloud, records what happens at night, and works out who dies and which side wins. The host confirms every step on one shared device, and the game keeps working without a network. The interface is in Vietnamese.
 
@@ -130,7 +130,7 @@ Open the app once, then turn the network off and reload.
 
 ### 4. Install on a Phone
 
-Open the app over HTTPS and add it to the home screen. A plain HTTP address on the local network is not enough, because browsers block the encryption and offline features the app needs.
+Open [werewolfsupporttool.pages.dev](https://werewolfsupporttool.pages.dev) and add it to the home screen. A plain HTTP address on the local network is not enough, because browsers block the encryption and offline features the app needs.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -158,7 +158,7 @@ Open the app over HTTPS and add it to the home screen. A plain HTTP address on t
 * [x] Both game modes, log, undo and history
 * [x] UI animations, home screen install and offline play
 * [x] Full test scenario run in the browser
-* [ ] Deployment to Cloudflare Pages
+* [x] Deployment to Cloudflare Pages
 * [ ] Testing on real phones
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.

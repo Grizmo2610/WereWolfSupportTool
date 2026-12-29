@@ -36,7 +36,7 @@
 | Phần 5: lịch sử, hiệu ứng, chạy offline | done |
 | Phần 6: kiểm tra toàn bộ | done |
 | Sửa theo góp ý: xếp chỗ, giấu role, hiệu ứng mềm | done |
-| Phần 7: đưa lên mạng | not started |
+| Phần 7: đưa lên mạng | in progress |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
 

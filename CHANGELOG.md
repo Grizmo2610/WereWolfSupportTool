@@ -21,6 +21,7 @@
 - Có Lịch sử các ván đã kết thúc hoặc đã hủy, xem lại vai trò, log và xóa từng ván.
 - Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
 - Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
+- Chơi được trên mạng tại https://werewolfsupporttool.pages.dev, mở một lần rồi dùng được khi tắt mạng.
 - Logo và mặt sau thẻ.
 - Danh sách người chơi mở ra toàn thẻ úp, quản trò bấm thẻ nào thì thẻ đó lật ra role; đóng danh sách thì mọi thẻ úp lại.
 - Ngăn kéo, hộp xác nhận, cài đặt của role và thẻ mở đóng mềm hơn. Nút **Hiệu ứng chuyển động** bật được hiệu ứng cả khi máy đang tắt.

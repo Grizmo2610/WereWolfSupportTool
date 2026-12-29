@@ -165,6 +165,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Sửa lỗi kéo một người xong không kéo được nữa
 
 ## Phần 7. Đưa lên mạng
-- [ ] Hazel đăng nhập Cloudflare, triển khai bản build
+- [x] Triển khai lên Cloudflare Pages, nối với nhánh `main`: https://werewolfsupporttool.pages.dev
+- [x] Chạy thử trên bản mạng: A1–A9, A11, B16, chơi trọn ván khi tắt mạng
 - [ ] Cài thử trên điện thoại thật, chơi một ván khi tắt mạng
 - [ ] Ghi số phiên bản và ngày phát hành vào `CHANGELOG.md`
