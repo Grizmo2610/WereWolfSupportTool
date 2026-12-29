@@ -44,7 +44,7 @@ jobs:
           check 'npm ci' npm ci
           check 'npm run lint' npm run lint
           check 'npm run build:app' npm run build:app
-          check 'Android SDK 37' sdkmanager 'platforms;android-37'
+          check 'Android SDK 37' "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0'
           cd android
           check 'assembleDebug' ./gradlew assembleDebug
           check 'Debug APK exists' test -s app/build/outputs/apk/debug/app-debug.apk
