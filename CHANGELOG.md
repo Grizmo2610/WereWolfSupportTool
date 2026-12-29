@@ -8,7 +8,7 @@
 - Chơi được một ván có bài từ đầu đến cuối với Dân thường, Sói, Tiên Tri, Bảo Vệ và Phù Thủy: tạo ván, gọi đêm, công bố, bỏ phiếu, thắng thua, log, hoàn tác, hủy ván. Ván được lưu trên máy sau mỗi thao tác.
 - Mô tả ngắn, mô tả chi tiết và lời dẫn cho 38 role trong `content/roles.yaml`, sửa được mà không cần đụng tới code.
 - Hình minh họa SVG cho đủ 38 role theo phong cách thẻ mẫu, lưu trong `assets/roles/`.
-- Sắp xếp chỗ ngồi bằng cách nhấn giữ rồi kéo, hoặc bằng nút lùi và tiến một ghế; sửa được cả giữa ván khi không có lượt đêm đang mở.
+- Sắp xếp chỗ ngồi bằng cách kéo thả trong lưới, chuột và ngón tay đều kéo được ngay; sửa được cả giữa ván khi không có lượt đêm đang mở.
 - Đồng hồ thảo luận có tạm dừng, chạy tiếp, kết thúc sớm và báo khi sắp hết giờ.
 - Log chia theo từng đêm và ngày; màn Kết thúc hiện role và tình trạng của mọi người.
 - Nút bánh răng trên dòng của role khi tạo ván chứa tùy chọn riêng của role đó; bước luật chỉ còn luật chung.
@@ -22,7 +22,9 @@
 - Chế độ không bài: app chia vai trò ngẫu nhiên, lần lượt đưa máy cho từng người, giữ thẻ để xem và thả tay là úp lại. Mỗi người đặt được pass, quản trò đặt lại được khi quên.
 - Xem lại thẻ và trang "Các role trong ván" cho người chơi. Quản trò phải nhấn giữ 1 giây mới về bảng điều khiển; tải lại trang hay bấm Back không làm lộ thẻ.
 - Logo và mặt sau thẻ.
-- Nền chuyển dần giữa đêm và ngày, đốm ma trơi ở Trang chủ và ban đêm; tắt khi máy bật giảm chuyển động. Trên máy tính, chỗ ngồi xếp thành vòng.
+- Danh sách người chơi mở ra toàn thẻ úp, quản trò bấm thẻ nào thì thẻ đó lật ra role; đóng danh sách thì mọi thẻ úp lại.
+- Ngăn kéo, hộp xác nhận, cài đặt của role và thẻ mở đóng mềm hơn. Nút **Hiệu ứng chuyển động** bật được hiệu ứng cả khi máy đang tắt.
+- Nền chuyển dần giữa đêm và ngày, đốm ma trơi ở Trang chủ và ban đêm; tắt khi máy bật giảm chuyển động.
 - Tải lại trang khi người chơi đang cầm máy thì vào thẳng màn khóa, không qua Trang chủ.
 - Không lưu được lúc chuyển máy thì máy vẫn ở người đang cầm và báo lỗi; bấm lại để thử lần nữa.
 

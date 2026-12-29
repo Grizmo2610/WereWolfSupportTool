@@ -1,6 +1,6 @@
 # Kết quả chạy kịch bản
 
-Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lần chạy: 29/12/2026, trước khi phát hành.
+Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lần chạy: 29/12/2026, trước khi phát hành. Phần xếp chỗ, bảng người chơi và hiệu ứng được chạy lại sau khi sửa cùng ngày.
 
 | Cách chạy | Nghĩa |
 |---|---|
@@ -22,6 +22,7 @@ Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lầ
 | A7 | Trên app | Đạt |
 | A8 | Trên app | Đạt |
 | A9 | Trên app | Đạt |
+| A10 | Trên app | Đạt |
 
 ## Phát role và giữ kín role
 
@@ -42,6 +43,8 @@ Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lầ
 | B13 | Trên app | Đạt |
 | B14 | Trên app | Đạt |
 | B15 | Trên app | Đạt |
+| B16 | Trên app | Đạt |
+| B17 | Trên app | Đạt |
 
 ## Ban đêm
 

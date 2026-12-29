@@ -32,6 +32,7 @@ Kiểm tra khi tạo ván: tên không trùng; tổng role bằng số người 
 - Người chơi chỉ cầm máy ở màn Phát role, Xem lại thẻ, Các role trong ván và khi được cho xem role mới (mục 4). Các màn này không có nút của quản trò và không lộ thông tin của người khác.
 - Từ màn của người chơi về bảng quản trò phải **nhấn giữ**. Nếu tải lại trang, bấm Back hoặc bấm Tiếp tục trong lúc người chơi cầm máy, app mở màn "Đưa máy cho..." hoặc "Trả máy cho quản trò", không mở thẳng bảng quản trò.
 - Bảng quản trò hiện role của mọi người, nên không đưa cho người chơi xem.
+- Bổ sung 29/12/2026: danh sách người chơi mở ra toàn thẻ úp, quản trò bấm thẻ nào mới thấy role của người đó (`07_ui` mục Bảng người chơi).
 
 ## 2. Phát role (không bài)
 1. Quản trò bấm bắt đầu phát, app hiện "Đưa máy cho An".

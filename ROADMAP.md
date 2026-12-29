@@ -157,6 +157,12 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Xem từng ảnh: chữ đè nhau, bị cắt, quá nhỏ, khó đọc trên nền, bố cục lệch, nút bị che
 - [x] Thử tên dài, 24 người, mô tả dài nhất và cỡ chữ hệ thống lớn
 
+### 6.3 Góp ý của Hazel ngày 29/12
+- [x] Xếp chỗ: bỏ vòng ghế, dùng lưới ở mọi cỡ máy, kéo được ngay
+- [x] Bảng người chơi: thẻ úp, bấm mới lật ra role
+- [x] Cài skill `emil-design-eng` và `gestures`, làm mềm ngăn kéo, hộp xác nhận, bánh răng và lật thẻ
+- [x] Nút bật tắt hiệu ứng trong app
+
 ## Phần 7. Đưa lên mạng
 - [ ] Hazel đăng nhập Cloudflare, triển khai bản build
 - [ ] Cài thử trên điện thoại thật, chơi một ván khi tắt mạng

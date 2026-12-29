@@ -17,11 +17,12 @@
 | A2 | Không bài, 8 người | Chọn 7 role, rồi 8, rồi 9 | Chỉ khi đủ 8 role mới bắt đầu được |
 | A3 | Có bài, 8 người | Chọn 1 Sói, 1 Tiên Tri. Ở ván khác chọn 9 role | 2 role: bắt đầu được, 6 người còn lại được tính là Dân thường. 9 role: không bắt đầu được |
 | A4 | Ván mẫu, chưa bắt đầu | Kéo Dũng vào giữa An và Bình | Thứ tự: An, Dũng, Bình, Chi, Hà, Khoa, Lan, Minh. Số ghế cập nhật ngay |
-| A5 | Tiếp A4 | Chọn An, rồi chọn Minh | An: Minh và Dũng được viền. Minh: Lan và An được viền |
-| A6 | Tiếp A4 | Chọn Dũng, bấm nút tiến một ghế hai lần | Thứ tự về lại An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh |
+| A5 | Tiếp A4 | Xem ô cuối. Trên máy tính, bấm chuột vào một ô rồi kéo ngay, không giữ | Ô cuối ghi "Cạnh ghế 1". Ô đi theo chuột ngay, các ô khác dạt ra |
+| A6 | Tiếp A4 | Chọn ô Dũng bằng bàn phím, bấm phím mũi tên phải hai lần | Thứ tự về lại An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh |
 | A7 | Màn Tạo ván | Tìm Ma Cà Rồng trong danh sách role | Không có. Bắt đầu ván thì trang "Các role trong ván" và lượt đêm cũng không có |
 | A8 | Màn Tạo ván trên điện thoại, 12 người | Kéo người ở ghế 1 xuống sát mép dưới rồi thả ở ghế cuối | Lưới tự cuộn, các ô khác dạt ra, số ghế cập nhật khi thả. Ô cuối ghi "Cạnh ghế 1". Màu lặp lại sau 8 người nhưng luôn kèm số ghế |
 | A9 | Màn Tạo ván | Ở bước role: xem dòng Tiên Tri, Phù Thủy, Bảo Vệ và Kẻ Phá Rối khi số lượng là 0, thêm từng role rồi bấm bánh răng. Xem dòng Dân thường. Sang bước luật | Số lượng 0 thì không có bánh răng, thêm role thì có, Dân thường không bao giờ có. "Tiên Tri thấy phe Trung lập" và "Thông báo khi Kẻ Phá Rối dùng kỹ năng" nằm trong cài đặt của role và đang tắt. Bước luật chỉ còn "Lộ role khi chết" và thời gian. Không có luật cho Kẻ Bị Nguyền chết vì nguyên nhân khác thành Sói, không có luật "Sói không chốt thì không ai chết" |
+| A10 | Màn Xếp chỗ trên điện thoại | Kéo ở dấu chấm góc ô; chạm giữ ngắn trên ô rồi kéo; vuốt nhanh trên ô | Hai cách đầu dời được ô. Vuốt nhanh thì trang cuộn, thứ tự giữ nguyên |
 
 ## 3. Phát role và giữ kín role
 Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu, có 1 Sói, 1 Tiên Tri và 6 Dân thường, trừ khi ghi khác.
@@ -43,6 +44,8 @@ Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu
 | B13 | Có Cupid. Đêm 1 ghép An với Hà | Mở Xem lại thẻ, chọn An, giữ từng thẻ, mở **Xem chi tiết**, rồi **Xong** | Có 2 thẻ, giữ thẻ nào chỉ mở thẻ đó. Màn chi tiết giải thích cả hai. **Xong** về danh sách tên |
 | B14 | Có Bảo Vệ. Một ván bật, một ván tắt "Bảo Vệ tự bảo vệ" | Mở chi tiết Bảo Vệ ở mỗi ván | Mô tả ghi đúng theo luật của ván đó |
 | B15 | Lượt của An | Xoay ngang điện thoại rồi giữ thẻ. Trên máy tính thì giữ phím cách. Bật giảm chuyển động rồi giữ thẻ | Thẻ co theo chiều cao, mô tả vẫn chỉ hiện khi giữ. Phím cách mở thẻ, thả ra thì úp. Khi giảm chuyển động, thẻ đổi mặt ngay |
+| B16 | Đang trong đêm 1, Dũng đã gán Sói | Trên máy tính, xem cột trái, bấm **Người chơi**, bấm thẻ Dũng, bấm **Người chơi** hai lần | Lúc đầu không thấy ai. Mở ra toàn thẻ úp. Chỉ thẻ Dũng lật ra Sói. Đóng rồi mở lại thì mọi thẻ đều úp |
+| B17 | Máy đang tắt hiệu ứng động | Ở Trang chủ bật **Hiệu ứng chuyển động**, tải lại, mở bảng điều khiển, một thẻ và cài đặt sau bánh răng. Sau đó tắt nút | Khi bật: ngăn kéo trượt, thẻ lật, cài đặt mở dần, lựa chọn còn nguyên sau khi tải lại. Khi tắt: mọi thứ đổi ngay |
 
 ## 4. Ban đêm
 Dùng ván mẫu.

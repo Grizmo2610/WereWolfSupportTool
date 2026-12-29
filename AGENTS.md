@@ -35,6 +35,7 @@
 | Phần 4: đủ role và luật | done |
 | Phần 5: lịch sử, hiệu ứng, chạy offline | done |
 | Phần 6: kiểm tra toàn bộ | done |
+| Sửa theo góp ý: xếp chỗ, giấu role, hiệu ứng mềm | done |
 | Phần 7: đưa lên mạng | not started |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
@@ -78,7 +79,7 @@ README còn lưu phần giới thiệu và hướng dẫn của bản online cũ
 
 ## 9. Công cụ Codex trong repo
 
-- Skill nằm trong `.agents/skills/`. Dùng `vercel-react-best-practices` cho React/Vite, `frontend-design` và `web-design-guidelines` cho UI, `motion` cho hiệu ứng, `web-pwa-offline-first` cho PWA. Chỉ dùng `dexiejs` nếu đã chọn Dexie cho IndexedDB.
+- Skill nằm trong `.agents/skills/`. Dùng `vercel-react-best-practices` cho React/Vite, `frontend-design` và `web-design-guidelines` cho UI, `motion`, `emil-design-eng` và `gestures` cho hiệu ứng và kéo thả, `web-pwa-offline-first` cho PWA. Chỉ dùng `dexiejs` nếu đã chọn Dexie cho IndexedDB.
 - Cấu hình MCP nằm trong [.codex/config.toml](.codex/config.toml). Dùng Context7 để tra tài liệu thư viện theo phiên bản đang dùng, Playwright để thao tác trên app theo kịch bản thủ công và Chrome DevTools để kiểm tra lỗi trình duyệt, responsive hoặc hiệu năng.
 
 ## 10. Khi gần hết hạn mức

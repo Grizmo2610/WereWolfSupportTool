@@ -20,7 +20,7 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
 Ở trang chủ bấm **Ván mới**. Nếu đang có ván dở, app hỏi lại trước. Tạo ván mới thì ván cũ được lưu với trạng thái đã hủy.
 
 1. Chọn **Không bài** hoặc **Có bài**, nhập tên người chơi. Bấm **Thêm người chơi** để thêm ô. Tên không được để trống hoặc trùng nhau. Bấm **Tiếp theo**.
-2. Xếp chỗ ngồi cho đúng vòng ngoài đời: nhấn giữ để kéo, hoặc chọn một người rồi bấm **Lùi một ghế**, **Tiến một ghế**. Người cuối ngồi cạnh người đầu.
+2. Xếp chỗ ngồi cho đúng vòng ngoài đời: kéo ô tới chỗ mới. Trên điện thoại, kéo ở dấu chấm góc ô. Người cuối ngồi cạnh người đầu.
 3. Chọn số lượng từng role.
    - Cần ít nhất 1 Sói. Song Sinh phải đủ 2 người. Bà Ngoại và Khăn Đỏ phải đi cùng nhau.
    - **Không bài:** tổng số role phải bằng số người chơi, kể cả Dân thường.
@@ -91,7 +91,7 @@ Người chết theo sau khi treo được hiện là **Chờ công bố**. Ch�
 - Lỡ đóng app: mở lại và bấm **Tiếp tục**. Ván được lưu sau mỗi thao tác. Nếu lúc đóng máy đang ở tay người chơi, app hiện màn đưa máy hoặc trả máy chứ không mở thẳng bảng quản trò. Đồng hồ thảo luận không được lưu, bạn bật lại.
 - **Lịch sử** ở trang chủ có các ván đã kết thúc hoặc đã hủy. Mở một ván để xem vai trò và log, hoặc bấm **Xóa ván**. Ván đang chơi không hiện ở đây để giữ kín vai trò.
 
-Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Bảng quản trò và log lộ vai trò của mọi người, đừng để người chơi nhìn thấy.
+Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Trong **Người chơi**, mọi thẻ đều úp, bạn bấm thẻ nào thì thẻ đó lật ra. Nút **Hiệu ứng chuyển động** bật hoặc tắt chuyển động. Bảng quản trò và log có thể lộ vai trò, đừng để người chơi nhìn thấy.
 
 ### Cài app và chơi khi mất mạng
 
