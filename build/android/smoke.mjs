@@ -326,8 +326,8 @@ async function assertSecureWindow() {
   })
 }
 
-async function holdButton(label, duration) {
-  const { x, y } = await waitFor(`hold button ${label}`, () => evaluate((name) => {
+async function touchButton(label, duration = 0) {
+  const { x, y } = await waitFor(`touch button ${label}`, () => evaluate((name) => {
     const button = [...document.querySelectorAll('button')].find((element) =>
       (element.getAttribute('aria-label') || element.textContent.trim()) === name && element.getClientRects().length)
     if (!button) return null
@@ -336,15 +336,16 @@ async function holdButton(label, duration) {
     return { x: left + width / 2, y: top + height / 2 }
   }, label))
   await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
-  await delay(duration)
+  if (duration > 0) await delay(duration)
   await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 }
 
 async function showDetails() {
-  await click('Bảng điều khiển')
+  // A fresh pointer press clears the release guard left by returning to the host.
+  await touchButton('Bảng điều khiển')
   await click('Xem lại thẻ', 'dialog[open] button')
   await click('1Bình')
-  await holdButton('Giữ để xem', 450)
+  await touchButton('Giữ để xem', 450)
   await click('Xem chi tiết')
   await waitFor('role details', () => evaluate(() => Boolean(document.querySelector('dialog[open]'))))
 }
@@ -375,11 +376,11 @@ async function api35Checks() {
     await assertSecureWindow()
     for (const name of ['Bình', 'An', 'Chi', 'Dũng']) {
       await click(`Tôi là ${name}`)
-      await holdButton('Giữ để xem', 450)
+      await touchButton('Giữ để xem', 450)
       if (await hasText('Xem chi tiết')) throw new Error('Role details were available during dealing')
       await click('Chuyển máy')
     }
-    await holdButton('Quản trò: giữ để mở', 1200)
+    await touchButton('Quản trò: giữ để mở', 1200)
     await showDetails()
     await assertSecureWindow()
   })
@@ -390,7 +391,7 @@ async function api35Checks() {
     await assertSecureWindow()
   })
   await check('Backgrounding the app hid role details and locked the handover (L3)', async () => {
-    await holdButton('Quản trò: giữ để mở', 1200)
+    await touchButton('Quản trò: giữ để mở', 1200)
     await showDetails()
     shell('input', 'keyevent', 'KEYCODE_HOME')
     await waitForBackground()
