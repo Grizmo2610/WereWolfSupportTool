@@ -10,6 +10,7 @@ const updateText = 'Cập nhật Android System WebView'
 const timeoutMs = 15_000
 let socket
 let port
+let pageUrl
 let messageId = 0
 
 const adb = (...args) => execFileSync('adb', args, { timeout: 30_000, maxBuffer: 16 * 1024 * 1024 })
@@ -23,7 +24,8 @@ async function check(label, run) {
     await run()
     annotation('notice', label)
   } catch (error) {
-    annotation('error', `${label}: ${error.message}`)
+    annotation('error', shortLine(`${label}: ${error.message}`))
+    await diagnoseFailure()
     throw error
   }
 }
@@ -44,10 +46,20 @@ async function waitFor(label, condition) {
 }
 
 function connect(url) {
-  socket = new WebSocket(url)
   return new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true })
-    socket.addEventListener('error', () => reject(new Error('Could not connect to the WebView')), { once: true })
+    const connection = new WebSocket(url)
+    function fail() {
+      clearTimeout(timer)
+      connection.close()
+      reject(new Error('Could not connect to the WebView'))
+    }
+    const timer = setTimeout(fail, 2000)
+    connection.addEventListener('open', () => {
+      clearTimeout(timer)
+      socket = connection
+      resolve()
+    }, { once: true })
+    connection.addEventListener('error', fail, { once: true })
   })
 }
 
@@ -55,7 +67,7 @@ function disconnect() {
   socket?.close()
   socket = undefined
   if (port) adb('forward', '--remove', `tcp:${port}`)
-  port = undefined
+  port = pageUrl = undefined
 }
 
 function cdp(method, params) {
@@ -83,16 +95,24 @@ function cdp(method, params) {
   })
 }
 
-async function evaluate(fn, ...args) {
+async function evaluateExpression(expression) {
   const response = await cdp('Runtime.evaluate', {
-    expression: `(${fn})(...${JSON.stringify(args)})`,
+    expression,
     returnByValue: true,
   })
   if (response.exceptionDetails) {
     throw new Error(response.exceptionDetails.exception?.description ?? response.exceptionDetails.text)
   }
+  if (response.wasThrown) throw new Error(response.result.description)
   return response.result.value
 }
+
+const evaluate = (fn, ...args) => evaluateExpression(`(${fn})(...${JSON.stringify(args)})`)
+
+// Keep this expression compatible with the stock WebView, including the errorPath page.
+const readPage = () => evaluateExpression(
+  '({ url: location.href, text: document.body ? document.body.innerText : "" })',
+)
 
 async function launch() {
   const result = shell('am', 'start', '-W', '-n', `${appId}/.MainActivity`)
@@ -100,22 +120,103 @@ async function launch() {
 }
 
 const processId = () => shell('pidof', appId).trim().split(/\s+/)[0]
-const foregroundWindow = () => shell('dumpsys', 'window', 'windows').split('\n').find((line) => line.includes('mCurrentFocus='))
+const foregroundWindow = () => shell('dumpsys', 'window').match(/^.*\bmCurrentFocus=.+/m)?.[0]
+function resumedActivity() {
+  const activities = shell('dumpsys', 'activity', 'activities')
+  return activities.match(/^.*\btopResumedActivity\s*[:=]\s*ActivityRecord\{.+/m)?.[0] ??
+    activities.match(/^.*\bm?ResumedActivity\s*[:=]\s*ActivityRecord\{.+/m)?.[0]
+}
+
+const waitForBackground = () => waitFor('another activity to resume', () => {
+  const activity = resumedActivity()
+  return activity && !activity.includes(`${appId}/`)
+})
+const waitForApp = () => waitFor('the app activity to resume', () => resumedActivity()?.includes(`${appId}/`))
+
 const noCrash = () => {
   const log = adb('logcat', '-b', 'crash', '-d').toString()
   if (log.includes(`Process: ${appId},`)) throw new Error('App crashed. See logcat.txt.')
   if (!processId()) throw new Error('App process stopped')
 }
 
+async function findPage() {
+  if (!port) {
+    const pid = processId()
+    if (!pid) return
+    port = adb('forward', 'tcp:0', `localabstract:webview_devtools_remote_${pid}`).toString().trim()
+  }
+  const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(2000) })
+  const pages = (await response.json()).filter((page) => page.type === 'page')
+  const page = pages.find((page) => /^https?:/.test(page.url))
+  pageUrl = (page ?? pages[0])?.url
+  return page?.webSocketDebuggerUrl
+}
+
 async function attach() {
-  const pid = await waitFor('the app process', processId)
-  port = adb('forward', 'tcp:0', `localabstract:webview_devtools_remote_${pid}`).toString().trim()
-  const url = await waitFor('the WebView page', async () => {
-    const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(2000) })
-    const pages = await response.json()
-    return pages.find((page) => page.type === 'page' && /^https?:/.test(page.url))?.webSocketDebuggerUrl
-  })
+  const url = await waitFor('the WebView page', findPage)
   await connect(url)
+}
+
+function visibleText() {
+  const path = '/sdcard/werewolf-smoke.xml'
+  const result = shell('uiautomator', 'dump', path)
+  if (!result.includes('dumped to:')) throw new Error(result.trim())
+  const xml = shell('cat', path)
+  return [...xml.matchAll(/<node\b[^>]+>/g)]
+    .filter(([node]) => node.includes(`package="${appId}"`))
+    .flatMap(([node]) => [...node.matchAll(/\s(?:text|content-desc)="([^"]+)"/g)].map(([, value]) => value))
+    .join('\n')
+}
+
+async function startupText() {
+  if (api === '35') return (await readPage()).text
+  // Older WebViews can expose the rendered page to accessibility even if CDP is unavailable.
+  const page = await probeWebView()
+  if (page?.text.includes(homeText) || page?.text.includes(updateText)) return page.text
+  return visibleText()
+}
+
+async function probeWebView() {
+  return bestEffort(async () => {
+    if (socket?.readyState !== WebSocket.OPEN) {
+      const url = await findPage()
+      if (!url) return
+      await connect(url)
+    }
+    return readPage()
+  })
+}
+
+const shortLine = (value) => String(value).replace(/\s+/g, ' ').trim().slice(0, 240)
+
+async function bestEffort(read) {
+  try {
+    return await read()
+  } catch {
+    return undefined
+  }
+}
+
+async function diagnoseFailure() {
+  const [window, activity, provider, page, log] = await Promise.all([
+    bestEffort(foregroundWindow),
+    bestEffort(resumedActivity),
+    bestEffort(() => shell('dumpsys', 'webviewupdate').match(/^.*Current WebView package.*$/m)?.[0]),
+    probeWebView(),
+    bestEffort(() => adb('logcat', '-d', '-t', '3000', '-v', 'brief').toString()),
+  ])
+  const text = (page?.text?.trim() || await bestEffort(visibleText))?.split('\n')[0]
+  const relevant = log?.split('\n').filter((line) =>
+    /minimizeApp|moveTaskToBack|webview-update|net::ERR_|AndroidRuntime|webview version|WebViewFactory|chromium.*(?:CONSOLE|ERROR)/i.test(line) ||
+    (line.includes(appId) && /ActivityTaskManager|ActivityManager|Capacitor/.test(line)),
+  ).slice(-3) ?? []
+  for (const line of [
+    `Focus: ${window?.trim() || 'unavailable'}`,
+    `Activity: ${activity?.trim() || 'unavailable'}`,
+    provider ?? 'Current WebView package: unavailable',
+    `Page: ${shortLine(page?.url || pageUrl || 'unavailable').slice(0, 100)} | Text: ${text?.trim() || 'unavailable'}`,
+    ...(relevant.length ? relevant : ['Logcat: no matching lines']),
+  ]) annotation('notice', shortLine(line))
 }
 
 const screenshot = (name) => writeFileSync(`${output}/${name}.png`, adb('exec-out', 'screencap', '-p'))
@@ -171,13 +272,14 @@ async function createGame(checkSetupBack = false) {
 }
 
 async function checkHomeBack() {
+  await waitForApp()
+  const pid = processId()
   back()
-  await waitFor('the launcher', () => {
-    const focus = foregroundWindow()
-    return focus?.includes('Window{') && !focus.includes(appId)
-  })
+  await waitForBackground()
   noCrash()
+  if (processId() !== pid) throw new Error('App process changed after Back')
   await launch()
+  await waitForApp()
   await expectText(homeText)
 }
 
@@ -278,10 +380,7 @@ async function api35Checks() {
   await check('Backgrounding the app hid role details and locked the handover (L3)', async () => {
     await showDetails()
     shell('input', 'keyevent', 'KEYCODE_HOME')
-    await waitFor('the app to leave the foreground', () => {
-      const focus = foregroundWindow()
-      return focus?.includes('Window{') && !focus.includes(appId)
-    })
+    await waitForBackground()
     await launch()
     await expectText('Đưa máy cho')
     await assertSecureWindow()
@@ -298,12 +397,14 @@ try {
       annotation('warning', `Could not clear the crash log: ${error.message}`)
     }
     await launch()
-    await attach()
     noCrash()
   })
   await check(api === '35' ? 'Vietnamese home screen appeared' : 'Home screen or WebView update message appeared', async () => {
-    await waitFor('a supported startup screen', async () =>
-      await hasText(homeText) || (api === '26' && await hasText(updateText)))
+    if (api === '35') await attach()
+    await waitFor('a supported startup screen', async () => {
+      const text = await startupText()
+      return text.includes(homeText) || (api === '26' && text.includes(updateText))
+    })
     screenshot('01-startup')
   })
   if (api === '35') await api35Checks()
