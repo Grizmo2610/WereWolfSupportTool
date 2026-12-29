@@ -14,221 +14,202 @@
     <img src="images/Werewolf-logo.png" alt="Logo" width="80" height="80">
   </a>
 
-<h3 align="center">Ma Sói: trợ lý cho quản trò</h3>
+<h3 align="center">Ma Sói (Werewolf Host Assistant)</h3>
 
   <p align="center">
-    Web giúp quản trò điều khiển ván Ma Sói trên một thiết bị, chơi được khi tắt mạng
+    Offline web app that helps the host run a face-to-face game of Werewolf / Mafia
     <br />
-    <a href="docs/huong-dan-choi.md"><strong>Xem hướng dẫn chơi »</strong></a>
+    <a href="design/00_overview_and_architecture.md"><strong>Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=bug">Báo lỗi</a>
+    <a href="https://github.com/Grizmo2610/WereWolfSupportTool">View Demo</a>
     &middot;
-    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=enhancement">Đề xuất tính năng</a>
+    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=bug&template=bug-report.md">Report Bug</a>
+    &middot;
+    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=enhancement&template=feature-request.md">Request Feature</a>
   </p>
 </div>
 
 ---
 
-## Giới thiệu
+## About The Project
 
-[![Ảnh màn hình app][product-screenshot]](https://github.com/Grizmo2610/WereWolfSupportTool)
+[![Product Name Screen Shot][product-screenshot]](https://github.com/Grizmo2610/WereWolfSupportTool)
 
-**Ma Sói** thay sổ ghi chép của quản trò trong ván chơi trực tiếp. App gọi vai trò theo thứ tự kèm lời dẫn, ghi lại lựa chọn trong đêm, tính người chết và phe thắng. Quản trò bấm từng bước, app không tự chuyển. App chỉ có frontend và dữ liệu ván nằm trên máy.
+**Ma Sói** replaces the host's notebook in a face-to-face game of Werewolf. The app calls each role in order with narration to read aloud, records what happens at night, and works out who dies and which side wins. The host confirms every step on one shared device, and the game keeps working without a network. The interface is in Vietnamese.
 
-### Tính năng chính
+The project is a frontend-only app with four main parts:
+1. **Game Engine (`/src/core`)**: Pure TypeScript rules that rebuild the state and the log from the same list of events.
+2. **React Web App (`/src`)**: Web client built with Vite and Tailwind CSS. Games are saved on the device in IndexedDB.
+3. **Text and Artwork (`/content`, `/assets`)**: Role descriptions, narration and labels in YAML, and an SVG illustration for each role.
+4. **Design Specifications (`/design`)**: Design documents covering architecture, rules, screens, storage, UI and test scenarios.
 
-* **Hai chế độ:** không bài (app chia vai trò, truyền máy để xem) và có bài (chia bài thật, quản trò gán vai trò trong đêm 1).
-* **37 vai trò, 4 đến 24 người chơi:** vai trò nào có luật riêng thì chỉnh ở nút bánh răng.
-* **Giữ kín vai trò:** người chơi giữ thẻ mới thấy, đặt được pass riêng. Danh sách của quản trò luôn úp, bấm thẻ nào mới lật thẻ đó.
-* **Xếp chỗ bằng kéo thả:** đổi được cả giữa ván khi có người chuyển chỗ.
-* **Ban đêm và ban ngày:** gọi giả, công bố người chết, đồng hồ thảo luận, ghi kết quả bỏ phiếu.
-* **Log và hoàn tác:** xem lại theo từng đêm và ngày, lùi từng bước, mở lại các ván cũ trong Lịch sử.
-* **Chơi khi tắt mạng:** ván được lưu sau mỗi thao tác, app cài được lên màn hình chính.
+### Core Features
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+* **Two Game Modes**: The app deals the roles and the phone is passed around, or the host deals real cards and assigns roles during night 1.
+* **Role Management**: 37 roles for 4 to 24 players. Roles with their own rules have a settings button.
+* **Private Roles**: Players hold a card to see it and can set a password. On the host's list, cards stay face down until the host taps them.
+* **Day & Night Cycles**: Night calls with narration, death announcements, a discussion timer and voting.
+* **Log, Undo & History**: Go back one step at a time, read the log by night and day, and reopen finished games.
+* **Offline Support**: Every step is saved, and the app can be installed on the home screen.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Tài liệu
+## Documentation
 
-* 📖 [Hướng dẫn chơi](docs/huong-dan-choi.md)
-* 🏛️ [Tổng quan và kiến trúc](design/00_overview_and_architecture.md)
-* 🐺 [Danh mục vai trò](design/01_characters.md)
-* 📜 [Kịch bản và luật](design/02_scenarios.md)
-* ⚙️ [Luật và engine](design/03_game_engine.md)
-* 🗺️ [Luồng và màn hình](design/04_flow.md)
-* 🗄️ [Lưu trữ](design/05_storage.md)
-* 🎨 [Thiết kế UI](design/07_ui.md)
-* ☁️ [Triển khai và PWA](design/08_infrastructure.md)
-* 📝 [Code style](design/09_code_style.md)
-* 🧪 [Kịch bản chạy thử](design/10_test_scenarios.md) và [kết quả](docs/ket-qua-kiem-tra.md)
+Explore the system design and architecture documents:
+* 🏛️ [Overview & Architecture](design/00_overview_and_architecture.md)
+* 🐺 [Characters & Roles](design/01_characters.md)
+* 📜 [Scenarios & Rules](design/02_scenarios.md)
+* ⚙️ [Game Engine](design/03_game_engine.md)
+* 🗺️ [Flow & Screens](design/04_flow.md)
+* 🗄️ [Storage](design/05_storage.md)
+* 🎨 [UI/UX Design](design/07_ui.md)
+* ☁️ [Infrastructure](design/08_infrastructure.md)
+* 📝 [Code Style](design/09_code_style.md)
+* 🧪 [Test Scenarios](design/10_test_scenarios.md)
+* 📖 [How to Play (Vietnamese)](docs/huong-dan-choi.md)
 * 📋 [Changelog](CHANGELOG.md)
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Công nghệ
+## Built With
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/TailwindCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS 4" />
-  <img src="https://img.shields.io/badge/Zustand-5-443E38?style=for-the-badge&logo=react&logoColor=white" alt="Zustand 5" />
-  <img src="https://img.shields.io/badge/Motion-15-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Motion 15" />
-  <img src="https://img.shields.io/badge/PWA-offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA offline" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/TailwindCSS-4-38Bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Zustand-5-443E38?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Motion-15-0055FF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/PWA-Offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" />
 </p>
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Cài đặt và chạy
+## Getting Started & Installation
 
-### Yêu cầu
+### Prerequisites
 
-* Node.js 20.19 trở lên (nhánh 20), hoặc 22.13 trở lên
+* Node.js 20.19+ (20.x) or 22.13+
 * npm
 
-### 1. Tải mã nguồn
+### 1. Clone the Repository
 
 ```sh
 git clone https://github.com/Grizmo2610/WereWolfSupportTool.git
+```
+
+2. Open the project folder
+
+```sh
 cd WereWolfSupportTool
 ```
 
-### 2. Chạy bản phát triển
+### 2. Run the Web App
 
-```sh
+```bash
 npm install
 npm run dev
 ```
 
-### 3. Chạy bản build
+### 3. Build and Try It Offline
 
-Dùng bản này để thử chơi khi tắt mạng.
-
-```sh
+```bash
 npm run build
 npm run preview
 ```
 
-Trên điện thoại cần mở app qua HTTPS. Địa chỉ HTTP trong mạng nội bộ không đủ, vì trình duyệt chặn các hàm mã hóa và service worker mà app cần.
+Open the app once, then turn the network off and reload.
 
-### 4. Kiểm tra mã nguồn
+### 4. Install on a Phone
 
-```sh
-npm run typecheck
-npm run lint
-```
+Open the app over HTTPS and add it to the home screen. A plain HTTP address on the local network is not enough, because browsers block the encryption and offline features the app needs.
 
-### Cấu trúc thư mục
-
-```
-assets/       logo, mặt sau thẻ, icon, hình role
-build/        plugin đọc và kiểm tra content/*.yaml
-content/      chữ hiển thị trên app
-design/       tài liệu thiết kế
-docs/         tài liệu cho người dùng
-src/
-  core/       luật chơi, TypeScript thuần
-  storage/    lưu ván vào IndexedDB, pass
-  store/      Zustand, nối giao diện với core
-  screens/    các màn hình
-  components/ thành phần giao diện
-  content/    đọc nội dung và hình role
-  styles/     CSS
-```
-
-### Sửa nội dung và hình
-
-* `content/ui.yaml`: tên nút, tiêu đề, thông báo.
-* `content/roles.yaml`: tên, mô tả, lời dẫn của từng role.
-* `content/log.yaml`: các dòng log.
-* `assets/roles/<mã_role>.svg`: hình role, tên file trùng với khóa trong `content/roles.yaml`.
-
-Giữ nguyên tên khóa và các chỗ điền như `{name}`. Nội dung được kiểm tra khi chạy `npm run dev` hoặc `npm run build`, sai thì app báo lỗi.
-
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Cách chơi
+## Usage
 
-1. **Tạo ván:** chọn chế độ, nhập tên, kéo thả chỗ ngồi, chọn vai trò và luật.
-2. **Phát vai trò:** truyền máy cho từng người xem thẻ, hoặc chia bài thật.
-3. **Ban đêm:** đọc lời dẫn, chọn người được chỉ trong từng lượt, rồi chốt đêm.
-4. **Ban ngày:** đọc phần công bố, bật đồng hồ thảo luận.
-5. **Bỏ phiếu:** ghi người bị treo hoặc không treo ai.
-6. **Kết thúc:** app báo phe thắng, hiện vai trò của mọi người và lưu ván vào Lịch sử.
+### Game Flow
 
-Chi tiết từng bước nằm trong [hướng dẫn chơi](docs/huong-dan-choi.md).
+1. **Host Setup** — The host picks a mode, enters names, drags players into their seats, then chooses roles and rules.
+2. **Dealing Roles** — Players pass the phone to see their cards, or take real cards from the host.
+3. **Night Phase** — The host reads the narration and records each role's choice.
+4. **Day Phase** — The app shows what to announce and runs the discussion timer.
+5. **Voting** — The host records who is eliminated, or that nobody is.
+6. **Victory Condition** — Villagers win when all werewolves are gone, and werewolves win when they equal or outnumber the others. Lovers and neutral roles have their own ways to win.
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
 ## Roadmap
 
-* [x] Tài liệu thiết kế và luật
-* [x] Hai chế độ chơi, đủ 37 vai trò
-* [x] Log, hoàn tác, lịch sử ván
-* [x] Hiệu ứng, cài lên màn hình chính, chơi khi tắt mạng
-* [x] Chạy đủ kịch bản kiểm tra trên trình duyệt
-* [ ] Đưa lên Cloudflare Pages
-* [ ] Chơi thử trên điện thoại thật
+* [x] System architecture and design documentation
+* [x] Game engine with 37 roles
+* [x] Both game modes, log, undo and history
+* [x] UI animations, home screen install and offline play
+* [x] Full test scenario run in the browser
+* [ ] Deployment to Cloudflare Pages
+* [ ] Testing on real phones
 
-Tiến độ chi tiết nằm trong [ROADMAP.md](ROADMAP.md). Góp ý và lỗi đã biết nằm ở [danh sách issue](https://github.com/Grizmo2610/WereWolfSupportTool/issues).
+See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Đóng góp
+## Contributing
 
-1. Fork dự án
-2. Tạo nhánh mới (`git checkout -b feature/AmazingFeature`)
-3. Commit thay đổi (`git commit -m 'Add some AmazingFeature'`)
-4. Push nhánh (`git push origin feature/AmazingFeature`)
-5. Mở Pull Request
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-Đọc [AGENTS.md](AGENTS.md) và [code style](design/09_code_style.md) trước khi sửa mã nguồn.
+---
 
-### Người đóng góp
+### Top Contributors:
 
 <a href="https://github.com/Grizmo2610/WereWolfSupportTool/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Grizmo2610/WereWolfSupportTool" alt="Những người đóng góp" />
+  <img src="https://contrib.rocks/image?repo=Grizmo2610/WereWolfSupportTool" />
 </a>
 
 ---
 
-## Giấy phép
+## License
 
-Phát hành theo giấy phép MIT. Xem [LICENSE](LICENSE).
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Liên hệ
+## Contact
 
 Grizmo2610 - [hoangtuantu893@gmail.com](mailto:hoangtuantu893@gmail.com)
 
-Link dự án: [https://github.com/Grizmo2610/WereWolfSupportTool](https://github.com/Grizmo2610/WereWolfSupportTool)
+Project Link: [https://github.com/Grizmo2610/WereWolfSupportTool](https://github.com/Grizmo2610/WereWolfSupportTool)
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Lời cảm ơn
+## Acknowledgments
 
-* Luật chơi Ma Sói / Mafia truyền thống
-* Cộng đồng React và Vite
-* [Bộ skill hiệu ứng của Emil Kowalski](https://github.com/emilkowalski/skills)
+* Classic Werewolf / Mafia party game rules
+* React & Vite ecosystem
+* [Animation skills by Emil Kowalski](https://github.com/emilkowalski/skills)
 
-<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
