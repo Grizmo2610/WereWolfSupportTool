@@ -2,6 +2,21 @@
 
 ## Chưa phát hành
 
+### Thêm mới
+
+- Tạo APK thử trên GitHub Actions và chạy kiểm tra khởi động, lưu ván, nút Back và màn hình giữ kín vai trò trên máy ảo Android.
+- Hiện hướng dẫn cập nhật Android System WebView khi máy dùng phiên bản thấp hơn 111.
+
+### Sửa lỗi
+
+- Ghi bản sao ván vào tệp tạm trước khi thay bản cũ và báo lỗi nếu không xóa được bản sao.
+- Khóa lại màn hình người chơi khi app xuống nền và giữ chế độ chặn chụp màn hình trong ngăn kéo Người chơi.
+- Sửa cấu hình giao diện khởi động Android để dùng các tài nguyên có trong dự án.
+
+### Tài liệu
+
+- Thêm hướng dẫn tải và cài APK thử trên điện thoại Android.
+
 ## [0.1.0] — 2026-12-29
 
 ### Thêm mới

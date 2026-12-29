@@ -185,6 +185,7 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Bản build app bỏ service worker, bản web giữ nguyên
 - [x] `src/platform/` có nhánh cho web và cho app
 - [x] Icon, màn mở đầu và tên app từ logo
+- [x] Yêu cầu WebView 111 và có trang hướng dẫn cập nhật
 
 ### 9.3 Kiểm tra nền tảng
 - [ ] Lưu ván, pass, font, hình SVG và hiệu ứng chạy đúng trong app
@@ -216,8 +217,10 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 ### 11.1 Kịch bản và tài liệu
 - [x] Kịch bản cho app: `10_test_scenarios.md` mục 12
 - [ ] Bổ sung Capacitor vào `00`, `04`, `05`, `08`, README và hướng dẫn cài
+- [x] Viết hướng dẫn tải và cài APK thử từ GitHub Actions
 
 ### 11.2 Kiểm tra trên máy ảo và xuất APK
+- [x] Thêm workflow tạo APK thử và kịch bản kiểm tra trên máy ảo API 35 và 26
 - [ ] Chạy nhóm A, B, K và L trên hai máy ảo
 - [ ] Khóa ký app, không đưa lên git
 - [ ] APK 0.2.0 đã ký, cài thử đúng file đó

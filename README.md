@@ -132,6 +132,8 @@ Open the app once, then turn the network off and reload.
 
 Open [werewolfsupporttool.pages.dev](https://werewolfsupporttool.pages.dev) and add it to the home screen. A plain HTTP address on the local network is not enough, because browsers block the encryption and offline features the app needs.
 
+The Android test APK requires Android 8 or later and Android System WebView 111 or later. Download and install the APK using the [Vietnamese Android installation guide](docs/cai-dat-android.md).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
