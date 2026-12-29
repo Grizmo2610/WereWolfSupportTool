@@ -23,6 +23,7 @@ export function useGameDraft() {
   const [roleCounts, setRoleCounts] = useState(DEFAULT_ROLES)
   const [options, setOptions] = useState(DEFAULT_RULE_OPTIONS)
   const [minutes, setMinutes] = useState(DEFAULT_MINUTES)
+  const [playerPasswords, setPlayerPasswords] = useState(false)
 
   function changeRole(roleId: RoleId, step: 1 | -1) {
     setRoleCounts((counts) => ({ ...counts, [roleId]: Math.max((counts[roleId] ?? 0) + step, 0) }))
@@ -36,6 +37,7 @@ export function useGameDraft() {
       roleCounts: fillWithVillagers(roleCounts, players.length),
       options,
       discussionSeconds: minutes * 60,
+      playerPasswords: mode === 'no-card' && playerPasswords,
     }
   }
 
@@ -46,6 +48,8 @@ export function useGameDraft() {
     roleCounts,
     options,
     minutes,
+    playerPasswords,
+    setPlayerPasswords,
     nameProblems: findNameProblems(players.map((player) => player.name)),
     roleProblems: findRoleProblems(mode, roleCounts, players.length),
     roleTotal: countRoles(roleCounts),

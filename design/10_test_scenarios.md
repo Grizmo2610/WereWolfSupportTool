@@ -237,3 +237,15 @@ Chạy trên bản APK. Bổ sung 29/12/2026.
 | L8 | Có ván đang chơi | Cài APK mới đè lên | Tiếp tục được ván |
 | L9 | Đặt thời gian tắt màn hình 15 giây | Để yên ở bảng quản trò, rồi ở Trang chủ | Trong ván màn vẫn sáng, ở Trang chủ thì tắt |
 | L10 | Máy có thanh điều hướng và tai thỏ | Đi qua các màn ở dọc và ngang, nhập tên với bàn phím mở | Không nút hay chữ nào bị che |
+
+## 13. Tạo ván và phát thẻ sau góp ý bản demo
+
+Các kịch bản dưới đây cập nhật kết quả mong đợi của A2, A3, A9, B1, B3 và B12 theo luồng mới.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| M1 | Tạo ván trên web và Android | Dùng Enter hoặc phím Tiếp liên tiếp qua các ô tên, gõ cả tên tiếng Việt | Con trỏ chuyển từng ô sau khi nhập xong. Ô cuối kết thúc nhập, vẫn ở bước 1 cho đến khi bấm **Tiếp theo** |
+| M2 | Đang chọn vai | Cuộn danh sách khi thiếu, đủ và thừa vai. Làm lại ở chế độ có bài khi chọn ít vai hơn số người | Số đã chọn và thông báo ở cùng một ô luôn thấy. Có bài báo số Dân thường sẽ tự thêm và cho đi tiếp nếu không có lỗi khác |
+| M3 | Chọn Tiên Tri trong ván không bài | Mở tùy chọn Tiên Tri, gạt công tắc bằng chạm hoặc phím cách. Sang luật chung và kiểm tra **Mật khẩu người chơi** | Công tắc dùng được bằng bàn phím và chạm. Mật khẩu của ván mới mặc định tắt |
+| M4 | Ván không bài mặc định | Xác nhận tên, xem và chuyển thẻ qua tất cả người chơi. Sau đó mở danh sách vai, xem lại thẻ và thử nhận vai mới theo F1 | Không hỏi mật khẩu. Phát thẻ chỉ có **Chuyển máy** sau khi thả thẻ. Sau khi phát xong, ba luồng tra mô tả đều mở được **Xem chi tiết** |
+| M5 | Ván không bài bật mật khẩu | Đặt mật khẩu cho một người, tải lại trước khi chuyển máy rồi nhập sai và nhập đúng. Làm lại với một ván cũ đã có mật khẩu | Phải nhập đúng mới thấy thẻ, kể cả sau khi mở lại ván |

@@ -14,6 +14,7 @@ import './PlayerCards.css'
 interface PlayerCardsProps {
   roleIds: readonly CardId[]
   options: RuleOptions
+  allowDetails?: boolean
   doneLabel: string
   onDone: () => void
 }
@@ -22,7 +23,7 @@ export function PlayerCards(props: PlayerCardsProps) {
   return <PlayerCardView key={props.roleIds.join(',')} {...props} />
 }
 
-function PlayerCardView({ roleIds, options, doneLabel, onDone }: PlayerCardsProps) {
+function PlayerCardView({ roleIds, options, allowDetails = true, doneLabel, onDone }: PlayerCardsProps) {
   const { stage, heldIndex, hideAtOnce, seenCards, actionsLocked, getHoldHandlers, canAct } = useCardReveal()
   const [detailsOpen, setDetailsOpen] = useState(false)
   const heldRole = heldIndex === null ? undefined : roleIds[heldIndex]
@@ -45,19 +46,19 @@ function PlayerCardView({ roleIds, options, doneLabel, onDone }: PlayerCardsProp
           {heldRole && <p>{getRoleText(heldRole).short}</p>}
         </div>
       </div>
-      <div className="grid min-h-12 w-full max-w-md grid-cols-2 items-stretch gap-2">
+      <div className={`grid min-h-12 w-full max-w-md items-stretch gap-2 ${allowDetails ? 'grid-cols-2' : 'grid-cols-1'}`}>
         {heldIndex === null && (allSeen ? (
           <>
-            <Button tone="secondary" className="px-2! py-2!" disabled={actionsLocked} onClick={() => {
+            {allowDetails && <Button tone="secondary" className="px-2! py-2!" disabled={actionsLocked} onClick={() => {
               if (canAct()) setDetailsOpen(true)
-            }}>{details}</Button>
+            }}>{details}</Button>}
             <Button tone="secondary" className="px-2! py-2!" disabled={actionsLocked} onClick={() => {
               if (canAct()) onDone()
             }}>{doneLabel}</Button>
           </>
-        ) : <p className="col-span-2 self-center text-center text-base text-text-2">{hold}</p>)}
+        ) : <p className="col-span-full self-center text-center text-base text-text-2">{hold}</p>)}
       </div>
-      {detailsOpen && <RoleDetail roleIds={roleIds} options={options} onClose={() => setDetailsOpen(false)} />}
+      {allowDetails && detailsOpen && <RoleDetail roleIds={roleIds} options={options} onClose={() => setDetailsOpen(false)} />}
     </section>
   )
 }

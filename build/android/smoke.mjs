@@ -326,20 +326,25 @@ async function assertSecureWindow() {
   })
 }
 
-async function showDetails() {
-  await click('Tôi là Bình')
-  await expectText('Đặt pass')
-  await click('Tiếp theo')
-  const { x, y } = await waitFor('the role card', () => evaluate(() => {
-    const card = document.querySelector('button[aria-label="Giữ để xem"]')
-    if (!card) return null
-    card.scrollIntoView({ block: 'center' })
-    const { left, top, width, height } = card.getBoundingClientRect()
+async function holdButton(label, duration) {
+  const { x, y } = await waitFor(`hold button ${label}`, () => evaluate((name) => {
+    const button = [...document.querySelectorAll('button')].find((element) =>
+      (element.getAttribute('aria-label') || element.textContent.trim()) === name && element.getClientRects().length)
+    if (!button) return null
+    button.scrollIntoView({ block: 'center' })
+    const { left, top, width, height } = button.getBoundingClientRect()
     return { x: left + width / 2, y: top + height / 2 }
-  }))
+  }, label))
   await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
-  await delay(450)
+  await delay(duration)
   await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
+async function showDetails() {
+  await click('Bảng điều khiển')
+  await click('Xem lại thẻ', 'dialog[open] button')
+  await click('1Bình')
+  await holdButton('Giữ để xem', 450)
   await click('Xem chi tiết')
   await waitFor('role details', () => evaluate(() => Boolean(document.querySelector('dialog[open]'))))
 }
@@ -368,21 +373,29 @@ async function api35Checks() {
     await click('Bắt đầu phát')
     await expectText('Đưa máy cho')
     await assertSecureWindow()
+    for (const name of ['Bình', 'An', 'Chi', 'Dũng']) {
+      await click(`Tôi là ${name}`)
+      await holdButton('Giữ để xem', 450)
+      if (await hasText('Xem chi tiết')) throw new Error('Role details were available during dealing')
+      await click('Chuyển máy')
+    }
+    await holdButton('Quản trò: giữ để mở', 1200)
     await showDetails()
     await assertSecureWindow()
   })
   await check('Back from role details returned to the locked handover (L5)', async () => {
     back()
-    await expectText('Đưa máy cho')
+    await expectText('Trả máy cho')
     await waitFor('the role details to close', () => evaluate(() => !document.querySelector('dialog[open]')))
     await assertSecureWindow()
   })
   await check('Backgrounding the app hid role details and locked the handover (L3)', async () => {
+    await holdButton('Quản trò: giữ để mở', 1200)
     await showDetails()
     shell('input', 'keyevent', 'KEYCODE_HOME')
     await waitForBackground()
     await launch()
-    await expectText('Đưa máy cho')
+    await expectText('Trả máy cho')
     await assertSecureWindow()
   })
 }

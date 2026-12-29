@@ -4,11 +4,18 @@
 
 ### Thêm mới
 
+- Thêm công tắc **Mật khẩu người chơi** khi tạo ván không bài. Mặc định tắt để người chơi xác nhận tên rồi xem thẻ ngay.
 - Tạo APK thử trên GitHub Actions và chạy kiểm tra khởi động, lưu ván, nút Back và màn hình giữ kín vai trò trên máy ảo Android.
 - Hiện hướng dẫn cập nhật Android System WebView khi máy dùng phiên bản thấp hơn 111.
 
+### Thay đổi
+
+- Dùng công tắc bật/tắt cho luật chung và tùy chọn từng vai. Hiển thị số vai đã chọn và cảnh báo trong cùng một ô cố định.
+- Chỉ mở mô tả chi tiết sau khi phát xong, từ danh sách vai trò, thẻ xem lại hoặc thẻ vai mới.
+
 ### Sửa lỗi
 
+- Phím **Tiếp** trên điện thoại hoặc **Enter** chuyển sang ô tên người chơi tiếp theo.
 - Ghi bản sao ván vào tệp tạm trước khi thay bản cũ và báo lỗi nếu không xóa được bản sao.
 - Khóa lại màn hình người chơi khi app xuống nền và giữ chế độ chặn chụp màn hình trong ngăn kéo Người chơi.
 - Sửa cấu hình giao diện khởi động Android để dùng các tài nguyên có trong dự án.

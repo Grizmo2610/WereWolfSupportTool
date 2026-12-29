@@ -25,6 +25,8 @@ export interface GameSetup {
   roleCounts: RoleCounts
   options: RuleOptions
   discussionSeconds: number
+  // Missing in older games that always offered a password during dealing.
+  playerPasswords?: boolean
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board

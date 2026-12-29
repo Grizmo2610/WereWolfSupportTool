@@ -170,9 +170,13 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [ ] Cài thử trên điện thoại thật, chơi một ván khi tắt mạng
 - [x] Ghi phiên bản 0.1.0 và ngày phát hành vào `CHANGELOG.md`
 
-## Phần 8. Góp ý cho bản demo (để sau)
+## Phần 8. Góp ý cho bản demo
 
 Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sách điểm muốn sửa; các phần 9 đến 11 không phải chờ.
+
+- [x] Chuyển ô tên bằng phím Tiếp/Enter, đổi tùy chọn sang công tắc và gộp số vai với cảnh báo.
+- [x] Dời mô tả chi tiết ra khỏi lượt phát thẻ. Thêm tùy chọn mật khẩu theo ván, mặc định tắt.
+- [ ] Chạy các thao tác mới trên APK Android, gồm phím Tiếp của bàn phím mềm.
 
 ## Phần 9. App Android mở được
 

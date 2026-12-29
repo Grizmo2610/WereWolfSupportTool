@@ -28,6 +28,8 @@ export function SetupScreen() {
   const [index, setIndex] = useState(0)
   const { Step, getProblems } = STEPS[index] ?? STEPS[0]!
   const problems = getProblems(draft)
+  const isRoleStep = Step === RolesStep
+  const missingRoles = draft.players.length - draft.roleTotal
   const isLast = index === STEPS.length - 1
   const duplicates = listDuplicateNames(draft.players.map((player) => player.name)).join(', ')
 
@@ -45,10 +47,24 @@ export function SetupScreen() {
 
   const footer = (
     <div className="mx-auto max-w-3xl">
-      {problems.length > 0 && (
-        <ul role="status" className="mb-3 text-sm text-warning">
-          {problems.map((problem) => <li key={problem}>{format(problemTexts[problem], { names: duplicates })}</li>)}
-        </ul>
+      {(isRoleStep || problems.length > 0) && (
+        <div role="status" className={isRoleStep ? 'mb-3 rounded-xl border border-line bg-elevated px-3 py-2 text-sm' : 'mb-3 text-sm'}>
+          {isRoleStep && (
+            <p className="font-semibold tabular-nums">
+              {format(setup.roles_total, { count: draft.roleTotal, total: draft.players.length })}
+            </p>
+          )}
+          {isRoleStep && missingRoles > 0 && draft.mode === 'with-card' && (
+            <p className="text-text-2">{format(setup.roles_filled, { count: missingRoles })}</p>
+          )}
+          {problems.length > 0 && (
+            <ul className="text-warning">
+              {problems.map((problem) => (
+                <li key={problem}>{format(problemTexts[problem], { names: duplicates, count: missingRoles })}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
       <div className="grid grid-cols-2 gap-3">
         <Button tone="secondary" onClick={goBack}>{common.back}</Button>

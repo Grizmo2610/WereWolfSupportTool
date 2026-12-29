@@ -42,3 +42,8 @@ Bổ sung 29/12/2026.
 - Mở app: ván nào thiếu trong IndexedDB hoặc có `revision` cũ hơn thì lấy lại từ bản sao.
 - Xóa ván thì xóa bản sao trước, để ván không quay lại.
 - Ghi bản sao hỏng không tính là lưu hỏng. Gỡ app thì mất cả hai.
+
+## Tùy chọn mật khẩu khi tạo ván
+
+- Ván mới lưu `playerPasswords` cùng thiết lập. Ván không bài mặc định tắt, bật thì hiện bước đặt mật khẩu trong lượt phát.
+- Ván cũ thiếu trường này tiếp tục theo luồng đặt mật khẩu cũ. Mật khẩu đã lưu vẫn được kiểm tra khi vào thẻ.

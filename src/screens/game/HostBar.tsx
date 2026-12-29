@@ -46,13 +46,17 @@ export function HostBar() {
           <Drawer key="menu" title={host.menu} onClose={close}>
             <div className="grid gap-3">
               <Button tone="secondary" onClick={() => setPanel('players')}>{host.players}</Button>
-              <Button tone="secondary" onClick={() => void handOver({ handover: { screen: 'roles' } })}>{host.roles_in_game}</Button>
+              <Button tone="secondary" disabled={game.mode === 'no-card' && !game.dealt} onClick={() => void handOver({ handover: { screen: 'roles' } })}>
+                {host.roles_in_game}
+              </Button>
               {game.mode === 'no-card' && (
                 <>
                   <Button tone="secondary" disabled={!game.dealt || state.notices.length > 0} onClick={() => void handOver({ handover: { screen: 'review' } })}>
                     {handover.review}
                   </Button>
-                  <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>
+                  {game.playerPasswords !== false && (
+                    <Button tone="secondary" disabled={!game.dealt} onClick={() => setPanel('reset_pass')}>{handover.reset_pass}</Button>
+                  )}
                 </>
               )}
               <Button tone="secondary" disabled={!canReorderSeats(state)} onClick={() => setPanel('edit_seats')}>

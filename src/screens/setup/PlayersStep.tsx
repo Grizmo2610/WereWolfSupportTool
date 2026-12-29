@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
@@ -10,6 +12,7 @@ const NAME_MAX_LENGTH = 24
 export function PlayersStep({ draft }: { draft: GameDraft }) {
   const { setup, common } = uiText
   const { players } = draft
+  const nameInputs = useRef(new Map<string, HTMLInputElement>())
 
   return (
     <section>
@@ -26,7 +29,18 @@ export function PlayersStep({ draft }: { draft: GameDraft }) {
                 value={player.name}
                 maxLength={NAME_MAX_LENGTH}
                 autoComplete="off"
-                enterKeyHint="next"
+                enterKeyHint={index < players.length - 1 ? 'next' : 'done'}
+                ref={(input) => {
+                  if (input) nameInputs.current.set(player.id, input)
+                  else nameInputs.current.delete(player.id)
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                  event.preventDefault()
+                  const next = players[index + 1]
+                  if (next) nameInputs.current.get(next.id)?.focus()
+                  else event.currentTarget.blur()
+                }}
                 aria-label={seatName}
                 placeholder={setup.name_placeholder}
                 onChange={(event) => draft.renamePlayer(player.id, event.target.value)}

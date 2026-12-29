@@ -28,7 +28,12 @@ export function RulesStep({ draft }: { draft: GameDraft }) {
       <section>
         <h2 className="mb-3 text-lg font-bold">{setup.rules_heading}</h2>
         <div className="space-y-2">
-          {GENERAL_OPTION_IDS.map((id) => <OptionSwitch key={id} id={id} draft={draft} />)}
+          {GENERAL_OPTION_IDS.map((id) => (
+            <OptionSwitch key={id} label={uiText.rules[id]} checked={draft.options[id]} onChange={() => draft.toggleOption(id)} />
+          ))}
+          {draft.mode === 'no-card' && (
+            <OptionSwitch label={setup.player_passwords} checked={draft.playerPasswords} onChange={draft.setPlayerPasswords} />
+          )}
         </div>
       </section>
     </div>

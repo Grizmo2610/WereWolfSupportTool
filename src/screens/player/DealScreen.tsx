@@ -28,7 +28,8 @@ export function DealScreen({ playerId }: { playerId: string }) {
 
   // a pass set before a reload still protects the card
   function start() {
-    setStep(setupPlayer?.passHash === undefined ? 'set_pass' : 'enter_pass')
+    if (setupPlayer?.passHash !== undefined) setStep('enter_pass')
+    else setStep(game.playerPasswords === false ? 'card' : 'set_pass')
   }
 
   async function forgetPass() {
@@ -77,5 +78,7 @@ export function DealScreen({ playerId }: { playerId: string }) {
       />
     )
   }
-  return roleId && <PlayerCards roleIds={[roleId]} options={game.options} doneLabel={handover.pass_on} onDone={pass} />
+  return roleId && (
+    <PlayerCards roleIds={[roleId]} options={game.options} allowDetails={false} doneLabel={handover.pass_on} onDone={pass} />
+  )
 }

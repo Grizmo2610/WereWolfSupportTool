@@ -130,3 +130,11 @@ Bổ sung 29/12/2026, chỉ áp dụng cho bản app.
 | Bảng quản trò | Về Trang chủ, ván giữ nguyên |
 | Lịch sử | Từ chi tiết về danh sách, từ danh sách về Trang chủ |
 | Trang chủ | Đưa app xuống nền |
+
+## 9. Tạo ván và phát thẻ sau góp ý bản demo
+
+Phần này cập nhật thao tác tạo ván và thời điểm mở chi tiết ở mục 7.
+
+- Phím **Tiếp** trên bàn phím điện thoại hoặc **Enter** đưa con trỏ xuống ô tên kế tiếp. Ở ô cuối, phím **Xong** kết thúc nhập tên. Quản trò bấm **Tiếp theo** để sang bước khác.
+- Sau khi xác nhận đúng tên trong lượt phát ban đầu, người chơi giữ thẻ để xem mô tả ngắn. Thả tay thì thẻ úp lại và hiện **Chuyển máy**. Sau khi cả bàn xem xong, **Xem chi tiết** có trong danh sách vai trò, khi xem lại thẻ và khi nhận vai mới. Với chế độ có bài, quản trò có thể mở danh sách ngay.
+- Ván không bài mới có công tắc **Mật khẩu người chơi** ở bước luật chung, mặc định tắt. Tắt thì xác nhận tên và vào thẳng thẻ. Bật thì mỗi người có thể đặt mật khẩu theo luồng cũ. Ván đã lưu tiếp tục dùng thiết lập và mật khẩu của ván đó.

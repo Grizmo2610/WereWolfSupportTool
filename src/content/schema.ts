@@ -16,7 +16,7 @@ export const UI_SCHEMA = {
   setup: [
     'title', 'step', 'mode_heading', 'mode_no_card', 'mode_no_card_hint', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
-    'roles_filled', 'role_settings', 'rules_heading', 'time_heading', 'time_value', 'minute', 'start',
+    'roles_filled', 'role_settings', 'rules_heading', 'player_passwords', 'time_heading', 'time_value', 'minute', 'start',
   ],
   problems: [
     'too_few_players', 'too_many_players', 'empty_name', 'duplicate_name', 'no_wolf', 'too_many_roles',

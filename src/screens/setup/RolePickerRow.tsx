@@ -41,7 +41,9 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
       details={optionIds.length > 0 && (
         <Collapse id={settingsId} open={open}>
           <div className="space-y-2 pt-3">
-            {optionIds.map((id) => <OptionSwitch key={id} id={id} draft={draft} />)}
+            {optionIds.map((id) => (
+              <OptionSwitch key={id} label={uiText.rules[id]} checked={draft.options[id]} onChange={() => draft.toggleOption(id)} />
+            ))}
           </div>
         </Collapse>
       )}
