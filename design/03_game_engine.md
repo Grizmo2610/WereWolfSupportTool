@@ -168,3 +168,20 @@ Còn chờ:
 - Thợ Săn, Cupid, Nhân Bản: được dùng kỹ năng một lần ngay sau khi xem role mới, trước khi ván đi tiếp.
 - Thợ Săn: dấu của người giữ role trước không còn hiệu lực, chỉ tính dấu mới.
 - Cupid: cặp cũ giữ nguyên. Chỉ ghép được 2 người còn sống và đang không thuộc cặp nào. Không đủ 2 người như vậy thì bỏ qua lượt.
+
+## 14. Ràng buộc chọn mục tiêu
+
+- Tiên Tri, Tiên Tri Bí Ẩn và Sói Tiên Tri không thể soi chính mình. Luật áp dụng cả khi người chơi nhận vai đó giữa ván.
+- Phù Thủy không thể tự ném bình độc. Bình cứu vẫn chọn được chính Phù Thủy theo điều kiện hiện có. Bảo Vệ dùng tùy chọn tự bảo vệ của ván.
+- Kiểm tra ở màn chọn và khi ghi hành động mới. Phát lại ván vẫn dùng hành động đã lưu.
+
+## 15. Đổi vai ở đầu đêm kế tiếp
+
+Áp dụng từ các ván tạo theo luật mới. Mục này cập nhật thời điểm áp dụng trong mục 4, 7, 8 và cách kiểm tra thắng ở mục 6.
+
+- Khi chốt đêm, xác định ai đủ điều kiện hóa Sói, ai sẽ kế thừa vai và cặp nào được Kẻ Phá Rối chọn. Xử lý bảo vệ, bình cứu, cái chết và tiêu hao kỹ năng theo luật hiện hành. Trong ngày, người đang chờ đổi vẫn có vai và phe cũ.
+- Đầu đêm kế tiếp, trước khi gọi lượt đầu tiên, áp dụng lần lượt biến thành Sói, kế thừa, tráo vai rồi xét Bợm Nhậu. Người chờ hóa Sói mà đã chết trong ngày thì không hóa. Người kế thừa phải còn sống. Với Kẻ Phá Rối vẫn đổi khi một trong hai người chết, bỏ qua khi cả hai chết.
+- Bợm Nhậu tỉnh rượu ngay ở đầu đêm mà kết quả xảy ra, sớm nhất đêm 2. Người nhận kỹ năng chỉ gọi ở đêm đầu vẫn có lượt bổ sung như mục 13.
+- Con Bạc vẫn tính mục tiêu đủ điều kiện bị biến thành Sói khi xét cược trong đêm bị cắn. Kỹ năng này không làm vai mới có hiệu lực sớm.
+- Ban ngày kiểm tra thắng theo các vai đang có hiệu lực. Đầu đêm kiểm tra lại sau khi áp dụng đổi vai, giữ ngoại lệ ghép đôi của Cupid. Ván kết thúc trước đêm kế tiếp thì không áp dụng thay đổi đang chờ.
+- Bỏ tùy chọn thông báo công khai Kẻ Phá Rối. Các thông báo đổi vai được thực hiện riêng trong đêm.

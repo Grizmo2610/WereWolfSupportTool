@@ -138,3 +138,9 @@ Phần này cập nhật thao tác tạo ván và thời điểm mở chi tiết
 - Phím **Tiếp** trên bàn phím điện thoại hoặc **Enter** đưa con trỏ xuống ô tên kế tiếp. Ở ô cuối, phím **Xong** kết thúc nhập tên. Quản trò bấm **Tiếp theo** để sang bước khác.
 - Sau khi xác nhận đúng tên trong lượt phát ban đầu, người chơi giữ thẻ để xem mô tả ngắn. Thả tay thì thẻ úp lại và hiện **Chuyển máy**. Sau khi cả bàn xem xong, **Xem chi tiết** có trong danh sách vai trò, khi xem lại thẻ và khi nhận vai mới. Với chế độ có bài, quản trò có thể mở danh sách ngay.
 - Ván không bài mới có công tắc **Mật khẩu người chơi** ở bước luật chung, mặc định tắt. Tắt thì xác nhận tên và vào thẳng thẻ. Bật thì mỗi người có thể đặt mật khẩu theo luồng cũ. Ván đã lưu tiếp tục dùng thiết lập và mật khẩu của ván đó.
+
+## 10. Báo riêng khi đổi vai
+
+- Áp dụng thời điểm đổi vai theo mục 15 của `03_game_engine.md`. Ban ngày đi thẳng theo luồng công bố, thảo luận và bỏ phiếu.
+- Đầu đêm có thông báo riêng, app trước hết chỉ nhắc cả làng nhắm mắt. Quản trò nhấn **Tiếp theo** để thấy người cần gọi, rồi chạm vai và đưa máy để chỉ người đó xem vai mới.
+- Nếu có nhiều người, quản trò lần lượt xử lý thông báo trước lượt gọi đêm. Người đã chết không có thông báo riêng. Khi app xuống nền trên Android, màn thông báo đang mở quay về lời nhắc nhắm mắt.

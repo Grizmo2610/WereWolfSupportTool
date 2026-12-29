@@ -177,6 +177,10 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Chuyển ô tên bằng phím Tiếp/Enter, đổi tùy chọn sang công tắc và gộp số vai với cảnh báo.
 - [x] Dời mô tả chi tiết ra khỏi lượt phát thẻ. Thêm tùy chọn mật khẩu theo ván, mặc định tắt.
 - [ ] Chạy các thao tác mới trên APK Android, gồm phím Tiếp của bàn phím mềm.
+- [x] Hiện tên, ghế và vai ở đầu lượt. Chặn tự soi và tự ném bình độc. Hiện diễn biến đổi vai ở cuối ván.
+- [x] Thêm nút giải thích bật/tắt trong phần cài đặt vai.
+- [x] Áp dụng đổi vai đầu đêm tiếp theo và báo riêng cho người nhận vai.
+- [ ] Kiểm tra giải thích, ràng buộc mục tiêu, màn đầu lượt và diễn biến đổi vai trên APK Android.
 
 ## Phần 9. App Android mở được
 

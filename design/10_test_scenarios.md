@@ -249,3 +249,24 @@ Các kịch bản dưới đây cập nhật kết quả mong đợi của A2, A
 | M3 | Chọn Tiên Tri trong ván không bài | Mở tùy chọn Tiên Tri, gạt công tắc bằng chạm hoặc phím cách. Sang luật chung và kiểm tra **Mật khẩu người chơi** | Công tắc dùng được bằng bàn phím và chạm. Mật khẩu của ván mới mặc định tắt |
 | M4 | Ván không bài mặc định | Xác nhận tên, xem và chuyển thẻ qua tất cả người chơi. Sau đó mở danh sách vai, xem lại thẻ và thử nhận vai mới theo F1 | Không hỏi mật khẩu. Phát thẻ chỉ có **Chuyển máy** sau khi thả thẻ. Sau khi phát xong, ba luồng tra mô tả đều mở được **Xem chi tiết** |
 | M5 | Ván không bài bật mật khẩu | Đặt mật khẩu cho một người, tải lại trước khi chuyển máy rồi nhập sai và nhập đúng. Làm lại với một ván cũ đã có mật khẩu | Phải nhập đúng mới thấy thẻ, kể cả sau khi mở lại ván |
+
+## 14. Màn đầu lượt và đổi vai
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| N1 | Có bài, tên Sói là 1, Tiên Tri là Bình | Gán Sói và Tiên Tri trong đêm 1. Thử soi Bình rồi soi người khác | Có số ghế, tên và vai ở đầu lượt. Bình bị khóa với lý do **Không thể tự soi**. Khi hiện kết quả riêng thì ẩn danh sách đầu lượt |
+| N2 | Sói cắn đúng Phù Thủy | Chọn bình độc rồi chọn bình cứu | Bình độc khóa chính Phù Thủy. Bình cứu cho chọn chính Phù Thủy và cứu được khi chốt đêm |
+| N3 | Dũng là Kẻ Bị Nguyền | Sói cắn Dũng, chốt đêm, kết thúc ván rồi mở lại trong Lịch sử | Cả hai màn hiện **Kẻ Bị Nguyền → Sói**. Khi hoàn tác lần chốt đêm, lần đổi vai được gỡ khỏi kết quả |
+| N4 | Chế độ có bài, gồm Sói, Tiên Tri, Kẻ Bị Nguyền và Kẻ Phá Rối, tắt thông báo đổi vai | Sói cắn Kẻ Bị Nguyền, Kẻ Phá Rối đổi vai người đó với Tiên Tri. Chốt đêm, hoàn tác, chốt lại, kết thúc và mở ván trong Lịch sử | Cả hai màn hiện **Kẻ Bị Nguyền → Sói → Tiên Tri** một lần. Việc gán vai ban đầu không xuất hiện thành lần đổi |
+| N5 | Màn chọn vai có tùy chọn Tiên Tri, Bảo Vệ, Phù Thủy và Kẻ Phá Rối | Tắt mạng sau khi tải app. Mở từng hộp **ⓘ**. Đóng bằng **Đóng**, Escape hoặc Back | Hiện đúng ví dụ bật/tắt, trở về phần cài đặt đang xem và giữ nguyên trạng thái công tắc |
+
+## 15. Đổi vai riêng vào ban đêm
+
+Áp dụng cho ván mới và thay kết quả mong đợi về thời điểm đổi vai hoặc thông báo trong các mục trước. Ở N5, kiểm tra tùy chọn của Tiên Tri, Bảo Vệ và Phù Thủy.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| P1 | Sói cắn đúng Kẻ Bị Nguyền, không ai cứu | Chốt đêm, xem vai trong ngày, tải lại rồi vào đêm sau | Ngày hiện vai cũ, không hiện thông báo. Khi vào đêm sau, chỉ hiện nhắc nhắm mắt. Bấm **Tiếp theo** mới thấy thông báo riêng và sau đó người chơi xem được thẻ Sói |
+| P2 | Như P1 | Treo Kẻ Bị Nguyền vào ban ngày | Không hóa Sói ở đêm sau, không có thông báo cho người đã chết |
+| P3 | Kẻ Phá Rối chọn tráo Tiên Tri và Kẻ Bị Nguyền cùng đêm người đó bị cắn | Chốt đêm, bỏ phiếu không treo ai, sang đêm kế tiếp. Hoàn tác rồi vào lại đêm và kết thúc ván | Ban ngày không đổi vai hay nhắc cả làng. Đầu đêm áp dụng đúng thứ tự. Kết quả và Lịch sử hiện **Kẻ Bị Nguyền → Sói → Tiên Tri** một lần |
+| P4 | Tiên Tri chết trong đêm, có Tiên Tri Tập Sự | Chốt đêm rồi sang đêm kế tiếp | Buổi sáng chỉ công bố cái chết. Đầu đêm, Tiên Tri Tập Sự nhận vai riêng và sau đó có lượt soi |

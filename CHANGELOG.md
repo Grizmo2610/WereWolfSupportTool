@@ -4,17 +4,22 @@
 
 ### Thêm mới
 
+- Hiện các lần đổi vai theo thứ tự trên màn cuối ván và khi xem lại trong Lịch sử.
+- Thêm nút giải thích bên cạnh tùy chọn từng vai để xem ví dụ khi bật và khi tắt.
 - Thêm công tắc **Mật khẩu người chơi** khi tạo ván không bài. Mặc định tắt để người chơi xác nhận tên rồi xem thẻ ngay.
 - Tạo APK thử trên GitHub Actions và chạy kiểm tra khởi động, lưu ván, nút Back và màn hình giữ kín vai trò trên máy ảo Android.
 - Hiện hướng dẫn cập nhật Android System WebView khi máy dùng phiên bản thấp hơn 111.
 
 ### Thay đổi
 
+- Vai mới có hiệu lực từ đầu đêm kế tiếp. Quản trò báo riêng sau khi cả làng nhắm mắt, kể cả khi Kẻ Phá Rối đã dùng kỹ năng.
+- Hiện riêng số ghế, tên và vai của từng người ở đầu lượt ban đêm.
 - Dùng công tắc bật/tắt cho luật chung và tùy chọn từng vai. Hiển thị số vai đã chọn và cảnh báo trong cùng một ô cố định.
 - Chỉ mở mô tả chi tiết sau khi phát xong, từ danh sách vai trò, thẻ xem lại hoặc thẻ vai mới.
 
 ### Sửa lỗi
 
+- Chặn tự soi và tự ném bình độc. Phù Thủy vẫn có thể tự dùng bình cứu.
 - Phím **Tiếp** trên điện thoại hoặc **Enter** chuyển sang ô tên người chơi tiếp theo.
 - Ghi bản sao ván vào tệp tạm trước khi thay bản cũ và báo lỗi nếu không xóa được bản sao.
 - Khóa lại màn hình người chơi khi app xuống nền và giữ chế độ chặn chụp màn hình trong ngăn kéo Người chơi.

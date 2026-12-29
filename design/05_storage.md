@@ -47,3 +47,8 @@ Bổ sung 29/12/2026.
 
 - Ván mới lưu `playerPasswords` cùng thiết lập. Ván không bài mặc định tắt, bật thì hiện bước đặt mật khẩu trong lượt phát.
 - Ván cũ thiếu trường này tiếp tục theo luồng đặt mật khẩu cũ. Mật khẩu đã lưu vẫn được kiểm tra khi vào thẻ.
+
+## Thời điểm đổi vai
+
+- Ván mới lưu `roleChangesAtNight` cùng thiết lập. Thay đổi chờ đến đầu đêm được suy ra khi phát lại chuỗi sự kiện, nên tải lại và hoàn tác giữ đúng thời điểm áp dụng.
+- Ván cũ thiếu trường này phát lại theo luật đổi vai tại thời điểm được ghi. Khi tiếp tục ván cũ, app chỉ hiện thông báo riêng vào ban đêm.
