@@ -162,6 +162,8 @@ async function createGame(checkSetupBack = false) {
   await expectText('Bước 2/4')
   await click('Tiếp theo')
   await expectText('Bước 3/4')
+  await click('Thêm Dân thường')
+  await click('Thêm Dân thường')
   await click('Tiếp theo')
   await expectText('Bước 4/4')
   await click('Bắt đầu ván')
@@ -290,7 +292,11 @@ try {
   mkdirSync(output, { recursive: true })
   await check('APK installed', () => adb('install', '-r', apk))
   await check('App opened without crashing', async () => {
-    adb('logcat', '-c')
+    try {
+      adb('logcat', '-b', 'crash', '-c')
+    } catch (error) {
+      annotation('warning', `Could not clear the crash log: ${error.message}`)
+    }
     await launch()
     await attach()
     noCrash()
