@@ -2,48 +2,129 @@
 
 <a id="readme-top"></a>
 
-# Ma Sói: trợ lý cho quản trò
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![project\_license][license-shield]][license-url]
 
-Web giúp quản trò điều khiển ván Ma Sói trực tiếp trên một thiết bị, không cần sổ ghi chép. Chỉ có frontend, dữ liệu ván nằm trên máy, chơi được khi tắt mạng. Giao diện tiếng Việt.
+<br />
+<div align="center">
+  <a href="https://github.com/Grizmo2610/WereWolfSupportTool">
+    <img src="images/Werewolf-logo.png" alt="Logo" width="80" height="80">
+  </a>
 
-## Tính năng chính
+<h3 align="center">Ma Sói: trợ lý cho quản trò</h3>
 
-- Hai chế độ: **Không bài** (app chia vai trò, truyền máy để xem) và **Có bài** (chia bài thật, quản trò gán vai trò trong đêm 1).
-- 4 đến 24 người chơi, 37 vai trò, có luật tùy chọn.
-- Gọi đêm theo thứ tự kèm lời dẫn, gọi giả, tính người chết và phe thắng.
-- Ban ngày: công bố, đồng hồ thảo luận, ghi kết quả bỏ phiếu.
-- Log theo từng đêm và ngày, hoàn tác từng bước.
-- Thẻ vai trò giữ để xem, có pass riêng cho từng người.
-- Lịch sử các ván đã xong, xem lại vai trò và log.
-- Lưu ván sau mỗi thao tác, cài được lên màn hình chính (PWA).
+  <p align="center">
+    Web giúp quản trò điều khiển ván Ma Sói trên một thiết bị, chơi được khi tắt mạng
+    <br />
+    <a href="docs/huong-dan-choi.md"><strong>Xem hướng dẫn chơi »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=bug">Báo lỗi</a>
+    &middot;
+    <a href="https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?labels=enhancement">Đề xuất tính năng</a>
+  </p>
+</div>
 
-## Hình ảnh
+---
 
-<!-- TODO: screenshots -->
+## Giới thiệu
 
-## Yêu cầu
+[![Ảnh màn hình app][product-screenshot]](https://github.com/Grizmo2610/WereWolfSupportTool)
 
-- Node.js 20.19 trở lên (nhánh 20), hoặc 22.13 trở lên.
-- npm.
+**Ma Sói** thay sổ ghi chép của quản trò trong ván chơi trực tiếp. App gọi vai trò theo thứ tự kèm lời dẫn, ghi lại lựa chọn trong đêm, tính người chết và phe thắng. Quản trò bấm từng bước, app không tự chuyển. App chỉ có frontend và dữ liệu ván nằm trên máy.
 
-## Chạy ứng dụng
+### Tính năng chính
 
-```bash
+* **Hai chế độ:** không bài (app chia vai trò, truyền máy để xem) và có bài (chia bài thật, quản trò gán vai trò trong đêm 1).
+* **37 vai trò, 4 đến 24 người chơi:** vai trò nào có luật riêng thì chỉnh ở nút bánh răng.
+* **Giữ kín vai trò:** người chơi giữ thẻ mới thấy, đặt được pass riêng. Danh sách của quản trò luôn úp, bấm thẻ nào mới lật thẻ đó.
+* **Xếp chỗ bằng kéo thả:** đổi được cả giữa ván khi có người chuyển chỗ.
+* **Ban đêm và ban ngày:** gọi giả, công bố người chết, đồng hồ thảo luận, ghi kết quả bỏ phiếu.
+* **Log và hoàn tác:** xem lại theo từng đêm và ngày, lùi từng bước, mở lại các ván cũ trong Lịch sử.
+* **Chơi khi tắt mạng:** ván được lưu sau mỗi thao tác, app cài được lên màn hình chính.
+
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+
+---
+
+## Tài liệu
+
+* 📖 [Hướng dẫn chơi](docs/huong-dan-choi.md)
+* 🏛️ [Tổng quan và kiến trúc](design/00_overview_and_architecture.md)
+* 🐺 [Danh mục vai trò](design/01_characters.md)
+* 📜 [Kịch bản và luật](design/02_scenarios.md)
+* ⚙️ [Luật và engine](design/03_game_engine.md)
+* 🗺️ [Luồng và màn hình](design/04_flow.md)
+* 🗄️ [Lưu trữ](design/05_storage.md)
+* 🎨 [Thiết kế UI](design/07_ui.md)
+* ☁️ [Triển khai và PWA](design/08_infrastructure.md)
+* 📝 [Code style](design/09_code_style.md)
+* 🧪 [Kịch bản chạy thử](design/10_test_scenarios.md) và [kết quả](docs/ket-qua-kiem-tra.md)
+* 📋 [Changelog](CHANGELOG.md)
+
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+
+---
+
+## Công nghệ
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/TailwindCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS 4" />
+  <img src="https://img.shields.io/badge/Zustand-5-443E38?style=for-the-badge&logo=react&logoColor=white" alt="Zustand 5" />
+  <img src="https://img.shields.io/badge/Motion-15-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Motion 15" />
+  <img src="https://img.shields.io/badge/PWA-offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA offline" />
+</p>
+
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+
+---
+
+## Cài đặt và chạy
+
+### Yêu cầu
+
+* Node.js 20.19 trở lên (nhánh 20), hoặc 22.13 trở lên
+* npm
+
+### 1. Tải mã nguồn
+
+```sh
+git clone https://github.com/Grizmo2610/WereWolfSupportTool.git
+cd WereWolfSupportTool
+```
+
+### 2. Chạy bản phát triển
+
+```sh
 npm install
 npm run dev
 ```
 
-| Lệnh | Việc làm |
-|---|---|
-| `npm run dev` | Chạy bản phát triển |
-| `npm run build` | Kiểm tra kiểu và build vào `dist/` |
-| `npm run preview` | Chạy thử bản đã build, dùng để kiểm tra chơi offline |
-| `npm run typecheck` | Kiểm tra kiểu TypeScript |
-| `npm run lint` | Kiểm tra bằng ESLint |
+### 3. Chạy bản build
 
-Trên điện thoại cần mở app qua HTTPS. Địa chỉ HTTP trong mạng nội bộ không đủ vì trình duyệt chặn các hàm mã hóa và service worker mà app cần.
+Dùng bản này để thử chơi khi tắt mạng.
 
-## Cấu trúc thư mục
+```sh
+npm run build
+npm run preview
+```
+
+Trên điện thoại cần mở app qua HTTPS. Địa chỉ HTTP trong mạng nội bộ không đủ, vì trình duyệt chặn các hàm mã hóa và service worker mà app cần.
+
+### 4. Kiểm tra mã nguồn
+
+```sh
+npm run typecheck
+npm run lint
+```
+
+### Cấu trúc thư mục
 
 ```
 assets/       logo, mặt sau thẻ, icon, hình role
@@ -61,266 +142,104 @@ src/
   styles/     CSS
 ```
 
-## Sửa nội dung và hình
+### Sửa nội dung và hình
 
-- `content/ui.yaml`: tên nút, tiêu đề, thông báo.
-- `content/roles.yaml`: tên, mô tả, lời dẫn của từng role.
-- `content/log.yaml`: các dòng log.
+* `content/ui.yaml`: tên nút, tiêu đề, thông báo.
+* `content/roles.yaml`: tên, mô tả, lời dẫn của từng role.
+* `content/log.yaml`: các dòng log.
+* `assets/roles/<mã_role>.svg`: hình role, tên file trùng với khóa trong `content/roles.yaml`.
 
 Giữ nguyên tên khóa và các chỗ điền như `{name}`. Nội dung được kiểm tra khi chạy `npm run dev` hoặc `npm run build`, sai thì app báo lỗi.
 
-Hình role nằm ở `assets/roles/<mã_role>.svg`, mã trùng với khóa trong `content/roles.yaml`. Thay hình thì giữ nguyên tên file.
-
-## Tài liệu
-
-- [Hướng dẫn chơi](docs/huong-dan-choi.md)
-- [Tổng quan và kiến trúc](design/00_overview_and_architecture.md)
-- [Luật và engine](design/03_game_engine.md)
-- [Luồng và màn hình](design/04_flow.md)
-- [Kịch bản chạy thử](design/10_test_scenarios.md)
-- [Kế hoạch và tiến độ](ROADMAP.md)
-- [Changelog](CHANGELOG.md)
-- [Hướng dẫn làm việc trong repo cho agent](AGENTS.md)
-
-## Demo
-
-Chưa có thông tin.
-
-## Giấy phép
-
-Chưa có thông tin.
-
-## Liên hệ
-
-Chưa có thông tin.
-
-## Tài liệu lưu lại từ bản online cũ
-
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![project\_license][license-shield]][license-url]
-
-<br />
-<div align="center">
-  <a href="https://github.com/Grizmo2610/WereWolf-Online">
-    <img src="images/Werewolf-logo.png" alt="Logo" width="80" height="80">
-  </a>
-
-<h3 align="center">Werewolf Online (Sói Già Online)</h3>
-
-  <p align="center">
-    Real-time multiplayer social deduction party game — Werewolf / Mafia
-    <br />
-    <a href="design/00_overview_and_architecture.md"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/Grizmo2610/WereWolf-Online">View Demo</a>
-    &middot;
-    <a href="https://github.com/Grizmo2610/WereWolf-Online/issues/new?labels=bug&template=bug-report.md">Report Bug</a>
-    &middot;
-    <a href="https://github.com/Grizmo2610/WereWolf-Online/issues/new?labels=enhancement&template=feature-request.md">Request Feature</a>
-  </p>
-</div>
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
 ---
 
-## About The Project
+## Cách chơi
 
-[![Product Name Screen Shot][product-screenshot]](https://github.com/Grizmo2610/WereWolf-Online)
+1. **Tạo ván:** chọn chế độ, nhập tên, kéo thả chỗ ngồi, chọn vai trò và luật.
+2. **Phát vai trò:** truyền máy cho từng người xem thẻ, hoặc chia bài thật.
+3. **Ban đêm:** đọc lời dẫn, chọn người được chỉ trong từng lượt, rồi chốt đêm.
+4. **Ban ngày:** đọc phần công bố, bật đồng hồ thảo luận.
+5. **Bỏ phiếu:** ghi người bị treo hoặc không treo ai.
+6. **Kết thúc:** app báo phe thắng, hiện vai trò của mọi người và lưu ván vào Lịch sử.
 
-**Werewolf Online** is a real-time multiplayer social deduction party game where villagers and werewolves battle in real-time. Players are assigned secret roles, engage in discussions, and vote to eliminate suspected werewolves before night falls and claims another victim.
+Chi tiết từng bước nằm trong [hướng dẫn chơi](docs/huong-dan-choi.md).
 
-The project features a robust multi-platform architecture:
-1. **Python Backend (`/backend`)**: High-performance FastAPI & WebSocket server managing game rooms, state transitions, and rules with server overload protection.
-2. **React Web Frontend (`/frontend`)**: Modern web client built with Vite and Tailwind CSS for seamless browser play.
-3. **Android Mobile App (`/android`)**: Native Android application built with Kotlin and Jetpack Compose.
-4. **Design Specifications (`/design`)**: Comprehensive system design documents covering architecture, game engine, database, WebSocket protocols, authentication, and UI/UX.
-
-### Core Features
-
-* **Real-time Multiplayer**: Powered by Python WebSockets for instant synchronization across devices.
-* **Role Management**: Villagers, Werewolves, Seer, Bodyguard, Witch, and more.
-* **Day & Night Cycles**: Automated phase transitions with timer indicators and voting logic.
-* **Server Overload Protection**: `room_manager.py` verifies CPU (<85%) and memory (<80%) thresholds before accepting room creations or connections.
-* **Cross-Platform Support**: Accessible via web browsers and native Android application.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Documentation
-
-Explore the system design and architecture documents:
-* 🏛️ [Overview & Architecture](design/00_overview_and_architecture.md)
-* 🐺 [Characters & Roles](design/01_characters.md)
-* 📜 [Scenarios & Rules](design/02_scenarios.md)
-* ⚙️ [Game Engine](design/03_game_engine.md)
-* 🔐 [Authentication](design/04_auth.md)
-* 🗄️ [Database Schema](design/05_database.md)
-* 🔌 [WebSocket Protocol](design/06_websocket.md)
-* 🎨 [UI/UX Design](design/07_ui.md)
-* ☁️ [Infrastructure](design/08_infrastructure.md)
-* 📝 [Code Style](design/09_code_style.md)
-* 📋 [Changelog](CHANGELOG.md)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Built With
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/WebSocket-Realtime-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kotlin-Android-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
-  <img src="https://img.shields.io/badge/TailwindCSS-Styling-38Bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-</p>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Getting Started & Installation
-
-### Prerequisites
-
-* Python 3.10+
-* Node.js 18+ & npm / yarn
-* Android Studio (Flamingo or newer) with Android SDK
-
-### 1. Clone the Repository
-
-```sh
-git clone https://github.com/Grizmo2610/WereWolf-Online.git
-```
-
-2. Open the project folder
-
-```sh
-cd WereWolf-Online
-```
-
-### 2. Run the Backend (Python FastAPI)
-
-```bash
-cd backend
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-# source venv/bin/activate
-pip install -r requirements.txt
-python -m uvicorn main:app --reload --port 8000
-```
-
-### 3. Run the Frontend (React Web Client)
-
-```bash
-cd frontend
-npm install
-echo "VITE_API_BASE=http://localhost:8000" > .env
-npm run dev
-```
-
-### 4. Run the Android App
-
-Open the `android/` directory in **Android Studio**, wait for Gradle sync to complete, and run the app on an emulator or physical device.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Usage
-
-### Game Flow
-
-1. **Host Setup** — Host creates a room, configures scenarios and roles.
-2. **Joining** — Players join via room code and take seats.
-3. **Night Phase** — Secret night actions (Werewolves hunt, Seer inspects, Bodyguard protects, Witch heals/poisons).
-4. **Day Phase** — Discussion and player debate (with early skip support).
-5. **Voting** — Players vote to eliminate a suspected werewolf.
-6. **Victory Condition** — Game repeats until all werewolves are eliminated (Villagers win) or werewolves equal/outnumber villagers (Werewolves win).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
 ---
 
 ## Roadmap
 
-* [x] System architecture and design documentation
-* [x] Python backend & WebSocket game engine setup
-* [x] React web frontend skeleton & state stores
-* [x] Full role ability implementation (Seer, Witch, Guard, etc.)
-* [ ] User authentication & statistics tracking
-* [ ] Polished UI/UX animations and sound effects
-* [ ] Production cloud deployment (Render + Cloudflare Pages)
-* [ ] Android Studio mobile app structure
+* [x] Tài liệu thiết kế và luật
+* [x] Hai chế độ chơi, đủ 37 vai trò
+* [x] Log, hoàn tác, lịch sử ván
+* [x] Hiệu ứng, cài lên màn hình chính, chơi khi tắt mạng
+* [x] Chạy đủ kịch bản kiểm tra trên trình duyệt
+* [ ] Đưa lên Cloudflare Pages
+* [ ] Chơi thử trên điện thoại thật
 
-See the [open issues](https://github.com/Grizmo2610/WereWolf-Online/issues) for a full list of proposed features and known issues.
+Tiến độ chi tiết nằm trong [ROADMAP.md](ROADMAP.md). Góp ý và lỗi đã biết nằm ở [danh sách issue](https://github.com/Grizmo2610/WereWolfSupportTool/issues).
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Contributing
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
 ---
 
-### Top Contributors:
+## Đóng góp
 
-<a href="https://github.com/Grizmo2610/WereWolf-Online/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Grizmo2610/WereWolf-Online" />
+1. Fork dự án
+2. Tạo nhánh mới (`git checkout -b feature/AmazingFeature`)
+3. Commit thay đổi (`git commit -m 'Add some AmazingFeature'`)
+4. Push nhánh (`git push origin feature/AmazingFeature`)
+5. Mở Pull Request
+
+Đọc [AGENTS.md](AGENTS.md) và [code style](design/09_code_style.md) trước khi sửa mã nguồn.
+
+### Người đóng góp
+
+<a href="https://github.com/Grizmo2610/WereWolfSupportTool/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Grizmo2610/WereWolfSupportTool" alt="Những người đóng góp" />
 </a>
 
 ---
 
-## License
+## Giấy phép
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+Phát hành theo giấy phép MIT. Xem [LICENSE](LICENSE).
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
 ---
 
-## Contact
+## Liên hệ
 
 Grizmo2610 - [hoangtuantu893@gmail.com](mailto:hoangtuantu893@gmail.com)
 
-Project Link: [https://github.com/Grizmo2610/WereWolf-Online](https://github.com/Grizmo2610/WereWolf-Online)
+Link dự án: [https://github.com/Grizmo2610/WereWolfSupportTool](https://github.com/Grizmo2610/WereWolfSupportTool)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Acknowledgments
-
-* Classic Werewolf / Mafia party game rules
-* FastAPI & Python ecosystem
-* React & Android developer communities
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
 ---
 
-[contributors-shield]: https://img.shields.io/github/contributors/Grizmo2610/WereWolf-Online.svg?style=for-the-badge
-[contributors-url]: https://github.com/Grizmo2610/WereWolf-Online/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/Grizmo2610/WereWolf-Online.svg?style=for-the-badge
-[forks-url]: https://github.com/Grizmo2610/WereWolf-Online/network/members
-[stars-shield]: https://img.shields.io/github/stars/Grizmo2610/WereWolf-Online.svg?style=for-the-badge
-[stars-url]: https://github.com/Grizmo2610/WereWolf-Online/stargazers
-[issues-shield]: https://img.shields.io/github/issues/Grizmo2610/WereWolf-Online.svg?style=for-the-badge
-[issues-url]: https://github.com/Grizmo2610/WereWolf-Online/issues
-[license-shield]: https://img.shields.io/github/license/Grizmo2610/WereWolf-Online.svg?style=for-the-badge
-[license-url]: https://github.com/Grizmo2610/WereWolf-Online/blob/main/LICENSE
+## Lời cảm ơn
+
+* Luật chơi Ma Sói / Mafia truyền thống
+* Cộng đồng React và Vite
+* [Bộ skill hiệu ứng của Emil Kowalski](https://github.com/emilkowalski/skills)
+
+<p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
+
+---
+
+[contributors-shield]: https://img.shields.io/github/contributors/Grizmo2610/WereWolfSupportTool.svg?style=for-the-badge
+[contributors-url]: https://github.com/Grizmo2610/WereWolfSupportTool/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/Grizmo2610/WereWolfSupportTool.svg?style=for-the-badge
+[forks-url]: https://github.com/Grizmo2610/WereWolfSupportTool/network/members
+[stars-shield]: https://img.shields.io/github/stars/Grizmo2610/WereWolfSupportTool.svg?style=for-the-badge
+[stars-url]: https://github.com/Grizmo2610/WereWolfSupportTool/stargazers
+[issues-shield]: https://img.shields.io/github/issues/Grizmo2610/WereWolfSupportTool.svg?style=for-the-badge
+[issues-url]: https://github.com/Grizmo2610/WereWolfSupportTool/issues
+[license-shield]: https://img.shields.io/github/license/Grizmo2610/WereWolfSupportTool.svg?style=for-the-badge
+[license-url]: https://github.com/Grizmo2610/WereWolfSupportTool/blob/main/LICENSE
 [product-screenshot]: images/screenshot.png

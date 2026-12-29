@@ -67,7 +67,7 @@ Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP
 | Lưu, mở lại ván và chạy offline | [Lưu trữ](design/05_storage.md) và [triển khai PWA](design/08_infrastructure.md). |
 | Quy ước mã nguồn và kiểm tra | [Code style](design/09_code_style.md) và [kịch bản chạy thử](design/10_test_scenarios.md). |
 
-README còn lưu phần giới thiệu và hướng dẫn của bản online cũ. Phạm vi và kiến trúc bản offline theo `design/00_overview_and_architecture.md`. Khi gặp luật chưa chốt, đối chiếu `03` mục 10–11 và báo lại điểm thiếu nếu phần đang làm cần quyết định đó.
+README theo mẫu của bản online cũ, nội dung là bản offline. Phạm vi và kiến trúc bản offline theo `design/00_overview_and_architecture.md`. Khi gặp luật chưa chốt, đối chiếu `03` mục 10–11 và báo lại điểm thiếu nếu phần đang làm cần quyết định đó.
 
 ## 8. Khi triển khai và kiểm tra
 
