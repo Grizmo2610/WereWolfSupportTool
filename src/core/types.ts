@@ -95,6 +95,7 @@ export interface PlayerState {
   id: string
   name: string
   roleId: RoleId | null
+  previousRoles?: RoleId[]
   life: LifeStatus
   usedAbilities: string[]
   lastGuarded?: { targetId: string; round: number }
@@ -172,8 +173,8 @@ export interface GameState {
   pendingDeaths: Death[]
   // dead players whose role is passed on when the next night starts
   heirsWaiting: string[]
-  pendingSwap: string[] | null
   pendingConversion: string | null
+  pendingSwap: string[] | null
   drainedId: string | null
   wolvesSickRound: number | null
   doubleLynchRound: number | null

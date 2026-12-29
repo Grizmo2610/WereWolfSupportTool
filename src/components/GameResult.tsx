@@ -8,6 +8,7 @@ import { AlsoWinners } from './AlsoWinners.tsx'
 import { LogView } from './LogView.tsx'
 
 const NEUTRAL_STYLE = 'border-neutral bg-neutral/10 text-neutral'
+const MAX_VISIBLE_ROLE_CHANGES = 4
 const RESULT_STYLES: Record<Winner, string> = {
   couple: NEUTRAL_STYLE,
   twin: NEUTRAL_STYLE,
@@ -38,6 +39,9 @@ export function GameResult({ game, state }: { game: Game; state: GameState }) {
             {listPlayers(state).map((player, index) => {
               const art = player.roleId ? getRoleArt(player.roleId) : undefined
               const role = player.roleId ? getRoleText(player.roleId).name : host.unknown_role
+              const previousRoles = player.previousRoles ?? []
+              const hiddenChanges = Math.max(0, previousRoles.length - MAX_VISIBLE_ROLE_CHANGES)
+              const rolePath = [...previousRoles.slice(-MAX_VISIBLE_ROLE_CHANGES).map((id) => getRoleText(id).name), role].join(' → ')
               const life = player.life === 'alive' ? end.alive : host[player.life]
               const lifeColor = player.life === 'alive' ? 'text-success' : player.life === 'pending' ? 'text-warning' : 'text-danger'
 
@@ -49,6 +53,12 @@ export function GameResult({ game, state }: { game: Game; state: GameState }) {
                   <div className="min-w-0 wrap-anywhere">
                     <p className="font-semibold">{player.name}</p>
                     <p className="text-sm text-text-2">{format(uiText.common.seat, { seat: index + 1 })} · {role}</p>
+                    {previousRoles.length > 0 && (
+                      <p className="mt-1 text-sm text-text-2">
+                        <span className="font-semibold text-text">{end.role_changes}</span>{' '}{rolePath}
+                        {hiddenChanges > 0 && <span className="block">{format(end.earlier_role_changes, { count: hiddenChanges })}</span>}
+                      </p>
+                    )}
                     <p className={`text-sm ${lifeColor}`}>{life}</p>
                   </div>
                 </li>

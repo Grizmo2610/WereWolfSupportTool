@@ -37,6 +37,7 @@ export const UI_SCHEMA = {
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
     'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'converting',
     'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
+    'wakes_without_bite',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
   invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'seer_self', 'witch_poison_self', 'in_couple', 'in_cult'],
@@ -54,6 +55,7 @@ export const UI_SCHEMA = {
   player_cards: ['hold', 'details'],
   role_detail: ['skill', 'when', 'limit', 'win', 'notes'],
   gallery: ['single_card', 'two_cards'],
+    'role_changes', 'earlier_role_changes',
 } as const
 
 export const LOG_SCHEMA = {

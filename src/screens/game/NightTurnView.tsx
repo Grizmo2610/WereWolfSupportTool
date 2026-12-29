@@ -2,8 +2,9 @@ import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { getTurnName } from '../../content/logText.ts'
 import { getNarration } from '../../content/narration.ts'
+import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { getActors, getRoleToAssign, isFakeTurn, isPackSick } from '../../core/night.ts'
+import { getActors, getRoleToAssign, isFakeTurn, isPackSick, isResultShown } from '../../core/night.ts'
 import { isInPlay, listHolders } from '../../core/players.ts'
 import type { NightState, NightTurn } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
@@ -38,8 +39,23 @@ export function NightTurnView({ night, turn }: { night: NightState; turn: NightT
             </span>
           )}
         </h1>
-        {!fake && holders.length > 0 && (
-          <p className="mt-1 text-base text-text-2">{holders.map((player) => player.name).join(', ')}</p>
+        {!fake && !isResultShown(state) && holders.length > 0 && (
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {holders.map(({ id, name, roleId }) => (
+              <li key={id} className="flex min-w-0 items-start gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2">
+                <span className="shrink-0 rounded-md bg-elevated px-2 py-1 text-xs font-semibold text-text-2">
+                  {format(uiText.common.seat, { seat: state.seatOrder.indexOf(id) + 1 })}
+                </span>
+                <div className="min-w-0 wrap-anywhere">
+                  <p className="font-bold">{name}</p>
+                  <p className="text-sm text-text-2">{roleId ? getRoleText(roleId).name : uiText.host.unknown_role}</p>
+                  {turn.id === 'wolf_pack' && roleId === 'vegetarian_wolf' && (
+                    <p className="text-sm text-text-2">{uiText.night.wakes_without_bite}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </header>
       {showWake && <div className="mb-6"><Narration text={wake} /></div>}

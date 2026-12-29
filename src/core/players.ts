@@ -25,8 +25,13 @@ export function listHolders(state: GameState, roles: readonly RoleId[]): PlayerS
 
 // a new role starts fresh, while blessings, the cult and love stay with the person
 export function changeRole(state: GameState, id: string, roleId: RoleId): GameState {
+  const player = getPlayer(state, id)
+  const previousRoles = player.roleId !== null && player.roleId !== roleId
+    ? [...(player.previousRoles ?? []), player.roleId]
+    : player.previousRoles
   return updatePlayer(state, id, {
     roleId,
+    previousRoles,
     usedAbilities: [],
     lastGuarded: undefined,
     markedTarget: undefined,
