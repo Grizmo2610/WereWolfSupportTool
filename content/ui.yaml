@@ -109,7 +109,22 @@ rules:
   guard_self: "Bảo Vệ tự bảo vệ"
   seer_sees_neutral: "Tiên Tri thấy phe Trung lập"
   reveal_role_on_death: "Lộ role khi chết"
-  announce_saboteur: "Thông báo khi Kẻ Phá Rối dùng kỹ năng"
+option_help:
+  open: "Giải thích: {option}"
+  on: "Bật"
+  off: "Tắt"
+option_on:
+  witch_sees_victim: "Sói chọn cắn An. Đến lượt Phù Thủy, app cho quản trò biết An là người bị cắn."
+  wasted_save_uses_potion: "Phù Thủy dùng bình cứu cho An. Nếu An vốn an toàn trong đêm đó, bình vẫn mất."
+  witch_two_potions: "Còn đủ hai bình, Phù Thủy có thể cứu An và ném độc Bình trong cùng một đêm."
+  guard_self: "Bảo Vệ có thể chọn chính mình nếu đêm trước chưa tự bảo vệ."
+  seer_sees_neutral: "Tiên Tri hoặc Sói Tiên Tri soi Kẻ Chán Đời thì thấy Trung lập. Ngoại Cảm so Kẻ Chán Đời với Dân thường thì thấy khác phe."
+option_off:
+  witch_sees_victim: "Sói chọn cắn An. Đến lượt Phù Thủy, app không cho biết ai bị cắn. Phù Thủy vẫn có thể chọn một người để cứu."
+  wasted_save_uses_potion: "Phù Thủy dùng bình cứu cho An. Nếu An vốn an toàn trong đêm đó, bình được giữ lại."
+  witch_two_potions: "Còn đủ hai bình, Phù Thủy vẫn phải chọn một việc trong đêm đó: cứu An hoặc ném độc Bình."
+  guard_self: "Bảo Vệ chỉ có thể chọn người khác và vẫn không được bảo vệ cùng một người hai đêm liền."
+  seer_sees_neutral: "Tiên Tri hoặc Sói Tiên Tri soi Kẻ Chán Đời thì thấy Dân làng. Ngoại Cảm so Kẻ Chán Đời với Dân thường thì thấy cùng phe."
 host:
   night: "Đêm {round}"
   day: "Ngày {round}"
@@ -143,6 +158,7 @@ host:
   in_cult: "Trong giáo phái"
   blessed: "Được ban phước"
 night:
+  wakes_without_bite: "Thức cùng đàn, không chọn người bị cắn"
   wolf_pack: "Đàn Sói"
   turn_count: "Lượt {turn}/{total}"
   fake: "Gọi giả"
@@ -158,7 +174,6 @@ night:
   skipped: "Không dùng kỹ năng"
   result: "{name} là"
   result_wolf: "Sói"
-  wakes_without_bite: "Thức cùng đàn, không chọn người bị cắn"
   result_village: "Dân làng"
   result_neutral: "Trung lập"
   save: "Cứu"
@@ -203,9 +218,12 @@ invalid:
   guard_self: "Không được tự bảo vệ"
   assigned: "Đã có vai trò"
   self: "Không được chọn mình"
+  seer_self: "Không thể tự soi"
+  witch_poison_self: "Không thể tự ném bình độc"
   in_couple: "Đang có cặp"
   in_cult: "Đã trong giáo phái"
 notice:
+  close_eyes: "Mời cả làng nhắm mắt trước khi tiếp tục."
   title: "Có người đổi vai trò"
   changed: "{name} thành {role}"
   hint: "Chạm vai để đánh thức người này, không đọc tên hay vai trò, rồi đưa máy."
@@ -219,12 +237,9 @@ day:
   read_aloud: "Đọc cho cả làng"
   nobody_died: "Đêm qua không ai chết."
   died: "Đêm qua {name} đã chết."
-  seer_self: "Không thể tự soi"
-  witch_poison_self: "Không thể tự ném bình độc"
   died_with_role: "Đêm qua {name} đã chết. Vai trò: {role}."
   start_discussion: "Bắt đầu thảo luận"
   discussion: "Thảo luận"
-  close_eyes: "Mời cả làng nhắm mắt trước khi tiếp tục."
   start_vote: "Sang bỏ phiếu"
   vote: "Ai bị treo?"
   vote_hint: "Cả làng bỏ phiếu, rồi quản trò chọn người bị treo."
@@ -254,6 +269,8 @@ timer:
   expired: "Hết giờ thảo luận"
   ended: "Đã kết thúc thảo luận"
 end:
+  role_changes: "Đổi vai"
+  earlier_role_changes: "Còn {count} lần đổi vai trước đó"
   couple: "Cặp đôi thắng"
   twin: "Song Sinh thắng"
   fool: "Kẻ Chán Đời thắng"
@@ -269,8 +286,6 @@ end:
   alive: "Còn sống"
 player_cards:
   hold: "Giữ để xem"
-  role_changes: "Đổi vai"
-  earlier_role_changes: "Còn {count} lần đổi vai trước đó"
   details: "Xem chi tiết"
 role_detail:
   skill: "Kỹ năng"

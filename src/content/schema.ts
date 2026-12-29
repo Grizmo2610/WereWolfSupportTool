@@ -1,3 +1,8 @@
+const ROLE_RULE_KEYS = [
+  'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
+  'seer_sees_neutral',
+] as const
+
 export const UI_SCHEMA = {
   app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload', 'update_ready', 'update'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
@@ -22,22 +27,22 @@ export const UI_SCHEMA = {
     'too_few_players', 'too_many_players', 'empty_name', 'duplicate_name', 'no_wolf', 'too_many_roles',
     'too_few_roles', 'twin_pair', 'grandmother_needs_red_hood', 'red_hood_needs_grandmother',
   ],
-  rules: [
-    'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
-    'seer_sees_neutral', 'reveal_role_on_death', 'announce_saboteur',
-  ],
+  rules: [...ROLE_RULE_KEYS, 'reveal_role_on_death'],
+  option_help: ['open', 'on', 'off'],
+  option_on: ROLE_RULE_KEYS,
+  option_off: ROLE_RULE_KEYS,
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
     'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed',
   ],
   night: [
+    'wakes_without_bite',
     'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
     'pick_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped', 'result', 'result_wolf',
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
     'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'converting',
     'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
-    'wakes_without_bite',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
   invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'seer_self', 'witch_poison_self', 'in_couple', 'in_cult'],
@@ -50,12 +55,12 @@ export const UI_SCHEMA = {
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [
+    'role_changes', 'earlier_role_changes',
     'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'village', 'wolf', 'also_wins', 'finish', 'cancelled', 'all_roles', 'alive',
   ],
   player_cards: ['hold', 'details'],
   role_detail: ['skill', 'when', 'limit', 'win', 'notes'],
   gallery: ['single_card', 'two_cards'],
-    'role_changes', 'earlier_role_changes',
 } as const
 
 export const LOG_SCHEMA = {

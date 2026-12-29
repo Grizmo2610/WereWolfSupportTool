@@ -7,15 +7,17 @@ import { Stepper } from '../../components/Stepper.tsx'
 import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { getRoleOptions } from '../../core/options.ts'
+import { getRoleOptions, type RoleRuleOptionId } from '../../core/options.ts'
 import type { RoleId } from '../../core/roles/roleIds.ts'
 import { getMaxCount } from '../../core/setup.ts'
 import { OptionSwitch } from './OptionSwitch.tsx'
+import { OptionHelpDialog } from './OptionHelpDialog.tsx'
 import type { GameDraft } from './useGameDraft.ts'
 
 export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDraft }) {
   const { common, setup } = uiText
   const [open, setOpen] = useState(false)
+  const [helpOption, setHelpOption] = useState<RoleRuleOptionId | null>(null)
   const settingsId = useId()
   const { name } = getRoleText(roleId)
   const count = draft.roleCounts[roleId] ?? 0
@@ -42,9 +44,16 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
         <Collapse id={settingsId} open={open}>
           <div className="space-y-2 pt-3">
             {optionIds.map((id) => (
-              <OptionSwitch key={id} label={uiText.rules[id]} checked={draft.options[id]} onChange={() => draft.toggleOption(id)} />
+              <OptionSwitch
+                key={id}
+                label={uiText.rules[id]}
+                checked={draft.options[id]}
+                onChange={() => draft.toggleOption(id)}
+                help={{ label: format(uiText.option_help.open, { option: uiText.rules[id] }), onOpen: () => setHelpOption(id) }}
+              />
             ))}
           </div>
+          {helpOption && <OptionHelpDialog option={helpOption} onClose={() => setHelpOption(null)} />}
         </Collapse>
       )}
     >
