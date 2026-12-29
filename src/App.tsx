@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from 'react'
 
 import { Button } from './components/Button.tsx'
 import { uiText } from './content/ui.ts'
+import { platform } from '#platform'
 import { GameScreen } from './screens/game/GameScreen.tsx'
 import { HistoryScreen } from './screens/HistoryScreen.tsx'
 import { HomeScreen } from './screens/HomeScreen.tsx'
@@ -24,7 +25,10 @@ export function App() {
   const load = useGameStore((store) => store.load)
   const reducedMotion = useMotionStore((store) => store.reduced)
 
+  const isPlaying = useGameStore((store) => store.screen === 'game' && store.game?.status === 'active')
+
   useEffect(() => void load(), [load])
+  useEffect(() => platform.setScreenAwake(isPlaying), [isPlaying])
 
   if (GalleryScreen && window.location.hash === '#/gallery') {
     return <Suspense><GalleryScreen /></Suspense>

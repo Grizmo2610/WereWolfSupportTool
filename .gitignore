@@ -8,6 +8,10 @@ node_modules/
 # Kết quả build và kiểm thử
 dist/
 dist-ssr/
+dist-app/
+*.apk
+android/keystore.properties
+*.jks
 coverage/
 playwright-report/
 playwright/.cache/

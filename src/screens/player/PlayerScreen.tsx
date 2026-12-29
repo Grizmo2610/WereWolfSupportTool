@@ -5,6 +5,7 @@ import { uiText } from '../../content/ui.ts'
 import { lockHandover } from '../../core/handover.ts'
 import { ROLE_IDS } from '../../core/roles/roleIds.ts'
 import type { Handover } from '../../core/types.ts'
+import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { DealScreen } from './DealScreen.tsx'
@@ -19,6 +20,7 @@ export function PlayerScreen({ handover }: { handover: Handover }) {
   const [locks, setLocks] = useState(0)
   const playerId = 'playerId' in handover ? handover.playerId : ''
 
+  usePrivateScreen()
   useBackGuard(() => {
     setLocks((count) => count + 1)
     amend({ handover: lockHandover(handover) })

@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -7,13 +9,17 @@ import { yamlContent } from './build/yamlContent.ts'
 
 const BACKGROUND = '#05070b'
 
-export default defineConfig({
+// `--mode app` builds the files packed into the phone app, which needs no service worker
+export default defineConfig(({ mode }) => ({
+  resolve: { alias: { '#platform': fileURLToPath(new URL(`./src/platform/${mode === 'app' ? 'app' : 'web'}.ts`, import.meta.url)) } },
+  build: { outDir: mode === 'app' ? 'dist-app' : 'dist' },
   publicDir: 'assets/icons',
   plugins: [
     yamlContent(),
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'app',
       registerType: 'prompt',
       manifest: {
         name: 'Ma Sói',
@@ -32,4 +38,4 @@ export default defineConfig({
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
     }),
   ],
-})
+}))

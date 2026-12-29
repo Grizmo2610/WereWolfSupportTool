@@ -7,6 +7,7 @@ import { uiText } from '../../content/ui.ts'
 import { startDeal } from '../../core/handover.ts'
 import { getCurrentTurn, isResultShown } from '../../core/night.ts'
 import type { GameState } from '../../core/types.ts'
+import { useBackButton } from '../../platform/backButton.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { PlayerScreen } from '../player/PlayerScreen.tsx'
@@ -29,6 +30,8 @@ export function GameScreen() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [eventCount])
+
+  useBackButton(() => useGameStore.getState().leave(), { enabled: !game.handover })
 
   if (game.handover) return <PlayerScreen handover={game.handover} />
   if (state.status !== 'active') return <Page><EndView /></Page>

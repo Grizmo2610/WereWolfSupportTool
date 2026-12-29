@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 
+import { platform } from '#platform'
+
 import type { GameState } from '../core/types.ts'
 import { useGameStore } from './gameStore.ts'
 
@@ -40,7 +42,7 @@ function tick() {
   const remaining = Math.max(0, timer.deadline - Date.now())
   if (remaining === 0) {
     useTimerStore.setState({ timer: { status: 'expired', remaining } })
-    if (isDiscussing(useGameStore.getState().state)) navigator.vibrate?.(EXPIRY_VIBRATION_MS)
+    if (isDiscussing(useGameStore.getState().state)) platform.vibrate(EXPIRY_VIBRATION_MS)
     return
   }
   useTimerStore.setState({ timer: { ...timer, remaining } })

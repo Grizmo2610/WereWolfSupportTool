@@ -14,8 +14,9 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "allowImportingTsExtensions": true,
+    "paths": { "#platform": ["./src/platform/web.ts"] },
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "build", "vite.config.ts"]
+  "include": ["src", "build", "vite.config.ts", "capacitor.config.ts"]
 }

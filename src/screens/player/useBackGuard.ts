@@ -1,8 +1,11 @@
 import { useEffect, useEffectEvent } from 'react'
 
+import { useBackButton } from '../../platform/backButton.ts'
+
 // keeps the Back button inside the app while a player holds the phone
 export function useBackGuard(onBack: () => void) {
   const lock = useEffectEvent(onBack)
+  useBackButton(onBack, { aboveDialogs: true })
 
   useEffect(() => {
     function guard() {

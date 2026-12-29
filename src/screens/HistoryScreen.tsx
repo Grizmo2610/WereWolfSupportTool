@@ -9,6 +9,7 @@ import { format } from '../content/format.ts'
 import { uiText } from '../content/ui.ts'
 import { getGameState } from '../core/game.ts'
 import type { Game, GameState } from '../core/types.ts'
+import { useBackButton } from '../platform/backButton.ts'
 import { deleteGame, listGames } from '../storage/gameStorage.ts'
 import { useGameStore, waitForGameSaves } from '../store/gameStore.ts'
 
@@ -69,6 +70,11 @@ export function HistoryScreen() {
     setSelected(null)
     setProblem(null)
   }
+
+  useBackButton(() => {
+    if (!detail) open('home')
+    else if (!deleting) closeGame()
+  })
 
   async function removeGame() {
     if (detailId === undefined || deleting) return

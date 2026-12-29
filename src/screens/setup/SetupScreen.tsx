@@ -5,6 +5,7 @@ import { Page } from '../../components/Page.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { listDuplicateNames } from '../../core/setup.ts'
+import { useBackButton } from '../../platform/backButton.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { PlayersStep } from './PlayersStep.tsx'
 import { RolesStep } from './RolesStep.tsx'
@@ -35,6 +36,13 @@ export function SetupScreen() {
     window.scrollTo(0, 0)
   }
 
+  function goBack() {
+    if (index === 0) open('home')
+    else goTo(index - 1)
+  }
+
+  useBackButton(goBack)
+
   const footer = (
     <div className="mx-auto max-w-3xl">
       {problems.length > 0 && (
@@ -43,7 +51,7 @@ export function SetupScreen() {
         </ul>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <Button tone="secondary" onClick={() => (index === 0 ? open('home') : goTo(index - 1))}>{common.back}</Button>
+        <Button tone="secondary" onClick={goBack}>{common.back}</Button>
         <Button disabled={problems.length > 0} onClick={() => (isLast ? start(draft.buildSetup()) : goTo(index + 1))}>
           {isLast ? setup.start : common.next}
         </Button>

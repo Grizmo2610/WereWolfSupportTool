@@ -9,6 +9,7 @@ import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
+import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGame } from '../../store/useGame.ts'
 
 // every card starts face down, so opening the board shows nobody's role
@@ -18,6 +19,7 @@ export function PlayersBoard() {
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(() => new Set())
   const players = listPlayers(state)
   const allFlipped = flipped.size === players.length
+  usePrivateScreen(flipped.size > 0)
 
   function flip(id: string) {
     const next = new Set(flipped)

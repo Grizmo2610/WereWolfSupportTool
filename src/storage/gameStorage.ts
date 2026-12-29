@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 
 import { SCHEMA_VERSION } from '../core/game.ts'
 import type { Game } from '../core/types.ts'
+import { platform } from '#platform'
 
 const DATABASE_NAME = 'werewolf-host'
 const DATABASE_VERSION = 1
@@ -17,11 +18,22 @@ function getDatabase() {
     upgrade(db) {
       db.createObjectStore('games', { keyPath: 'id' }).createIndex('createdAt', 'createdAt')
     },
+  }).then(async (db) => {
+    await restoreBackups(db).catch(() => undefined)
+    return db
   }).catch((error: unknown) => {
     database = undefined
     throw error
   })
   return database
+}
+
+// brings back games that the system cleared from the browser storage
+async function restoreBackups(db: IDBPDatabase<GameDatabase>) {
+  for (const backup of await platform.readBackups()) {
+    const stored = await db.get('games', backup.id)
+    if (!stored || (stored.revision ?? 0) < (backup.revision ?? 0)) await db.put('games', backup)
+  }
 }
 
 export class StaleGameError extends Error {}
@@ -40,6 +52,8 @@ export async function saveGames(games: readonly Game[], storedRevisions: Readonl
     throw new StaleGameError('Another tab has saved a newer version of this game')
   }
   await Promise.all([...games.map((game) => transaction.store.put(game)), transaction.done])
+  // the game itself is saved at this point, so a failed copy is not a failed save
+  await Promise.allSettled(games.map((game) => platform.writeBackup(game)))
 }
 
 export async function readRevision(id: string): Promise<number | undefined> {
@@ -58,5 +72,7 @@ export async function listGames(): Promise<Game[]> {
 }
 
 export async function deleteGame(id: string): Promise<void> {
+  // the copy goes first, otherwise it could bring the deleted game back
+  await platform.deleteBackup(id)
   await (await getDatabase()).delete('games', id)
 }
