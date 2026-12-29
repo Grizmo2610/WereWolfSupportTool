@@ -1,5 +1,5 @@
 import * as m from 'motion/react-m'
-import type { KeyboardEvent } from 'react'
+import type { KeyboardEvent, PointerEvent } from 'react'
 
 import { format } from '../content/format.ts'
 import { uiText } from '../content/ui.ts'
@@ -52,13 +52,20 @@ export function SeatArranger({ players, onChange }: SeatArrangerProps) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-text-2">{seats.instructions}</p>
-      <ol ref={grid} className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {/* a double click would select text, and dragging that text would cancel every later drag */}
+      <ol ref={grid} onMouseDown={(event) => event.preventDefault()} className="grid select-none [-webkit-touch-callout:none] auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {preview.map((id, index) => {
           const player = byId.get(id)!
           const isLifted = drag?.id === id
 
           return (
-            <li key={id} className={`relative rounded-xl ${isLifted ? 'outline-2 -outline-offset-2 outline-primary/60 outline-dashed' : ''}`}>
+            // the slot takes the press, because the tile may still be sliding into it
+            <li
+              key={id}
+              className={`relative cursor-grab rounded-xl active:cursor-grabbing ${isLifted ? 'outline-2 -outline-offset-2 outline-primary/60 outline-dashed' : ''}`}
+              onPointerDown={(event) => start(event, id, index, isOnGrip(event))}
+              onContextMenu={(event) => event.preventDefault()}
+            >
               <m.div
                 layout={reducedMotion ? false : 'position'}
                 layoutDependency={layoutOrder}
@@ -67,22 +74,14 @@ export function SeatArranger({ players, onChange }: SeatArrangerProps) {
               >
                 <button
                   type="button"
-                  className="flex h-full min-h-20 w-full cursor-grab flex-col items-start justify-center rounded-xl border-2 border-line bg-surface-2 px-3 py-2 text-left transition-colors select-none [-webkit-touch-callout:none] hover:border-line-strong active:cursor-grabbing"
-                  onPointerDown={(event) => start(event, id, index, false)}
-                  onContextMenu={(event) => event.preventDefault()}
+                  className="flex h-full min-h-20 w-full cursor-[inherit] flex-col items-start justify-center rounded-xl border-2 border-line bg-surface-2 px-3 py-2 text-left transition-colors hover:border-line-strong"
                   onKeyDown={(event) => moveWithKeys(event, index)}
                 >
                   <SeatLabel player={player} seat={index + 1} count={players.length} />
                 </button>
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 right-0 grid size-11 cursor-grab touch-none place-items-center text-text-2 active:cursor-grabbing"
-                  onPointerDown={(event) => start(event, id, index, true)}
-                  onContextMenu={(event) => event.preventDefault()}
-                >
-                  <GripIcon />
-                </span>
+                <span aria-hidden="true" className="absolute top-0 right-0 grid size-11 place-items-center text-text-2"><GripIcon /></span>
               </m.div>
+              <span data-grip aria-hidden="true" className="absolute top-0 right-0 z-10 size-11 touch-none" />
             </li>
           )
         })}
@@ -100,6 +99,10 @@ export function SeatArranger({ players, onChange }: SeatArrangerProps) {
       )}
     </div>
   )
+}
+
+function isOnGrip(event: PointerEvent): boolean {
+  return event.target instanceof Element && event.target.closest('[data-grip]') !== null
 }
 
 function SeatLabel({ player, seat, count }: { player: SeatPlayer; seat: number; count: number }) {

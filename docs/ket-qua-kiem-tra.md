@@ -23,6 +23,7 @@ Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lầ
 | A8 | Trên app | Đạt |
 | A9 | Trên app | Đạt |
 | A10 | Trên app | Đạt |
+| A11 | Trên app | Đạt, 60 lần kéo liên tiếp cho mỗi trường hợp chuột, cảm ứng, bật và tắt hiệu ứng |
 
 ## Phát role và giữ kín role
 

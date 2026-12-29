@@ -42,8 +42,9 @@ export function App() {
     <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
         {problem && <p role="alert" className="bg-danger/20 px-4 py-3 text-center text-sm">{uiText.app[problem]}</p>}
+        {/* dragging selected text or an image would cancel a press on a card or a seat */}
         {/* an open dialog does not inherit visibility, so it is covered on its own */}
-        <div className={covered ? 'invisible [&_dialog]:invisible' : undefined}><Screen /></div>
+        <div className={covered ? 'invisible [&_dialog]:invisible' : undefined} onDragStart={(event) => event.preventDefault()}><Screen /></div>
       </MotionConfig>
     </LazyMotion>
   )

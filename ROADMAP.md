@@ -162,6 +162,7 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Bảng người chơi: thẻ úp, bấm mới lật ra role
 - [x] Cài skill `emil-design-eng` và `gestures`, làm mềm ngăn kéo, hộp xác nhận, bánh răng và lật thẻ
 - [x] Nút bật tắt hiệu ứng trong app
+- [x] Sửa lỗi kéo một người xong không kéo được nữa
 
 ## Phần 7. Đưa lên mạng
 - [ ] Hazel đăng nhập Cloudflare, triển khai bản build
