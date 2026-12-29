@@ -2,6 +2,8 @@
 
 ## Chưa phát hành
 
+## [0.1.0] — 2026-12-29
+
 ### Thêm mới
 
 - Khung ứng dụng React chạy được trên máy, có màn Trang chủ và các thành phần nền: nút, nút nhấn giữ, hộp xác nhận, thẻ role.
