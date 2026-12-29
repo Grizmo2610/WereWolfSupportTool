@@ -27,13 +27,20 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
   }
   if (doomedId !== undefined) next = updatePlayer(next, doomedId, { doomedRound: state.round + 1 })
   for (const { playerId } of deaths) next = updatePlayer(next, playerId, { life: 'dead' })
-  if (convertedId !== undefined && !causes.has(convertedId)) next = giveRole(next, convertedId, 'werewolf')
+  const { roleChangesAtNight } = state.setup
+  if (convertedId !== undefined && !causes.has(convertedId)) {
+    next = roleChangesAtNight ? { ...next, pendingConversion: convertedId } : giveRole(next, convertedId, 'werewolf')
+  }
 
   // whoever died during the day passes the role on only when the next night starts
   next = { ...next, heirsWaiting: state.pendingDeaths.map(({ playerId }) => playerId), pendingDeaths: [] }
-  next = passOnRoles(next, [...causes.keys()])
+  next = roleChangesAtNight
+    ? { ...next, heirsWaiting: [...new Set([...causes.keys(), ...next.heirsWaiting])] }
+    : passOnRoles(next, [...causes.keys()])
   const swap = actions.saboteur?.targetIds
-  if (swap) next = state.setup.options.announce_saboteur ? { ...next, pendingSwap: swap } : swapRoles(next, swap)
+  if (swap) next = roleChangesAtNight || state.setup.options.announce_saboteur
+    ? { ...next, pendingSwap: swap }
+    : swapRoles(next, swap)
   return { state: next, deaths }
 }
 

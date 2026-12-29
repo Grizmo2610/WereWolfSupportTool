@@ -1,3 +1,4 @@
+import { getCurrentTurn, isActionComplete } from './night.ts'
 import { replay } from './reducer.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.ts'
@@ -5,7 +6,7 @@ import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.
 export const SCHEMA_VERSION = 1
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
-  return { ...setup, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
+  return { ...setup, roleChangesAtNight: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
 export function getGameState(game: Game): GameState {
@@ -14,6 +15,11 @@ export function getGameState(game: Game): GameState {
 
 export function appendEvent(game: Game, state: GameState, input: EventInput): Game {
   if (input.type === 'reorder_seats' && !isSeatOrderAllowed(state, input.data.seatOrder)) return game
+  if (input.type === 'night_action' || input.type === 'bonus_action') {
+    const turn = input.type === 'bonus_action' ? state.bonus?.turn : getCurrentTurn(state)
+    if (!turn || turn.id !== input.data.turn || (input.type === 'night_action' && state.night?.stage !== 'act')) return game
+    if (turn.kind !== 'draw' && !isActionComplete(state, turn, { targetIds: input.targetIds ?? [], ...input.data })) return game
+  }
   const event: GameEvent = {
     actorIds: [],
     targetIds: [],

@@ -67,7 +67,6 @@ function DayEffects({ day }: { day: DayState }) {
   const muted = listNames(day.muted)
   const voteless = listNames(day.voteless)
   const lines = [
-    day.saboteurUsed && day.step === 'announce' && text.saboteur_used,
     muted && format(text.muted_line, { names: muted }),
     voteless && format(text.voteless_line, { names: voteless }),
     day.lynchesLeft > 1 && text.double_lynch,

@@ -9,7 +9,9 @@ export const POTION_SAVE = 'witch_save'
 export const POTION_POISON = 'witch_poison'
 export const ALPHA_CONVERT = 'alpha_convert'
 
-export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' | 'in_couple' | 'in_cult'
+export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' |
+  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult'
+export type Potion = 'save' | 'poison'
 export type SeerResult = 'wolf' | 'village' | 'neutral'
 export type TurnResult =
   | { kind: 'side'; side: SeerResult }
@@ -65,9 +67,13 @@ export function findReadyAlpha(state: GameState): PlayerState | undefined {
   return listHolders(state, ['alpha_wolf']).find((player) => isInPlay(player) && !player.usedAbilities.includes(ALPHA_CONVERT))
 }
 
-export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string): InvalidReason | undefined {
-  const target = getPlayer(state, targetId)
-  if (!isInPlay(target)) return 'dead'
+export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string, potion?: Potion): InvalidReason | undefined {
+  const target = state.players[targetId]
+  if (!target || !isInPlay(target)) return 'dead'
+  if (turn.id === 'seer' || turn.id === 'mystic_seer' || turn.id === 'wolf_seer') {
+    if (getActors(state, turn).some(({ id }) => id === targetId)) return 'seer_self'
+  }
+  if (turn.kind === 'witch' && potion === 'poison' && getActors(state, turn)[0]?.id === targetId) return 'witch_poison_self'
   if (NOT_SELF.has(turn.id) && getActors(state, turn).some((actor) => actor.id === targetId)) return 'self'
   if (turn.id === 'wolf_pack' && isWolf(target)) return 'wolf_teammate'
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
@@ -95,7 +101,11 @@ export function isActionComplete(state: GameState, turn: NightTurn, action: Pick
       targetIds.every((id) => !getInvalidReason(state, turn, id))
   }
   const count = Number(action.save !== undefined) + Number(action.poison !== undefined)
-  return count === 1 || (count === 2 && state.setup.options.witch_two_potions)
+  if (count === 0 || (count === 2 && !state.setup.options.witch_two_potions)) return false
+  const [witch] = getActors(state, turn)
+  return witch !== undefined &&
+    (action.save === undefined || (canUsePotion(witch, POTION_SAVE) && !getInvalidReason(state, turn, action.save, 'save'))) &&
+    (action.poison === undefined || (canUsePotion(witch, POTION_POISON) && !getInvalidReason(state, turn, action.poison, 'poison')))
 }
 
 // the draw depends only on the seed and the night, so undoing it brings the same name back

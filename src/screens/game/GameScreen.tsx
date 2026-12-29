@@ -36,6 +36,7 @@ export function GameScreen() {
   if (game.handover) return <PlayerScreen handover={game.handover} />
   if (state.status !== 'active') return <Page><EndView /></Page>
   const resultShown = isResultShown(state)
+  const isRoleHandover = state.phase === 'night' && (state.notices.length > 0 || state.bonus !== null)
   // wisps follow public information only, so they do not give away a private role change
   const showWisps = state.phase === 'night' && !resultShown
 
@@ -44,7 +45,7 @@ export function GameScreen() {
       <HostBar />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside className="hidden lg:block">
-          {!resultShown && <PlayersPanel />}
+          {!resultShown && !isRoleHandover && <PlayersPanel />}
         </aside>
         <div key={stepEvent?.seq} className="soft-in"><CurrentStep state={state} /></div>
       </div>
@@ -55,9 +56,11 @@ export function GameScreen() {
 function CurrentStep({ state }: { state: GameState }) {
   const turn = getCurrentTurn(state)
   const [notice] = state.notices
-  if (state.night && state.winner) return <WinnerPanel winner={state.winner} />
-  if (state.bonus && !state.winner) return <BonusTurnView bonus={state.bonus} />
-  if (notice && !state.winner) return <RoleNoticeView notice={notice} />
+  if (state.phase === 'night') {
+    if (state.bonus && !state.winner) return <BonusTurnView bonus={state.bonus} />
+    if (notice) return <RoleNoticeView notice={notice} />
+    if (state.winner) return <WinnerPanel winner={state.winner} />
+  }
   if (state.night && turn) return <NightTurnView night={state.night} turn={turn} />
   if (state.night) return <NightSummary />
   if (state.day) return <DayView day={state.day} />

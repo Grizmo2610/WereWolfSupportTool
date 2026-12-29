@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { getTurnName } from '../../content/logText.ts'
@@ -7,6 +9,7 @@ import { uiText } from '../../content/ui.ts'
 import { hasEnoughTargets } from '../../core/night.ts'
 import { getPlayer } from '../../core/players.ts'
 import type { GameState, RoleNotice } from '../../core/types.ts'
+import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { Narration } from './Narration.tsx'
@@ -18,6 +21,20 @@ export function RoleNoticeView({ notice }: { notice: RoleNotice }) {
   const { state } = useGame()
   const { dispatch, handOver } = useGameStore.getState()
   const { playerId, roleId } = notice
+  const [revealed, setRevealed] = useState(false)
+  usePrivateScreen(revealed, () => setRevealed(false))
+
+  if (!revealed) {
+    return (
+      <section>
+        <h1 className="font-display text-3xl font-extrabold">{format(uiText.host.night, { round: state.round })}</h1>
+        <p className="mt-2 text-lg text-text-2">{text.close_eyes}</p>
+        <StickyActions>
+          <Button className="col-span-2" onClick={() => setRevealed(true)}>{uiText.common.next}</Button>
+        </StickyActions>
+      </section>
+    )
+  }
 
   return (
     <section>

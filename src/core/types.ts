@@ -27,6 +27,8 @@ export interface GameSetup {
   discussionSeconds: number
   // Missing in older games that always offered a password during dealing.
   playerPasswords?: boolean
+  // Older saved games replay with their original role-change timing.
+  roleChangesAtNight?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board
@@ -146,7 +148,6 @@ export interface DayState {
   announced: Death[]
   muted: string[]
   voteless: string[]
-  saboteurUsed: boolean
   lynchesLeft: number
   lastLynch: LynchResult | null
 }
@@ -172,6 +173,7 @@ export interface GameState {
   // dead players whose role is passed on when the next night starts
   heirsWaiting: string[]
   pendingSwap: string[] | null
+  pendingConversion: string | null
   drainedId: string | null
   wolvesSickRound: number | null
   doubleLynchRound: number | null

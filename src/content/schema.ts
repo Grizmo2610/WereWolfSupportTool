@@ -39,13 +39,13 @@ export const UI_SCHEMA = {
     'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
-  invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'in_couple', 'in_cult'],
-  notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue'],
+  invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'seer_self', 'witch_poison_self', 'in_couple', 'in_cult'],
+  notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue', 'close_eyes'],
   day: [
     'wake', 'read_aloud', 'nobody_died', 'died', 'died_with_role', 'start_discussion', 'discussion',
     'start_vote', 'vote', 'vote_hint', 'nobody', 'lynch_title', 'lynch_message', 'lynch_nobody_message',
     'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
-    'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'saboteur_used', 'spared', 'waiting', 'waiting_hint', 'second_vote',
+    'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'spared', 'waiting', 'waiting_hint', 'second_vote',
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [

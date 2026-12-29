@@ -3,7 +3,7 @@ import { addDeath, includesWolfCub, listDeaths, spreadDeaths, type DeathCauses }
 import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
 import { getPlayer, listPlayers, updatePlayer } from './players.ts'
 import { resolveNight } from './resolver.ts'
-import { passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
+import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import { buildTurns, getBonusTurn } from './turns.ts'
@@ -24,6 +24,7 @@ export function createInitialState(setup: GameSetup): GameState {
     couples: [],
     pendingDeaths: [],
     heirsWaiting: [],
+    pendingConversion: null,
     pendingSwap: null,
     drainedId: null,
     wolvesSickRound: null,
@@ -77,13 +78,20 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
 }
 
 function startNight(state: GameState): GameState {
-  let next: GameState = { ...state, phase: 'night', round: state.round + 1, day: null, drainedId: null }
+  let next: GameState = { ...state, phase: 'night', round: state.round + 1, day: null, drainedId: null, pendingConversion: null }
   if (state.drainedId !== null) next = killDuringDay(next, state.drainedId, 'vampire', 'pending')
+  const { pendingConversion } = state
+  if (pendingConversion !== null && getPlayer(next, pendingConversion).life === 'alive') {
+    next = giveRole(next, pendingConversion, 'werewolf')
+  }
   next = { ...passOnRoles(next, state.heirsWaiting), heirsWaiting: [] }
   if (state.pendingSwap) {
-    next = settleWinner({ ...swapRoles(next, state.pendingSwap), pendingSwap: null })
+    next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
+    if (!state.setup.roleChangesAtNight) next = settleWinner(next)
   }
-  next = soberUp(next)
+  if (!state.setup.roleChangesAtNight || next.round > 1) next = soberUp(next)
+  next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
+  if (state.setup.roleChangesAtNight && next.round > 1) next = settleWinner(next)
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
 }
@@ -133,14 +141,13 @@ function settleAfterNotice(before: GameState, after: GameState): GameState {
 
 function finishNight(state: GameState): GameState {
   const { state: resolved, deaths } = resolveNight(assignVillagers(state))
-  const { sorcerer, old_hag: hag, saboteur } = state.night?.actions ?? {}
+  const { sorcerer, old_hag: hag } = state.night?.actions ?? {}
   const voteless = hag?.targetIds ?? []
   const day: DayState = {
     step: 'announce',
     announced: deaths,
     muted: [...new Set([...(sorcerer?.targetIds ?? []), ...voteless])],
     voteless,
-    saboteurUsed: saboteur !== undefined && state.setup.options.announce_saboteur,
     lynchesLeft: resolved.doubleLynchRound === state.round ? 2 : 1,
     lastLynch: null,
   }

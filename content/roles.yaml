@@ -22,7 +22,7 @@ seer:
 apprentice_seer:
   name: "Tiên Tri Tập Sự"
   short: "Bạn chưa có kỹ năng. Khi Tiên Tri thật chết, bạn được soi thay."
-  skill: "Ban đầu bạn chưa có kỹ năng soi. Khi cái chết của Tiên Tri thật được công bố, bạn sẽ kế thừa vai trò và có thể soi một người vào mỗi đêm."
+  skill: "Bạn kế thừa vai vào đầu đêm sau khi làng biết Tiên Tri thật đã chết. Từ đêm đó, bạn có thể soi một người mỗi đêm."
   when: "Mỗi đêm, sau khi cái chết của Tiên Tri thật được công bố."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
 
@@ -157,7 +157,7 @@ halfbreed:
 cursed:
   name: "Kẻ Bị Nguyền"
   short: "Nếu bị Sói cắn chết, bạn thành Sói thay vì chết."
-  skill: "Khi đòn Sói đáng lẽ giết bạn, bạn thành Sói và chuyển sang phe Sói. Nếu được bảo vệ hoặc được cứu, bạn vẫn là Kẻ Bị Nguyền."
+  skill: "Nếu đòn Sói đáng lẽ giết bạn, bạn sống qua đòn cắn và thành Sói nếu còn sống đến đầu đêm kế tiếp. Nếu được bảo vệ hoặc được cứu, bạn vẫn là Kẻ Bị Nguyền."
   when: "Kích hoạt khi bạn nhận đòn cắn kết liễu từ đàn Sói vào ban đêm."
   limit: "Chết vì nguyên nhân khác thì bạn chết luôn."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc. Nếu đã thành Sói, bạn thắng cùng phe Sói."
@@ -165,7 +165,7 @@ cursed:
 clone:
   name: "Nhân Bản"
   short: "Đêm đầu, bạn chọn một người. Khi người đó chết, bạn nhận vai trò của họ."
-  skill: "Đêm đầu tiên, bạn chọn một người làm hình mẫu. Khi cái chết của người đó được công bố, bạn nhận vai trò và phe của họ với kỹ năng như mới."
+  skill: "Đêm đầu tiên, bạn chọn một người làm hình mẫu. Sau khi làng biết người đó đã chết, bạn nhận vai trò và phe của họ ở đầu đêm kế tiếp."
   when: "Đêm đầu tiên, hoặc ngay khi bạn nhận vai trò này giữa ván."
   limit: "Chỉ được chọn một lần."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc. Sau khi nhận vai trò mới, bạn thắng theo vai trò đó."
@@ -265,7 +265,7 @@ werewolf:
 alpha_wolf:
   name: "Sói Đầu Đàn"
   short: "Một lần trong ván, bạn biến người bị đàn Sói cắn thành Sói thay vì giết."
-  skill: "Khi đàn Sói đã chọn mục tiêu, bạn có thể ra hiệu dùng kỹ năng để biến người đó thành Sói."
+  skill: "Khi đàn Sói đã chọn mục tiêu, bạn có thể ra hiệu để người đó sống sót và gia nhập đàn ở đầu đêm kế tiếp."
   when: "Trong lượt của đàn Sói, vào một đêm bạn chọn."
   limit: "Chỉ dùng một lần. Nếu mục tiêu được bảo vệ hoặc được cứu thì người đó giữ nguyên vai trò và bạn vẫn mất kỹ năng."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
@@ -306,7 +306,7 @@ wolf_seer:
 medium:
   name: "Bà Đồng"
   short: "Bạn không thức cùng đàn Sói. Khi Tiên Tri thật chết, bạn thành Sói Tiên Tri."
-  skill: "Lúc đầu bạn chưa có kỹ năng và không biết ai là Sói. Khi cái chết của Tiên Tri thật được công bố, bạn thành Sói Tiên Tri và được soi mỗi đêm."
+  skill: "Lúc đầu bạn chưa có kỹ năng và không biết ai là Sói. Bạn thành Sói Tiên Tri vào đầu đêm sau khi làng biết Tiên Tri thật đã chết."
   when: "Chỉ có kỹ năng sau khi Tiên Tri thật chết."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
 
@@ -348,14 +348,10 @@ vampire:
 saboteur:
   name: "Kẻ Phá Rối"
   short: "Một lần trong ván, bạn chọn hai người khác để tráo vai trò của họ cho nhau."
-  skill: "Hai người bị chọn đổi cả vai trò, phe và điều kiện thắng. Họ nhận vai trò mới với kỹ năng như mới."
+  skill: "Đầu đêm kế tiếp, hai người bị chọn đổi cả vai trò, phe và điều kiện thắng. Quản trò báo riêng để mỗi người nhận vai trò và kỹ năng mới."
   when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
   limit: "Chỉ dùng một lần và không được chọn chính mình. Một người chết trước khi đổi thì vẫn đổi, cả hai chết thì không có gì xảy ra."
   win: "Bạn thắng cùng phe thắng nếu còn sống khi ván kết thúc, dù đó là phe nào."
-  options:
-    announce_saboteur:
-      on: "Ván này: sáng hôm sau làng được báo kỹ năng đã được dùng, và việc tráo diễn ra vào đầu đêm kế tiếp."
-      off: "Ván này: làng không được báo, và việc tráo diễn ra ngay trong đêm."
   wake: "Kẻ Phá Rối hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ hai người để tráo vai trò."
   sleep: "Kẻ Phá Rối hãy nhắm mắt lại và đi ngủ."
 

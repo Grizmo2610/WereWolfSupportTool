@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { canUsePotion, getActors, getInvalidReason, getWolfTarget, isActionComplete, POTION_POISON, POTION_SAVE } from '../../core/night.ts'
+import { canUsePotion, getActors, getInvalidReason, getWolfTarget, isActionComplete, POTION_POISON, POTION_SAVE, type Potion } from '../../core/night.ts'
 import { getPlayer } from '../../core/players.ts'
 import type { NightTurn } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
@@ -11,7 +11,6 @@ import { useGame } from '../../store/useGame.ts'
 import { PlayerPicker } from './PlayerPicker.tsx'
 import { StickyActions } from './StickyActions.tsx'
 
-type Potion = 'save' | 'poison'
 type Choices = Partial<Record<Potion, string>>
 
 const POTIONS: { id: Potion; ability: string; activeClass: string }[] = [
@@ -65,7 +64,7 @@ export function WitchPanel({ turn }: { turn: NightTurn }) {
       <PlayerPicker
         selectedIds={choices[potion] === undefined ? [] : [choices[potion]]}
         getProblem={(player) => {
-          const reason = getInvalidReason(state, turn, player.id)
+          const reason = getInvalidReason(state, turn, player.id, potion)
           return reason && invalid[reason]
         }}
         onSelect={choose}
