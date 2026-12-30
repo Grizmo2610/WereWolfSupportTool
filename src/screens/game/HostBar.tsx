@@ -9,9 +9,11 @@ import { MotionSwitch } from '../../components/MotionSwitch.tsx'
 import { format } from '../../content/format.ts'
 import { getLogText } from '../../content/logText.ts'
 import { uiText } from '../../content/ui.ts'
+import { getUndoEvent } from '../../core/game.ts'
 import { describeUndo } from '../../core/log.ts'
 import { isResultShown } from '../../core/night.ts'
 import { canReorderSeats } from '../../core/seats.ts'
+import type { Game } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { EditSeats } from './EditSeats.tsx'
@@ -19,6 +21,22 @@ import { PlayersBoard } from './PlayersBoard.tsx'
 import { ResetPass } from './ResetPass.tsx'
 
 type Panel = 'menu' | 'log' | 'players' | 'edit_seats' | 'reset_pass'
+
+function isRelicUndo(game: Game): boolean {
+  const undoEvent = getUndoEvent(game)
+  if (!undoEvent) return false
+  if (undoEvent.type === 'relic_take' || undoEvent.type === 'relic_skip') return true
+  if (undoEvent.type !== 'notice_done' && undoEvent.type !== 'bonus_action' && undoEvent.type !== 'bonus_skip') return false
+
+  for (let index = game.events.indexOf(undoEvent) - 1; index >= 0; index--) {
+    const event = game.events[index]
+    if (!event || event.round !== undoEvent.round) return false
+    const { type } = event
+    if (type === 'relic_take') return true
+    if (type !== 'notice_done' && type !== 'bonus_action' && type !== 'bonus_skip' && type !== 'reorder_seats' && type !== 'next_turn') return false
+  }
+  return false
+}
 
 export function HostBar() {
   const { host, handover, relic } = uiText
@@ -28,7 +46,7 @@ export function HostBar() {
   const [cancelling, setCancelling] = useState(false)
   const undoLine = describeUndo(game)
   const relicOfferOpen = state.relicOffer !== null
-  const hideUndoDetails = relicOfferOpen || (undoLine?.kind === 'relic' && !undoLine.skipped)
+  const hideUndoDetails = relicOfferOpen || isRelicUndo(game)
   const undoLabel = hideUndoDetails
     ? relic.undo
     : undoLine ? format(host.undo, { step: getLogText(undoLine) }) : host.nothing_to_undo

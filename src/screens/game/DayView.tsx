@@ -24,7 +24,8 @@ export function DayView({ day }: { day: DayState }) {
   const canOpenShotPanel = !state.winner && !day.lastShot && (state.setup.roleCounts.bounty_hunter ?? 0) > 0
   if (canOpenShotPanel && shotPanelOpen) return <BountyShotPanel onClose={() => setShotPanelOpen(false)} />
 
-  const readAloud = getDayLines(state, day)
+  const announceShot = game.events.findLast(({ type }) => type !== 'reorder_seats')?.type === 'bounty_shot'
+  const readAloud = getDayLines(state, day, announceShot)
 
   return (
     <section>
@@ -37,6 +38,12 @@ export function DayView({ day }: { day: DayState }) {
       {day.lastShot && (
         <aside className="my-6 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3">
           <h2 className="font-bold text-warning">{text.shot_host_only}</h2>
+          {!announceShot && (
+            <p className="mt-1">{format(text.shot_done, {
+              shooter: getPlayer(state, day.lastShot.shooterId).name,
+              target: getPlayer(state, day.lastShot.targetId).name,
+            })}</p>
+          )}
           <p className="mt-1">{day.lastShot.hit ? text.shot_hit : text.shot_miss}</p>
         </aside>
       )}
@@ -112,11 +119,11 @@ function ReadAloud({ lines }: { lines: string[] }) {
   )
 }
 
-function getDayLines(state: GameState, day: DayState): string[] {
+function getDayLines(state: GameState, day: DayState, announceShot: boolean): string[] {
   const lines: string[] = []
   if (day.step === 'announce') lines.push(uiText.day.wake, ...getDeathLines(state, day.announced))
   if (day.step === 'result') lines.push(getLynchLine(state, day))
-  if (day.lastShot) lines.push(getShotLine(state, day.lastShot))
+  if (announceShot && day.lastShot) lines.push(getShotLine(state, day.lastShot))
   return lines
 }
 

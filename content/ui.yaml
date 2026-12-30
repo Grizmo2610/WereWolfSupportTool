@@ -272,7 +272,7 @@ notice:
   continue: "Tiếp tục"
 relic:
   choices: "Chọn một di vật"
-  silent_hint: "Quay màn hình cho người chơi chọn. Không đọc tên hay vai trò thành tiếng."
+  silent_hint: "Quay màn hình cho người chơi. Không đọc thành tiếng."
   empty_hint: "Lắc đầu ra hiệu không có gì để nhận, rồi chờ như một lượt thật."
   undo: "Hoàn tác bước trước"
   take: "Nhận vai"
@@ -316,6 +316,7 @@ day:
   shoot: "Bắn"
   shot_public: "{shooter} là Xạ Thủ Lĩnh Thưởng và đã bắn {target}. {target} đã chết."
   shot_public_with_role: "{shooter} là Xạ Thủ Lĩnh Thưởng và đã bắn {target}. {target} đã chết. Vai trò: {role}."
+  shot_done: "{shooter} đã bắn {target} hôm nay."
   shot_hit: "Bắn trúng Sói. Xạ Thủ còn đạn, sớm nhất ngày mai mới được bắn tiếp."
   shot_miss: "Người bị bắn không phải Sói. Xạ Thủ hết đạn và thành Dân thường."
   shot_revealed: "Đã lộ vai Xạ Thủ Lĩnh Thưởng"

@@ -62,7 +62,7 @@ export const UI_SCHEMA = {
     'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
     'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'spared', 'waiting', 'waiting_hint', 'second_vote',
     'open_shot', 'shot_hint', 'shot_host_only', 'shot_unavailable', 'shot_title', 'shot_message', 'shoot',
-    'shot_public', 'shot_public_with_role', 'shot_hit', 'shot_miss', 'shot_revealed',
+    'shot_public', 'shot_public_with_role', 'shot_done', 'shot_hit', 'shot_miss', 'shot_revealed',
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [

@@ -45,7 +45,7 @@ export function RelicOfferView({ offer, closeEyes }: { offer: RelicOffer; closeE
       </header>
       {wake && <Narration text={wake} />}
       {playerId !== null && (
-        <p className="mt-6 flex items-center gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2">
+        <p className={`flex items-center gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2 ${fake ? 'mt-6' : 'mt-3'}`}>
           <span className="shrink-0 rounded-md bg-elevated px-2 py-1 text-xs font-semibold text-text-2">
             {format(uiText.common.seat, { seat: state.seatOrder.indexOf(playerId) + 1 })}
           </span>
@@ -56,8 +56,7 @@ export function RelicOfferView({ offer, closeEyes }: { offer: RelicOffer; closeE
         <p className="mt-5 text-lg text-text-2">{playerId === null ? uiText.night.fake_hint : uiText.relic.empty_hint}</p>
       ) : (
         <>
-          <p className="mt-5 text-lg text-text-2">{uiText.relic.silent_hint}</p>
-          <fieldset className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2">
+          <fieldset className="mt-2 grid min-w-0 gap-2 sm:grid-cols-2">
             <legend className="sr-only">{uiText.relic.choices}</legend>
             {candidates.map(({ fromId, roleId }) => (
               <label key={fromId} className="flex min-h-12 min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2 hover:bg-elevated has-checked:border-primary">
@@ -76,6 +75,7 @@ export function RelicOfferView({ offer, closeEyes }: { offer: RelicOffer; closeE
               </label>
             ))}
           </fieldset>
+          <p className="mt-3 text-base text-text-2">{uiText.relic.silent_hint}</p>
         </>
       )}
       <StickyActions>

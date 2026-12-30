@@ -277,10 +277,11 @@ Kế hoạch được Hazel duyệt ngày 30/12/2026. Luật bổ sung ở `desi
 
 - [x] Đợt 0: khai báo bảy vai (đang ẩn), chữ cho bảy vai, phiên bản 0.1.2 ở chân Trang chủ, tên cài đặt Werewolf.
 - [x] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn. S1, S2, S11, T3 đạt trên bản web; S36 đạt sau khi sửa.
-- [x] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân. S4–S8, S15–S21, S26, S27, S33–S36 đạt trên bản web; S28 chờ Xạ Thủ Lĩnh Thưởng.
-- [ ] Đợt 3: Sói Bạc (S12a, S12b, S22–S25, S29–S32, S41–S45). Đã xong luật và giao diện, đang chạy kịch bản.
-- [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9f, S10, S14, S28). Đã xong luật và giao diện, đang chạy kịch bản.
-- [ ] Đợt 5: thẻ PNG và tài liệu đã xong, còn chạy lại kịch bản trên bản cuối.
+- [x] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân. S4–S8, S15–S21, S26, S27, S33–S36 đạt trên bản web.
+- [x] Đợt 3: Sói Bạc. S12a, S12b, S22–S25, S29–S32, S41–S45 đạt trên bản web.
+- [x] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật. S3, S9a–S9f, S10, S14, S28 đạt trên bản web.
+- [x] Đợt 5: thẻ PNG và tài liệu. S13, một ván 12 người đủ bảy vai, mở lại ván cũ và chơi khi tắt mạng đạt trên bản web.
+- [ ] Đưa lên mạng, build APK 0.1.2 và thử trên điện thoại thật (chờ Hazel cho push).
 
 ### Quyết định đã chốt (không hỏi lại)
 
@@ -323,3 +324,4 @@ Mặc định đã chọn, chỉ đổi khi Hazel yêu cầu:
 - Sói Bạc vẫn săn được khi đàn bỏ qua lượt cắn. Phù Thủy được báo cả người Sói Bạc cắn. Sói Đầu Đàn hóa Sói đúng người Sói Bạc cũng cắn thì người đó chết, kỹ năng vẫn mất. Sói Con chết vì Sói Bạc vẫn cho đàn cắn 2 người đêm sau.
 - Người Nhặt Di Vật thấy vai của người bị treo trước khi chọn nhận hay bỏ qua, kể cả khi tắt "Lộ role khi chết". Người Nhặt Di Vật trong cặp do Cupid ghép thì không nhận được vai, quản trò gọi giả.
 - Xạ Thủ Lĩnh Thưởng bắn trượt thì chỉ quản trò thấy người bắn đã thành Dân thường, app không đọc cho cả làng. Phát bắn giết được Hoàng Tử.
+- Xạ Thủ Lĩnh Thưởng đã chết nhưng chưa công bố thì không bắn được, quản trò từ chối ra hiệu.
