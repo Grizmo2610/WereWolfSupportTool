@@ -38,7 +38,7 @@
 | Sửa theo góp ý: xếp chỗ, giấu role, hiệu ứng mềm | done |
 | Phần 7: đưa lên mạng | in progress |
 | Phần 8: góp ý cho bản demo | đã sửa luồng tạo ván, phát thẻ, màn quản trò và báo đổi vai riêng ban đêm, chờ kiểm tra APK |
-| Luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai (`ROADMAP` phần 8) | in progress, chờ kiểm tra |
+| Luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai (`ROADMAP` phần 8) | đã sửa app, đã thử một phần trên bản web, chờ Reviewer và kiểm tra APK |
 | Phần 9: app Android mở được | in progress |
 | Phần 10: chạy đúng như một app điện thoại | in progress |
 | Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |

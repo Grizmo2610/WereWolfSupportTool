@@ -13,6 +13,9 @@
 ### Thay đổi
 
 - Vai mới có hiệu lực từ đầu đêm kế tiếp. Quản trò báo riêng sau khi cả làng nhắm mắt, kể cả khi Kẻ Phá Rối đã dùng kỹ năng.
+- Thanh Niên Cứng bị Sói Đầu Đàn cắn bằng kỹ năng sẽ hóa Sói muộn hơn một đêm. Trong đêm kế tiếp sau khi bị cắn, chỉ bình cứu gỡ được vết cắn. Vết cắn theo người bị cắn khi tráo vai.
+- Đầu đêm, app tráo vai trước rồi mới hóa Sói, kế thừa và xét Bợm Nhậu. Ván đã lưu giữ luật và thứ tự cũ.
+- Quản trò thấy **Chờ chết vì vết cắn** hoặc **Chờ hóa Sói** trên thẻ đã lật trong bảng người chơi.
 - Hiện riêng số ghế, tên và vai của từng người ở đầu lượt ban đêm.
 - Dùng công tắc bật/tắt cho luật chung và tùy chọn từng vai. Hiển thị số vai đã chọn và cảnh báo trong cùng một ô cố định.
 - Chỉ mở mô tả chi tiết sau khi phát xong, từ danh sách vai trò, thẻ xem lại hoặc thẻ vai mới.
@@ -30,7 +33,7 @@
 
 - Thêm hướng dẫn tải và cài APK thử trên điện thoại Android.
 - Chốt luật vết cắn của Thanh Niên Cứng, gồm đòn cắn bằng kỹ năng Sói Đầu Đàn, bình cứu, tráo vai và Con Bạc. Đầu đêm tráo vai trước rồi mới hóa Sói và kế thừa.
-- Cập nhật mô tả thẻ Thanh Niên Cứng, Sói Đầu Đàn và Mục Sư theo luật vết cắn. Bổ sung kịch bản Q1–Q32.
+- Cập nhật mô tả thẻ Thanh Niên Cứng, Sói Đầu Đàn, Mục Sư, Con Bạc, Tiên Tri Tập Sự và Bà Đồng theo luật vết cắn và thứ tự đổi vai. Bổ sung kịch bản Q1–Q32.
 
 ## [0.1.0] — 2026-12-29
 
