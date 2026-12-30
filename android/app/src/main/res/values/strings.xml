@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ma Sói</string>
-    <string name="title_activity_main">Ma Sói</string>
+    <string name="app_name">Werewolf</string>
+    <string name="title_activity_main">Werewolf</string>
     <string name="package_name">io.github.grizmo2610.werewolf</string>
     <string name="custom_url_scheme">io.github.grizmo2610.werewolf</string>
 </resources>

@@ -2,7 +2,10 @@ import { isInPlay, listHolders } from './players.ts'
 import { HIDDEN_ROLE_IDS, type RoleId } from './roles/roleIds.ts'
 import type { GameState, NightTurn, TurnId } from './types.ts'
 
-const PACK_ROLE_IDS: RoleId[] = ['werewolf', 'alpha_wolf', 'wolf_cub', 'lone_wolf', 'vegetarian_wolf', 'wolf_seer']
+const PACK_ROLE_IDS: RoleId[] = [
+  'werewolf', 'alpha_wolf', 'wolf_cub', 'lone_wolf', 'vegetarian_wolf', 'wolf_seer',
+  'ravenous_wolf', 'silver_wolf',
+]
 
 const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
   'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler',

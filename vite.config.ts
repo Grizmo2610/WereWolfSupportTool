@@ -9,9 +9,11 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { yamlContent } from './build/yamlContent.ts'
 
 const BACKGROUND = '#05070b'
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }
 
 // `--mode app` builds the files packed into the phone app, which needs no service worker
 export default defineConfig(({ mode }) => ({
+  define: { __APP_VERSION__: JSON.stringify(version) },
   resolve: { alias: { '#platform': fileURLToPath(new URL(`./src/platform/${mode === 'app' ? 'app' : 'web'}.ts`, import.meta.url)) } },
   build: { outDir: mode === 'app' ? 'dist-app' : 'dist' },
   publicDir: 'assets/icons',
@@ -33,8 +35,8 @@ export default defineConfig(({ mode }) => ({
       disable: mode === 'app',
       registerType: 'prompt',
       manifest: {
-        name: 'Ma Sói',
-        short_name: 'Ma Sói',
+        name: 'Werewolf',
+        short_name: 'Werewolf',
         description: 'Trợ lý cho quản trò Ma Sói, chơi cả khi không có mạng',
         lang: 'vi',
         display: 'standalone',

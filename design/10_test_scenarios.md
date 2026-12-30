@@ -389,3 +389,44 @@ Dùng ván mẫu có bài, trừ khi ghi khác. Vai ghi trong cột **Chuẩn b�
 |---|---|---|---|
 | T1 | Mở bản web, có mạng | Ở Trang chủ, bấm lần lượt **GitHub**, **Báo lỗi**, **Đề xuất tính năng** | Mỗi link mở tab mới, đúng kho mã hoặc trang tạo issue (GitHub có thể yêu cầu đăng nhập). Không có link **Mở bản web**. |
 | T2 | Mở APK, có mạng | Bấm lần lượt bốn link, sau mỗi lần quay lại app | Link mở ở trình duyệt của máy, **Mở bản web** vào đúng trang web. App vẫn ở Trang chủ. |
+
+## 20. Bảy vai bổ sung: kịch bản cập nhật
+
+Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9 ở mục 18. Dùng ván mẫu có bài, trừ khi ghi khác.
+
+### Người Nhặt Di Vật
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| S9a | An là Người Nhặt Di Vật, Dũng là Sói duy nhất | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng | Phe Dân làng thắng ngay. Không có lượt nhận vai |
+| S9b | An là Người Nhặt Di Vật, Dũng và Khoa là Sói | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng. Sang đêm 2, chọn cho An nhận vai | Ban ngày không có thao tác nhận vai và thẻ của An không được công khai. Đầu đêm 2 quản trò gọi riêng An. An xem vai Sói mới và thức cùng Khoa ngay đêm 2 |
+| S9c | Như S9b | Đầu đêm 2 chọn **Bỏ qua** | An giữ vai Người Nhặt Di Vật, không thức cùng đàn Sói |
+
+### Người Thế Thân
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| S15 | An là Người Thế Thân, Chi là Thợ Săn | Đêm 1 Chi đánh dấu Bình, đàn bỏ qua. Đêm 2 An chọn Bình, đàn cắn Chi | Sáng sau đêm 2, Chi và An chết. Bình sống |
+| S16 | An là Người Thế Thân, Chi là Khủng Bố | Đêm 1 An chọn Bình, đàn cắn Chi | Chi chết, Khủng Bố nổ: Dũng chết, An chết thay Bình. Bình sống |
+| S17 | An là Người Thế Thân, Chi là Cupid | Đêm 1 Cupid ghép Bình với Hà, An chọn Bình, đàn cắn Hà | Hà chết, Bình chết theo người yêu. An sống |
+| S18 | An là Người Thế Thân | Đêm 1 An chọn Bình, đàn bỏ qua. Ngày 1 treo Bình | Bình chết. An sống |
+| S19 | An là Người Thế Thân, Dũng là Sói Đầu Đàn, Khoa là Sói | Đêm 1 An chọn Bình, đàn cắn Bình và bật kỹ năng. Qua ngày 1 sang đêm 2 | Đầu đêm 2 An hóa Sói và thức cùng đàn. Bình giữ vai cũ |
+| S20 | An là Người Thế Thân, Chi là Bảo Vệ hoặc Phù Thủy | Chạy hai ván. An chọn Bình, đàn cắn Bình. Ván đầu Chi bảo vệ Bình, ván sau Chi cứu Bình | Không ai chết ở cả hai ván |
+| S21 | An là Người Thế Thân, Chi là Phù Thủy | Đêm 1 An chọn Bình, đàn cắn Bình, Chi ném độc Bình | An chết. Bình sống. Sáng chỉ công bố An, ghi một nguyên nhân chết |
+
+### Sói Bạc
+
+Ván mẫu, Dũng là Sói Bạc, Khoa là Sói, Chi là Bảo Vệ hoặc Phù Thủy.
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| S22 | Đi qua đêm 1, 2, 3, 4, đàn bỏ qua mọi đêm | Lượt săn riêng chỉ có ở đêm 2 và 4. Đêm 1 và 3 Sói Bạc chỉ thức cùng đàn |
+| S23 | Đêm 2 Sói Bạc săn Bình, Chi là Bảo Vệ bảo vệ Bình | Bình sống |
+| S24 | Đêm 2 Sói Bạc săn Bình, Chi là Phù Thủy cứu Bình | Bình sống, bình cứu mất |
+| S25 | Đêm 2 Sói Bạc săn Khoa | Khoa chết. Sói Bạc không chọn được chính mình |
+
+## 21. Số phiên bản
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| T3 | Mở bản web và APK | Ở Trang chủ, xem chân trang | Có dòng "Phiên bản 0.1.2" |

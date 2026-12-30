@@ -1,5 +1,10 @@
+import { format } from '../content/format.ts'
 import { uiText } from '../content/ui.ts'
 import { platform } from '#platform'
+
+declare global {
+  const __APP_VERSION__: string
+}
 
 const REPOSITORY_URL = 'https://github.com/Grizmo2610/WereWolfSupportTool'
 const WEBSITE_URL = 'https://werewolfsupporttool.pages.dev'
@@ -28,6 +33,9 @@ export function ProjectLinks() {
             </a>
           </li>
         ))}
+        <li className="flex min-h-12 items-center px-2 text-sm whitespace-nowrap text-text">
+          {format(links.version, { version: __APP_VERSION__ })}
+        </li>
       </ul>
     </footer>
   )

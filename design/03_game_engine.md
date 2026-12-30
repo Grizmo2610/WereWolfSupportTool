@@ -263,3 +263,37 @@ Còn chờ:
 
 - Đi săn cùng đàn mỗi đêm. Đề xuất gọi săn riêng vào các đêm chẵn, bắt đầu từ đêm 2. Chọn một người còn sống khác mình và có thể chọn cả Sói. Đòn săn riêng vẫn có thể dùng khi đàn bỏ qua lượt săn.
 - Chỉ thắng riêng khi còn sống một mình. Đề xuất khi Sói Bạc còn sống cùng người khác, điều kiện ngang quân số của đàn chưa kết thúc ván. Sói Bạc vẫn tính là Sói khi bị soi và khi xét mục tiêu của lượt săn chung.
+
+## 19. Bảy vai bổ sung: luật đã chốt
+
+Áp dụng cho phiên bản 0.1.2. Mục này thay các dòng trái ngược ở mục 18. Các dòng còn lại của mục 18, kể cả dòng ghi "Đề xuất", vẫn áp dụng.
+
+### Người Nhặt Di Vật
+
+- Không công khai thẻ và không công khai vai.
+- Đầu đêm sau khi có người bị treo chết, quản trò gọi riêng Người Nhặt Di Vật để nhận hoặc bỏ qua. Nhận thì dùng vai mới ngay đêm đó.
+- Lượt treo vẫn xét thắng theo vai cũ. Ván kết thúc ngay sau lượt treo thì không có lượt nhận vai.
+
+### Người Thế Thân
+
+- Mỗi đêm chọn lại một người còn sống khác mình.
+- Những gì xảy ra với người được chọn trong đêm thì xảy ra với Người Thế Thân: bị cắn, bị độc, bị giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, dấu Thợ Săn, Khủng Bố nổ. Người được chọn không chịu những tác dụng đó.
+- Nhận hết mọi đòn trong đêm, không giới hạn ở đòn đầu tiên.
+- Kết quả đến muộn của một đòn trong đêm, như hóa Sói hoặc chết chậm, vẫn thuộc về Người Thế Thân.
+- Ngoại lệ: chết theo người yêu không chuyển sang Người Thế Thân, người được chọn vẫn chết bình thường.
+- Người được chọn bị treo ban ngày thì Người Thế Thân không chết thay.
+- Đòn bị bảo vệ hoặc được cứu thì không ai chết.
+- Tiên Tri soi vẫn ra người được chọn.
+
+### Sói Bạc
+
+- Thức và chọn riêng vào các đêm chẵn, bắt đầu từ đêm 2.
+- Bảo Vệ và bình cứu chặn được đòn săn riêng.
+
+### Sói Cuồng Săn
+
+- Dùng một lần mỗi ván.
+
+### Vệ Binh Gươm Mẻ
+
+- Vết thương đi theo người.

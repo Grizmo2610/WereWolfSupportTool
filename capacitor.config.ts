@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'io.github.grizmo2610.werewolf',
-  appName: 'Ma Sói',
+  appName: 'Werewolf',
   webDir: 'dist-app',
   backgroundColor: '#05070b',
   android: { minWebViewVersion: 111, minHuaweiWebViewVersion: 111 },

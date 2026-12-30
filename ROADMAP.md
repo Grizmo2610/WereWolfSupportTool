@@ -270,3 +270,14 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 ## Nhận góp ý
 
 - [x] Thêm mẫu GitHub cho lỗi, tính năng và thẻ nhân vật mới. Trỏ liên kết từ Trang chủ và README đến mẫu tương ứng.
+
+## Bản 0.1.2: bảy vai mới
+
+Kế hoạch được Hazel duyệt ngày 30/12/2026. Luật bổ sung ở `design/03_game_engine.md` mục 19, kịch bản ở `design/10_test_scenarios.md` mục 20–21. Subagent Luật giữ `src/core/`, Codex (có subagent quản lý) giữ giao diện, subagent Nội dung giữ chữ và tài liệu.
+
+- [x] Đợt 0: khai báo bảy vai (đang ẩn), chữ cho bảy vai, phiên bản 0.1.2 ở chân Trang chủ, tên cài đặt Werewolf.
+- [ ] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn (S1, S2, S11).
+- [ ] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân (S4–S8, S15–S21).
+- [ ] Đợt 3: Sói Bạc (S12, S22–S25).
+- [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9c, S10, S14).
+- [ ] Đợt 5: thẻ PNG, tài liệu, chạy lại toàn bộ kịch bản.

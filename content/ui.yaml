@@ -19,6 +19,7 @@ links:
   report_bug: "Báo lỗi"
   request_feature: "Đề xuất tính năng"
   website: "Mở bản web"
+  version: "Phiên bản {version}"
 history:
   loading: "Đang tải lịch sử…"
   empty: "Chưa có ván nào đã kết thúc hoặc đã hủy. Ván đang chơi được ẩn để giữ kín vai trò."
