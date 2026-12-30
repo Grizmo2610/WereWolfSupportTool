@@ -52,8 +52,8 @@ export function DayView({ day }: { day: DayState }) {
         <SpiritButton onOpen={() => setSpiritPanelOpen(true)} />
       )}
       {!state.winner && day.step !== 'result' && <DayEffects day={day} />}
-      {!state.winner && <GhostPanel />}
       {readAloud.length > 0 && <ReadAloud lines={readAloud} />}
+      {!state.winner && <GhostPanel />}
       {day.lastShot && (
         <aside className="my-6 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3">
           <h2 className="font-bold text-warning">{text.shot_host_only}</h2>

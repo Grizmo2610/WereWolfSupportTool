@@ -510,7 +510,7 @@ Theo mục 20 của `03_game_engine.md`. Chạy sau khi code xong toàn bộ cá
 | W7 | Có Kẻ Phóng Hỏa và Sát Nhân | Loại tất cả người khác | Ván tiếp tục đến khi còn một người |
 | W8 | Kẻ Phóng Hỏa tẩm mọi người còn sống, kể cả đòn cuối làm chết hết | Đốt khi cũng có đòn khác giết Kẻ Phóng Hỏa | Kết quả "Không ai thắng" |
 | W9 | Ván lưu trước bản 0.1.3, có Sát Nhân và 2 Sói | Mở lại, đưa về số Sói bằng số người còn lại | Sói thắng như luật cũ |
-| W10 | Kẻ Phá Rối còn sống khi ra "Không ai thắng" | Xem màn kết quả | Kẻ Phá Rối không được ghi thắng |
+| W10 | Kẻ Phá Rối đã chết khi ra "Không ai thắng" (còn sống thì không thể ra kết quả này) | Xem màn kết quả | Kẻ Phá Rối không được ghi thắng |
 | W11 | Ván nhỏ, Chi là Sát Nhân, tắt tùy chọn | Đêm 1 Sói cắn Chi | Chi chết |
 | W12 | Như W11, bật **Sát Nhân không thể bị Sói cắn** | Đêm 1 Sói chọn Chi | Chọn được, chốt đêm Chi sống |
 | W13 | Bật tùy chọn, Dũng là Sói Đầu Đàn | Bật kỹ năng lên Sát Nhân | Sát Nhân không đổi vai, kỹ năng mất |
@@ -557,12 +557,12 @@ Ván mẫu có Ngoại Cảm, Chủ Giáo Phái, Con Lai, Kẻ Chán Đời.
 | J16 | An là Tiên Tri Hào Quang | Đêm 1 | App chỉ một người không phải Dân thường, không phải An, không hiện phe hay vai |
 | J17 | Như J16 | Hoàn tác rồi làm lại, tải lại app | Cùng một người |
 | J18 | Ván có 3 vai ngoài Dân thường và Tiên Tri Hào Quang | Đi qua nhiều đêm | Chỉ hết từng người mới lặp lại |
-| J19 | Chỉ còn Dân thường ngoài Tiên Tri Hào Quang | Đến lượt | Báo quản trò lắc đầu |
+| J19 | Không dựng được khi ván còn chạy: luôn còn một Sói hoặc vai phe thứ ba | Không chạy | Bỏ kịch bản này |
 | J20 | Màn Tạo ván | Chọn Tiên Tri Hào Quang với dưới 2 Dân thường | Không bắt đầu được |
 | J21 | An là Ông Già | Đi qua đêm 1, 2 | Không chết vì tuổi |
 | J22 | Như J21 | Sói bỏ qua đến đêm 8 | An chết muộn nhất đêm 8, sáng công bố như thường, log quản trò ghi nguyên nhân |
 | J23 | Như J21, có Phù Thủy | Cứu An đêm Ông Già chết | An sống đêm đó, đêm sau xét tiếp |
-| J24 | Như J21, có Bảo Vệ | Bảo vệ An mọi đêm | Vẫn có thể chết vì tuổi |
+| J24 | Như J21, có Bảo Vệ | Bảo vệ An vào đêm An chết vì tuổi | Vẫn có thể chết vì tuổi |
 | J25 | Đêm Ông Già chết | Hoàn tác, chốt lại | Kết quả không đổi |
 | J26 | An là Du Côn | Đêm 1 chọn Bình, Chi; thử chọn mình, thử bỏ qua | Không chọn được mình, không bỏ qua được |
 | J27 | Như J26 | Sói cắn Bình, ngày treo Chi | Du Côn thắng ngay khi Chi chết |
@@ -618,7 +618,7 @@ Ván mẫu có Ngoại Cảm, Chủ Giáo Phái, Con Lai, Kẻ Chán Đời.
 |---|---|---|---|
 | I11 | An là Kẻ Phóng Hỏa | Đêm 1 tẩm Bình, đêm 2 tẩm Chi, đêm 3 đốt | Bình và Chi chết cùng sáng 3 |
 | I12 | Như I11 | Thử tẩm chính mình, tẩm lại Bình | Không chọn được |
-| I13 | Sau I11 | Đêm sau đốt tiếp khi chưa tẩm ai | Không ai chết |
+| I13 | Sau I11 | Đêm sau xem lựa chọn đốt khi chưa tẩm ai | Không ai chết |
 | I14 | Bình bị tẩm, có Bảo Vệ, Mục Sư, Thầy Tu che Bình | Đốt | Bình chết |
 | I15 | Bình bị tẩm, có Phù Thủy | Đốt, Phù Thủy cứu Bình | Bình sống, người khác bị tẩm vẫn chết |
 | I16 | Người Thế Thân chọn Bình | Tẩm Bình, đêm sau đốt | Xăng nằm trên Người Thế Thân, Người Thế Thân chết |
