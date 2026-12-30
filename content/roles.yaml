@@ -273,7 +273,7 @@ alpha_wolf:
 
 wolf_cub:
   name: "Sói Con"
-  short: "Bạn săn mồi cùng đàn Sói. Khi bạn chết, đàn Sói nổi giận."
+  short: "Bạn săn mồi cùng đàn Sói. Cái chết của bạn có tác dụng về sau, tùy luật của ván."
   skill: "Bạn thức dậy và chọn mục tiêu cùng đàn Sói. Khi bạn chết trong đêm hoặc ban ngày, cái chết đó có tác dụng về sau, tùy luật của ván."
   when: "Mỗi đêm, trong lượt của đàn Sói."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."

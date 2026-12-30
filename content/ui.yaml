@@ -197,7 +197,7 @@ night:
   use_convert_hint_old: "Biến người được chọn thành Sói thay vì giết. Chỉ dùng được 1 lần."
   converting: "Sói Đầu Đàn dùng kỹ năng lên: {name}"
   pick_targets: "Chọn {count} người được chỉ"
-  double_bite_hint: "Sói Con đã chết: đêm nay đàn Sói được cắn 2 người."
+  double_bite_hint: "Sói Con đã chết: đêm nay đàn Sói được cắn 2 người. Báo bằng ký hiệu tay cho đàn Sói."
   pick_bite_targets: "Chọn 1 hoặc 2 người để cắn"
   convert_first_hint: "Kỹ năng chỉ áp dụng cho người được chọn đầu tiên. Người thứ hai bị cắn thường."
   convert_first_note: "Hóa Sói"
