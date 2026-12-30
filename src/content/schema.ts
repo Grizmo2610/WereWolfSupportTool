@@ -34,7 +34,7 @@ export const UI_SCHEMA = {
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
-    'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed',
+    'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed', 'awaiting_bite_death', 'awaiting_conversion',
   ],
   night: [
     'wakes_without_bite',

@@ -157,6 +157,8 @@ host:
   in_couple: "Cặp đôi"
   in_cult: "Trong giáo phái"
   blessed: "Được ban phước"
+  awaiting_bite_death: "Chờ chết vì vết cắn"
+  awaiting_conversion: "Chờ hóa Sói"
 night:
   wakes_without_bite: "Thức cùng đàn, không chọn người bị cắn"
   wolf_pack: "Đàn Sói"
@@ -188,7 +190,7 @@ night:
   met: "Chờ họ nhận ra nhau rồi đọc tiếp."
   pack_sick: "Đêm nay Sói bị bệnh, không cắn được. Báo bằng ký hiệu tay cho đàn Sói."
   use_convert: "Dùng kỹ năng Sói Đầu Đàn"
-  use_convert_hint: "Biến người được chọn thành Sói thay vì giết. Chỉ dùng được 1 lần."
+  use_convert_hint: "Người bị cắn hóa Sói vào đầu đêm sau thay vì chết. Thanh Niên Cứng hóa Sói muộn hơn một đêm. Dùng là mất kỹ năng, kể cả khi đòn cắn bị chặn."
   converting: "Sói Đầu Đàn dùng kỹ năng lên: {name}"
   pick_targets: "Chọn {count} người được chỉ"
   neighbor: "Hỏi cùng"

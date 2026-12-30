@@ -31,23 +31,26 @@ export function PlayersBoard() {
     <div className="space-y-4">
       <p className="text-sm text-text-2">{host.flip_hint}</p>
       <ol className="grid grid-cols-3 gap-x-3 gap-y-4">
-        {players.map((player, index) => (
-          <li key={player.id} className="min-w-0">
-            <button
-              type="button"
-              aria-pressed={flipped.has(player.id)}
-              aria-label={format(host.flip_card, { name: player.name })}
-              onClick={() => flip(player.id)}
-              className="block aspect-[2/3] w-full rounded-xl transition-[scale] duration-150 ease-out active:scale-[0.97]"
-            >
-              <FlipCard open={flipped.has(player.id)} back={<CardBack />} face={<RoleFace player={player} />} />
-            </button>
-            <p className={`mt-1.5 text-center text-sm font-semibold wrap-anywhere ${player.life === 'dead' ? 'text-text-2 line-through' : ''}`}>
-              <span className="font-normal text-text-2">{index + 1}</span> {player.name}
-            </p>
-            <PublicNotes player={player} />
-          </li>
-        ))}
+        {players.map((player, index) => {
+          const open = flipped.has(player.id)
+          return (
+            <li key={player.id} className="min-w-0">
+              <button
+                type="button"
+                aria-pressed={open}
+                aria-label={format(host.flip_card, { name: player.name })}
+                onClick={() => flip(player.id)}
+                className="block aspect-[2/3] min-h-44 w-full rounded-xl transition-[scale] duration-150 ease-out active:scale-[0.97] [&_.flip-card-side>div]:h-full"
+              >
+                <FlipCard open={open} back={<CardBack />} face={<RoleFace player={player} open={open} />} />
+              </button>
+              <p className={`mt-1.5 text-center text-sm font-semibold wrap-anywhere ${player.life === 'dead' ? 'text-text-2 line-through' : ''}`}>
+                <span className="font-normal text-text-2">{index + 1}</span> {player.name}
+              </p>
+              <PublicNotes player={player} />
+            </li>
+          )
+        })}
       </ol>
       <Button tone="secondary" className="w-full" onClick={() => setFlipped(new Set(allFlipped ? [] : players.map(({ id }) => id)))}>
         {allFlipped ? host.cover_all : host.flip_all}
@@ -56,7 +59,7 @@ export function PlayersBoard() {
   )
 }
 
-function RoleFace({ player }: { player: PlayerState }) {
+function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
   const { host } = uiText
   const { state } = useGame()
   const art = player.roleId && getRoleArt(player.roleId)
@@ -65,12 +68,22 @@ function RoleFace({ player }: { player: PlayerState }) {
     player.inCult && host.in_cult,
     player.blessed && host.blessed,
   ].filter(Boolean)
+  const hasPendingWound = player.doomedRound !== undefined && player.doomedRound >= state.round
+  let woundNote
+  if (open && player.life === 'alive') {
+    if (state.pendingConversions.includes(player.id) || (hasPendingWound && player.doomedAs === 'wolf')) {
+      woundNote = host.awaiting_conversion
+    } else if (hasPendingWound) {
+      woundNote = host.awaiting_bite_death
+    }
+  }
 
   return (
     <span className="flex h-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-card-line bg-card p-1 text-center">
       {art && <img src={art} alt="" className="min-h-0 w-3/4 flex-1 object-contain" />}
-      <span className="text-xs leading-4 font-bold">{player.roleId ? getRoleText(player.roleId).name : host.unknown_role}</span>
-      {secrets.length > 0 && <span className="text-xs leading-4 text-neutral">{secrets.join(', ')}</span>}
+      <span className="shrink-0 text-xs leading-tight font-bold wrap-anywhere">{player.roleId ? getRoleText(player.roleId).name : host.unknown_role}</span>
+      {secrets.length > 0 && <span className="shrink-0 text-xs leading-tight wrap-anywhere text-neutral">{secrets.join(', ')}</span>}
+      {woundNote && <span className="shrink-0 text-sm leading-tight wrap-anywhere text-neutral">{woundNote}</span>}
     </span>
   )
 }
