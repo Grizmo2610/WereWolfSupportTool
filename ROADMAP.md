@@ -258,6 +258,7 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Duyệt mẫu Trang chủ cho điện thoại dọc, điện thoại ngang và máy tính.
 - [x] Tích hợp hai tranh SVG cho màn dọc và ngang. Tranh phủ kín màn hình, kể cả sau các nút.
 - [x] Kiểm tra trên web ở 320×568, 390×844, 844×390 và 1440×900. PWA tải được cả hai SVG khi tắt mạng. Bản tài nguyên Android đã build và đồng bộ.
+- [x] Cập nhật ảnh bảng quản trò trong README.
 
 ## Bảy vai bổ sung
 

@@ -34,7 +34,7 @@
 
 ## About The Project
 
-[![Product Name Screen Shot][product-screenshot]](https://werewolfsupporttool.pages.dev)
+[![Werewolf host dashboard during the night phase][product-screenshot]](https://werewolfsupporttool.pages.dev)
 
 **Ma Sói** replaces the host's notebook in a face-to-face game of Werewolf. The app calls each role in order with narration to read aloud, records what happens at night, and works out who dies and which side wins. The host confirms every step on one shared device, and the game keeps working without a network. The interface is in Vietnamese.
 

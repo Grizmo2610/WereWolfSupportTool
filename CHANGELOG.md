@@ -19,6 +19,7 @@
 - Chốt luật bảy vai mới, thêm kịch bản test và hướng dẫn chơi cho các vai này.
 - Thêm tài liệu quy trình thêm thẻ nhân vật mới.
 - Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
+- Cập nhật ảnh bảng quản trò trong README theo giao diện mới.
 - Thêm mẫu GitHub để báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới.
 - Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.
 
