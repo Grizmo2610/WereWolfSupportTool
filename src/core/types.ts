@@ -6,7 +6,7 @@ export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
 export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village' | 'arsonist' | 'hoodlum' | 'nobody'
 export type DeathCause =
-  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty' | 'old_age'
+  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty' | 'old_age' | 'fire'
 
 export type RoleCounts = Partial<Record<RoleId, number>>
 
@@ -61,6 +61,9 @@ export type TurnId = 'wolf_pack' | RoleId
 // the side the trained wolf picks on night 1
 export type ChosenSide = 'wolf' | 'village'
 
+// left runs down the seat numbers
+export type TamingDirection = 'left' | 'right'
+
 export interface NightActionData {
   turn: TurnId
   save?: string
@@ -70,6 +73,10 @@ export interface NightActionData {
   // the ravenous wolf's one extra bite, on top of the pack's targets
   extraBite?: string
   side?: ChosenSide
+  // the arsonist lights everyone who was doused instead of dousing someone
+  burn?: boolean
+  // the way the tamer looks for the nearest wolf
+  direction?: TamingDirection
 }
 
 export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
@@ -117,6 +124,10 @@ export interface PlayerState {
   usedAbilities: string[]
   lastGuarded?: { targetId: string; round: number }
   blessed?: boolean
+  // blessed by the monk: nothing but fire kills this player at night
+  warded?: boolean
+  // soaked in petrol until the arsonist next lights it
+  doused?: boolean
   inCult?: boolean
   markedTarget?: string
   cloneTarget?: string
@@ -142,8 +153,8 @@ export interface Death {
   cause: DeathCause
 }
 
-// assign: only names the holder; meet: players open their eyes; draw: the app picks the target; side: the holder picks a side
-export type TurnKind = 'target' | 'witch' | 'assign' | 'meet' | 'draw' | 'side'
+// arson: douse or burn; direction: left or right; assign: only names the holder; meet: players open their eyes; draw: the app picks the target; side: the holder picks a side
+export type TurnKind = 'target' | 'witch' | 'assign' | 'meet' | 'draw' | 'side' | 'arson' | 'direction'
 
 export interface NightTurn {
   id: TurnId
@@ -166,6 +177,8 @@ export interface TurnAction {
   convert?: boolean
   extraBite?: string
   side?: ChosenSide
+  burn?: boolean
+  direction?: TamingDirection
 }
 
 export interface NightState {
@@ -233,6 +246,8 @@ export interface GameState {
   heirsWaiting: string[]
   pendingConversions: string[]
   pendingSwap: string[] | null
+  // the wolf the tamer reached, who changes when the next night starts
+  pendingTamed: string | null
   drainedId: string | null
   wolvesSickRound: number | null
   doubleLynchRound: number | null

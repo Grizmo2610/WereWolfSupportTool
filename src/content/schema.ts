@@ -40,7 +40,7 @@ export const UI_SCHEMA = {
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
-    'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed', 'hoodlum_target', 'awaiting_bite_death', 'awaiting_rust_death', 'awaiting_conversion',
+    'home', 'edit_seats', 'log_empty', 'in_couple', 'in_cult', 'blessed', 'hoodlum_target', 'awaiting_bite_death', 'awaiting_rust_death', 'awaiting_conversion', 'warded', 'doused', 'awaiting_taming',
   ],
   night: [
     'wakes_without_bite',
@@ -55,10 +55,11 @@ export const UI_SCHEMA = {
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
     'trail_group', 'trail_lost', 'stand_in_summary',
     'fang_asleep', 'ghost_done', 'pick_side', 'side_wolf', 'side_village', 'chose_wolf', 'chose_village', 'draw_aura', 'aura_intro', 'aura_none', 'aura_none_short',
+    'use_burn', 'use_burn_hint', 'burn_empty', 'burned', 'doused_chosen', 'pick_direction', 'side_left', 'side_right', 'tamed',
   ],
   invalid: [
     'dead', 'wolf_teammate', 'guarded_last_night', 'stood_last_night', 'guard_self', 'assigned', 'self', 'seer_self',
-    'witch_poison_self', 'in_couple', 'in_cult', 'no_three', 'pack_target', 'extra_bite_target',
+    'witch_poison_self', 'in_couple', 'in_cult', 'no_three', 'pack_target', 'extra_bite_target', 'doused',
   ],
   notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue', 'close_eyes'],
   relic: ['choices', 'silent_hint', 'empty_hint', 'undo', 'take', 'handover_hint', 'bonus_hint'],
@@ -92,9 +93,9 @@ export const LOG_SCHEMA = {
     'witch_poison', 'skip', 'skip_stand_in', 'skip_silver_wolf', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
     'lynch_spared', 'lynch_followers', 'role_change', 'notice_done', 'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
     'shot_hit', 'shot_miss', 'shot_followers', 'target_aura_seer', 'side_choice_wolf', 'side_choice_village',
-    'tie', 'tie_nobody', 'lynch_pardoned', 'spirit_reveal', 'spirit_ask', 'ghost_clue', 'ghost_death',
+    'tie', 'tie_nobody', 'lynch_pardoned', 'spirit_reveal', 'spirit_ask', 'ghost_clue', 'ghost_death', 'target_arsonist', 'burn', 'tame', 'tame_none',
   ],
-  causes: ['wolf', 'silver_wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'rust', 'lynch', 'bounty', 'old_age'],
+  causes: ['wolf', 'silver_wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'rust', 'lynch', 'bounty', 'old_age', 'fire'],
 } as const
 
 export const CONTENT_SCHEMAS: Record<string, Record<string, readonly string[]>> = {

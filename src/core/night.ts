@@ -1,9 +1,9 @@
 import { getPlayer, isInPlay, isSleepingFang, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
 import { pickRandom } from './random.ts'
 import { getFaction, type RoleId } from './roles/roleIds.ts'
-import { getNeighbors } from './seats.ts'
+import { findLivingFrom, getNeighbors } from './seats.ts'
 import { countInDeck } from './turns.ts'
-import type { GameState, NightTurn, PlayerState, TurnAction, TurnId, TurnStage } from './types.ts'
+import type { GameState, NightTurn, PlayerState, TamingDirection, TurnAction, TurnId, TurnStage } from './types.ts'
 
 export const POTION_SAVE = 'witch_save'
 export const POTION_POISON = 'witch_poison'
@@ -11,7 +11,7 @@ export const ALPHA_CONVERT = 'alpha_convert'
 export const RAVENOUS_BITE = 'ravenous_bite'
 
 export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' |
-  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult' | 'no_three' | 'stood_last_night'
+  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult' | 'no_three' | 'stood_last_night' | 'doused'
 export type Potion = 'save' | 'poison'
 export type SeerResult = 'wolf' | 'village' | 'neutral'
 export type TurnResult =
@@ -22,7 +22,7 @@ export type TurnResult =
   | { kind: 'wolf_name' }
   | { kind: 'aura' }
 
-const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'silver_wolf', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur', 'hoodlum'])
+const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'silver_wolf', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur', 'hoodlum', 'arsonist'])
 
 export function getCurrentTurn(state: GameState): NightTurn | undefined {
   return state.night?.turns[state.night.turnIndex]
@@ -100,7 +100,24 @@ export function getInvalidReason(state: GameState, turn: NightTurn, targetId: st
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
   if (turn.id === 'cupid' && state.couples.some((couple) => couple.includes(targetId))) return 'in_couple'
   if (turn.id === 'cult_leader' && target.inCult) return 'in_cult'
+  if (turn.id === 'arsonist' && target.doused) return 'doused'
   return undefined
+}
+
+export function listDoused(state: GameState): PlayerState[] {
+  return listPlayers(state).filter((player) => player.doused && isInPlay(player))
+}
+
+// the nearest living wolf that way; the medium is passed over
+export function findTamed(state: GameState, tamerId: string, direction: TamingDirection): string | undefined {
+  return findLivingFrom(state.seatOrder, tamerId, direction === 'left' ? -1 : 1, (id) => {
+    const player = getPlayer(state, id)
+    return player.life === 'alive' && isTameable(player)
+  })
+}
+
+export function isTameable(player: PlayerState): boolean {
+  return isWolf(player) && player.roleId !== 'medium'
 }
 
 function stoodForLastNight(state: GameState, turn: NightTurn, targetId: string): boolean {
@@ -120,7 +137,9 @@ export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
   return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= (turn.minTargetCount ?? turn.targetCount)
 }
 
-export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite' | 'side'>): boolean {
+export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite' | 'side' | 'burn' | 'direction'>): boolean {
+  if (turn.kind === 'direction') return action.targetIds.length === 0 && action.direction !== undefined
+  if (action.burn) return turn.kind === 'arson' && action.targetIds.length === 0 && listDoused(state).length > 0
   if (turn.kind === 'side') return action.targetIds.length === 0 && action.side !== undefined
   if (turn.kind !== 'witch') {
     const { targetIds, extraBite } = action

@@ -68,6 +68,9 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
     state.couples.some((couple) => couple.includes(player.id)) && host.in_couple,
     player.inCult && host.in_cult,
     player.blessed && host.blessed,
+    player.warded && host.warded,
+    player.doused && host.doused,
+    state.pendingTamed === player.id && host.awaiting_taming,
     listHolders(state, ['hoodlum']).some((hoodlum) => hoodlum.life === 'alive' && hoodlum.hoodlumTargets?.includes(player.id)) &&
       host.hoodlum_target,
   ].filter(Boolean)

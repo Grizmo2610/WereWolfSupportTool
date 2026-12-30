@@ -59,6 +59,10 @@ export function resolveNight(before: GameState): { state: GameState; deaths: Dea
     if (rustRound === state.round) next = updatePlayer(next, id, { rustRound: undefined })
   }
   next = woundWolves(next, state, bites, causes)
+  if (actions.arsonist?.burn) {
+    for (const { id } of listPlayers(next)) next = updatePlayer(next, id, { doused: undefined })
+  }
+  next = { ...next, pendingTamed: actions.tamer?.targetIds[0] ?? null }
   const { roleChangesAtNight } = state.setup
   if (convertedIds.length > 0) {
     next = roleChangesAtNight
@@ -117,6 +121,7 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
     const targetId = actions[turn]?.targetIds[0]
     if (targetId !== undefined) attack(targetId, turn)
   }
+  if (actions.arsonist?.burn) burnDoused(state, causes, savedId, standIn)
   const [gamblerId] = actions.gambler?.actorIds ?? []
   const gamblerRight = betId !== undefined && judgeGambler(state, actions, betId, convertedIds)
   if (gamblerId !== undefined && betId !== undefined) {
@@ -125,6 +130,15 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
   }
   spreadDeaths(state, causes, savedId, standIn)
   return { causes, bites, convertedIds: convertedIds.filter((id) => !causes.has(id)), resolvedWounds, gamblerRight }
+}
+
+// petrol on the chosen one burns the stand-in, who also still burns for petrol of their own
+function burnDoused(state: GameState, causes: DeathCauses, savedId: string | undefined, standIn: StandIn | undefined) {
+  for (const { id, doused } of listPlayers(state)) {
+    if (!doused) continue
+    if (id === standIn?.targetId) addNightDeath(state, causes, id, 'fire', savedId, standIn)
+    else addDeath(state, causes, id, 'fire', savedId)
+  }
 }
 
 function diesOfOldAge(state: GameState, id: string): boolean {
@@ -164,7 +178,8 @@ function judgeBite(state: GameState, actions: NightActions, targetId: string, co
   const target = getPlayer(state, targetId)
   if (target.roleId === 'solo_killer' && state.setup.options.killer_wolf_immune) return {}
   const victimId = redirectAim(getStandIn(state, actions), targetId)
-  if (target.life !== 'alive' || victimId === undefined) return {}
+  // a blessed stand-in is not hurt by the bite it takes
+  if (target.life !== 'alive' || victimId === undefined || getPlayer(state, victimId).warded) return {}
   if (state.setup.delayedBites) {
     if (getPlayer(state, victimId).doomedRound !== undefined) return {}
     if (target.roleId === 'tough_youth' && convert) return { doomedId: victimId, doomedAs: 'wolf' }
@@ -175,7 +190,8 @@ function judgeBite(state: GameState, actions: NightActions, targetId: string, co
 }
 
 function isProtected(state: GameState, actions: NightActions, id: string): boolean {
-  return actions.guard?.targetIds[0] === id || actions.priest?.targetIds[0] === id || getPlayer(state, id).blessed === true
+  return actions.guard?.targetIds[0] === id || actions.priest?.targetIds[0] === id ||
+    getPlayer(state, id).blessed === true || getPlayer(state, id).warded === true
 }
 
 function spendAbilities(state: GameState, actions: NightActions): GameState {
@@ -235,7 +251,8 @@ function woundWolves(next: GameState, before: GameState, bites: readonly BiteOut
       const player = getPlayer(current, id)
       return player.life === 'alive' && isWolf(player)
     })
-    return wolfId === undefined ? current : updatePlayer(current, wolfId, { rustRound: before.round + 1 })
+    // a blessed wolf is the one reached, and takes no wound
+    return wolfId === undefined || getPlayer(current, wolfId).warded ? current : updatePlayer(current, wolfId, { rustRound: before.round + 1 })
   }, next)
 }
 

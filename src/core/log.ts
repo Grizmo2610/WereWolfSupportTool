@@ -1,10 +1,10 @@
 import { findSpiritCaller, getLynchVictimId } from './day.ts'
 import { getUndoEvent } from './game.ts'
-import { getCurrentTurn, getTurnResult, type TurnResult } from './night.ts'
+import { getCurrentTurn, getTurnResult, listDoused, type TurnResult } from './night.ts'
 import { getPlayer, listHolders, listPlayers } from './players.ts'
 import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
-import type { ChosenSide, Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
+import type { ChosenSide, Death, DeathCause, Game, GameEvent, GameState, TamingDirection, TurnId, Winner } from './types.ts'
 
 export type LogLine =
   | { kind: 'start_night'; round: number }
@@ -13,6 +13,8 @@ export type LogLine =
   | { kind: 'target'; turn: TurnId; names: string[]; convert?: boolean; extra?: string; result?: TurnResult }
   | { kind: 'hidden_target'; turn: TurnId }
   | { kind: 'side_choice'; side: ChosenSide }
+  | { kind: 'burn'; names: string[] }
+  | { kind: 'tame'; direction: TamingDirection; name?: string }
   | { kind: 'witch'; saved?: string; poisoned?: string }
   | { kind: 'skip'; turn: TurnId }
   | { kind: 'deaths'; deaths: { name: string; cause: DeathCause }[] }
@@ -131,8 +133,10 @@ function describeAction(
     return { kind: 'witch', saved: data.save && nameOf(data.save), poisoned: data.poison && nameOf(data.poison) }
   }
   if (data.side !== undefined) return { kind: 'side_choice', side: data.side }
+  if (data.burn) return { kind: 'burn', names: listDoused(before).map(({ name }) => name) }
   // the app may have drawn the target itself
   const targetIds = applyEvent(before, event).night?.actions[data.turn]?.targetIds ?? []
+  if (data.direction !== undefined) return { kind: 'tame', direction: data.direction, name: targetIds.map(nameOf)[0] }
   const result = getTurnResult(before, data.turn, targetIds)
   const extra = data.extraBite === undefined ? undefined : nameOf(data.extraBite)
   return { kind: 'target', turn: data.turn, names: targetIds.map(nameOf), convert: data.convert, extra, result }
@@ -185,7 +189,8 @@ function describeDeaths(deaths: Death[], nameOf: (id: string) => string) {
 export function describeUndo(game: Game): LogLine | null {
   const event = getUndoEvent(game)
   if (event?.type === 'resolve_night') return { kind: event.type, round: event.round }
-  if (event?.type === 'night_action' && isVictimHidden(game)) return { kind: 'hidden_target', turn: event.data.turn }
+  // the undo label must not name the wolf the tamer reached
+  if (event?.type === 'night_action' && (event.data.turn === 'tamer' || isVictimHidden(game))) return { kind: 'hidden_target', turn: event.data.turn }
   return event ? describeEvent(replay(game, game.events.slice(0, event.seq - 1)), event) : null
 }
 

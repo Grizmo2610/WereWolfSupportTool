@@ -10,6 +10,7 @@ import type { NightState, NightTurn, TurnId } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { AssignPanel } from './AssignPanel.tsx'
+import { DirectionPanel } from './DirectionPanel.tsx'
 import { Narration } from './Narration.tsx'
 import { SidePanel } from './SidePanel.tsx'
 import { StickyActions } from './StickyActions.tsx'
@@ -87,6 +88,7 @@ function ActionPanel({ turn }: { turn: NightTurn }) {
 
   if (turn.kind === 'witch') return <WitchPanel turn={turn} />
   if (turn.kind === 'side') return <SidePanel turn={turn} actorIds={actorIds} />
+  if (turn.kind === 'direction') return <DirectionPanel turn={turn} actorIds={actorIds} />
   if (turn.kind === 'draw') {
     return (
       <>

@@ -14,6 +14,7 @@ const TARGET_LINES: Partial<Record<TurnId, string>> = {
   stand_in: lines.target_stand_in,
   silver_wolf: lines.target_silver_wolf,
   aura_seer: lines.target_aura_seer,
+  arsonist: lines.target_arsonist,
 }
 
 export function getTurnName(turn: TurnId): string {
@@ -52,6 +53,12 @@ export function getLogText(line: LogLine): string {
       return getTargetText(line)
     case 'side_choice':
       return lines[`side_choice_${line.side}`]
+    case 'burn':
+      return format(lines.burn, { names: line.names.join(', ') })
+    case 'tame':
+      return line.name === undefined
+        ? format(lines.tame_none, { side: uiText.night[`side_${line.direction}`] })
+        : format(lines.tame, { side: uiText.night[`side_${line.direction}`], name: line.name })
     case 'hidden_target':
       return format(lines.hidden_target, { role: getTurnName(line.turn) })
     case 'witch':

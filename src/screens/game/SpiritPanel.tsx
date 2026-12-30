@@ -4,6 +4,7 @@ import { Button } from '../../components/Button.tsx'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { canRevealSpirit, findSpiritCaller, isSpiritQuestionOpen, isSpiritRevealed } from '../../core/day.ts'
+import { listHolders } from '../../core/players.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { PlayerPicker } from './PlayerPicker.tsx'
@@ -14,7 +15,9 @@ export function SpiritButton({ onOpen }: { onOpen: () => void }) {
   const { state } = useGame()
   const caller = findSpiritCaller(state)
   const revealed = caller !== undefined && isSpiritRevealed(caller)
-  if (revealed && !isSpiritQuestionOpen(state)) return null
+  // a caller who revealed and then died leaves nothing to hide
+  const gone = caller === undefined && listHolders(state, ['spirit_caller']).some(isSpiritRevealed)
+  if (gone || (revealed && !isSpiritQuestionOpen(state))) return null
   return (
     <Button tone="secondary" className="mb-6" onClick={onOpen}>
       {revealed ? uiText.spirit.open_ask : uiText.spirit.open_reveal}
