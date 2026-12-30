@@ -185,7 +185,7 @@ Dùng ván nhỏ, trừ khi ghi khác.
 | H1 | | Ngày 1 treo Dũng | Dân thắng |
 | H2 | Ván mẫu, An là Sát Nhân Đơn Độc | Ngày 1 treo Dũng | Ván chưa kết thúc |
 | H3 | | Đêm 1 Sói cắn An. Ngày 1 treo Bình | Sói thắng khi còn Chi và Dũng |
-| H4 | An là Kẻ Bị Nguyền | Đêm 1 Sói cắn An | Sói thắng ngay khi **Chốt đêm** dù không ai chết |
+| H4 | An là Kẻ Bị Nguyền | Đêm 1 Sói cắn An. Ngày 1 không treo ai rồi sang đêm 2 | Sau **Chốt đêm** ván chưa kết thúc. Đầu đêm 2 An hóa Sói và Sói thắng dù không ai chết |
 | H5 | Dũng là Sói Cô Độc | Như H3 | Sói Cô Độc thắng |
 | H6 | An là Kẻ Chán Đời | Ngày 1 treo An | Kẻ Chán Đời thắng |
 | H7 | An là Kẻ Chán Đời | Đêm 1 Sói cắn An | An chết, không thắng, ván tiếp tục |
