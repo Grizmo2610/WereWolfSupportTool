@@ -29,6 +29,8 @@ export interface GameSetup {
   playerPasswords?: boolean
   // Older saved games replay with their original role-change timing.
   roleChangesAtNight?: true
+  // Older saved games replay with their original bite rules and order of role changes.
+  delayedBites?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board
@@ -103,8 +105,9 @@ export interface PlayerState {
   inCult?: boolean
   markedTarget?: string
   cloneTarget?: string
-  // the night a bitten tough youth finally dies
+  // the night at whose end a bite wound takes effect; it kills unless doomedAs is set
   doomedRound?: number
+  doomedAs?: 'wolf'
 }
 
 export interface Death {
@@ -173,7 +176,7 @@ export interface GameState {
   pendingDeaths: Death[]
   // dead players whose role is passed on when the next night starts
   heirsWaiting: string[]
-  pendingConversion: string | null
+  pendingConversions: string[]
   pendingSwap: string[] | null
   drainedId: string | null
   wolvesSickRound: number | null

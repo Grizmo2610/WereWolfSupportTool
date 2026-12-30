@@ -6,7 +6,7 @@ import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.
 export const SCHEMA_VERSION = 1
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
-  return { ...setup, roleChangesAtNight: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
+  return { ...setup, roleChangesAtNight: true, delayedBites: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
 export function getGameState(game: Game): GameState {

@@ -42,3 +42,7 @@ export function changeRole(state: GameState, id: string, roleId: RoleId): GameSt
 export function updatePlayer(state: GameState, id: string, changes: Partial<PlayerState>): GameState {
   return { ...state, players: { ...state.players, [id]: { ...getPlayer(state, id), ...changes } } }
 }
+
+export function clearWound(state: GameState, id: string): GameState {
+  return updatePlayer(state, id, { doomedRound: undefined, doomedAs: undefined })
+}

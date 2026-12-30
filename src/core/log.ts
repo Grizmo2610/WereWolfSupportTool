@@ -48,9 +48,14 @@ export function buildLog(game: Game): LogSection[] {
 }
 
 function describeRoleChanges(before: GameState, after: GameState): LogLine[] {
-  return listPlayers(after).flatMap(({ id, name, roleId }): LogLine[] => {
-    const changed = roleId !== null && roleId !== (getPlayer(before, id).roleId ?? 'villager')
-    return changed ? [{ kind: 'role_change', name, roleId }] : []
+  return listPlayers(after).flatMap(({ id, name, roleId, previousRoles }): LogLine[] => {
+    if (roleId === null) return []
+    const player = getPlayer(before, id)
+    const priorCount = player.previousRoles?.length ?? 0
+    if (after.setup.delayedBites && previousRoles && previousRoles.length > priorCount) {
+      return [...previousRoles.slice(priorCount + 1), roleId].map((role) => ({ kind: 'role_change', name, roleId: role }))
+    }
+    return roleId !== (player.roleId ?? 'villager') ? [{ kind: 'role_change', name, roleId }] : []
   })
 }
 

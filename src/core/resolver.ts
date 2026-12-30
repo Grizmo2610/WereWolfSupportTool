@@ -1,23 +1,32 @@
-import { addDeath, includesWolfCub, listDeaths, spreadDeaths, type DeathCauses } from './deaths.ts'
+import { addDeath, includesWolfCub, listDeaths, markDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { ALPHA_CONVERT, findReadyAlpha, POTION_POISON, POTION_SAVE } from './night.ts'
-import { getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { clearWound, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
 import type { Death, GameState, NightState } from './types.ts'
 
 type NightActions = NightState['actions']
 
-interface NightOutcome {
-  causes: DeathCauses
+interface BiteOutcome {
   killedId?: string
   convertedId?: string
   doomedId?: string
+  doomedAs?: 'wolf'
+}
+
+interface NightOutcome {
+  causes: DeathCauses
+  bite: BiteOutcome
+  convertedIds: string[]
+  resolvedWounds: string[]
+  gamblerRight: boolean
 }
 
 const DIRECT_KILLS = ['huntress', 'solo_killer'] as const
 
 export function resolveNight(state: GameState): { state: GameState; deaths: Death[] } {
   const actions = state.night?.actions ?? {}
-  const { causes, killedId, convertedId, doomedId } = judgeNight(state, actions)
+  const { causes, bite, convertedIds, resolvedWounds } = judgeNight(state, actions)
+  const { killedId, doomedId, doomedAs } = bite
   const deaths = [...state.pendingDeaths, ...listDeaths(state, causes)]
 
   let next = rememberActions(spendAbilities(state, actions), actions)
@@ -25,11 +34,16 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
   if (killedId !== undefined && causes.has(killedId) && getPlayer(state, killedId).roleId === 'plague_bearer') {
     next = { ...next, wolvesSickRound: state.round + 1 }
   }
-  if (doomedId !== undefined) next = updatePlayer(next, doomedId, { doomedRound: state.round + 1 })
-  for (const { playerId } of deaths) next = updatePlayer(next, playerId, { life: 'dead' })
+  for (const id of resolvedWounds) next = clearWound(next, id)
+  if (doomedId !== undefined) {
+    next = updatePlayer(next, doomedId, doomedAs ? { doomedRound: state.round + 1, doomedAs } : { doomedRound: state.round + 1 })
+  }
+  for (const { playerId } of deaths) next = markDeath(next, playerId, 'dead')
   const { roleChangesAtNight } = state.setup
-  if (convertedId !== undefined && !causes.has(convertedId)) {
-    next = roleChangesAtNight ? { ...next, pendingConversion: convertedId } : giveRole(next, convertedId, 'werewolf')
+  if (convertedIds.length > 0) {
+    next = roleChangesAtNight
+      ? { ...next, pendingConversions: convertedIds }
+      : convertedIds.reduce((current, id) => giveRole(current, id, 'werewolf'), next)
   }
 
   // whoever died during the day passes the role on only when the next night starts
@@ -44,13 +58,24 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
   return { state: next, deaths }
 }
 
-function judgeNight(state: GameState, actions: NightActions): NightOutcome {
+function judgeNight(state: GameState, actions: NightActions, betId = actions.gambler?.targetIds[0]): NightOutcome {
   const savedId = actions.witch?.save
   const causes: DeathCauses = new Map()
   const bite = judgeBite(state, actions, savedId)
+  const convertedIds = bite.convertedId === undefined ? [] : [bite.convertedId]
+  const resolvedWounds: string[] = []
   if (bite.killedId !== undefined) addDeath(state, causes, bite.killedId, 'wolf', savedId)
-  for (const { id, doomedRound } of listPlayers(state)) {
-    if (doomedRound === state.round) addDeath(state, causes, id, 'wolf', savedId)
+  for (const { id, life, doomedRound, doomedAs } of listPlayers(state)) {
+    if (doomedRound !== state.round) continue
+    if (state.setup.delayedBites) {
+      if (id === savedId) continue
+      resolvedWounds.push(id)
+      if (doomedAs === 'wolf') {
+        if (life === 'alive') convertedIds.push(id)
+        continue
+      }
+    }
+    addDeath(state, causes, id, 'wolf', savedId)
   }
   if (actions.witch?.poison !== undefined) addDeath(state, causes, actions.witch.poison, 'poison', savedId)
   for (const turn of DIRECT_KILLS) {
@@ -58,26 +83,38 @@ function judgeNight(state: GameState, actions: NightActions): NightOutcome {
     if (targetId !== undefined) addDeath(state, causes, targetId, turn, savedId)
   }
   const [gamblerId] = actions.gambler?.actorIds ?? []
-  const [betId] = actions.gambler?.targetIds ?? []
+  const gamblerRight = betId !== undefined && judgeGambler(state, actions, betId, convertedIds)
   if (gamblerId !== undefined && betId !== undefined) {
-    addDeath(state, causes, isGamblerRight(state, betId) ? betId : gamblerId, 'gambler', savedId)
+    addDeath(state, causes, gamblerRight ? betId : gamblerId, 'gambler', savedId)
   }
   spreadDeaths(state, causes, savedId)
-  return { causes, ...bite }
+  return { causes, bite, convertedIds: convertedIds.filter((id) => !causes.has(id)), resolvedWounds, gamblerRight }
 }
 
-// the bite comes first, so whoever it turns into a wolf already counts as one
+function judgeGambler(state: GameState, actions: NightActions, betId: string, convertedIds: readonly string[]): boolean {
+  if (isWolf(getPlayer(state, betId))) return true
+  const actualActions = state.night?.actions
+  // Older games judged the bet with the actual save even when checking whether the potion was spent.
+  if (!state.setup.delayedBites && actualActions && actions !== actualActions) {
+    return judgeBite(state, actualActions, actualActions.witch?.save).convertedId === betId
+  }
+  return convertedIds.includes(betId)
+}
+
 export function isGamblerRight(state: GameState, betId: string): boolean {
-  const actions = state.night?.actions ?? {}
-  return isWolf(getPlayer(state, betId)) || judgeBite(state, actions, actions.witch?.save).convertedId === betId
+  return judgeNight(state, state.night?.actions ?? {}, betId).gamblerRight
 }
 
-function judgeBite(state: GameState, actions: NightActions, savedId: string | undefined): Omit<NightOutcome, 'causes'> {
+function judgeBite(state: GameState, actions: NightActions, savedId: string | undefined): BiteOutcome {
   const action = actions.wolf_pack
   const targetId = action?.targetIds[0]
   if (!action || targetId === undefined || targetId === savedId || isProtected(state, actions, targetId)) return {}
   const target = getPlayer(state, targetId)
   if (target.life !== 'alive') return {}
+  if (state.setup.delayedBites) {
+    if (target.doomedRound !== undefined) return {}
+    if (target.roleId === 'tough_youth' && action.convert) return { doomedId: targetId, doomedAs: 'wolf' }
+  }
   if (action.convert || target.roleId === 'cursed') return { convertedId: targetId }
   if (target.roleId === 'tough_youth') return { doomedId: targetId }
   return { killedId: targetId }
@@ -101,15 +138,15 @@ function spendAbilities(state: GameState, actions: NightActions): GameState {
   if (witch?.poison !== undefined) spend(witch.actorIds[0], POTION_POISON)
   if (witch?.save !== undefined && isSavePotionSpent(state, actions, witch.save)) {
     spend(witch.actorIds[0], POTION_SAVE)
-    next = updatePlayer(next, witch.save, { doomedRound: undefined })
+    next = state.setup.delayedBites ? clearWound(next, witch.save) : updatePlayer(next, witch.save, { doomedRound: undefined })
   }
   return next
 }
 
 function isSavePotionSpent(state: GameState, actions: NightActions, savedId: string): boolean {
   if (state.setup.options.wasted_save_uses_potion || !actions.witch) return true
-  const { causes, convertedId, doomedId } = judgeNight(state, { ...actions, witch: { ...actions.witch, save: undefined } })
-  return causes.has(savedId) || convertedId === savedId || doomedId === savedId
+  const { causes, convertedIds, bite } = judgeNight(state, { ...actions, witch: { ...actions.witch, save: undefined } })
+  return causes.has(savedId) || convertedIds.includes(savedId) || bite.doomedId === savedId
 }
 
 function rememberActions(state: GameState, actions: NightActions): GameState {

@@ -1,4 +1,4 @@
-import { getPlayer, isInPlay } from './players.ts'
+import { clearWound, getPlayer, isInPlay, updatePlayer } from './players.ts'
 import { getNeighbors } from './seats.ts'
 import type { Death, DeathCause, GameState } from './types.ts'
 
@@ -25,6 +25,11 @@ export function spreadDeaths(state: GameState, causes: DeathCauses, savedId?: st
 
 export function listDeaths(state: GameState, causes: DeathCauses): Death[] {
   return [...causes].map(([playerId, cause]) => ({ playerId, roleId: getPlayer(state, playerId).roleId, cause }))
+}
+
+export function markDeath(state: GameState, id: string, life: 'dead' | 'pending'): GameState {
+  const next = state.setup.delayedBites && getPlayer(state, id).doomedRound !== undefined ? clearWound(state, id) : state
+  return updatePlayer(next, id, { life })
 }
 
 export function includesWolfCub(state: GameState, causes: DeathCauses): boolean {

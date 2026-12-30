@@ -1,7 +1,7 @@
 import { dealRoles } from './deal.ts'
-import { addDeath, includesWolfCub, listDeaths, spreadDeaths, type DeathCauses } from './deaths.ts'
+import { addDeath, includesWolfCub, listDeaths, markDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
-import { getPlayer, listPlayers, updatePlayer } from './players.ts'
+import { getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { resolveNight } from './resolver.ts'
 import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
@@ -24,7 +24,7 @@ export function createInitialState(setup: GameSetup): GameState {
     couples: [],
     pendingDeaths: [],
     heirsWaiting: [],
-    pendingConversion: null,
+    pendingConversions: [],
     pendingSwap: null,
     drainedId: null,
     wolvesSickRound: null,
@@ -78,20 +78,22 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
 }
 
 function startNight(state: GameState): GameState {
-  let next: GameState = { ...state, phase: 'night', round: state.round + 1, day: null, drainedId: null, pendingConversion: null }
+  const { delayedBites, roleChangesAtNight } = state.setup
+  let next: GameState = { ...state, phase: 'night', round: state.round + 1, day: null, drainedId: null, pendingConversions: [] }
   if (state.drainedId !== null) next = killDuringDay(next, state.drainedId, 'vampire', 'pending')
-  const { pendingConversion } = state
-  if (pendingConversion !== null && getPlayer(next, pendingConversion).life === 'alive') {
-    next = giveRole(next, pendingConversion, 'werewolf')
+  if (delayedBites && state.pendingSwap) next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
+  for (const id of state.pendingConversions) {
+    const player = getPlayer(next, id)
+    if (player.life === 'alive' && (!delayedBites || !isWolf(player))) next = giveRole(next, id, 'werewolf')
   }
   next = { ...passOnRoles(next, state.heirsWaiting), heirsWaiting: [] }
-  if (state.pendingSwap) {
+  if (!delayedBites && state.pendingSwap) {
     next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
-    if (!state.setup.roleChangesAtNight) next = settleWinner(next)
+    if (!roleChangesAtNight) next = settleWinner(next)
   }
-  if (!state.setup.roleChangesAtNight || next.round > 1) next = soberUp(next)
+  if (!roleChangesAtNight || next.round > 1) next = soberUp(next)
   next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
-  if (state.setup.roleChangesAtNight && next.round > 1) next = settleWinner(next)
+  if (roleChangesAtNight && next.round > 1) next = settleWinner(next)
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
 }
@@ -193,7 +195,7 @@ function killDuringDay(state: GameState, id: string, cause: DeathCause, life: 'd
   spreadDeaths(state, causes)
   const deaths = listDeaths(state, causes)
   const next = deaths.reduce(
-    (current, { playerId }) => updatePlayer(current, playerId, { life: playerId === id ? life : 'pending' }),
+    (current, { playerId }) => markDeath(current, playerId, playerId === id ? life : 'pending'),
     state,
   )
   return {
