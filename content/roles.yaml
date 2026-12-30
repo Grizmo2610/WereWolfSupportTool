@@ -24,6 +24,7 @@ apprentice_seer:
   short: "Bạn chưa có kỹ năng. Khi Tiên Tri thật chết, bạn được soi thay."
   skill: "Bạn kế thừa vai vào đầu đêm sau khi làng biết Tiên Tri thật đã chết. Từ đêm đó, bạn có thể soi một người mỗi đêm."
   when: "Mỗi đêm, sau khi cái chết của Tiên Tri thật được công bố."
+  limit: "Nếu có tráo vai ở đầu đêm đó, bạn chỉ kế thừa khi người chết mang vai Tiên Tri sau khi tráo."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
 
 mystic_seer:
@@ -238,7 +239,7 @@ tough_youth:
 gambler:
   name: "Con Bạc"
   short: "Từ đêm 2, bạn nhắm ngẫu nhiên một người. Trúng Sói thì Sói chết, trượt thì bạn chết."
-  skill: "Bạn không tự chọn mục tiêu. App chọn ngẫu nhiên một người, nếu là Sói thì người đó chết, nếu không phải thì bạn chết."
+  skill: "Bạn không tự chọn mục tiêu. App chọn ngẫu nhiên một người, nếu là Sói thì người đó chết, nếu không phải thì bạn chết. Người sẽ thành Sói ở đầu đêm kế tiếp cũng tính là Sói."
   when: "Mỗi đêm, bắt đầu từ đêm thứ hai."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Con Bạc hãy thức dậy. Vận may đêm nay đã được định đoạt."
@@ -267,7 +268,7 @@ alpha_wolf:
   short: "Một lần trong ván, bạn biến người bị đàn Sói cắn thành Sói thay vì giết."
   skill: "Khi đàn Sói đã chọn mục tiêu, bạn có thể ra hiệu để người đó sống sót và gia nhập đàn ở đầu đêm kế tiếp. Thanh Niên Cứng gia nhập muộn hơn một đêm."
   when: "Trong lượt của đàn Sói, vào một đêm bạn chọn."
-  limit: "Chỉ dùng một lần. Nếu mục tiêu được bảo vệ hoặc được cứu thì người đó giữ nguyên vai trò và bạn vẫn mất kỹ năng."
+  limit: "Chỉ dùng một lần. Nếu mục tiêu được bảo vệ hoặc được cứu thì người đó giữ nguyên vai trò và bạn vẫn mất kỹ năng. Dùng lên người đã có vết cắn cũng mất kỹ năng mà không đổi gì."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
 
 wolf_cub:
@@ -308,6 +309,7 @@ medium:
   short: "Bạn không thức cùng đàn Sói. Khi Tiên Tri thật chết, bạn thành Sói Tiên Tri."
   skill: "Lúc đầu bạn chưa có kỹ năng và không biết ai là Sói. Bạn thành Sói Tiên Tri vào đầu đêm sau khi làng biết Tiên Tri thật đã chết."
   when: "Chỉ có kỹ năng sau khi Tiên Tri thật chết."
+  limit: "Nếu có tráo vai ở đầu đêm đó, bạn chỉ đổi vai khi người chết mang vai Tiên Tri sau khi tráo."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
 
 fool:
