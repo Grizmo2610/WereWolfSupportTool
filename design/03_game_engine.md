@@ -359,7 +359,7 @@ Thắng cùng lúc thì ưu tiên từ trên xuống:
 
 - Người chờ công bố tính là đã chết khi xét thắng, như mục 5.
 - Sát Nhân và Kẻ Phóng Hỏa còn lại một mình với nhau thì ván tiếp tục đến khi còn một người.
-- Sát Nhân hoặc Kẻ Phóng Hỏa cùng Du Côn là 2 người cuối thì người giết thắng (mặc định).
+- Du Côn đã đủ hai mục tiêu chết mà còn sống thì thắng trước Sát Nhân và Kẻ Phóng Hỏa, theo bảng ở trên. Chưa đủ mục tiêu mà chỉ còn Du Côn và người giết thì người giết thắng (mặc định).
 - Du Côn chết cùng lúc hoặc trước mục tiêu cuối thì không thắng.
 - "Không ai thắng" thì Kẻ Phá Rối cũng không thắng.
 
