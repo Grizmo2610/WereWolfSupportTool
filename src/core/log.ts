@@ -9,7 +9,7 @@ export type LogLine =
   | { kind: 'start_night'; round: number }
   | { kind: 'resolve_night'; round: number }
   | { kind: 'assign'; roleId: RoleId; names: string[] }
-  | { kind: 'target'; turn: TurnId; names: string[]; convert?: boolean; result?: TurnResult }
+  | { kind: 'target'; turn: TurnId; names: string[]; convert?: boolean; extra?: string; result?: TurnResult }
   | { kind: 'hidden_target'; turn: TurnId }
   | { kind: 'witch'; saved?: string; poisoned?: string }
   | { kind: 'skip'; turn: TurnId }
@@ -109,7 +109,8 @@ function describeAction(
   // the app may have drawn the target itself
   const targetIds = applyEvent(before, event).night?.actions[data.turn]?.targetIds ?? []
   const result = getTurnResult(before, data.turn, targetIds)
-  return { kind: 'target', turn: data.turn, names: targetIds.map(nameOf), convert: data.convert, result }
+  const extra = data.extraBite === undefined ? undefined : nameOf(data.extraBite)
+  return { kind: 'target', turn: data.turn, names: targetIds.map(nameOf), convert: data.convert, extra, result }
 }
 
 function describeLynch(before: GameState, event: GameEvent, nameOf: (id: string) => string): LogLine {

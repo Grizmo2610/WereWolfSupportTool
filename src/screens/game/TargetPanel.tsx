@@ -3,15 +3,15 @@ import { useState } from 'react'
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { canConvert, getAskedNeighbors, getInvalidReason, isActionComplete } from '../../core/night.ts'
-import type { NightTurn } from '../../core/types.ts'
+import { canConvert, canExtraBite, getAskedNeighbors, getInvalidReason, isActionComplete } from '../../core/night.ts'
+import type { NightActionData, NightTurn } from '../../core/types.ts'
 import { useGame } from '../../store/useGame.ts'
 import { PlayerPicker } from './PlayerPicker.tsx'
 import { StickyActions } from './StickyActions.tsx'
 
 interface TargetPanelProps {
   turn: NightTurn
-  onConfirm: (targetIds: string[], convert?: true) => void
+  onConfirm: (targetIds: string[], data: NightActionData) => void
   onSkip: () => void
 }
 
@@ -20,12 +20,26 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   const { state } = useGame()
   const [targetIds, setTargetIds] = useState<string[]>([])
   const [converting, setConverting] = useState(false)
+  const [extraBiteEnabled, setExtraBiteEnabled] = useState(false)
+  const [extraTargetId, setExtraTargetId] = useState<string>()
   const { targetCount } = turn
   const [firstId] = targetIds
+  const extraBiteAvailable = canExtraBite(state, turn)
+  const pickingExtraBite = extraBiteAvailable && extraBiteEnabled
+  const extraBite = pickingExtraBite ? extraTargetId : undefined
+  const complete = (!pickingExtraBite || extraBite !== undefined) &&
+    isActionComplete(state, turn, { targetIds, extraBite })
   const doubleBite = turn.id === 'wolf_pack' && targetCount === 2
-  const heading = doubleBite ? night.pick_bite_targets
+  const readsNeighbors = turn.id === 'detective' || turn.id === 'trail_reader'
+  const heading = turn.id === 'trail_reader' ? night.pick_trail_middle
+    : doubleBite ? night.pick_bite_targets
     : targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })
-  const askedIds = turn.id === 'detective' && firstId !== undefined ? getAskedNeighbors(state, firstId) : []
+  const askedIds = readsNeighbors && firstId !== undefined ? getAskedNeighbors(state, firstId) : []
+
+  function targetProblem(id: string) {
+    const reason = getInvalidReason(state, turn, id)
+    return reason && invalid[reason]
+  }
 
   function toggle(id: string) {
     if (targetIds.includes(id)) setTargetIds(targetIds.filter((other) => other !== id))
@@ -51,26 +65,52 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
           </span>
         </label>
       )}
+      {extraBiteAvailable && (
+        <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-2 p-4">
+          <input
+            type="checkbox"
+            checked={pickingExtraBite}
+            onChange={(event) => {
+              setExtraBiteEnabled(event.target.checked)
+              setExtraTargetId(undefined)
+            }}
+            className="mt-0.5 size-6 shrink-0 accent-primary"
+          />
+          <span>
+            <span className="block font-semibold">{night.use_extra_bite}</span>
+            <span className="mt-1 block text-sm text-text-2">{night.use_extra_bite_hint}</span>
+          </span>
+        </label>
+      )}
       <h2 className="mb-3 text-base font-bold">{heading}</h2>
       <PlayerPicker
         selectedIds={targetIds}
         relatedIds={askedIds}
-        getProblem={(player) => {
-          const reason = getInvalidReason(state, turn, player.id)
-          return reason && invalid[reason]
-        }}
+        getProblem={({ id }) => targetProblem(id) ?? (id === extraBite ? invalid.extra_bite_target : undefined)}
         getNote={(player) => {
           if (doubleBite && converting && player.id === firstId) return night.convert_first_note
           return askedIds.includes(player.id) ? night.neighbor : undefined
         }}
         onSelect={toggle}
       />
+      {pickingExtraBite && (
+        <>
+          <h2 className="mb-3 mt-5 text-base font-bold">{night.pick_extra_bite}</h2>
+          <PlayerPicker
+            selectedIds={extraBite === undefined ? [] : [extraBite]}
+            getProblem={({ id }) => targetProblem(id) ?? (targetIds.includes(id) ? invalid.pack_target : undefined)}
+            onSelect={(id) => setExtraTargetId((selected) => selected === id ? undefined : id)}
+          />
+        </>
+      )}
       <StickyActions>
         {!turn.required && <Button tone="secondary" onClick={onSkip}>{night.skip}</Button>}
         <Button
           className={turn.required ? 'col-span-2' : ''}
-          disabled={!isActionComplete(state, turn, { targetIds })}
-          onClick={() => onConfirm(targetIds, converting || undefined)}
+          disabled={!complete}
+          onClick={() => {
+            if (complete) onConfirm(targetIds, { turn: turn.id, convert: converting || undefined, extraBite })
+          }}
         >
           {common.confirm}
         </Button>

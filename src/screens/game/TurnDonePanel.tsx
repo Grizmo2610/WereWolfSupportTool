@@ -46,10 +46,13 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
 
   const result = getTurnResult(state, turn.id, action.targetIds)
   if (result) {
+    const isTrailReading = turn.id === 'trail_reader' && result.kind === 'has_wolf'
+    const intro = isTrailReading ? night.trail_group : RESULT_INTROS[result.kind]
     return (
       <div className="rounded-2xl border border-line-strong bg-surface-2 px-6 py-10 text-center">
-        <p className="text-xl text-balance">{format(RESULT_INTROS[result.kind], { name, names: names.join(', ') })}</p>
+        <p className="text-xl text-balance">{format(intro, { name, names: names.join(', ') })}</p>
         <p className="mt-2 font-display text-5xl font-extrabold text-balance wrap-anywhere">{getResultText(result) ?? name}</p>
+        {isTrailReading && !result.found && <p className="mt-3 text-base text-text-2">{night.trail_lost}</p>}
       </div>
     )
   }
@@ -68,6 +71,9 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
       {action.convert && names.length > 1 && (
         <p className="text-xl font-semibold">{format(night.biting, { name: names.slice(1).join(', ') })}</p>
       )}
+      {action.extraBite !== undefined && (
+        <p className="text-xl font-semibold">{format(night.extra_biting, { name: getPlayer(state, action.extraBite).name })}</p>
+      )}
       {turn.id === 'cupid' && <p className="text-base text-text-2">{night.cupid_hint}</p>}
     </>
   )
@@ -85,5 +91,6 @@ function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): s
   const { night } = uiText
   const [targetId] = action.targetIds
   if (turn.id === 'gambler' && targetId !== undefined) return isGamblerRight(state, targetId) ? night.gambler_hit : night.gambler_miss
-  return action.convert ? night.converting : night.chosen
+  if (action.convert) return night.converting
+  return turn.id === 'wolf_pack' ? night.biting : night.chosen
 }

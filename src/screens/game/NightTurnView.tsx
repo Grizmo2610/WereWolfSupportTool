@@ -88,7 +88,7 @@ function ActionPanel({ turn }: { turn: NightTurn }) {
   return (
     <TargetPanel
       turn={turn}
-      onConfirm={(targetIds, convert) => dispatch({ type: 'night_action', actorIds, targetIds, data: { turn: turn.id, convert } })}
+      onConfirm={(targetIds, data) => dispatch({ type: 'night_action', actorIds, targetIds, data })}
       onSkip={() => dispatch({ type: 'skip_action', actorIds, data: { turn: turn.id } })}
     />
   )

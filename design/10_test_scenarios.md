@@ -392,7 +392,7 @@ Dùng ván mẫu có bài, trừ khi ghi khác. Vai ghi trong cột **Chuẩn b�
 
 ## 20. Bảy vai bổ sung: kịch bản cập nhật
 
-Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9 ở mục 18. Dùng ván mẫu có bài, trừ khi ghi khác.
+Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9 ở mục 18. S12a và S12b thay cho S12 ở mục 18. Dùng ván mẫu có bài, trừ khi ghi khác.
 
 ### Người Nhặt Di Vật
 
@@ -401,6 +401,9 @@ Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9
 | S9a | An là Người Nhặt Di Vật, Dũng là Sói duy nhất | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng | Phe Dân làng thắng ngay. Không có lượt nhận vai |
 | S9b | An là Người Nhặt Di Vật, Dũng và Khoa là Sói | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng. Sang đêm 2, chọn cho An nhận vai | Ban ngày không có thao tác nhận vai và thẻ của An không được công khai. Đầu đêm 2 quản trò gọi riêng An. An xem vai Sói mới và thức cùng Khoa ngay đêm 2 |
 | S9c | Như S9b | Đầu đêm 2 chọn **Bỏ qua** | An giữ vai Người Nhặt Di Vật, không thức cùng đàn Sói |
+| S9d | An là Người Nhặt Di Vật | Đi qua đêm 2 khi chưa ai bị treo. Ở ván khác, An chết rồi sang đêm kế | Đêm nào từ đêm 2 cũng có lượt gọi giả |
+| S9e | Như S9b, thêm Hà là Dân thường | Ngày 1 treo Hà. Đêm 2 bỏ qua. Ngày 2 treo Dũng. Sang đêm 3 | Đêm 3 An được chọn nhận vai Sói |
+| S9f | An là Người Nhặt Di Vật, Dũng là Sói Con, Khoa là Sói, bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng. Đêm 2 ở lượt của An chọn **Bỏ qua**. Ngày 2 treo Hà và Lan. Sang đêm 3 | An được chọn một trong hai vai của Hà và Lan |
 
 ### Người Thế Thân
 
@@ -413,6 +416,12 @@ Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9
 | S19 | An là Người Thế Thân, Dũng là Sói Đầu Đàn, Khoa là Sói | Đêm 1 An chọn Bình, đàn cắn Bình và bật kỹ năng. Qua ngày 1 sang đêm 2 | Đầu đêm 2 An hóa Sói và thức cùng đàn. Bình giữ vai cũ |
 | S20 | An là Người Thế Thân, Chi là Bảo Vệ hoặc Phù Thủy | Chạy hai ván. An chọn Bình, đàn cắn Bình. Ván đầu Chi bảo vệ Bình, ván sau Chi cứu Bình | Không ai chết ở cả hai ván |
 | S21 | An là Người Thế Thân, Chi là Phù Thủy | Đêm 1 An chọn Bình, đàn cắn Bình, Chi ném độc Bình | An chết. Bình sống. Sáng chỉ công bố An, ghi một nguyên nhân chết |
+| S26 | An là Người Thế Thân | Đêm 1 bấm **Bỏ qua** ở lượt của An, đàn cắn Bình | Bình chết. An sống |
+| S27 | An là Người Thế Thân | Đêm 1 An chọn Bình. Đêm 2 thử chọn lại Bình. Đêm 3 chọn Bình | Đêm 2 không chọn được Bình, vẫn chọn được người khác hoặc bỏ qua. Đêm 3 chọn được Bình |
+| S28 | An là Người Thế Thân, Chi là Xạ Thủ Lĩnh Thưởng | Đêm 1 An chọn Bình, đàn bỏ qua. Ngày 1 Chi bắn Bình | Bình chết. An sống. Chi thành Dân thường |
+| S33 | An là Người Thế Thân, Chi là Sát Nhân Đơn Độc | Đêm 1 An chọn Bình, đàn cắn An, Chi giết An. Đêm 2 An bỏ qua, đàn cắn An | An sống qua đêm 1. An chết ở đêm 2 |
+| S34 | An là Người Thế Thân, Chi là Bảo Vệ hoặc Phù Thủy | Chạy hai ván. An chọn Bình, đàn cắn Bình. Chi bảo vệ hoặc cứu An | An chết, Bình sống ở cả hai ván |
+| S35 | An là Người Thế Thân, Bình là Khủng Bố | Đêm 1 An chọn Chi, đàn cắn Bình | Bình chết. Khủng Bố nổ trúng An và Chi: An chết thay Chi và cũng chịu phần của mình. Chi sống |
 
 ### Sói Bạc
 
@@ -424,6 +433,25 @@ Ván mẫu, Dũng là Sói Bạc, Khoa là Sói, Chi là Bảo Vệ hoặc Phù 
 | S23 | Đêm 2 Sói Bạc săn Bình, Chi là Bảo Vệ bảo vệ Bình | Bình sống |
 | S24 | Đêm 2 Sói Bạc săn Bình, Chi là Phù Thủy cứu Bình | Bình sống, bình cứu mất |
 | S25 | Đêm 2 Sói Bạc săn Khoa | Khoa chết. Sói Bạc không chọn được chính mình |
+| S29 | Bình là Kẻ Bị Nguyền. Đêm 2 Sói Bạc săn Bình. Sang đêm 3 | Sáng 2 Bình còn sống. Đầu đêm 3 Bình hóa Sói |
+| S30 | Bình là Thanh Niên Cứng. Đêm 2 Sói Bạc săn Bình. Qua đêm 3 | Sáng 2 Bình còn sống. Bình chết cuối đêm 3 |
+| S31 | Bình là Người Bị Bệnh. Đêm 2 Sói Bạc săn Bình. Sang đêm 3 | Bình chết. Đêm 3 đàn Sói mất lượt cắn |
+| S32 | Bình là Người Bị Bệnh. Đêm 1 đàn cắn Bình. Sang đêm 2 | Đêm 2 đàn mất lượt cắn và không có lượt săn riêng |
+
+### Sói Cuồng Săn
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| S36 | An là Sói Cuồng Săn | Đêm 1 bật kỹ năng nhưng chỉ chọn một người rồi chốt đêm. Sang đêm 2 | An vẫn còn kỹ năng |
+
+### Sói Bạc và điều kiện thắng
+
+Ván 6 người: An, Bình, Chi, Dũng, Hà, Khoa. Bình là Sói thường, Dũng là Sói Bạc.
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| S12a | Đêm 1 đàn cắn Hà. Ngày 1 treo Khoa | Phe Sói thắng ngay, Sói Bạc thua |
+| S12b | Đêm 1 đàn bỏ qua. Ngày 1 treo An. Đêm 2 đàn bỏ qua, Dũng săn riêng Bình. Ngày 2 treo Chi. Đêm 3 đàn cắn Hà. Ngày 3 treo Khoa | Đêm 1 và 3 không có lượt săn riêng. Sau đêm 3 còn Dũng và Khoa, ván chưa kết thúc. Sau ngày 3 Sói Bạc thắng một mình |
 
 ## 21. Số phiên bản
 

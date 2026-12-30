@@ -1,5 +1,7 @@
 import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
-import { ALPHA_CONVERT, findReadyAlpha, POTION_POISON, POTION_SAVE } from './night.ts'
+import {
+  ALPHA_CONVERT, findReadyAlpha, findReadyRavenous, getTurnResult, POTION_POISON, POTION_SAVE, RAVENOUS_BITE,
+} from './night.ts'
 import { clearWound, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
 import type { Death, GameState, NightState } from './types.ts'
@@ -112,7 +114,11 @@ export function isGamblerRight(state: GameState, betId: string): boolean {
 function judgeBites(state: GameState, actions: NightActions): BiteOutcome[] {
   const action = actions.wolf_pack
   const limit = state.doubleBiteRound === state.round ? 2 : 1
-  return action?.targetIds.slice(0, limit).map((id, index) => judgeBite(state, actions, id, index === 0 && action.convert === true)) ?? []
+  if (!action) return []
+  const targetIds = action.targetIds.slice(0, limit)
+  // the extra bite comes last, so it is never the one the alpha converts
+  if (action.extraBite !== undefined) targetIds.push(action.extraBite)
+  return targetIds.map((id, index) => judgeBite(state, actions, id, index === 0 && action.convert === true))
 }
 
 function judgeBite(state: GameState, actions: NightActions, targetId: string, convert: boolean): BiteOutcome {
@@ -142,6 +148,10 @@ function spendAbilities(state: GameState, actions: NightActions): GameState {
     if (turn.oncePerGame) spend(actions[turn.id]?.actorIds[0], turn.id)
   }
   if (actions.wolf_pack?.convert) spend(findReadyAlpha(state)?.id, ALPHA_CONVERT)
+  if (actions.wolf_pack?.extraBite !== undefined) spend(findReadyRavenous(state)?.id, RAVENOUS_BITE)
+  const trail = actions.trail_reader
+  const reading = trail && getTurnResult(state, 'trail_reader', trail.targetIds)
+  if (reading?.kind === 'has_wolf' && !reading.found) spend(trail?.actorIds[0], 'trail_reader')
   const { witch } = actions
   if (witch?.poison !== undefined) spend(witch.actorIds[0], POTION_POISON)
   if (witch?.save !== undefined && isSavePotionSpent(state, actions, witch.save)) {

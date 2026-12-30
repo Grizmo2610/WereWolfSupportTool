@@ -62,6 +62,8 @@ export interface NightActionData {
   poison?: string
   // the alpha wolf turns the target into a wolf instead of killing
   convert?: boolean
+  // the ravenous wolf's one extra bite, on top of the pack's targets
+  extraBite?: string
 }
 
 export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
@@ -139,6 +141,7 @@ export interface TurnAction {
   save?: string
   poison?: string
   convert?: boolean
+  extraBite?: string
 }
 
 export interface NightState {

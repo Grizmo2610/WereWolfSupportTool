@@ -10,7 +10,6 @@ import { uiText } from './ui.ts'
 const { sections, lines, causes } = log as TextOf<typeof LOG_SCHEMA>
 
 const TARGET_LINES: Partial<Record<TurnId, string>> = {
-  wolf_pack: lines.target_wolf_pack,
   guard: lines.target_guard,
 }
 
@@ -45,19 +44,8 @@ export function getLogText(line: LogLine): string {
       return format(lines[line.kind], { round: line.round })
     case 'assign':
       return format(lines.assign, { role: getRoleText(line.roleId).name, names: line.names.join(', ') })
-    case 'target': {
-      const result = line.result && getResultText(line.result)
-      const [first, ...rest] = line.names
-      if (line.convert && first !== undefined && rest.length > 0) {
-        return [
-          format(lines.target_convert, { name: first }),
-          format(lines.target_wolf_pack, { name: rest.join(', ') }),
-        ].join('. ')
-      }
-      const name = line.names.join(', ') || uiText.night.no_wolf_left
-      const template = line.convert ? lines.target_convert : result ? lines.target_result : TARGET_LINES[line.turn] ?? lines.target
-      return format(template, { role: getTurnName(line.turn), name, result: result ?? '' })
-    }
+    case 'target':
+      return getTargetText(line)
     case 'hidden_target':
       return format(lines.hidden_target, { role: getTurnName(line.turn) })
     case 'witch':
@@ -78,6 +66,25 @@ export function getLogText(line: LogLine): string {
     default:
       return lines[line.kind]
   }
+}
+
+function getTargetText({ turn, names, convert, extra, result }: Extract<LogLine, { kind: 'target' }>): string {
+  const [first, ...rest] = names
+  const name = names.join(', ') || uiText.night.no_wolf_left
+  if (turn === 'wolf_pack') {
+    const biteNames = convert ? rest : names
+    return [
+      convert && first !== undefined && format(lines.target_convert, { name: first }),
+      (!convert || biteNames.length > 0) && format(lines.target_wolf_pack, { name: biteNames.join(', ') || name }),
+      extra !== undefined && format(lines.target_extra_bite, { name: extra }),
+    ].filter(Boolean).join('. ')
+  }
+  const resultText = result && getResultText(result)
+  if (turn === 'trail_reader' && result?.kind === 'has_wolf') {
+    return format(result.found ? lines.target_trail_found : lines.target_trail_lost, { name })
+  }
+  const template = resultText ? lines.target_result : TARGET_LINES[turn] ?? lines.target
+  return format(template, { role: getTurnName(turn), name, result: resultText ?? '' })
 }
 
 function getLynchText({ name, spared, followers }: Extract<LogLine, { kind: 'lynch' }>): string {

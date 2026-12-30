@@ -276,8 +276,45 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 Kế hoạch được Hazel duyệt ngày 30/12/2026. Luật bổ sung ở `design/03_game_engine.md` mục 19, kịch bản ở `design/10_test_scenarios.md` mục 20–21. Subagent Luật giữ `src/core/`, Codex (có subagent quản lý) giữ giao diện, subagent Nội dung giữ chữ và tài liệu.
 
 - [x] Đợt 0: khai báo bảy vai (đang ẩn), chữ cho bảy vai, phiên bản 0.1.2 ở chân Trang chủ, tên cài đặt Werewolf.
-- [ ] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn (S1, S2, S11).
+- [ ] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn (S1, S2, S11). Đã xong luật và giao diện, đang chạy kịch bản.
 - [ ] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân (S4–S8, S15–S21).
 - [ ] Đợt 3: Sói Bạc (S12, S22–S25).
 - [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9c, S10, S14).
 - [ ] Đợt 5: thẻ PNG, tài liệu, chạy lại toàn bộ kịch bản.
+
+### Quyết định đã chốt (không hỏi lại)
+
+Cách làm:
+- Subagent làm song song với Codex. Phiên chính chỉ giao việc, xem diff, commit và báo cáo. Chưa push khi Hazel chưa cho phép.
+- Review là chạy kịch bản test trên app, đạt và không lỗi. Code xong thì thẻ chuyển sang In review.
+- App hiện 0.1.2 để test. `CHANGELOG.md` ghi ở mục "Chưa phát hành", chưa đổi số phiên bản.
+- Tên Werewolf dùng cho tên cài đặt và file APK. Tiêu đề trong app giữ "Ma Sói".
+
+Người Đọc Dấu, Sói Cuồng Săn, Vệ Binh Gươm Mẻ:
+- Theo mục 18 của `design/03_game_engine.md`. Sói Cuồng Săn dùng một lần mỗi ván, chỉ chọn số người thường thì chưa mất kỹ năng.
+
+Người Thế Thân:
+- Chỉ có tác dụng ban đêm. Treo và phát bắn của Xạ Thủ ban ngày không được thay.
+- Trong đêm, mọi thứ xảy ra với người được chọn chuyển sang Thế Thân: cắn, độc, giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, dấu Thợ Săn, Khủng Bố nổ. Thế Thân nhận hết mọi đòn. Ngoại lệ: người được chọn chết theo người yêu thì vẫn chết.
+- Người được chọn được bảo vệ hoặc được cứu thì đòn không có tác dụng, không ai chết. Che hoặc cứu Thế Thân thì không chặn được đòn chuyển sang.
+- Đòn nhắm vào chính Thế Thân (Sói, Sát Nhân, độc...) không giết được Thế Thân, vì đang thay cho người khác. Đêm Thế Thân bỏ qua thì bị nhắm như người thường.
+- Kỹ năng kích hoạt khi chết (Thợ Săn, Khủng Bố, Sói Con...) chỉ tính theo người thực sự chết.
+- Được bỏ qua. Không được chọn lại người của đêm trước.
+- Tiên Tri soi vẫn ra người được chọn.
+
+Sói Bạc:
+- Thức và chọn riêng vào đêm chẵn, cắn được cả Sói. Đòn này tính như đòn cắn của Sói; Sói đang bệnh thì không săn riêng.
+- Phe Sói đạt điều kiện thắng thì ván kết thúc như thường, Sói Bạc thua. Sói Bạc chỉ thắng khi là người sống duy nhất.
+
+Người Nhặt Di Vật:
+- Không công khai vai. Đầu đêm được gọi riêng để nhận vai của người bị treo chết, dùng vai đó ngay đêm ấy. Lượt treo vẫn xét thắng theo vai cũ.
+- Gọi giả mỗi đêm từ đêm 2, kể cả khi không có gì để nhận hoặc đã chết. Bỏ qua chỉ mất lượt đó. Ngày treo 2 người thì được chọn một.
+
+Mặc định đã chọn, chỉ đổi khi Hazel yêu cầu:
+- Sói Bạc là Sói duy nhất còn sống thì chưa tính phe Sói thắng, ván tiếp tục đến khi Sói Bạc chết hoặc còn một mình.
+- Người Nhặt Di Vật nhận vai tại thời điểm bị treo, kỹ năng như mới.
+- Xạ Thủ bị cấm nói hoặc cấm vote vẫn được bắn. Bắn chết Kẻ Chán Đời không làm vai đó thắng. Người chết theo phát bắn được công bố sáng hôm sau.
+- Người được chọn là Kẻ Bị Nguyền hoặc Thanh Niên Cứng thì tính kết quả theo vai đó rồi áp dụng lên Thế Thân. Con Bạc trúng người được chọn thì xét Sói theo người được chọn, cái chết chuyển sang Thế Thân.
+- Dấu Thợ Săn hoặc Khủng Bố nổ trúng chính Thế Thân vẫn có tác dụng, vì không phải đòn nhắm vào.
+- Bợm Nhậu tỉnh rượu không nhận bảy vai mới. Cặp đôi, Sát Nhân và Chủ Giáo Phái được xét thắng trước Sói Bạc.
+- Đòn không gây chết nhắm vào chính Thế Thân (ví dụ Sói Đầu Đàn hóa Sói) cũng không có tác dụng trong đêm Thế Thân đang thay cho người khác.

@@ -29,6 +29,7 @@ const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
   target('wolf_seer'),
   target('clairvoyant', { targetCount: 2 }),
   target('detective', { oncePerGame: true }),
+  target('trail_reader'),
   { id: 'witch', roles: ['witch'], kind: 'witch', targetCount: 1 },
   target('huntress', { oncePerGame: true }),
   target('solo_killer'),

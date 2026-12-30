@@ -8,9 +8,10 @@ import type { GameState, NightTurn, PlayerState, TurnAction, TurnId, TurnStage }
 export const POTION_SAVE = 'witch_save'
 export const POTION_POISON = 'witch_poison'
 export const ALPHA_CONVERT = 'alpha_convert'
+export const RAVENOUS_BITE = 'ravenous_bite'
 
 export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' |
-  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult'
+  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult' | 'no_three'
 export type Potion = 'save' | 'poison'
 export type SeerResult = 'wolf' | 'village' | 'neutral'
 export type TurnResult =
@@ -38,7 +39,8 @@ export function getActors(state: GameState, turn: NightTurn): PlayerState[] {
 function canAct(player: PlayerState, turn: NightTurn): boolean {
   if (turn.id === 'witch') return canUsePotion(player, POTION_SAVE) || canUsePotion(player, POTION_POISON)
   if (turn.id === 'wolf_pack') return player.roleId !== 'vegetarian_wolf'
-  return !turn.oncePerGame || !player.usedAbilities.includes(turn.id)
+  // covers once-per-game turns and the trail reader, who loses the skill on an empty reading
+  return !player.usedAbilities.includes(turn.id)
 }
 
 export function isPackSick(state: GameState, turn: NightTurn): boolean {
@@ -67,6 +69,15 @@ export function findReadyAlpha(state: GameState): PlayerState | undefined {
   return listHolders(state, ['alpha_wolf']).find((player) => isInPlay(player) && !player.usedAbilities.includes(ALPHA_CONVERT))
 }
 
+export function canExtraBite(state: GameState, turn: NightTurn): boolean {
+  return turn.id === 'wolf_pack' && !isPackSick(state, turn) && findReadyRavenous(state) !== undefined
+}
+
+export function findReadyRavenous(state: GameState): PlayerState | undefined {
+  return listHolders(state, ['ravenous_wolf'])
+    .find((player) => isInPlay(player) && !player.usedAbilities.includes(RAVENOUS_BITE))
+}
+
 export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string, potion?: Potion): InvalidReason | undefined {
   const target = state.players[targetId]
   if (!target || !isInPlay(target)) return 'dead'
@@ -76,6 +87,7 @@ export function getInvalidReason(state: GameState, turn: NightTurn, targetId: st
   if (turn.kind === 'witch' && potion === 'poison' && getActors(state, turn)[0]?.id === targetId) return 'witch_poison_self'
   if (NOT_SELF.has(turn.id) && getActors(state, turn).some((actor) => actor.id === targetId)) return 'self'
   if (turn.id === 'wolf_pack' && isWolf(target)) return 'wolf_teammate'
+  if (turn.id === 'trail_reader' && getTrailGroup(state, targetId).length < 3) return 'no_three'
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
   if (turn.id === 'cupid' && state.couples.some((couple) => couple.includes(targetId))) return 'in_couple'
   if (turn.id === 'cult_leader' && target.inCult) return 'in_cult'
@@ -94,9 +106,12 @@ export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
   return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= (turn.minTargetCount ?? turn.targetCount)
 }
 
-export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison'>): boolean {
+export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite'>): boolean {
   if (turn.kind !== 'witch') {
-    const { targetIds } = action
+    const { targetIds, extraBite } = action
+    if (extraBite !== undefined && (!canExtraBite(state, turn) || targetIds.includes(extraBite) || getInvalidReason(state, turn, extraBite))) {
+      return false
+    }
     return targetIds.length >= (turn.minTargetCount ?? turn.targetCount) && targetIds.length <= turn.targetCount &&
       new Set(targetIds).size === targetIds.length &&
       targetIds.every((id) => !getInvalidReason(state, turn, id))
@@ -129,6 +144,11 @@ export function getAskedNeighbors(state: GameState, playerId: string): string[] 
   return getNeighbors(state.seatOrder, playerId, (id) => isInPlay(getPlayer(state, id)))
 }
 
+// the chosen player in the middle, then the nearest living player on each side
+export function getTrailGroup(state: GameState, middleId: string): string[] {
+  return [middleId, ...getAskedNeighbors(state, middleId)]
+}
+
 export function getTurnResult(state: GameState, turnId: TurnId, targetIds: readonly string[]): TurnResult | undefined {
   const [first, second] = targetIds
   if (first === undefined) return undefined
@@ -141,7 +161,8 @@ export function getTurnResult(state: GameState, turnId: TurnId, targetIds: reado
     case 'clairvoyant':
       return { kind: 'same_side', same: second !== undefined && getSeerResult(state, first) === getSeerResult(state, second) }
     case 'detective':
-      return { kind: 'has_wolf', found: [first, ...getAskedNeighbors(state, first)].some((id) => isWolf(getPlayer(state, id))) }
+    case 'trail_reader':
+      return { kind: 'has_wolf', found: getTrailGroup(state, first).some((id) => isWolf(getPlayer(state, id))) }
     case 'red_hood':
       return { kind: 'wolf_name' }
     default:
@@ -157,5 +178,6 @@ export function isResultShown(state: GameState): boolean {
 }
 
 export function getWolfTargets(state: GameState): readonly string[] {
-  return state.night?.actions.wolf_pack?.targetIds ?? []
+  const { targetIds = [], extraBite } = state.night?.actions.wolf_pack ?? {}
+  return extraBite === undefined ? targetIds : [...targetIds, extraBite]
 }

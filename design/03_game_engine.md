@@ -273,27 +273,52 @@ Còn chờ:
 - Không công khai thẻ và không công khai vai.
 - Đầu đêm sau khi có người bị treo chết, quản trò gọi riêng Người Nhặt Di Vật để nhận hoặc bỏ qua. Nhận thì dùng vai mới ngay đêm đó.
 - Lượt treo vẫn xét thắng theo vai cũ. Ván kết thúc ngay sau lượt treo thì không có lượt nhận vai.
+- Gọi giả mỗi đêm từ đêm 2, kể cả khi không có gì để nhận hoặc Người Nhặt Di Vật đã chết.
+- Bỏ qua chỉ mất lượt đó, lần treo sau vẫn được chọn nhận.
+- Ngày treo 2 người thì được chọn một.
+- Nhận vai của người bị treo tại thời điểm bị treo, kỹ năng như mới.
 
 ### Người Thế Thân
 
-- Mỗi đêm chọn lại một người còn sống khác mình.
+- Mỗi đêm chọn lại một người còn sống khác mình. Được bỏ qua lượt. Không được chọn người đã chọn ở đêm ngay trước đó.
 - Những gì xảy ra với người được chọn trong đêm thì xảy ra với Người Thế Thân: bị cắn, bị độc, bị giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, dấu Thợ Săn, Khủng Bố nổ. Người được chọn không chịu những tác dụng đó.
 - Nhận hết mọi đòn trong đêm, không giới hạn ở đòn đầu tiên.
 - Kết quả đến muộn của một đòn trong đêm, như hóa Sói hoặc chết chậm, vẫn thuộc về Người Thế Thân.
 - Ngoại lệ: chết theo người yêu không chuyển sang Người Thế Thân, người được chọn vẫn chết bình thường.
 - Người được chọn bị treo ban ngày thì Người Thế Thân không chết thay.
-- Đòn bị bảo vệ hoặc được cứu thì không ai chết.
+- Phát bắn ban ngày của Xạ Thủ Lĩnh Thưởng không chuyển sang Người Thế Thân.
+- Người được chọn được bảo vệ hoặc được cứu thì đòn không có tác dụng, không ai chết. Che hoặc cứu Người Thế Thân thì không chặn được đòn chuyển sang.
+- Đòn nhắm vào chính Người Thế Thân (Sói, Sát Nhân, độc...) không giết được Người Thế Thân khi đang thay cho người khác. Đêm bỏ qua thì bị nhắm như người thường.
+- Dấu Thợ Săn hoặc Khủng Bố nổ trúng chính Người Thế Thân vẫn có tác dụng, vì không phải đòn nhắm vào.
+- Kỹ năng kích hoạt khi chết (Thợ Săn, Khủng Bố, Sói Con...) chỉ tính theo người thực sự chết.
+- Người được chọn là Kẻ Bị Nguyền hoặc Thanh Niên Cứng thì tính kết quả theo vai đó rồi áp dụng lên Người Thế Thân.
+- Con Bạc trúng người được chọn thì xét Sói theo người được chọn, cái chết chuyển sang Người Thế Thân.
 - Tiên Tri soi vẫn ra người được chọn.
 
 ### Sói Bạc
 
 - Thức và chọn riêng vào các đêm chẵn, bắt đầu từ đêm 2.
 - Bảo Vệ và bình cứu chặn được đòn săn riêng.
+- Đòn săn riêng tính như đòn cắn của Sói: Kẻ Bị Nguyền hóa Sói, Thanh Niên Cứng chết trễ, cắn chết Người Bị Bệnh thì đàn Sói nhiễm bệnh.
+- Đàn Sói đang mất lượt vì nhiễm bệnh thì không có lượt săn riêng.
+- Phe Sói đạt điều kiện thắng thì ván kết thúc như thường, Sói Bạc thua. Sói Bạc chỉ thắng khi là người sống duy nhất.
+- Sói Bạc là Sói duy nhất còn sống thì chưa tính phe Sói thắng, ván tiếp tục đến khi Sói Bạc chết hoặc còn một mình.
+- Cặp đôi, Sát Nhân và Chủ Giáo Phái được xét thắng trước Sói Bạc.
 
 ### Sói Cuồng Săn
 
-- Dùng một lần mỗi ván.
+- Dùng một lần mỗi ván. Chỉ chọn số người thường thì chưa mất kỹ năng.
 
 ### Vệ Binh Gươm Mẻ
 
 - Vết thương đi theo người.
+
+### Xạ Thủ Lĩnh Thưởng
+
+- Bị cấm nói hoặc cấm vote vẫn được bắn.
+- Bắn chết Kẻ Chán Đời không làm vai đó thắng.
+- Người chết theo phát bắn được công bố sáng hôm sau.
+
+### Bợm Nhậu
+
+- Tỉnh rượu không nhận bảy vai bổ sung.

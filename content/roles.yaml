@@ -366,17 +366,17 @@ bounty_hunter:
   short: "Ban ngày, bạn lộ thẻ để bắn. Trúng Sói thì giữ đạn, trượt thì thành Dân thường."
   skill: "Ở bất kỳ lúc nào ban ngày, bạn ra hiệu cho quản trò và chỉ một người để bắn. Vai của bạn được công khai từ phát bắn đầu. Người bị bắn chết. Nếu đó là Sói, bạn giữ đạn. Nếu không, bạn hết đạn và thành Dân thường."
   when: "Ban ngày, khi bạn còn sống và còn đạn."
-  limit: "Tối đa một phát mỗi ngày. Con Lai được tính là Dân làng."
+  limit: "Tối đa một phát mỗi ngày. Con Lai được tính là Dân làng. Bị cấm nói hoặc cấm vote vẫn được bắn."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
 
 stand_in:
   name: "Người Thế Thân"
   short: "Mỗi đêm chọn một người. Chuyện xảy đến với họ trong đêm sẽ đổ sang bạn."
-  skill: "Bạn chỉ một người khác. Trong đêm đó, những gì đáng lẽ xảy ra với người ấy sẽ xảy ra với bạn: bị cắn, bị độc, bị giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, bị Thợ Săn đánh dấu hay Khủng Bố nổ. Bạn nhận hết mọi đòn."
+  skill: "Bạn chỉ một người khác hoặc bỏ qua lượt. Trong đêm đó, những gì đáng lẽ xảy ra với người ấy sẽ xảy ra với bạn: bị cắn, bị độc, bị giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, bị Thợ Săn đánh dấu hay Khủng Bố nổ. Bạn nhận hết mọi đòn."
   when: "Mỗi đêm, khi quản trò gọi bạn dậy."
-  limit: "Người được chọn chết theo người yêu thì bạn không chết thay. Bạn không thay khi người đó bị treo. Đòn bị bảo vệ hoặc cứu thì không ai chết. Tiên Tri vẫn soi ra người được chọn."
+  limit: "Người được chọn chết theo người yêu thì bạn không chết thay. Bạn không thay khi người đó bị treo hoặc bị Xạ Thủ bắn. Không được chọn lại người của đêm trước. Người được chọn được bảo vệ hoặc cứu thì không ai chết, còn che hay cứu bạn thì không chặn được đòn chuyển sang. Khi đang thế thân, đòn nhắm vào chính bạn không giết được bạn. Tiên Tri vẫn soi ra người được chọn."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
-  wake: "Người Thế Thân hãy thức dậy. Hãy chỉ cho quản trò một người mà bạn muốn thế thân đêm nay."
+  wake: "Người Thế Thân hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ cho quản trò một người bạn muốn thế thân đêm nay."
   sleep: "Người Thế Thân hãy nhắm mắt lại đi ngủ."
 
 rust_guard:
@@ -390,11 +390,11 @@ rust_guard:
 relic_keeper:
   name: "Người Nhặt Di Vật"
   short: "Sau khi có người bị treo chết, bạn được nhận hoặc bỏ qua vai của người đó."
-  skill: "Đầu đêm sau khi có người bị treo chết, quản trò gọi riêng bạn. Bạn chọn nhận hoặc bỏ qua vai của người đó. Nhận thì bạn dùng vai mới ngay đêm đó, kỹ năng như mới. Vai của bạn không bị công khai."
-  when: "Đầu đêm, sau ngày có người bị treo chết."
-  limit: "Người đang trong cặp do Cupid ghép không dùng được. Người chết theo và Hoàng Tử được tha không tạo lượt nhận vai."
+  skill: "Mỗi đêm từ đêm thứ hai quản trò gọi riêng bạn. Nếu hôm trước có người bị treo chết, bạn chọn nhận hoặc bỏ qua vai của người đó. Nhận thì bạn dùng vai mới ngay đêm đó, kỹ năng như mới. Vai của bạn không bị công khai."
+  when: "Đầu mỗi đêm, từ đêm thứ hai."
+  limit: "Người đang trong cặp do Cupid ghép không dùng được. Người chết theo và Hoàng Tử được tha không tạo lượt nhận vai. Ngày treo hai người thì bạn chọn một."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc. Nhận vai mới thì bạn thắng theo vai đó."
-  wake: "Người Nhặt Di Vật hãy thức dậy. Hãy cho quản trò biết bạn nhận hay bỏ qua di vật."
+  wake: "Người Nhặt Di Vật hãy thức dậy. Nếu có di vật, hãy cho quản trò biết bạn nhận hay bỏ qua."
   sleep: "Người Nhặt Di Vật hãy nhắm mắt lại đi ngủ."
 
 trail_reader:
@@ -412,15 +412,15 @@ ravenous_wolf:
   short: "Một lần trong ván, bạn giúp đàn Sói cắn thêm một người trong đêm."
   skill: "Bạn thức dậy cùng đàn Sói. Trong lượt của đàn, bạn có thể ra hiệu để đàn chọn thêm một người không phải Sói. Đòn thêm là đòn cắn thường và cộng được với lượt cắn thêm do Sói Con chết, tối đa ba người."
   when: "Trong lượt của đàn Sói, vào một đêm bạn chọn."
-  limit: "Chỉ dùng một lần, kể cả khi mục tiêu được bảo vệ hoặc được cứu. Không dùng được khi đàn Sói đang mất lượt cắn."
+  limit: "Chỉ dùng một lần, kể cả khi mục tiêu được bảo vệ hoặc được cứu. Chỉ chọn số người thường thì chưa mất kỹ năng. Không dùng được khi đàn Sói đang mất lượt cắn."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
 
 silver_wolf:
   name: "Sói Bạc"
   short: "Đêm chẵn, bạn săn riêng, chọn được cả Sói. Thắng khi chỉ còn mình bạn sống."
-  skill: "Bạn săn cùng đàn Sói mỗi đêm. Vào đêm chẵn, bạn có thêm lượt săn riêng và chọn một người khác mình, kể cả Sói. Bảo Vệ và bình cứu chặn được đòn này."
+  skill: "Bạn săn cùng đàn Sói mỗi đêm. Vào đêm chẵn, bạn có thêm lượt săn riêng và chọn một người khác mình, kể cả Sói. Đòn này tính như đòn cắn của Sói, Bảo Vệ và bình cứu chặn được."
   when: "Mỗi đêm trong lượt của đàn Sói, và trong lượt săn riêng vào đêm chẵn."
-  limit: "Khi bạn còn sống cùng người khác, đàn Sói chưa thắng dù đã ngang quân số."
+  limit: "Đàn Sói đang mất lượt cắn thì bạn không được săn riêng. Phe Sói thắng khi bạn còn sống cùng người khác thì bạn thua. Nếu bạn là Sói duy nhất còn sống, phe Sói chưa được tính thắng."
   win: "Bạn thắng một mình khi là người sống duy nhất."
   wake: "Sói Bạc hãy thức dậy. Hãy chỉ một người mà bạn muốn săn riêng đêm nay."
   sleep: "Sói Bạc hãy nhắm mắt lại và đi ngủ."
