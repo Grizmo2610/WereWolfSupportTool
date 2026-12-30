@@ -10,7 +10,7 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
 
 - Từ 4 đến 24 người chơi, chưa kể quản trò.
 - Một điện thoại hoặc máy tính.
-- Cho mọi người ngồi thành vòng. Thứ tự ngồi ảnh hưởng tới Khủng Bố, Thám Tử, Người Đọc Dấu và Vệ Binh Gươm Mẻ.
+- Cho mọi người ngồi thành vòng. Thứ tự ngồi ảnh hưởng tới Khủng Bố, Thám Tử, Người Đọc Dấu, Vệ Binh Gươm Mẻ và Người Thuần Hóa.
 - Chọn cách phát vai trò:
   - **Không bài:** app chia vai trò ngẫu nhiên, mọi người chuyền máy để xem.
   - **Có bài:** bạn chia bài thật, người chơi tự xem bài của mình. Đêm 1 bạn ghi vai trò vào tên.
@@ -22,7 +22,7 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
 1. Chọn **Không bài** hoặc **Có bài**, nhập tên người chơi. Bấm **Thêm người chơi** để thêm ô. Tên không được để trống hoặc trùng nhau. Bấm **Tiếp theo**.
 2. Xếp chỗ ngồi cho đúng vòng ngoài đời: kéo ô tới chỗ mới. Trên điện thoại, kéo ở dấu chấm góc ô. Người cuối ngồi cạnh người đầu.
 3. Chọn số lượng từng role.
-   - Cần ít nhất 1 Sói. Song Sinh phải đủ 2 người. Bà Ngoại và Khăn Đỏ phải đi cùng nhau.
+   - Cần ít nhất 1 Sói. Song Sinh phải đủ 2 người. Bà Ngoại và Khăn Đỏ phải đi cùng nhau. Tiên Tri Hào Quang cần từ 2 Dân thường. Sói Huấn Luyện không tính là con Sói bắt buộc.
    - **Không bài:** tổng số role phải bằng số người chơi, kể cả Dân thường.
    - **Có bài:** nếu thiếu, app tự thêm Dân thường cho đủ.
    - Role có tùy chọn riêng thì có nút bánh răng trên dòng của role đó sau khi bạn thêm role.
@@ -106,6 +106,36 @@ Nếu đã báo theo cách khác, bấm **Đã báo xong**. Ai vừa nhận Th�
 - Bắn trúng Sói thì giữ đạn. Bắn người ngoài phe Sói thì hết đạn và thành Dân thường.
 - Bị cấm nói hoặc cấm vote vẫn được bắn. Bắn chết Kẻ Chán Đời không làm vai đó thắng. Người chết theo phát bắn được công bố sáng hôm sau.
 
+### Mười ba vai mới
+
+Áp dụng cho ván tạo từ bản 0.1.3. Ván lưu trước đó giữ luật cũ.
+
+| Vai | Quản trò làm gì |
+|---|---|
+| Hồn Ma | Gọi đầu tiên đêm 1, chết ngay; sáng ngày 1 báo cho cả làng. Hồn Ma mở mắt suốt ván, không vote. Mỗi ngày đưa ra 1 chữ cái, 1 chữ số hoặc 1 icon, không nói thẳng tên hay số ghế |
+| Thị Trưởng | Trên màn bỏ phiếu, bật **Thị Trưởng lộ vai để cứu người này**. Một lần, cứu được cả chính mình |
+| Kẻ Thế Tội | Hòa phiếu đủ số người bỏ phiếu đã cài thì bấm **Hòa phiếu**, người này chết thay. Chưa đủ thì bấm **Không ai** |
+| Gọi Hồn | Bấm **Gọi Hồn lộ vai** khi người này ra hiệu. Từ đó mỗi ngày hỏi một người đã chết một câu có/không, trước khi chốt người bị treo. Người chết phải nói thật |
+| Tiên Tri Hào Quang | Mỗi đêm bấm **Xem kết quả**, chỉ cho họ một người không phải Dân thường, không nói phe hay vai |
+| Thầy Tu | Một lần, chọn một người, kể cả mình. Người đó không chết ban đêm đến hết ván, trừ chết vì lửa |
+| Ông Già | Không có lượt. Từ đêm 3 có thể chết vì tuổi già: 10%, 20%, 35%, 55%, 75%, từ đêm 8 là 100% |
+| Người Thuần Hóa | Một lần, chọn **bên trái** (số ghế giảm) hoặc **bên phải**. Con Sói gần nhất hướng đó, bỏ qua Bà Đồng, đổi vai ở đầu đêm sau: Sói có kỹ năng thành Sói thường, Sói thường thành Dân thường |
+| Sói Huấn Luyện | Đêm 1 bắt buộc chọn **Theo Sói** hoặc **Theo Dân làng** |
+| Nanh Sói | Cắn cùng đàn đêm 1 rồi ngủ, thức lại khi không còn Sói nào khác biết cắn. Vẫn gọi đàn như thường |
+| Kẻ Phản Bội | Không có lượt, không biết Sói. Vẫn tính là Dân nhưng thắng cùng phe Sói |
+| Du Côn | Đêm 1 chọn 2 người khác mình |
+| Kẻ Phóng Hỏa | Mỗi đêm tẩm xăng một người, bật **Đốt tất cả người đã tẩm xăng**, hoặc **Bỏ qua**. Bảo Vệ, Mục Sư, Thầy Tu không chặn được lửa; bình cứu cứu được một người |
+
+**Ngoại Cảm** có ba lựa chọn trong cài đặt của vai. Cả ba đều so theo phe thật (Con Lai là Dân, Kẻ Phản Bội cùng phe Sói), mỗi vai Trung lập là một phe riêng.
+
+| Lựa chọn | Cách so hai người |
+|---|---|
+| **Tính mọi phe** (mặc định) | Chung phe theo vai, hoặc cả hai thuộc giáo phái |
+| **Phe hiện tại** | Người đã bị chiêu mộ chỉ còn là người của giáo phái |
+| **Phe ban đầu** | Chỉ xét phe theo vai |
+
+Cài đặt của Sát Nhân Đơn Độc có **Sát Nhân không thể bị Sói cắn**, mặc định tắt.
+
 ### Ban ngày
 
 1. Gọi cả làng dậy và đọc phần **Đọc cho cả làng**. Xem thêm **Lưu ý hôm nay**: ai không được nói, ai không được vote, có được treo 2 người không.
@@ -164,18 +194,23 @@ Phe và điều kiện thắng của bạn ghi trong **Xem chi tiết**.
 
 | Ai thắng | Điều kiện |
 |---|---|
-| Dân làng | Hết Sói và không còn Sát Nhân Đơn Độc |
-| Sói | Số Sói bằng hoặc nhiều hơn số người không phải Sói |
-| Sói Cô Độc | Phe Sói đạt điều kiện thắng khi Sói Cô Độc là Sói duy nhất |
 | Cặp đôi | Là 2 người sống cuối cùng |
 | Song Sinh | Là 2 người sống cuối cùng |
 | Kẻ Chán Đời | Bị treo |
-| Sát Nhân Đơn Độc | Sống sót cuối cùng, hoặc chỉ còn mình và 1 người khác |
+| Du Côn | Còn sống khi cả hai người đã chọn đều chết |
+| Sát Nhân Đơn Độc | Còn một mình, hoặc còn mình và 1 người khác không phải Kẻ Phóng Hỏa |
+| Kẻ Phóng Hỏa | Còn một mình, hoặc còn mình và 1 người khác không phải Sát Nhân |
 | Chủ Giáo Phái | Mọi người còn sống đều trong giáo phái |
-| Kẻ Phá Rối | Còn sống khi ván kết thúc thì thắng cùng phe thắng |
 | Sói Bạc | Là người sống duy nhất |
+| Sói Cô Độc | Phe Sói đạt điều kiện thắng khi Sói Cô Độc là Sói duy nhất |
+| Sói | Số Sói bằng hoặc nhiều hơn số người không phải Sói, và không còn vai phe thứ ba |
+| Dân làng | Hết Sói, không còn vai phe thứ ba |
+| Không ai thắng | Không còn ai sống |
+| Kẻ Phá Rối | Còn sống khi ván kết thúc thì thắng cùng phe thắng |
 
-Nhiều điều kiện đạt cùng lúc thì ưu tiên Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, rồi đến Sói Bạc, Sói Cô Độc, Sói, Dân làng.
+- Vai phe thứ ba là Sát Nhân Đơn Độc, Kẻ Phóng Hỏa, Chủ Giáo Phái và Du Côn. Còn một người trong số này sống thì Dân và Sói chưa thắng.
+- Nhiều điều kiện đạt cùng lúc thì ưu tiên từ trên xuống.
+- Kẻ Phản Bội thắng khi phe Sói thắng, kể cả đã chết. Hồn Ma thắng cùng phe Dân.
 
 ## Tình huống thường gặp
 
