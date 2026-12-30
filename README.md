@@ -161,7 +161,8 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 * [x] UI animations, home screen install and offline play
 * [x] Full test scenario run in the browser
 * [x] Deployment to Cloudflare Pages
-* [ ] Testing on real phones
+* [x] First run of the Android test APK on a real phone
+* [ ] Full test scenario run on real phones
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 

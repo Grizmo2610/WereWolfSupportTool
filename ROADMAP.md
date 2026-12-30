@@ -189,6 +189,8 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Đổi luật Sói Con: chết thì đêm kế tiếp đàn Sói được cắn 2 người. Khi lộ role thì có thể chọn làng treo 2 người.
 - [x] Thao tác trên bản web: R1–R3, R5–R12. R4 mới kiểm bằng script.
 - [ ] Chạy R1–R12 trên APK Android.
+- [x] Hazel cài APK trên điện thoại và xác nhận dùng được (2026-12-30). Chưa chạy từng kịch bản.
+- [x] Nâng phiên bản lên 0.1.1, ghi ngày phát hành vào `CHANGELOG.md`, đưa lên `main`.
 
 ## Phần 9. App Android mở được
 
@@ -248,3 +250,5 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [ ] Sửa lỗi gặp phải, xuất APK cài đè được
 
 2026-12-29: nhánh `android-app` build APK debug trên GitHub (run 52463822786), kịch bản máy ảo Android 35 và 26 đạt. Còn lại: thử trên điện thoại thật (bước 6), khóa ký và phát hành 0.2.0 (bước 7).
+
+2026-12-30: APK debug của commit `e1ad379` (run 52673594892) build xong, kịch bản máy ảo Android 35 và 26 đạt. Cùng ngày, Hazel xác nhận APK dùng được trên điện thoại. Phiên bản nâng lên 0.1.1.

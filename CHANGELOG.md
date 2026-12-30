@@ -2,8 +2,12 @@
 
 ## Chưa phát hành
 
+## [0.1.1] — 2026-12-30
+
 ### Thêm mới
 
+- Có app Android cài từ APK, chơi được khi tắt mạng. App giữ màn hình sáng, rung khi hết giờ thảo luận, dùng được nút Back và lưu thêm một bản sao của ván.
+- App Android chặn chụp màn hình khi có thẻ đang mở.
 - Hiện các lần đổi vai theo thứ tự trên màn cuối ván và khi xem lại trong Lịch sử.
 - Thêm nút giải thích bên cạnh tùy chọn từng vai để xem ví dụ khi bật và khi tắt.
 - Thêm công tắc **Mật khẩu người chơi** khi tạo ván không bài. Mặc định tắt để người chơi xác nhận tên rồi xem thẻ ngay.
@@ -21,6 +25,10 @@
 - Dùng công tắc bật/tắt cho luật chung và tùy chọn từng vai. Hiển thị số vai đã chọn và cảnh báo trong cùng một ô cố định.
 - Chỉ mở mô tả chi tiết sau khi phát xong, từ danh sách vai trò, thẻ xem lại hoặc thẻ vai mới.
 
+### Loại bỏ
+
+- Bỏ tùy chọn **Thông báo khi Kẻ Phá Rối dùng kỹ năng** khi tạo ván mới. Quản trò luôn báo riêng cho người đổi vai vào ban đêm.
+
 ### Sửa lỗi
 
 - Chặn tự soi và tự ném bình độc. Phù Thủy vẫn có thể tự dùng bình cứu.
@@ -35,6 +43,7 @@
 - Thêm hướng dẫn tải và cài APK thử trên điện thoại Android.
 - Chốt luật vết cắn của Thanh Niên Cứng, gồm đòn cắn bằng kỹ năng Sói Đầu Đàn, bình cứu, tráo vai và Con Bạc. Đầu đêm tráo vai trước rồi mới hóa Sói và kế thừa.
 - Cập nhật mô tả thẻ Thanh Niên Cứng, Sói Đầu Đàn, Mục Sư, Con Bạc, Tiên Tri Tập Sự và Bà Đồng theo luật vết cắn và thứ tự đổi vai. Bổ sung kịch bản Q1–Q32.
+- Chốt luật Sói Con: Sói được cắn 2 người ngay đêm kế tiếp và không công bố tác dụng này cho làng; chỉ công bố khi chọn cho làng treo 2 người. Bổ sung kịch bản R1–R12.
 
 ## [0.1.0] — 2026-12-29
 

@@ -37,9 +37,10 @@
 | Phần 6: kiểm tra toàn bộ | done |
 | Sửa theo góp ý: xếp chỗ, giấu role, hiệu ứng mềm | done |
 | Phần 7: đưa lên mạng | in progress |
-| Phần 8: góp ý cho bản demo | đã sửa luồng tạo ván, phát thẻ, màn quản trò và báo đổi vai riêng ban đêm, chờ kiểm tra APK |
-| Luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai (`ROADMAP` phần 8) | đã sửa app, đã thử một phần trên bản web, Reviewer đã soát, chờ kiểm tra APK |
-| Luật Sói Con chết (`ROADMAP` phần 8) | đã sửa app, đã thử trên bản web, chờ kiểm tra APK |
+| Phần 8: góp ý cho bản demo | đã sửa luồng tạo ván, phát thẻ, màn quản trò và báo đổi vai riêng ban đêm; Hazel đã dùng được APK trên điện thoại, chưa chạy từng kịch bản |
+| Luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai (`ROADMAP` phần 8) | đã sửa app, đã thử một phần trên bản web, Reviewer đã soát; Hazel đã dùng được APK trên điện thoại, chưa chạy từng kịch bản |
+| Luật Sói Con chết (`ROADMAP` phần 8) | đã sửa app, đã thử trên bản web, Reviewer đã soát; Hazel đã dùng được APK trên điện thoại, chưa chạy từng kịch bản |
+| Phiên bản 0.1.1 | đã nâng phiên bản, ghi `CHANGELOG.md` và đưa lên `main`; khóa ký APK chưa làm |
 | Phần 9: app Android mở được | in progress |
 | Phần 10: chạy đúng như một app điện thoại | in progress |
 | Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |
