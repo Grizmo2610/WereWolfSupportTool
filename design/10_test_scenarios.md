@@ -167,15 +167,15 @@ Dùng ván mẫu.
 | G1 | Ngày 1 | Bật đồng hồ, tạm dừng, chạy tiếp, để hết giờ | Tạm dừng thì số đứng yên. Sắp hết giờ thì đổi màu cảnh báo. Hết giờ chỉ báo, đứng ở 0:00, không tự sang bước vote |
 | G2 | Ngày 1 | Chọn "Không ai", xác nhận | Không ai chết, có nút **Sang đêm** |
 | G3 | An là Hoàng Tử | Ngày 1 treo An. Ngày 2 treo An lần nữa | Ngày 1 An lộ bài và sống. Ngày 2 An chết |
-| G4 | An là Sói Con | Ngày 1 treo An. Ngày 2 treo Bình rồi Chi. Sang ngày 3 | Ngày 2 app nhắc được treo 2 người, xử lý xong Bình mới tới lượt thứ hai, Bình bị mờ. Ngày 3 chỉ treo 1 người |
-| G5 | An là Sói Con, Bình là Kẻ Chán Đời | Ngày 1 treo An. Ngày 2 treo Bình | Kẻ Chán Đời thắng ngay, không treo người thứ hai |
+| G4 | An là Sói Con. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 treo Bình rồi Chi. Sang ngày 3 | Ngày 2 app nhắc được treo 2 người, xử lý xong Bình mới tới lượt thứ hai, Bình bị mờ. Ngày 3 chỉ treo 1 người |
+| G5 | An là Sói Con, Bình là Kẻ Chán Đời. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 treo Bình | Kẻ Chán Đời thắng ngay, không treo người thứ hai |
 | G6 | An là Cupid, ghép Bình với Hà | Ngày 1 treo Bình. Sang ngày 2 | Bình và Hà chết. Ngày 1 chỉ đọc Bình, sáng 2 đọc Hà |
 | G7 | Hai ván: tắt rồi bật "Lộ role khi chết" | Đêm 1 Sói cắn An, xem phần đọc cho làng | Tắt: không có role. Bật: có role của An |
 | G8 | Ngày 1 | Bật đồng hồ rồi kết thúc sớm | Đồng hồ dừng. App chờ quản trò, không tự chọn ai và không tự sang đêm |
-| G9 | 5 người: An, Bình, Chi, Dũng, Hà. An là Sói Con, Dũng là Sói, Chi là Phù Thủy | Đêm 1 Sói cắn Hà, Chi độc An. Ngày 1 treo Bình | Ngày 1 app nhắc được treo 2 người. Treo Bình xong Sói thắng ngay, không có lượt treo thứ hai |
-| G10 | An là Sói Con | Ngày 1 treo An. Ngày 2 lượt đầu chọn "Không ai", lượt sau treo Chi | Chọn "Không ai" xong vẫn còn lượt thứ hai. Chi chết |
+| G9 | 5 người: An, Bình, Chi, Dũng, Hà. An là Sói Con, Dũng là Sói, Chi là Phù Thủy. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Đêm 1 Sói cắn Hà, Chi độc An. Ngày 1 treo Bình | Ngày 1 app nhắc được treo 2 người. Treo Bình xong Sói thắng ngay, không có lượt treo thứ hai |
+| G10 | An là Sói Con. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 lượt đầu chọn "Không ai", lượt sau treo Chi | Chọn "Không ai" xong vẫn còn lượt thứ hai. Chi chết |
 | G11 | Ngày 1 | Chọn Bình, bấm **Xác nhận** rồi hủy ở bước xác nhận. Đổi sang "Không ai" và xác nhận | Bình còn sống, log không ghi treo Bình |
-| G12 | An là Sói Con, Bình là Khủng Bố | Ngày 1 treo An. Ngày 2 treo Bình, rồi treo Chi. Sang ngày 3 | Chi và Minh chết theo Bình, có nhãn "Chờ công bố". Lượt thứ hai vẫn chọn được Chi và không ai chết thêm. Sáng 3 đọc tên Minh |
+| G12 | An là Sói Con, Bình là Khủng Bố. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 treo Bình, rồi treo Chi. Sang ngày 3 | Chi và Minh chết theo Bình, có nhãn "Chờ công bố". Lượt thứ hai vẫn chọn được Chi và không ai chết thêm. Sáng 3 đọc tên Minh |
 
 ## 9. Điều kiện thắng
 Dùng ván nhỏ, trừ khi ghi khác.
@@ -340,3 +340,22 @@ An là Kẻ Phá Rối và chọn tráo ở đêm 1. Đầu đêm kế tiếp, a
 | Q30 | Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 Sói bỏ qua, Con Bạc trúng Bình. App chọn người khác thì chơi lại bằng ván mới. Làm thêm một ván có Chi cứu Bình ở đêm 2 | Không cứu: tính là trúng, Bình chết. Có cứu: tính là trượt, Con Bạc chết, Bình sống và giữ vai Thanh Niên Cứng |
 | Q31 | An là Kẻ Phá Rối. Đêm 1 cắn Bình, bật kỹ năng, An tráo Bình với Dũng. Đêm 2 Sói bỏ qua | Đầu đêm 2 Bình thành Sói Đầu Đàn, Dũng thành Thanh Niên Cứng và không có vết cắn. Trong lượt Sói đêm 2, tên Bình bị mờ vì là đồng đội Sói. Thẻ của Bình không ghi "Chờ hóa Sói". Đầu đêm 3 Bình vẫn là Sói Đầu Đàn, không đổi thành Sói thường |
 | Q32 | Đêm 1 cắn Bình, chốt đêm. Mở **Người chơi**, lật thẻ của Bình. Làm lại ở ván khác có bật kỹ năng | Mặt thẻ đã lật ghi "Chờ chết vì vết cắn" ở ván đầu, "Chờ hóa Sói" ở ván sau. Thẻ còn úp không hiện ghi chú |
+
+## 17. Sói Con chết
+
+Ván 10 người. An là Sói Con, Dũng là Sói Đầu Đàn, Khoa là Sói, Chi là Phù Thủy, Giang là Bảo Vệ, Minh là Kẻ Bị Nguyền, Bình là Thanh Niên Cứng, Hà, Lan và Nam là Dân thường. Tắt "Lộ role khi chết", trừ khi có ghi khác.
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| R1 | Ngày 1 treo An. Đêm 2 cắn Hà và Lan | Lượt Sói đêm 2 nhắc quản trò được cắn 2 người. Phần đọc cho làng không nhắc Sói Con. Sáng sau đêm 2, Hà và Lan chết. Ngày 2 chỉ treo 1 người |
+| R2 | Đêm 1 Chi độc An. Đêm 2 cắn Hà và Lan. Sang đêm 3 | Ngày 1 chỉ treo 1 người. Đêm 2 cắn được 2 người. Đêm 3 chỉ cắn được 1 người |
+| R3 | Ngày 1 treo An. Đêm 2 chỉ cắn Hà. Làm lại và bấm **Bỏ qua** | Xác nhận được khi chọn 1 người, chỉ Hà chết. Bỏ qua thì không ai chết vì đòn Sói |
+| R4 | Ngày 1 treo An. Đêm 2 cắn Hà và Lan, Giang bảo vệ Hà, Chi cứu Lan | Không ai chết vì đòn Sói |
+| R5 | Ngày 1 treo An. Đêm 2 cắn Minh và Bình | Sáng sau đêm 2 cả hai còn sống. Đầu đêm 3 Minh hóa Sói. Bình chết cuối đêm 3 |
+| R6 | Ngày 1 treo An. Đêm 2 bật kỹ năng Sói Đầu Đàn, chọn Hà rồi chọn Lan | Ô của Hà ghi là người hóa Sói. Lan chết. Đầu đêm 3 Hà hóa Sói |
+| R7 | Màn Luật: bật rồi tắt "Lộ role khi chết". Làm lại khi ván không có Sói Con | Tùy chọn của Sói Con chỉ hiện khi "Lộ role khi chết" đang bật và ván có Sói Con |
+| R8 | Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người". Ngày 1 treo An | Đêm 2 chỉ cắn được 1 người. Ngày 2 được treo 2 người |
+| R9 | Bật cả hai tùy chọn như R8, sau đó tắt "Lộ role khi chết" rồi bắt đầu ván. Ngày 1 treo An | Đêm 2 cắn được 2 người. Ngày 2 chỉ treo 1 người |
+| R10 | Bật "Phù Thủy được báo người bị cắn". Ngày 1 treo An. Đêm 2 cắn Hà và Lan | Lượt Phù Thủy hiện tên cả Hà và Lan |
+| R11 | Ở R1, hoàn tác lần chốt đêm 2, tải lại trang rồi chốt lại | Kết quả không đổi |
+| R12 | Mở tiếp ván lưu trước khi đổi luật, trong đó Sói Con vừa chết | Đêm kế tiếp chỉ cắn 1 người. Ngày hôm sau được treo 2 người như luật cũ |

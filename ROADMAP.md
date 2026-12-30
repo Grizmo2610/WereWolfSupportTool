@@ -186,6 +186,9 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Thao tác trên bản web: Q2, Q3, Q4, Q9, Q12, Q16, Q18, Q23–Q28 và ghi chú ở Q32. Các tình huống khác mới kiểm bằng script.
 - [x] Reviewer kiểm tra luật vết cắn và thứ tự đổi vai.
 - [ ] Chạy Q1–Q32 cùng N4, P3 trên APK Android.
+- [x] Đổi luật Sói Con: chết thì đêm kế tiếp đàn Sói được cắn 2 người. Khi lộ role thì có thể chọn làng treo 2 người.
+- [x] Thao tác trên bản web: R1–R3, R5–R12. R4 mới kiểm bằng script.
+- [ ] Chạy R1–R12 trên APK Android.
 
 ## Phần 9. App Android mở được
 

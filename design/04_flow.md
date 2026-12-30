@@ -20,6 +20,7 @@ Kiểm tra khi tạo ván: tên không trùng; tổng role bằng số người 
 - Role có tùy chọn riêng (`03` mục 8) thì hiện nút bánh răng trên dòng của role đó, sau khi đã thêm role vào ván. Bớt hết role thì nút ẩn.
 - Bấm bánh răng thì các tùy chọn mở ra ngay dưới dòng, bấm lại thì đóng. Role không có tùy chọn thì không có nút.
 - Bước luật chỉ còn luật chung và thời gian thảo luận.
+- Bật "Lộ role khi chết" và ván có Sói Con thì ngay dưới đó hiện tùy chọn "Sói Con chết: làng treo 2 người", kèm nút giải thích. Tắt "Lộ role khi chết" thì tùy chọn ẩn và không có tác dụng.
 
 ### Sắp xếp chỗ ngồi
 - Quản trò nhập tên rồi kéo thả cho đúng thứ tự mọi người đang ngồi ngoài đời. App nhắc kiểm tra thứ tự trước khi bắt đầu, vì Khủng Bố và Thám Tử phụ thuộc vào chỗ ngồi.
@@ -55,6 +56,7 @@ Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ t
 - Lượt không chỉ chọn mục tiêu: Phù Thủy chọn **Cứu** hoặc **Độc** theo số bình còn lại và luật đang bật; Sói Đầu Đàn có nút **Dùng kỹ năng**; Kẻ Phá Rối chọn 2 người, không chọn được mình; Con Bạc do app chọn ngẫu nhiên, quản trò chỉ bấm xác nhận.
 - Sau lượt Cupid, quản trò chạm vai hai người được chọn để họ mở mắt nhận ra nhau.
 - Đêm 1, quản trò gọi Bà Ngoại mở mắt và giữ nguyên, rồi gọi Khăn Đỏ mở mắt để hai người nhận ra nhau, sau đó cho cả hai ngủ.
+- Đêm sau khi Sói Con chết, lượt đàn Sói cho chọn 1 hoặc 2 người và nhắc riêng quản trò (`03` mục 17). Dùng kỹ năng Sói Đầu Đàn thì ô của người chọn đầu tiên ghi rõ người đó hóa Sói.
 - Người có nhãn "Chờ công bố" vẫn được gọi dậy và chọn được như người còn sống (`03` mục 5).
 - Gọi giả: màn ghi rõ "Gọi giả" và chỉ có nút **Lượt kế**. Quản trò vẫn đọc lời dẫn và chờ như lượt thật.
 - Hết các lượt thì hiện tóm tắt. Quản trò kiểm tra, hoàn tác nếu bấm nhầm, rồi bấm **Chốt đêm**.
@@ -63,7 +65,7 @@ Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ t
 
 ## 5. Ban ngày
 1. Quản trò gọi cả làng dậy. App hiện ai chết, gồm người chết trong đêm và người chết theo từ hôm trước chưa công bố; quản trò đọc cho cả làng. Nạn nhân đang chờ chết của Ma Cà Rồng chỉ hiện cho quản trò, chưa đọc. Chỉ đọc role khi bật "Lộ role khi chết".
-2. App nhắc hiệu ứng trong ngày: ai không được nói, ai không được vote, hôm nay có được treo 2 người không. Nếu bật thông báo và đêm qua Kẻ Phá Rối đã dùng kỹ năng, app nhắc quản trò báo cho cả làng, không nói đổi ai. Lời nhắc về Kẻ Phá Rối chỉ còn ở ván cũ.
+2. App nhắc hiệu ứng trong ngày: ai không được nói, ai không được vote, hôm nay có được treo 2 người không (chỉ khi chọn biến thể này cho Sói Con, hoặc ở ván cũ). Nếu bật thông báo và đêm qua Kẻ Phá Rối đã dùng kỹ năng, app nhắc quản trò báo cho cả làng, không nói đổi ai. Lời nhắc về Kẻ Phá Rối chỉ còn ở ván cũ.
 3. Quản trò bật đồng hồ thảo luận, có thể tạm dừng hoặc kết thúc sớm. Hết giờ app chỉ báo, quản trò quyết định khi nào vote.
 4. Cả làng vote ngoài đời. Quản trò bấm người bị treo hoặc "Không ai", rồi **Xác nhận**.
 5. App xử lý hết chuỗi chết theo rồi kiểm tra thắng, và hiện kết quả: người chết, người chết theo, hoặc Hoàng Tử lộ bài và không chết.

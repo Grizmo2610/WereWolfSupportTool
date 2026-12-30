@@ -43,7 +43,7 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 |---|---|---|
 | Werewolf | Sói | Thấy đồng đội Sói từ đêm 1. Mỗi đêm cùng vote chọn 1 mục tiêu cắn. |
 | Alpha Wolf | Sói Đầu Đàn | Một lần/ván: chuyển mục tiêu thành Sói thay vì giết; vô hiệu nếu mục tiêu được bảo vệ hoặc được cứu, và vẫn mất lượt kỹ năng. Thanh Niên Cứng thành Sói muộn hơn người khác 1 đêm. |
-| Wolf Cub | Sói Con | Khi chết, ngày hôm sau được phép trục xuất 2 người thay vì 1. |
+| Wolf Cub | Sói Con | Chết trong đêm hoặc bị treo ban ngày thì đêm kế tiếp đàn Sói được cắn 2 người. Khi bật "Lộ role khi chết", quản trò có thể chọn thay bằng ngày hôm sau làng được treo 2 người. |
 | Lone Wolf | Sói Cô Độc | Hoạt động như Sói thường nhưng có điều kiện thắng riêng: là con Sói cuối cùng còn sống. |
 | Vegetarian Wolf | Sói Ăn Chay | Không tham gia vote giết; vẫn thắng cùng phe Sói. |
 | Wolf Seer | Sói Tiên Tri | Sói có kỹ năng điều tra phe như Tiên Tri. |

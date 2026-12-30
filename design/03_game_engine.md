@@ -19,6 +19,7 @@ Role đã chết hoặc hết kỹ năng vẫn **gọi giả**. Role không có 
 | # | Role | Mục tiêu / hành động | Giới hạn |
 |---|---|---|---|
 | 1 | Đàn Sói | 1 người không phải Sói (Sói Ăn Chay không chọn) | |
+| | Đàn Sói, đêm sau khi Sói Con chết | Cắn 1 hoặc 2 người khác nhau (mục 17) | Chỉ một đêm |
 | 1a | Sói Đầu Đàn | Biến mục tiêu thành Sói thay vì giết. Thanh Niên Cứng thành Sói muộn hơn 1 đêm (mục 16) | 1 lần, bị chặn vẫn mất lượt |
 | 2 | Bảo Vệ | 1 người, được tự bảo vệ | Không 2 đêm liền |
 | 3 | Mục Sư | 1 người miễn đòn Sói đến hết ván | 1 lần |
@@ -83,7 +84,7 @@ Làm rõ thêm:
 - Kẻ Phá Rối đã dùng kỹ năng và bật thông báo: sáng hôm sau quản trò báo cho cả làng là kỹ năng đã được dùng, không nói đổi ai. Chỉ áp dụng cho ván cũ, ván mới không báo công khai (mục 15).
 - Hoàng Tử: lần đầu bị treo thì lộ bài, không chết.
 - Kẻ Chán Đời bị treo: thắng, hết ván.
-- Sói Con chết: hôm sau được treo 2 người.
+- Sói Con chết: đêm kế tiếp đàn Sói được cắn 2 người. Khi bật "Lộ role khi chết" thì có thể chọn làng treo 2 người vào ngày hôm sau (mục 17).
 - Ma Cà Rồng: nạn nhân chết sau buổi họp nếu Phù Thủy không cứu.
 
 ## 6. Điều kiện thắng
@@ -118,6 +119,7 @@ Role độc nhất đã có trong ván (kể cả người giữ đã chết) kh
 | Bảo Vệ tự bảo vệ (không 2 đêm liền) | Bật |
 | Tiên Tri thấy phe Trung lập (tắt thì hiện "Dân làng") | Tắt |
 | Lộ role khi chết | Tắt |
+| Sói Con chết: làng treo 2 người. Chỉ hiện khi bật "Lộ role khi chết" và ván có Sói Con (mục 17) | Tắt |
 | Thông báo khi Kẻ Phá Rối dùng kỹ năng (bật thì đổi role vào đầu đêm sau, tắt thì đổi ngay đêm đó). Chỉ còn ở ván cũ (mục 15) | Tắt |
 
 Tùy chọn của riêng role nằm trong cài đặt của role đó khi tạo ván (`04_flow` mục 1), không nằm trong luật chung:
@@ -125,7 +127,7 @@ Tùy chọn của riêng role nằm trong cài đặt của role đó khi tạo 
 - Bảo Vệ: tự bảo vệ.
 - Tiên Tri, Sói Tiên Tri, Ngoại Cảm: thấy phe Trung lập. Đây là một cài đặt dùng chung, đổi ở role nào cũng như nhau.
 - Kẻ Phá Rối: thông báo khi dùng kỹ năng (chỉ còn ở ván cũ).
-- Luật chung: lộ role khi chết.
+- Luật chung: lộ role khi chết, và ngay bên dưới là tùy chọn của Sói Con khi đủ điều kiện hiện.
 
 ## 9. Ngẫu nhiên
 Mỗi ván có một `seed`. Kết quả = hàm của (seed, số đêm, mục đích), nên hoàn tác rồi làm lại không "quay" được kết quả khác.
@@ -206,3 +208,15 @@ Còn chờ:
 - Người có vết cắn thường bị tráo thành Người Bị Bệnh rồi chết khi đến hạn thì Sói không mất lượt cắn. Sói chỉ mất lượt khi đòn cắn trong đêm giết Người Bị Bệnh.
 - Con Bạc trúng người này ngay đêm N bị cắn bằng kỹ năng thì tính là trượt. Sang đêm N+1, người đó sẽ hóa Sói ở đầu đêm kế tiếp nên tính là trúng, trừ khi được bình cứu.
 - Trong bảng người chơi, mặt thẻ đã lật ghi "Chờ chết vì vết cắn" hoặc "Chờ hóa Sói". "Chờ hóa Sói" hiện với mọi người sắp hóa Sói, trừ người đã mang vai phe Sói. Chỉ quản trò thấy ghi chú này.
+
+## 17. Sói Con chết
+
+Áp dụng cho ván tạo theo luật mới. Ván cũ giữ luật cũ: ngày hôm sau làng được treo 2 người.
+
+- Sói Con chết trong đêm N, bị treo ở ngày N hoặc chết theo người khác trong ngày N thì đêm N+1 đàn Sói được cắn 2 người khác nhau. Đàn Sói có thể chỉ cắn 1 người hoặc bỏ qua. Chỉ có tác dụng trong đêm N+1, không cộng dồn hay để dành.
+- Biến thể: khi bật "Lộ role khi chết", quản trò có thể bật thêm "Sói Con chết: làng treo 2 người". Khi đó ngày hôm sau làng được treo 2 người, đàn Sói vẫn cắn 1 người như thường. Tắt "Lộ role khi chết" thì luôn áp dụng luật cắn 2 người.
+- Mỗi đòn cắn được xét riêng theo luật bảo vệ, bình cứu, Kẻ Bị Nguyền, Thanh Niên Cứng và Người Bị Bệnh. Bình cứu chỉ cứu 1 người.
+- Kỹ năng Sói Đầu Đàn chỉ áp dụng cho người được chọn đầu tiên. Người thứ hai bị cắn thường.
+- Đêm đó đàn Sói đang mất lượt vì Người Bị Bệnh thì không cắn được ai, lượt cắn thêm cũng mất.
+- Bật "Phù Thủy được báo người bị cắn" thì Phù Thủy được báo cả hai người.
+- App chỉ nhắc quản trò, không đưa Sói Con vào phần đọc cho cả làng.

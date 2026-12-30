@@ -16,6 +16,7 @@
 - Thanh Niên Cứng bị Sói Đầu Đàn cắn bằng kỹ năng sẽ hóa Sói muộn hơn một đêm. Trong đêm kế tiếp sau khi bị cắn, chỉ bình cứu gỡ được vết cắn. Vết cắn theo người bị cắn khi tráo vai.
 - Đầu đêm, app tráo vai trước rồi mới hóa Sói, kế thừa và xét Bợm Nhậu. Ván đã lưu giữ luật và thứ tự cũ.
 - Quản trò thấy **Chờ chết vì vết cắn** hoặc **Chờ hóa Sói** trên thẻ đã lật trong bảng người chơi.
+- Sói Con chết trong đêm hoặc ban ngày thì đêm kế tiếp đàn Sói được cắn 2 người. Khi bật **Lộ role khi chết**, quản trò có thể chọn để làng treo 2 người thay thế. Ván đã lưu giữ luật cũ.
 - Hiện riêng số ghế, tên và vai của từng người ở đầu lượt ban đêm.
 - Dùng công tắc bật/tắt cho luật chung và tùy chọn từng vai. Hiển thị số vai đã chọn và cảnh báo trong cùng một ô cố định.
 - Chỉ mở mô tả chi tiết sau khi phát xong, từ danh sách vai trò, thẻ xem lại hoặc thẻ vai mới.

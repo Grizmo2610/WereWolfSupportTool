@@ -26,7 +26,7 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
    - **Không bài:** tổng số role phải bằng số người chơi, kể cả Dân thường.
    - **Có bài:** nếu thiếu, app tự thêm Dân thường cho đủ.
    - Role có tùy chọn riêng thì có nút bánh răng trên dòng của role đó sau khi bạn thêm role.
-4. Chọn **Thời gian thảo luận** và **Luật chung** (có lộ role khi chết hay không), rồi bấm **Bắt đầu ván**.
+4. Chọn **Thời gian thảo luận** và **Luật chung** (có lộ role khi chết hay không). Bật lộ role và ván có Sói Con thì có thêm lựa chọn cho làng treo 2 người thay vì Sói được cắn 2 người. Sau đó bấm **Bắt đầu ván**.
 
 ### Phát vai trò (chế độ không bài)
 
@@ -51,7 +51,7 @@ Bảo cả làng nhắm mắt, rồi bấm **Bắt đầu đêm 1**. Mỗi role 
 Một số lượt khác đi:
 
 - **Có bài, đêm 1:** ai mở mắt thì bấm tên người đó, rồi bấm **Gán** (tên role). Người chưa được gán là Dân thường.
-- **Đàn Sói:** khi còn Sói Đầu Đàn chưa dùng kỹ năng, có ô **Dùng kỹ năng Sói Đầu Đàn**.
+- **Đàn Sói:** khi còn Sói Đầu Đàn chưa dùng kỹ năng, có ô **Dùng kỹ năng Sói Đầu Đàn**. Đêm sau khi Sói Con chết, đàn Sói được chọn tối đa 2 người.
 - **Phù Thủy:** chọn **Cứu** hoặc **Độc** rồi chọn người.
 - **Con Bạc, và Khăn Đỏ khi Bà Ngoại đã chết:** bấm **Xem kết quả**, app tự chọn ngẫu nhiên. Kết quả của Con Bạc không cần báo cho người chơi.
 - **Cupid:** sau khi chọn, chạm vai hai người để họ mở mắt nhận ra nhau.
