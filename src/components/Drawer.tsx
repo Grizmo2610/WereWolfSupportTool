@@ -21,7 +21,7 @@ export function Drawer({ title, children, onClose, confirm, wide }: DrawerProps)
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className={`drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-surface text-text shadow-2xl shadow-night backdrop:bg-night/80 ${wide ? 'lg:max-w-3xl' : ''}`}
+      className={`drawer control-panel fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md border-l text-text shadow-2xl shadow-night backdrop:bg-night/80 ${wide ? 'lg:max-w-3xl' : ''}`}
       onCancel={(event) => {
         event.preventDefault()
         onClose()

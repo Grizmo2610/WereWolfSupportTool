@@ -21,7 +21,7 @@ export function PlayerTile({ seat, name, note, selected = false, related = false
       aria-pressed={selected}
       disabled={disabled}
       onClick={onSelect}
-      className={`flex min-h-16 w-full items-center gap-3 rounded-xl border-2 bg-surface-2 px-3 py-2 text-left transition-[border-color,scale] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${selected ? 'border-primary' : related ? 'border-dashed border-primary' : 'border-line'}`}
+      className={`control-surface flex min-h-16 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition-[border-color,scale] duration-150 ease-out enabled:active:scale-[0.98] disabled:cursor-not-allowed ${related && !selected ? 'border-dashed border-primary' : ''}`}
     >
       <span
         className={`grid size-9 shrink-0 place-items-center rounded-full border-2 text-base font-bold ${faded ? 'opacity-50' : ''}`}

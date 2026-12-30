@@ -19,7 +19,7 @@ export function HoldButton({ label, onHold }: HoldButtonProps) {
   return (
     <button
       type="button"
-      className={`flex min-h-14 w-full touch-none items-center justify-center gap-3 rounded-xl border bg-elevated px-5 text-base font-semibold select-none ${holding ? 'border-primary' : 'border-line-strong'}`}
+      className={`control-surface flex min-h-14 w-full touch-none items-center justify-center gap-3 rounded-xl border px-5 text-base font-semibold select-none ${holding ? 'border-brass!' : ''}`}
       onContextMenu={(event) => event.preventDefault()}
       {...handlers}
     >
@@ -28,7 +28,7 @@ export function HoldButton({ label, onHold }: HoldButtonProps) {
         <circle
           {...RING_PROPS}
           strokeDasharray={RING_LENGTH}
-          className="stroke-primary"
+          className="stroke-brass"
           style={{
             strokeDashoffset: holding ? 0 : RING_LENGTH,
             transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : 'none',

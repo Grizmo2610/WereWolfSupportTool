@@ -467,3 +467,22 @@ Ván 6 người: An, Bình, Chi, Dũng, Hà, Khoa. Bình là Sói thường, Dũ
 | Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|
 | T3 | Mở bản web và APK | Ở Trang chủ, xem chân trang | Có dòng "Phiên bản 0.1.2" |
+
+## 22. Cảnh làng trong ván
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| U1 | Ván có bài | Đi qua bốn bước tạo ván, màn Sẵn sàng, kết quả và Lịch sử | Cảnh làng hiển thị phủ kín màn hình, các nút và nội dung vẫn nhìn rõ. |
+| U2 | Ván có bài với Sói và Tiên Tri | Đi từ Đàn Sói qua kết quả soi riêng, chốt đêm và các bước ban ngày. Xoay ngang | Nền dùng sắc xanh vào đêm và ấm hơn vào ngày. Khi đổi hướng, tranh phủ kín khung mới. Kết quả soi riêng giữ cơ chế ẩn thông tin của quản trò. |
+| U3 | Ván không bài đang phát thẻ | Xem thẻ người đầu, chuyển máy cho người thứ hai rồi tải lại | Màn chuyển máy dùng cùng nền tĩnh cho cả hai người. Sau tải lại chỉ thấy màn giao máy đúng người, thẻ chưa mở. |
+| U4 | Bản PWA đã tải đủ tài nguyên, có ván đang chơi | Tắt mạng rồi tải lại. Bấm **Tiếp tục** và đổi hướng màn hình | Về đúng bước của ván. Cả hai bố cục SVG vẫn hiển thị. |
+
+## 23. Màu nút và thanh thao tác
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| V1 | Trang chủ, chưa có ván | Xem **Ván mới**, **Tiếp tục**, dùng phím cách để đổi công tắc hiệu ứng rồi tải lại | Nút chính màu vàng, nút Tiếp tục bị vô hiệu hóa và có màu xám xanh. Công tắc có viền tiêu điểm và ghi nhớ lựa chọn. |
+| V2 | Màn dọc rộng 320 px | Đi qua bốn bước tạo ván và bấm **Bắt đầu ván** | Thanh điều hướng có lề, nút vẫn bấm được và trang không tràn ngang. |
+| V3 | Ván có bài, ở lượt Sói | Chọn mục tiêu. Mở và đóng Log, Bảng điều khiển. Kiểm tra màn dọc và ngang | Ô đã chọn có viền vàng, nút Xác nhận chuyển sang trạng thái bật. Thanh trên và thanh dưới giữ được vị trí trên màn hình. |
+| V4 | Ván đang thảo luận ban ngày | Bật đồng hồ, tạm dừng, chạy tiếp, kết thúc sớm rồi bỏ phiếu | Nút và thanh mới vẫn thực hiện đúng từng thao tác. Hộp xác nhận mở và chốt được kết quả. |
+| V5 | Ván không bài | Phát đủ thẻ và giữ nút trả máy cho quản trò | Truyền máy và giữ để mở hoạt động như trước. |

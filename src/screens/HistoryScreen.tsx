@@ -5,6 +5,7 @@ import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { GameResult } from '../components/GameResult.tsx'
 import { Page } from '../components/Page.tsx'
+import { VillageScene } from '../components/VillageScene.tsx'
 import { format } from '../content/format.ts'
 import { uiText } from '../content/ui.ts'
 import { getGameState } from '../core/game.ts'
@@ -94,7 +95,7 @@ export function HistoryScreen() {
 
   if (detail) {
     return (
-      <Page>
+      <Page backdrop={<VillageScene />}>
         <div className="mx-auto mb-4 flex max-w-3xl flex-wrap justify-between gap-2">
           <Button tone="secondary" disabled={deleting} onClick={closeGame}>{history.back}</Button>
           <Button tone="danger" disabled={deleting} onClick={() => setConfirming(true)}>{history.delete}</Button>
@@ -121,7 +122,7 @@ export function HistoryScreen() {
   const visibleGames = games?.filter(({ id }) => id !== activeId)
 
   return (
-    <Page>
+    <Page backdrop={<VillageScene />}>
       <section className="mx-auto max-w-3xl">
         <Button tone="secondary" onClick={() => open('home')}>{host.home}</Button>
         <div ref={heading} tabIndex={-1} className="mt-6 mb-4 outline-none"><h1 className="font-display text-3xl font-extrabold">{home.history}</h1></div>

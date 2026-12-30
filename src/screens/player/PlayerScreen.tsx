@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { GameRoles } from '../../components/GameRoles.tsx'
+import { VillageScene } from '../../components/VillageScene.tsx'
 import { uiText } from '../../content/ui.ts'
 import { lockHandover } from '../../core/handover.ts'
 import { ROLE_IDS } from '../../core/roles/roleIds.ts'
@@ -33,7 +34,8 @@ export function PlayerScreen({ handover }: { handover: Handover }) {
   }, [handover.screen, playerId])
 
   return (
-    <main className="bg-surface">
+    <main className="relative isolate bg-surface">
+      <VillageScene />
       <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-8">
         <CurrentScreen key={`${handover.screen}-${playerId}-${locks}`} handover={handover} />
       </div>

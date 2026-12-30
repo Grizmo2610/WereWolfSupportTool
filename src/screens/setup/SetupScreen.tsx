@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
 import { Page } from '../../components/Page.tsx'
+import { VillageScene } from '../../components/VillageScene.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { listDuplicateNames } from '../../core/setup.ts'
@@ -76,7 +77,7 @@ export function SetupScreen() {
   )
 
   return (
-    <Page footer={footer}>
+    <Page backdrop={<VillageScene />} footer={footer}>
       <div className="mx-auto max-w-3xl">
         <header className="mb-6 flex items-baseline justify-between gap-4">
           <h1 className="font-display text-3xl font-extrabold">{setup.title}</h1>

@@ -1,5 +1,6 @@
 import { useState, type AnimationEvent } from 'react'
 
+import { VillageScene } from '../../components/VillageScene.tsx'
 import { Wisps } from '../../components/Wisps.tsx'
 import type { Phase } from '../../core/types.ts'
 
@@ -18,8 +19,10 @@ export function PhaseBackdrop({ phase, showWisps }: { phase: Phase; showWisps: b
 
   return (
     <>
-      <div aria-hidden="true" className="phase-backdrop pointer-events-none absolute inset-0 -z-10 bg-night" data-phase={phase}>
-        <div className="phase-day absolute inset-0 bg-day" />
+      <div aria-hidden="true" className="phase-backdrop pointer-events-none fixed inset-0 -z-20 isolate bg-night" data-phase={phase}>
+        <VillageScene tone="phase" />
+        <div className="phase-night absolute inset-0" />
+        <div className="phase-day absolute inset-0" />
         {showAccent && <span key={phase} className="phase-accent" onAnimationEnd={finishAccent} />}
       </div>
       {showWisps && <Wisps />}

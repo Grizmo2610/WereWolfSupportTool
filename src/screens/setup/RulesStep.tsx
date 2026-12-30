@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
+import { OptionSwitch } from '../../components/OptionSwitch.tsx'
 import { Stepper } from '../../components/Stepper.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { OptionHelpDialog } from './OptionHelpDialog.tsx'
-import { OptionSwitch } from './OptionSwitch.tsx'
 import type { GameDraft } from './useGameDraft.ts'
 
 const MIN_MINUTES = 1

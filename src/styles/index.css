@@ -35,6 +35,7 @@
   --color-village: #22d3ee;
   --color-wolf: #ff4d6d;
   --color-neutral: #a78bfa;
+  --color-brass: #edc790;
 
   --font-sans: 'Dotted I', 'Space Grotesk Variable', system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
@@ -86,13 +87,84 @@
 }
 
 @layer components {
+  .app-button,
+  .control-surface {
+    border-color: rgb(122 156 190 / 39%);
+    background-color: rgb(15 34 51 / 92%);
+    color: var(--color-text);
+  }
+
+  .app-button:enabled:hover,
+  button.control-surface:enabled:hover {
+    border-color: rgb(152 180 204 / 65%);
+    background-color: #1b3549;
+  }
+
+  .app-button[data-tone='primary'] {
+    border-color: #f5d5a6;
+    background-color: var(--color-brass);
+    color: #261b14;
+    box-shadow: inset 0 1px rgb(255 243 223 / 65%);
+  }
+
+  .app-button[data-tone='primary']:enabled:hover {
+    border-color: #ffe0b5;
+    background-color: #f6d8aa;
+  }
+
+  .app-button[data-tone='danger'] {
+    border-color: #9f5664;
+    background-color: #3d2532;
+    color: #ffc0c9;
+  }
+
+  .app-button[data-tone='danger']:enabled:hover {
+    border-color: #c36c79;
+    background-color: #512a39;
+  }
+
+  .app-button:disabled {
+    border-color: rgb(122 156 190 / 24%);
+    background-color: #162332;
+    color: #929eb0;
+    box-shadow: none;
+  }
+
+  .control-surface[aria-pressed='true'],
+  button.control-surface[aria-pressed='true']:enabled:hover {
+    border-color: var(--color-brass);
+    background-color: #263748;
+  }
+
+  .control-panel {
+    border-color: rgb(122 156 190 / 34%);
+    background-color: rgb(9 22 35 / 93%);
+  }
+
+  :is(.app-button, .control-surface):focus-visible {
+    outline-color: var(--color-brass);
+  }
+
   .phase-backdrop {
     --phase-duration: 600ms;
   }
 
+  .phase-night,
+  .phase-day {
+    transition: opacity var(--phase-duration) ease-in-out;
+  }
+
+  .phase-night {
+    background: linear-gradient(180deg, rgb(4 10 27 / 78%), rgb(4 13 33 / 55%) 53%, rgb(2 8 19 / 73%));
+  }
+
   .phase-day {
     opacity: 0;
-    transition: opacity var(--phase-duration) ease-in-out;
+    background: linear-gradient(180deg, rgb(28 19 18 / 71%), rgb(28 20 15 / 43%) 53%, rgb(16 18 26 / 67%));
+  }
+
+  .phase-backdrop[data-phase='day'] .phase-night {
+    opacity: 0;
   }
 
   .phase-backdrop[data-phase='day'] .phase-day {
@@ -148,7 +220,7 @@
   }
 
   [data-motion='reduced'] {
-    .phase-day { transition: none; }
+    .phase-night, .phase-day { transition: none; }
     .phase-accent { visibility: hidden; }
     .wisps { display: none; }
   }

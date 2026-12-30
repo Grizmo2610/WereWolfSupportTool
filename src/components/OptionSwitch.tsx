@@ -7,7 +7,7 @@ interface OptionSwitchProps {
 
 export function OptionSwitch({ label, checked, onChange, help }: OptionSwitchProps) {
   return (
-    <div className="flex items-center rounded-xl border border-line bg-elevated">
+    <div className="control-surface flex items-center rounded-xl border">
       <label className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3">
         <span>{label}</span>
         <input
@@ -21,8 +21,8 @@ export function OptionSwitch({ label, checked, onChange, help }: OptionSwitchPro
           aria-hidden="true"
           className="relative h-7 w-12 shrink-0 rounded-full border border-line-strong bg-surface-2
             after:absolute after:top-[3px] after:left-[3px] after:size-5 after:rounded-full after:bg-text-2
-            peer-checked:border-primary peer-checked:bg-primary peer-checked:after:translate-x-5 peer-checked:after:bg-surface
-            peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary"
+            peer-checked:border-brass peer-checked:bg-brass peer-checked:after:translate-x-5 peer-checked:after:bg-surface
+            peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brass"
         />
       </label>
       {help && (

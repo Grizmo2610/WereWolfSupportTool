@@ -55,14 +55,18 @@ export function HostBar() {
   const close = () => setPanel(null)
 
   return (
-    <div className="mb-6 flex flex-wrap items-stretch gap-2 border-b border-line pb-3">
-      <Button tone="secondary" className="order-last w-full py-2 text-sm sm:order-none sm:w-auto sm:min-w-0 sm:flex-1" disabled={!undoLine} onClick={undo}>
+    <div className="control-panel mb-6 flex items-stretch gap-1.5 rounded-2xl border p-1.5">
+      <Button tone="secondary" className="min-w-0 flex-1 px-3! py-2! text-start text-sm! wrap-anywhere" disabled={!undoLine} onClick={undo}>
         {undoLabel}
       </Button>
       {!hideLogAndMenu && (
         <>
-          <Button tone="secondary" className="flex-1 sm:flex-none" onClick={() => setPanel('log')}>{host.log}</Button>
-          <Button tone="secondary" aria-label={host.menu} onClick={() => setPanel('menu')}>&#9776;</Button>
+          <Button tone="secondary" className="shrink-0 px-3! text-sm!" onClick={() => setPanel('log')}>{host.log}</Button>
+          <Button tone="secondary" className="grid min-w-12 shrink-0 place-items-center px-0!" aria-label={host.menu} onClick={() => setPanel('menu')}>
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M5 6h14M5 12h14M5 18h14" />
+            </svg>
+          </Button>
         </>
       )}
 

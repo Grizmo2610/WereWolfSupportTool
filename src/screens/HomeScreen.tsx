@@ -1,14 +1,13 @@
 import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 
-import villageLandscape from '../../assets/backgrounds/mountain-village.svg'
-import villagePortrait from '../../assets/backgrounds/mountain-village-portrait.svg'
 import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { MotionSwitch } from '../components/MotionSwitch.tsx'
 import { Page } from '../components/Page.tsx'
 import { ProjectLinks } from '../components/ProjectLinks.tsx'
 import { UpdateNotice } from '../components/UpdateNotice.tsx'
+import { VillageScene } from '../components/VillageScene.tsx'
 import { Wisps } from '../components/Wisps.tsx'
 import { uiText } from '../content/ui.ts'
 import { useGameStore } from '../store/gameStore.ts'
@@ -25,10 +24,7 @@ export function HomeScreen() {
     <Page
       backdrop={
         <>
-          <picture className="home-scene" aria-hidden="true">
-            <source media="(orientation: portrait)" srcSet={villagePortrait} width={590} height={1280} />
-            <img src={villageLandscape} alt="" width={1152} height={768} fetchPriority="high" />
-          </picture>
+          <VillageScene tone="home" />
           <Wisps />
         </>
       }
@@ -41,8 +37,8 @@ export function HomeScreen() {
         <div className="home-actions">
           <nav className="home-menu flex w-full flex-col gap-2">
             <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
-            <Button className="home-menu-secondary" tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
-            <Button className="home-menu-secondary" tone="secondary" disabled={!loaded} onClick={() => open('history')}>{home.history}</Button>
+            <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
+            <Button tone="secondary" disabled={!loaded} onClick={() => open('history')}>{home.history}</Button>
             {/* an update may change the rules, so a game in progress is finished first */}
             <UpdateNotice postponed={!loaded || hasActiveGame} />
             <MotionSwitch />

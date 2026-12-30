@@ -1,0 +1,38 @@
+.village-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+}
+
+.village-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 73%;
+}
+
+.village-scene::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.village-scene[data-tone='home']::after {
+  background: linear-gradient(90deg, rgb(3 11 24 / 86%), rgb(3 19 34 / 65%) 24%, transparent 61%);
+}
+
+.village-scene[data-tone='quiet']::after {
+  background: linear-gradient(180deg, rgb(4 11 25 / 72%), rgb(4 12 23 / 52%) 52%, rgb(4 10 22 / 70%));
+}
+
+@media (orientation: portrait) {
+  .village-scene img {
+    object-position: center;
+  }
+
+  .village-scene[data-tone='home']::after {
+    background: linear-gradient(180deg, rgb(3 12 27 / 46%), transparent 28% 53%, rgb(5 19 35 / 26%));
+  }
+}

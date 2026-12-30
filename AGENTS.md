@@ -43,7 +43,8 @@
 | Phần 9: app Android mở được | in progress |
 | Phần 10: chạy đúng như một app điện thoại | in progress |
 | Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |
-| Nền làng vùng núi | đã tích hợp mẫu Trang chủ được duyệt, có SVG cho màn dọc và ngang |
+| Nền làng vùng núi | đã dùng SVG dọc và ngang ở Trang chủ, Tạo ván, quản trò, truyền máy, kết quả và Lịch sử |
+| Nút và thanh thao tác | đã chỉnh theo màu vàng đồng, xanh navy và viền xanh xám; V1–V5 đạt trên web, ảnh README đã cập nhật |
 | Bảy vai bổ sung | đã code đủ bảy vai cho bản 0.1.2, kịch bản đạt trên bản web, trạng thái In review; chưa push, chưa thử APK trên điện thoại |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |

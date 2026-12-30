@@ -14,7 +14,7 @@ export function DiscussionTimer({ id, seconds }: { id: string; seconds: number }
   const warning = (canStop && remainingSeconds <= WARNING_SECONDS) || status === 'expired'
 
   return (
-    <div className="rounded-2xl border border-line bg-surface-2 p-4 sm:p-6">
+    <div className="control-panel rounded-2xl border p-4 sm:p-6">
       <p role="timer" className={`text-center font-display text-6xl font-extrabold tabular-nums sm:text-7xl ${warning ? 'text-warning' : 'text-text'}`}>
         {minutes}:{rest}
       </p>

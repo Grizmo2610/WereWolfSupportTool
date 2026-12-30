@@ -14,8 +14,8 @@ export function Page({ children, footer, backdrop }: PageProps) {
         {children}
       </main>
       {footer && (
-        <footer className="sticky bottom-0 z-20 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div className="mx-auto max-w-6xl">{footer}</div>
+        <footer className="pointer-events-none sticky bottom-0 z-20 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <div className="control-panel pointer-events-auto mx-auto max-w-3xl rounded-2xl border p-2.5 sm:p-3">{footer}</div>
         </footer>
       )}
     </div>

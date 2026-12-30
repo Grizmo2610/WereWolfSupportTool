@@ -43,7 +43,7 @@ export function VotePanel() {
             type="button"
             aria-pressed={nobodyChosen}
             onClick={() => setChoice(NOBODY)}
-            className={`min-h-16 rounded-xl border-2 bg-surface-2 px-3 text-base font-semibold ${nobodyChosen ? 'border-primary' : 'border-line'}`}
+            className="control-surface min-h-16 rounded-xl border px-3 text-base font-semibold"
           >
             {nobodyChosen && '\u2713 '}{day.nobody}
           </button>

@@ -23,7 +23,7 @@ export function ConfirmDialog({ title, message, confirmLabel, danger = false, on
       ref={dialog}
       aria-labelledby={titleId}
       aria-describedby={messageId}
-      className="popup fixed inset-0 m-auto h-fit w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-surface-2 p-6 text-text backdrop:bg-night/80"
+      className="popup control-panel fixed inset-0 m-auto h-fit w-[min(26rem,calc(100vw-2rem))] rounded-2xl border p-6 text-text backdrop:bg-night/80"
       onCancel={(event) => {
         event.preventDefault()
         onCancel()

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
 import { Page } from '../../components/Page.tsx'
+import { VillageScene } from '../../components/VillageScene.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { startDeal } from '../../core/handover.ts'
@@ -35,7 +36,7 @@ export function GameScreen() {
   useBackButton(() => useGameStore.getState().leave(), { enabled: !game.handover })
 
   if (game.handover) return <PlayerScreen handover={game.handover} />
-  if (state.status !== 'active') return <Page><EndView /></Page>
+  if (state.status !== 'active') return <Page backdrop={<VillageScene />}><EndView /></Page>
   const resultShown = isResultShown(state)
   const isRoleHandover = state.phase === 'night' && (state.notices.length > 0 || state.bonus !== null)
   // wisps follow public information only, so they do not give away a private role change

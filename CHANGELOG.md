@@ -11,6 +11,8 @@
 ### Thay đổi
 
 - Trang chủ có cảnh làng vùng núi phủ kín màn hình, với bố cục SVG riêng cho hướng dọc và hướng ngang.
+- Cảnh làng cũng phủ kín các màn tạo ván, quản trò, truyền máy, kết quả và Lịch sử. Màn quản trò đổi sắc độ giữa đêm và ngày.
+- Đổi nút chính sang vàng đồng, chỉnh nút phụ, công tắc và thanh thao tác theo màu xanh của khung thẻ.
 - Tên app khi cài trên điện thoại hoặc máy tính và tên file APK đổi thành Werewolf. Tiêu đề trong app vẫn là Ma Sói.
 
 ### Tài liệu
