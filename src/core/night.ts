@@ -21,7 +21,7 @@ export type TurnResult =
   | { kind: 'has_wolf'; found: boolean }
   | { kind: 'wolf_name' }
 
-const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
+const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'silver_wolf', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
 
 export function getCurrentTurn(state: GameState): NightTurn | undefined {
   return state.night?.turns[state.night.turnIndex]
@@ -44,7 +44,7 @@ function canAct(player: PlayerState, turn: NightTurn): boolean {
 }
 
 export function isPackSick(state: GameState, turn: NightTurn): boolean {
-  return turn.id === 'wolf_pack' && state.wolvesSickRound === state.round
+  return (turn.id === 'wolf_pack' || turn.id === 'silver_wolf') && state.wolvesSickRound === state.round
 }
 
 export function isFakeTurn(state: GameState, turn: NightTurn): boolean {
@@ -186,6 +186,6 @@ export function isResultShown(state: GameState): boolean {
 }
 
 export function getWolfTargets(state: GameState): readonly string[] {
-  const { targetIds = [], extraBite } = state.night?.actions.wolf_pack ?? {}
-  return extraBite === undefined ? targetIds : [...targetIds, extraBite]
+  const { wolf_pack: pack, silver_wolf: hunt } = state.night?.actions ?? {}
+  return [...new Set([...(pack?.targetIds ?? []), pack?.extraBite, ...(hunt?.targetIds ?? [])])].filter((id) => id !== undefined)
 }

@@ -1,10 +1,16 @@
+import { canShootAt } from './bounty.ts'
 import { getCurrentTurn, isActionComplete } from './night.ts'
 import { DEFAULT_RULE_OPTIONS } from './options.ts'
 import { replay } from './reducer.ts'
+import { canTakeRelic } from './relic.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.ts'
 
 export const SCHEMA_VERSION = 1
+
+const NIGHT_STEPS: ReadonlySet<EventInput['type']> = new Set<EventInput['type']>([
+  'night_action', 'skip_action', 'next_turn', 'resolve_night',
+])
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
   const options = { ...setup.options, wolf_cub_lynch: setup.options.wolf_cub_lynch ?? DEFAULT_RULE_OPTIONS.wolf_cub_lynch }
@@ -22,6 +28,14 @@ export function appendEvent(game: Game, state: GameState, input: EventInput): Ga
     if (!turn || turn.id !== input.data.turn || (input.type === 'night_action' && state.night?.stage !== 'act')) return game
     if (turn.kind !== 'draw' && !isActionComplete(state, turn, { targetIds: input.targetIds ?? [], ...input.data })) return game
   }
+  if (input.type === 'bounty_shot') {
+    const [targetId] = input.targetIds ?? []
+    if (targetId === undefined || !canShootAt(state, targetId)) return game
+  }
+  if (input.type === 'relic_take' && !canTakeRelic(state, input.targetIds?.[0] ?? '')) return game
+  if (input.type === 'relic_skip' && !state.relicOffer) return game
+  // the night waits for the relic keeper's call
+  if (state.relicOffer && NIGHT_STEPS.has(input.type)) return game
   const event: GameEvent = {
     actorIds: [],
     targetIds: [],

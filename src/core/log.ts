@@ -17,6 +17,9 @@ export type LogLine =
   | { kind: 'start_discussion' }
   | { kind: 'start_vote' }
   | { kind: 'lynch'; name?: string; spared: boolean; followers: string[] }
+  | { kind: 'shot'; shooter: string; target: string; hit: boolean; followers: string[] }
+  // no name: a fake call, which only the undo button mentions
+  | { kind: 'relic'; name?: string; roleId?: RoleId; skipped: boolean }
   | { kind: 'role_change'; name: string; roleId: RoleId }
   | { kind: 'notice_done' }
   | { kind: 'reorder_seats' }
@@ -38,7 +41,8 @@ export function buildLog(game: Game): LogSection[] {
     const before = state
     state = applyEvent(before, event)
     const line = describeEvent(before, event)
-    const lines = line && !HIDDEN_KINDS.has(line.kind) ? [line] : []
+    const isFakeCall = line?.kind === 'relic' && line.name === undefined
+    const lines = line && !HIDDEN_KINDS.has(line.kind) && !isFakeCall ? [line] : []
     if (event.type === 'resolve_night' || event.type === 'start_night') lines.push(...describeRoleChanges(before, state))
     if (state.winner && !before.winner) lines.push({ kind: 'winner', winner: state.winner })
     // what happens as a night starts belongs to that night
@@ -84,6 +88,11 @@ export function describeEvent(before: GameState, event: GameEvent): LogLine | nu
       return { kind: 'deaths', deaths: describeDeaths(applyEvent(before, event).day?.announced ?? [], nameOf) }
     case 'lynch':
       return describeLynch(before, event, nameOf)
+    case 'bounty_shot':
+      return describeShot(before, event, nameOf)
+    case 'relic_take':
+    case 'relic_skip':
+      return describeRelic(before, event, nameOf)
     case 'start_discussion':
     case 'start_vote':
     case 'notice_done':
@@ -123,6 +132,27 @@ function describeLynch(before: GameState, event: GameEvent, nameOf: (id: string)
     spared: after.day?.lastLynch?.spared ?? false,
     followers: after.pendingDeaths.filter(({ playerId }) => !known.has(playerId)).map(({ playerId }) => nameOf(playerId)),
   }
+}
+
+function describeShot(before: GameState, event: GameEvent, nameOf: (id: string) => string): LogLine | null {
+  const after = applyEvent(before, event)
+  const shot = after.day?.lastShot
+  if (!shot) return null
+  const known = new Set(before.pendingDeaths.map(({ playerId }) => playerId))
+  return {
+    kind: 'shot',
+    shooter: nameOf(shot.shooterId),
+    target: nameOf(shot.targetId),
+    hit: shot.hit,
+    followers: after.pendingDeaths.filter(({ playerId }) => !known.has(playerId)).map(({ playerId }) => nameOf(playerId)),
+  }
+}
+
+function describeRelic(before: GameState, event: GameEvent, nameOf: (id: string) => string): LogLine {
+  const { playerId, candidates } = before.relicOffer ?? { playerId: null, candidates: [] }
+  const name = playerId !== null && candidates.length > 0 ? nameOf(playerId) : undefined
+  const roleId = candidates.find(({ fromId }) => fromId === event.targetIds[0])?.roleId
+  return { kind: 'relic', name, roleId, skipped: event.type === 'relic_skip' }
 }
 
 function describeDeaths(deaths: Death[], nameOf: (id: string) => string) {

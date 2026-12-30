@@ -276,11 +276,11 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 Kế hoạch được Hazel duyệt ngày 30/12/2026. Luật bổ sung ở `design/03_game_engine.md` mục 19, kịch bản ở `design/10_test_scenarios.md` mục 20–21. Subagent Luật giữ `src/core/`, Codex (có subagent quản lý) giữ giao diện, subagent Nội dung giữ chữ và tài liệu.
 
 - [x] Đợt 0: khai báo bảy vai (đang ẩn), chữ cho bảy vai, phiên bản 0.1.2 ở chân Trang chủ, tên cài đặt Werewolf.
-- [x] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn. S1, S2, S11, T3 đạt trên bản web; S36 đã sửa, chờ chạy lại.
-- [ ] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân (S4–S8, S15–S21, S26–S28, S33–S35). Đã xong luật và giao diện, đang chạy kịch bản.
-- [ ] Đợt 3: Sói Bạc (S12, S22–S25).
-- [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9c, S10, S14).
-- [ ] Đợt 5: thẻ PNG, tài liệu, chạy lại toàn bộ kịch bản.
+- [x] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn. S1, S2, S11, T3 đạt trên bản web; S36 đạt sau khi sửa.
+- [x] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân. S4–S8, S15–S21, S26, S27, S33–S36 đạt trên bản web; S28 chờ Xạ Thủ Lĩnh Thưởng.
+- [ ] Đợt 3: Sói Bạc (S12a, S12b, S22–S25, S29–S32, S41–S45). Đã xong luật và giao diện, đang chạy kịch bản.
+- [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9f, S10, S14, S28). Đã xong luật và giao diện, đang chạy kịch bản.
+- [ ] Đợt 5: thẻ PNG và tài liệu đã xong, còn chạy lại kịch bản trên bản cuối.
 
 ### Quyết định đã chốt (không hỏi lại)
 
@@ -320,3 +320,6 @@ Mặc định đã chọn, chỉ đổi khi Hazel yêu cầu:
 - Đòn không gây chết nhắm vào chính Thế Thân (ví dụ Sói Đầu Đàn hóa Sói) cũng không có tác dụng trong đêm Thế Thân đang thay cho người khác.
 - Cấm nói, cấm vote, chiêu mộ hoặc tráo vai nhắm vào chính Thế Thân cũng không có tác dụng trong đêm đang thay. Dấu Thợ Săn đã chuyển sang Thế Thân thì giữ ở đó các đêm sau. Vết thương chờ chết từ đêm trước của người được chọn không chuyển.
 - Vệ Binh Gươm Mẻ chỉ để lại vết thương khi thực sự chết vì đòn cắn của Sói. Đòn săn riêng của Sói Bạc tính như đòn cắn nên cũng để lại vết thương. Sói đang có vết thương thì không bị tính lại.
+- Sói Bạc vẫn săn được khi đàn bỏ qua lượt cắn. Phù Thủy được báo cả người Sói Bạc cắn. Sói Đầu Đàn hóa Sói đúng người Sói Bạc cũng cắn thì người đó chết, kỹ năng vẫn mất. Sói Con chết vì Sói Bạc vẫn cho đàn cắn 2 người đêm sau.
+- Người Nhặt Di Vật thấy vai của người bị treo trước khi chọn nhận hay bỏ qua, kể cả khi tắt "Lộ role khi chết". Người Nhặt Di Vật trong cặp do Cupid ghép thì không nhận được vai, quản trò gọi giả.
+- Xạ Thủ Lĩnh Thưởng bắn trượt thì chỉ quản trò thấy người bắn đã thành Dân thường, app không đọc cho cả làng. Phát bắn giết được Hoàng Tử.

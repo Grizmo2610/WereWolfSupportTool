@@ -40,10 +40,10 @@ export const UI_SCHEMA = {
   night: [
     'wakes_without_bite',
     'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
-    'pick_target', 'pick_trail_middle', 'pick_stand_in_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped',
-    'stand_in_chosen', 'stand_in_skipped', 'result', 'result_wolf',
+    'pick_target', 'pick_trail_middle', 'pick_stand_in_target', 'pick_silver_wolf_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped',
+    'stand_in_chosen', 'stand_in_skipped', 'silver_wolf_chosen', 'silver_wolf_skipped', 'result', 'result_wolf',
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
-    'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'use_convert_hint_old', 'converting',
+    'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'silver_wolf_pack_sick', 'use_convert', 'use_convert_hint', 'use_convert_hint_old', 'converting',
     'use_extra_bite', 'use_extra_bite_hint', 'pick_extra_bite', 'extra_bite_requires_targets', 'extra_biting',
     'pick_targets', 'double_bite_hint', 'pick_bite_targets', 'convert_first_hint', 'convert_first_note', 'biting',
     'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
@@ -55,16 +55,20 @@ export const UI_SCHEMA = {
     'witch_poison_self', 'in_couple', 'in_cult', 'no_three', 'pack_target', 'extra_bite_target',
   ],
   notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue', 'close_eyes'],
+  relic: ['choices', 'silent_hint', 'empty_hint', 'undo', 'take', 'handover_hint', 'bonus_hint'],
   day: [
     'wake', 'read_aloud', 'nobody_died', 'died', 'died_with_role', 'start_discussion', 'discussion',
     'start_vote', 'vote', 'vote_hint', 'nobody', 'lynch_title', 'lynch_message', 'lynch_nobody_message',
     'hanged', 'hanged_with_role', 'nobody_hanged', 'to_night',
     'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'spared', 'waiting', 'waiting_hint', 'second_vote',
+    'open_shot', 'shot_hint', 'shot_host_only', 'shot_unavailable', 'shot_title', 'shot_message', 'shoot',
+    'shot_public', 'shot_public_with_role', 'shot_hit', 'shot_miss', 'shot_revealed',
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [
     'role_changes', 'earlier_role_changes',
-    'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'village', 'wolf', 'also_wins', 'finish', 'cancelled', 'all_roles', 'alive',
+    'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'silver_wolf', 'silver_wolf_loses', 'village', 'wolf',
+    'also_wins', 'finish', 'cancelled', 'all_roles', 'alive',
   ],
   player_cards: ['hold', 'details'],
   role_detail: ['skill', 'when', 'limit', 'win', 'notes'],
@@ -74,12 +78,14 @@ export const UI_SCHEMA = {
 export const LOG_SCHEMA = {
   sections: ['setup', 'night', 'day'],
   lines: [
+    'relic_take', 'relic_skip',
     'start_night', 'resolve_night', 'assign', 'target', 'target_wolf_pack', 'target_extra_bite', 'hidden_target',
-    'target_guard', 'target_stand_in', 'target_result', 'target_trail_found', 'target_trail_lost', 'target_convert', 'witch_save',
-    'witch_poison', 'skip', 'skip_stand_in', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
+    'target_guard', 'target_stand_in', 'target_silver_wolf', 'target_result', 'target_trail_found', 'target_trail_lost', 'target_convert', 'witch_save',
+    'witch_poison', 'skip', 'skip_stand_in', 'skip_silver_wolf', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
     'lynch_spared', 'lynch_followers', 'role_change', 'notice_done', 'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
+    'shot_hit', 'shot_miss', 'shot_followers',
   ],
-  causes: ['wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'rust', 'lynch'],
+  causes: ['wolf', 'silver_wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'rust', 'lynch', 'bounty'],
 } as const
 
 export const CONTENT_SCHEMAS: Record<string, Record<string, readonly string[]>> = {

@@ -33,6 +33,7 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   const readsNeighbors = turn.id === 'detective' || turn.id === 'trail_reader'
   const heading = turn.id === 'trail_reader' ? night.pick_trail_middle
     : turn.id === 'stand_in' ? night.pick_stand_in_target
+    : turn.id === 'silver_wolf' ? night.pick_silver_wolf_target
     : doubleBite ? night.pick_bite_targets
     : targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })
   const askedIds = readsNeighbors && firstId !== undefined ? getAskedNeighbors(state, firstId) : []

@@ -17,12 +17,14 @@ export function TurnDonePanel({ turn }: { turn: NightTurn }) {
   const { state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
   const { sleep } = getNarration(turn)
+  const huntBlocked = turn.id === 'silver_wolf' && isPackSick(state, turn)
+  const fake = !huntBlocked && isFakeTurn(state, turn)
 
   return (
     <>
       <div className="space-y-6">
-        {isFakeTurn(state, turn) ? <p className="text-base text-text-2">{night.fake_hint}</p> : <TurnOutcome turn={turn} />}
-        {sleep && <Narration text={sleep} />}
+        {fake ? <p className="text-base text-text-2">{night.fake_hint}</p> : <TurnOutcome turn={turn} />}
+        {!huntBlocked && sleep && <Narration text={sleep} />}
       </div>
       <StickyActions>
         <Button className="col-span-2" onClick={() => dispatch({ type: 'next_turn' })}>{night.next_turn}</Button>
@@ -38,9 +40,13 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
   const names = action?.targetIds.map((id) => getPlayer(state, id).name) ?? []
   const [name = ''] = names
 
-  if (isPackSick(state, turn)) return <p className="text-xl font-semibold text-warning">{night.pack_sick}</p>
+  if (isPackSick(state, turn)) {
+    const message = turn.id === 'silver_wolf' ? night.silver_wolf_pack_sick : night.pack_sick
+    return <p className="text-xl font-semibold text-warning">{message}</p>
+  }
   if (turn.kind === 'assign') return <p className="text-base text-text-2">{night.assigned}</p>
   if (turn.kind === 'meet') return <p className="text-base text-text-2">{night.met}</p>
+  if (!action && turn.id === 'silver_wolf') return <p className="text-xl font-semibold">{night.silver_wolf_skipped}</p>
   if (!action) return <p className="text-xl font-semibold">{turn.id === 'stand_in' ? night.stand_in_skipped : night.skipped}</p>
   if (action.targetIds.length === 0 && turn.kind === 'draw') return <p className="text-xl font-semibold">{night.no_wolf_left}</p>
 
@@ -93,5 +99,6 @@ function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): s
   if (turn.id === 'gambler' && targetId !== undefined) return isGamblerRight(state, targetId) ? night.gambler_hit : night.gambler_miss
   if (action.convert) return night.converting
   if (turn.id === 'stand_in') return night.stand_in_chosen
+  if (turn.id === 'silver_wolf') return night.silver_wolf_chosen
   return turn.id === 'wolf_pack' ? night.biting : night.chosen
 }

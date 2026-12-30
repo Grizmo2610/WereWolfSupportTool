@@ -22,8 +22,9 @@ export function NightTurnView({ night, turn }: { night: NightState; turn: NightT
   const holders = listHolders(state, turn.roles).filter(isInPlay)
   const fake = isFakeTurn(state, turn)
   const { wake } = getNarration(turn)
-  const noChoice = fake || turn.kind === 'assign' || turn.kind === 'meet' || isPackSick(state, turn)
-  const showWake = wake && (night.stage !== 'done' || noChoice)
+  const packSick = isPackSick(state, turn)
+  const noChoice = fake || turn.kind === 'assign' || turn.kind === 'meet' || packSick
+  const showWake = wake && !(turn.id === 'silver_wolf' && packSick) && (night.stage !== 'done' || noChoice)
 
   return (
     <section>

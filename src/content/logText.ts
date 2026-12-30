@@ -12,6 +12,7 @@ const { sections, lines, causes } = log as TextOf<typeof LOG_SCHEMA>
 const TARGET_LINES: Partial<Record<TurnId, string>> = {
   guard: lines.target_guard,
   stand_in: lines.target_stand_in,
+  silver_wolf: lines.target_silver_wolf,
 }
 
 export function getTurnName(turn: TurnId): string {
@@ -55,11 +56,18 @@ export function getLogText(line: LogLine): string {
         line.poisoned && format(lines.witch_poison, { name: line.poisoned }),
       ].filter(Boolean).join('. ')
     case 'skip':
+      if (line.turn === 'silver_wolf') return lines.skip_silver_wolf
       return line.turn === 'stand_in' ? lines.skip_stand_in : format(lines.skip, { role: getTurnName(line.turn) })
     case 'deaths':
       return getDeathsText(line.deaths)
     case 'lynch':
       return getLynchText(line)
+    case 'shot':
+      return getShotText(line)
+    case 'relic':
+      return line.skipped || line.name === undefined || line.roleId === undefined
+        ? lines.relic_skip
+        : format(lines.relic_take, { name: line.name, role: getRoleText(line.roleId).name })
     case 'role_change':
       return format(lines.role_change, { name: line.name, role: getRoleText(line.roleId).name })
     case 'winner':
@@ -92,6 +100,12 @@ function getLynchText({ name, spared, followers }: Extract<LogLine, { kind: 'lyn
   if (name === undefined) return lines.lynch_nobody
   if (spared) return format(lines.lynch_spared, { name })
   return followers.length > 0 ? format(lines.lynch_followers, { name, followers: followers.join(', ') }) : format(lines.lynch, { name })
+}
+
+function getShotText({ shooter, target, hit, followers }: Extract<LogLine, { kind: 'shot' }>): string {
+  const shot = format(hit ? lines.shot_hit : lines.shot_miss, { shooter, target })
+  if (followers.length === 0) return shot
+  return `${shot}. ${format(lines.shot_followers, { followers: followers.join(', ') })}`
 }
 
 function getDeathsText(deaths: Extract<LogLine, { kind: 'deaths' }>['deaths']): string {

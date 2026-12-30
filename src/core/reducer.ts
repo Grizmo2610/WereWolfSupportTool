@@ -1,7 +1,9 @@
+import { canShootAt, getBountyShooter } from './bounty.ts'
 import { dealRoles } from './deal.ts'
 import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
-import { getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { changeRole, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { buildRelicOffer } from './relic.ts'
 import { resolveNight } from './resolver.ts'
 import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
@@ -31,6 +33,9 @@ export function createInitialState(setup: GameSetup): GameState {
     wolvesSickRound: null,
     doubleLynchRound: null,
     doubleBiteRound: null,
+    shotRound: null,
+    hanged: [],
+    relicOffer: null,
     notices: [],
     bonus: null,
     night: null,
@@ -70,6 +75,12 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
       return updateDay(state, { step: 'vote' })
     case 'lynch':
       return lynch(state, event.targetIds[0])
+    case 'bounty_shot':
+      return shoot(state, event.targetIds[0])
+    case 'relic_take':
+      return takeRelic(state, event.targetIds[0])
+    case 'relic_skip':
+      return { ...state, relicOffer: null }
     case 'reorder_seats':
       return isSeatOrderAllowed(state, event.data.seatOrder) ? { ...state, seatOrder: event.data.seatOrder } : state
     case 'end_game':
@@ -97,8 +108,18 @@ function startNight(state: GameState): GameState {
   if (!roleChangesAtNight || next.round > 1) next = soberUp(next)
   next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
   if (roleChangesAtNight && next.round > 1) next = settleWinner(next)
+  next = { ...next, relicOffer: buildRelicOffer(next), hanged: [] }
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
+}
+
+// the new role is used this very night, so the turns are worked out again
+function takeRelic(state: GameState, fromId: string | undefined): GameState {
+  const { relicOffer, night } = state
+  const taken = relicOffer?.candidates.find((candidate) => candidate.fromId === fromId)
+  if (!relicOffer?.playerId || !taken || !night) return state
+  const next = { ...giveRole(state, relicOffer.playerId, taken.roleId), relicOffer: null }
+  return settleWinner(openTurn({ ...next, night: { ...night, turns: buildTurns(next) } }, 0))
 }
 
 function openTurn(state: GameState, turnIndex: number): GameState {
@@ -183,7 +204,26 @@ function lynch(state: GameState, targetId: string | undefined): GameState {
     return show(updatePlayer(state, targetId, { usedAbilities: [...usedAbilities, 'prince'] }), true)
   }
   const next = killDuringDay(state, targetId, 'lynch', 'dead')
-  return { ...show({ ...next, heirsWaiting: [...next.heirsWaiting, targetId] }), winner: findWinner(next, roleId === 'fool') }
+  const hanged = roleId === null ? next.hanged : [...next.hanged, { fromId: targetId, roleId }]
+  return { ...show({ ...next, hanged, heirsWaiting: [...next.heirsWaiting, targetId] }), winner: findWinner(next, roleId === 'fool') }
+}
+
+// a wolf leaves the hunter the ammo; anyone else costs the role, after the shot has run its course
+function shoot(state: GameState, targetId: string | undefined): GameState {
+  const shooter = getBountyShooter(state)
+  if (!shooter || targetId === undefined || !canShootAt(state, targetId)) return state
+  const target = getPlayer(state, targetId)
+  const hit = isWolf(target)
+  let next = updatePlayer(state, shooter.id, { revealed: true })
+  if (target.life === 'pending') {
+    next = announceEarly(next, targetId)
+  } else {
+    next = killDuringDay(next, targetId, 'bounty', 'dead')
+    next = { ...next, heirsWaiting: [...next.heirsWaiting, targetId] }
+  }
+  if (!hit) next = changeRole(next, shooter.id, 'villager')
+  next = updateDay({ ...next, shotRound: state.round }, { lastShot: { shooterId: shooter.id, targetId, hit } })
+  return settleWinner(next)
 }
 
 // already dead without anyone knowing, so the vote is wasted but the name comes out now

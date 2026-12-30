@@ -14,6 +14,7 @@ const WINNER_CLASSES: Record<Winner, string> = {
   solo_killer: NEUTRAL_CLASSES,
   cult_leader: NEUTRAL_CLASSES,
   lone_wolf: 'border-wolf text-wolf',
+  silver_wolf: 'border-wolf text-wolf',
   village: 'border-village text-village',
   wolf: 'border-wolf text-wolf',
 }

@@ -96,11 +96,16 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
 function PublicNotes({ player }: { player: PlayerState }) {
   const { host, day } = uiText
   const { state } = useGame()
-  if (player.life === 'dead') return <p className="text-center text-xs text-danger">{host.dead}</p>
-  const notes = [
+  const notes = player.life === 'dead' ? [] : [
     player.life === 'pending' && host.pending,
     state.day?.muted.includes(player.id) && day.muted,
     state.day?.voteless.includes(player.id) && day.voteless,
   ].filter(Boolean)
-  return notes.length > 0 && <p className="text-center text-xs text-text-2">{notes.join(', ')}</p>
+  return (
+    <>
+      {player.life === 'dead' && <p className="text-center text-xs text-danger">{host.dead}</p>}
+      {notes.length > 0 && <p className="text-center text-xs text-text-2">{notes.join(', ')}</p>}
+      {player.revealed && <p className="text-center text-xs text-text-2">{day.shot_revealed}</p>}
+    </>
+  )
 }

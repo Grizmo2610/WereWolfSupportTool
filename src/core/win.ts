@@ -24,7 +24,10 @@ export function findWinner(state: GameState, foolHanged = false): Winner | null 
   if (foolHanged) return 'fool'
   if (living.length <= 2 && has('solo_killer')) return 'solo_killer'
   if (has('cult_leader') && living.every((player) => player.inCult || player.roleId === 'cult_leader')) return 'cult_leader'
-  if (wolves.length > 0 && wolves.length >= living.length - wolves.length) {
+  // the silver wolf wins alone, and as the last wolf it does not yet count as the pack winning
+  if (living.length === 1 && has('silver_wolf')) return 'silver_wolf'
+  const loneSilver = wolves.length === 1 && wolves[0]?.roleId === 'silver_wolf'
+  if (wolves.length > 0 && !loneSilver && wolves.length >= living.length - wolves.length) {
     return wolves.length === 1 && wolves[0]?.roleId === 'lone_wolf' ? 'lone_wolf' : 'wolf'
   }
   return wolves.length === 0 && !has('solo_killer') && !has('vampire') ? 'village' : null

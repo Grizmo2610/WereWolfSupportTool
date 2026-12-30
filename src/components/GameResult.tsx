@@ -16,6 +16,7 @@ const RESULT_STYLES: Record<Winner, string> = {
   solo_killer: NEUTRAL_STYLE,
   cult_leader: NEUTRAL_STYLE,
   lone_wolf: 'border-wolf bg-wolf/10 text-wolf',
+  silver_wolf: 'border-wolf bg-wolf/10 text-wolf',
   village: 'border-village bg-village/10 text-village',
   wolf: 'border-wolf bg-wolf/10 text-wolf',
 }

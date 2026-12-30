@@ -15,6 +15,8 @@ interface BiteOutcome {
   convertedId?: string
   doomedId?: string
   doomedAs?: 'wolf'
+  // how a death is reported when the bite is not the pack's
+  cause?: 'silver_wolf'
 }
 
 interface NightOutcome {
@@ -42,7 +44,8 @@ export function resolveNight(before: GameState): { state: GameState; deaths: Dea
       next = { ...next, wolvesSickRound: state.round + 1 }
     }
     if (doomedId !== undefined) {
-      next = updatePlayer(next, doomedId, doomedAs ? { doomedRound: state.round + 1, doomedAs } : { doomedRound: state.round + 1 })
+      // a later plain bite replaces a turning wound, as death beats conversion
+      next = updatePlayer(next, doomedId, { doomedRound: state.round + 1, doomedAs })
     }
   }
   for (const { playerId } of deaths) next = markDeath(next, playerId, 'dead')
@@ -77,10 +80,10 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
   const bites = judgeBites(state, actions)
   const convertedIds: string[] = []
   const resolvedWounds: string[] = []
-  for (const { convertedId, killedId } of bites) {
-    if (convertedId !== undefined) convertedIds.push(convertedId)
+  for (const { convertedId, killedId, cause } of bites) {
+    if (convertedId !== undefined && !convertedIds.includes(convertedId)) convertedIds.push(convertedId)
     // the save and protection were judged on the player the wolves chose
-    if (killedId !== undefined) addDeath(state, causes, killedId, 'wolf')
+    if (killedId !== undefined) addDeath(state, causes, killedId, cause ?? 'wolf')
   }
   for (const { id, life, doomedRound, doomedAs } of listPlayers(state)) {
     if (doomedRound !== state.round) continue
@@ -132,11 +135,13 @@ export function isGamblerRight(state: GameState, betId: string): boolean {
 function judgeBites(state: GameState, actions: NightActions): BiteOutcome[] {
   const action = actions.wolf_pack
   const limit = state.doubleBiteRound === state.round ? 2 : 1
-  if (!action) return []
-  const targetIds = action.targetIds.slice(0, limit)
+  const targetIds = action?.targetIds.slice(0, limit) ?? []
   // the extra bite comes last, so it is never the one the alpha converts
-  if (action.extraBite !== undefined) targetIds.push(action.extraBite)
-  return targetIds.map((id, index) => judgeBite(state, actions, id, index === 0 && action.convert === true))
+  if (action?.extraBite !== undefined) targetIds.push(action.extraBite)
+  const bites = targetIds.map((id, index) => judgeBite(state, actions, id, index === 0 && action?.convert === true))
+  const [huntedId] = actions.silver_wolf?.targetIds ?? []
+  if (huntedId !== undefined) bites.push({ ...judgeBite(state, actions, huntedId, false), cause: 'silver_wolf' })
+  return bites
 }
 
 function judgeBite(state: GameState, actions: NightActions, targetId: string, convert: boolean): BiteOutcome {

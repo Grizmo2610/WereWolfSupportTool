@@ -1,11 +1,14 @@
+import { useState } from 'react'
+
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { getPlayer, isInPlay } from '../../core/players.ts'
-import type { DayState, Death, GameState } from '../../core/types.ts'
+import type { DayState, Death, GameState, ShotResult } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
+import { BountyShotPanel } from './BountyShotPanel.tsx'
 import { DiscussionTimer } from './DiscussionTimer.tsx'
 import { Narration } from './Narration.tsx'
 import { StickyActions } from './StickyActions.tsx'
@@ -16,23 +19,34 @@ export function DayView({ day }: { day: DayState }) {
   const { host, day: text } = uiText
   const { game, state } = useGame()
   const dispatch = useGameStore((store) => store.dispatch)
+  const [shotPanelOpen, setShotPanelOpen] = useState(false)
   const canVoteAgain = day.lynchesLeft > 0
+  const canOpenShotPanel = !state.winner && !day.lastShot && (state.setup.roleCounts.bounty_hunter ?? 0) > 0
+  if (canOpenShotPanel && shotPanelOpen) return <BountyShotPanel onClose={() => setShotPanelOpen(false)} />
+
+  const readAloud = getDayLines(state, day)
 
   return (
     <section>
       <h1 className="mb-5 font-display text-3xl font-extrabold">{format(host.day, { round: state.round })}</h1>
-      {!state.winner && day.step !== 'result' && <DayEffects day={day} />}
-      {day.step === 'announce' && (
-        <>
-          <ReadAloud lines={[text.wake, ...getDeathLines(state, day.announced)]} />
-          {!state.winner && (
-            <StickyActions>
-              <Button className="col-span-2" onClick={() => dispatch({ type: 'start_discussion' })}>{text.start_discussion}</Button>
-            </StickyActions>
-          )}
-        </>
+      {canOpenShotPanel && (
+        <Button tone="secondary" className="mb-6" onClick={() => setShotPanelOpen(true)}>{text.open_shot}</Button>
       )}
-      {day.step === 'discuss' && (
+      {!state.winner && day.step !== 'result' && <DayEffects day={day} />}
+      {readAloud.length > 0 && <ReadAloud lines={readAloud} />}
+      {day.lastShot && (
+        <aside className="my-6 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3">
+          <h2 className="font-bold text-warning">{text.shot_host_only}</h2>
+          <p className="mt-1">{day.lastShot.hit ? text.shot_hit : text.shot_miss}</p>
+        </aside>
+      )}
+      {(day.lastShot || day.step === 'result') && <WaitingDeaths />}
+      {day.step === 'announce' && !state.winner && (
+        <StickyActions>
+          <Button className="col-span-2" onClick={() => dispatch({ type: 'start_discussion' })}>{text.start_discussion}</Button>
+        </StickyActions>
+      )}
+      {day.step === 'discuss' && !state.winner && (
         <>
           <h2 className="mb-4 text-xl font-bold">{text.discussion}</h2>
           <DiscussionTimer id={`${game.id}-${state.round}`} seconds={state.setup.discussionSeconds} />
@@ -41,19 +55,13 @@ export function DayView({ day }: { day: DayState }) {
           </StickyActions>
         </>
       )}
-      {day.step === 'vote' && <VotePanel />}
-      {day.step === 'result' && (
-        <>
-          <ReadAloud lines={[getLynchLine(state, day)]} />
-          <WaitingDeaths />
-          {!state.winner && (
-            <StickyActions>
-              <Button className="col-span-2" onClick={() => dispatch({ type: canVoteAgain ? 'start_vote' : 'start_night' })}>
-                {canVoteAgain ? text.second_vote : text.to_night}
-              </Button>
-            </StickyActions>
-          )}
-        </>
+      {day.step === 'vote' && !state.winner && <VotePanel />}
+      {day.step === 'result' && !state.winner && (
+        <StickyActions>
+          <Button className="col-span-2" onClick={() => dispatch({ type: canVoteAgain ? 'start_vote' : 'start_night' })}>
+            {canVoteAgain ? text.second_vote : text.to_night}
+          </Button>
+        </StickyActions>
       )}
       {state.winner && <WinnerPanel winner={state.winner} />}
     </section>
@@ -82,12 +90,13 @@ function DayEffects({ day }: { day: DayState }) {
 }
 
 function WaitingDeaths() {
-  const { waiting, waiting_hint: hint } = uiText.day
+  const { waiting, waiting_hint: hint, shot_host_only } = uiText.day
   const { state } = useGame()
   if (state.pendingDeaths.length === 0) return null
   const names = state.pendingDeaths.map(({ playerId }) => getPlayer(state, playerId).name).join(', ')
   return (
-    <aside className="mt-6 rounded-xl border border-line-strong bg-surface-2 px-4 py-3">
+    <aside className="my-6 rounded-xl border border-line-strong bg-surface-2 px-4 py-3 wrap-anywhere">
+      {state.winner && state.day?.lastShot && <h2 className="mb-1 text-sm font-semibold text-text-2">{shot_host_only}</h2>}
       <p className="text-base font-semibold">{format(waiting, { names })}</p>
       {!state.winner && <p className="mt-1 text-sm text-text-2">{hint}</p>}
     </aside>
@@ -101,6 +110,25 @@ function ReadAloud({ lines }: { lines: string[] }) {
       {lines.map((line) => <Narration key={line} text={line} />)}
     </div>
   )
+}
+
+function getDayLines(state: GameState, day: DayState): string[] {
+  const lines: string[] = []
+  if (day.step === 'announce') lines.push(uiText.day.wake, ...getDeathLines(state, day.announced))
+  if (day.step === 'result') lines.push(getLynchLine(state, day))
+  if (day.lastShot) lines.push(getShotLine(state, day.lastShot))
+  return lines
+}
+
+function getShotLine(state: GameState, shot: ShotResult): string {
+  const { shot_public, shot_public_with_role } = uiText.day
+  const shooter = getPlayer(state, shot.shooterId).name
+  const { name: target, roleId } = getPlayer(state, shot.targetId)
+  // The shot victim keeps their role for the rest of this day.
+  if (state.setup.options.reveal_role_on_death && roleId !== null) {
+    return format(shot_public_with_role, { shooter, target, role: getRoleText(roleId).name })
+  }
+  return format(shot_public, { shooter, target })
 }
 
 function getDeathLines(state: GameState, deaths: Death[]): string[] {

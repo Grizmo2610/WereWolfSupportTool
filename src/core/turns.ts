@@ -8,7 +8,7 @@ const PACK_ROLE_IDS: RoleId[] = [
 ]
 
 const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
-  'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler', 'rust_guard',
+  'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler', 'rust_guard', 'bounty_hunter', 'relic_keeper',
 ]
 
 const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
@@ -23,6 +23,7 @@ const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
 const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
   target('stand_in'),
   { id: 'wolf_pack', roles: PACK_ROLE_IDS, kind: 'target', targetCount: 1 },
+  target('silver_wolf'),
   target('guard'),
   target('priest', { oncePerGame: true }),
   target('seer'),
@@ -60,8 +61,10 @@ export function buildTurns(state: GameState): NightTurn[] {
 }
 
 function listTurns(state: GameState): NightTurn[] {
-  if (state.round > 1) return EVERY_NIGHT_TURNS.filter((turn) => turn.id !== 'red_hood' || isGrandmotherDead(state))
-  const turns = [...FIRST_NIGHT_TURNS, ...EVERY_NIGHT_TURNS.filter((turn) => turn.kind !== 'draw')]
+  // the silver wolf hunts alone on even nights only
+  const everyNight = EVERY_NIGHT_TURNS.filter((turn) => turn.id !== 'silver_wolf' || state.round % 2 === 0)
+  if (state.round > 1) return everyNight.filter((turn) => turn.id !== 'red_hood' || isGrandmotherDead(state))
+  const turns = [...FIRST_NIGHT_TURNS, ...everyNight.filter((turn) => turn.kind !== 'draw')]
   if (state.setup.mode === 'no-card') return turns
 
   // with cards, a result that depends on every role has to wait until all of them are known

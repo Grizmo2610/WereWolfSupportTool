@@ -21,20 +21,27 @@ import { ResetPass } from './ResetPass.tsx'
 type Panel = 'menu' | 'log' | 'players' | 'edit_seats' | 'reset_pass'
 
 export function HostBar() {
-  const { host, handover } = uiText
+  const { host, handover, relic } = uiText
   const { game, state } = useGame()
   const { undo, dispatch, handOver, leave } = useGameStore.getState()
   const [panel, setPanel] = useState<Panel | null>(null)
   const [cancelling, setCancelling] = useState(false)
   const undoLine = describeUndo(game)
+  const relicOfferOpen = state.relicOffer !== null
+  const hideUndoDetails = relicOfferOpen || (undoLine?.kind === 'relic' && !undoLine.skipped)
+  const undoLabel = hideUndoDetails
+    ? relic.undo
+    : undoLine ? format(host.undo, { step: getLogText(undoLine) }) : host.nothing_to_undo
+  // The host turns the phone toward the Relic Keeper during the offer.
+  const hideLogAndMenu = isResultShown(state) || relicOfferOpen
   const close = () => setPanel(null)
 
   return (
     <div className="mb-6 flex flex-wrap items-stretch gap-2 border-b border-line pb-3">
       <Button tone="secondary" className="order-last w-full py-2 text-sm sm:order-none sm:w-auto sm:min-w-0 sm:flex-1" disabled={!undoLine} onClick={undo}>
-        {undoLine ? format(host.undo, { step: getLogText(undoLine) }) : host.nothing_to_undo}
+        {undoLabel}
       </Button>
-      {!isResultShown(state) && (
+      {!hideLogAndMenu && (
         <>
           <Button tone="secondary" className="flex-1 sm:flex-none" onClick={() => setPanel('log')}>{host.log}</Button>
           <Button tone="secondary" aria-label={host.menu} onClick={() => setPanel('menu')}>&#9776;</Button>

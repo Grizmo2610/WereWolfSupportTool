@@ -27,8 +27,4 @@ export function getFaction(roleId: RoleId): Faction {
   return NEUTRAL_ROLES.has(roleId) ? 'neutral' : 'village'
 }
 
-export const HIDDEN_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>([
-  'vampire',
-  // not playable until their rules, screens and texts are in place
-  'bounty_hunter', 'relic_keeper', 'silver_wolf',
-])
+export const HIDDEN_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['vampire'])

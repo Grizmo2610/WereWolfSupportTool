@@ -374,7 +374,7 @@ stand_in:
   short: "Mỗi đêm chọn một người. Chuyện xảy đến với họ trong đêm sẽ đổ sang bạn."
   skill: "Bạn chỉ một người khác hoặc bỏ qua lượt. Trong đêm đó, những gì đáng lẽ xảy ra với người ấy sẽ xảy ra với bạn: bị cắn, bị độc, bị giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, bị Thợ Săn đánh dấu hay Khủng Bố nổ. Bạn nhận hết mọi đòn."
   when: "Mỗi đêm, khi quản trò gọi bạn dậy."
-  limit: "Người được chọn chết theo người yêu thì bạn không chết thay. Bạn không thay khi người đó bị treo hoặc bị Xạ Thủ bắn. Không được chọn lại người của đêm trước. Người được chọn được bảo vệ hoặc cứu thì không ai chết, còn che hay cứu bạn thì không chặn được đòn chuyển sang. Khi đang thế thân, đòn nhắm vào chính bạn không giết được bạn. Tiên Tri vẫn soi ra người được chọn."
+  limit: "Người được chọn chết theo người yêu thì bạn không chết thay. Bạn không thay khi người đó bị treo hoặc bị Xạ Thủ bắn. Không được chọn lại người của đêm trước. Người được chọn được bảo vệ hoặc cứu thì không ai chết, còn che hay cứu bạn thì không chặn được đòn chuyển sang. Khi đang thế thân, đòn hay tác dụng nhắm vào chính bạn đều vô hiệu. Tiên Tri vẫn soi ra người được chọn."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Người Thế Thân hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ cho quản trò một người bạn muốn thế thân đêm nay."
   sleep: "Người Thế Thân hãy nhắm mắt lại đi ngủ."
@@ -382,7 +382,7 @@ stand_in:
 rust_guard:
   name: "Vệ Binh Gươm Mẻ"
   short: "Nếu bị đàn Sói cắn chết, bạn để lại vết thương chết chậm cho một con Sói."
-  skill: "Khi đàn Sói cắn chết bạn, con Sói còn sống đầu tiên tính từ ghế của bạn theo hướng số ghế giảm sẽ mang vết thương. Con Sói đó vẫn hành động đến hết đêm kế tiếp rồi chết."
+  skill: "Khi bạn chết vì đòn cắn của Sói, kể cả đòn săn riêng của Sói Bạc, con Sói còn sống đầu tiên tính từ ghế của bạn theo hướng số ghế giảm sẽ mang vết thương. Con Sói đó vẫn hành động đến hết đêm kế tiếp rồi chết."
   when: "Tự động xảy ra khi bạn bị đàn Sói cắn chết trong đêm."
   limit: "Chết vì nguyên nhân khác thì không gây vết thương. Vết thương theo người, dù người đó đổi vai."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."

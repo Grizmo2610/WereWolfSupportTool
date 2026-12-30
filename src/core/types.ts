@@ -4,9 +4,9 @@ import type { RoleId } from './roles/roleIds.ts'
 export type GameMode = 'no-card' | 'with-card'
 export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
-export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'wolf' | 'village'
+export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village'
 export type DeathCause =
-  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust'
+  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty'
 
 export type RoleCounts = Partial<Record<RoleId, number>>
 
@@ -79,6 +79,9 @@ export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
   | { type: 'start_discussion' }
   | { type: 'start_vote' }
   | { type: 'lynch' }
+  | { type: 'bounty_shot' }
+  | { type: 'relic_take' }
+  | { type: 'relic_skip' }
   | { type: 'reorder_seats'; data: { seatOrder: string[] } }
   | { type: 'end_game' }
   | { type: 'cancel_game' }
@@ -113,6 +116,8 @@ export interface PlayerState {
   // the night at whose end a rusty blade wound kills
   rustRound?: number
   lastStoodFor?: { targetId: string; round: number }
+  // the table has seen this player's card
+  revealed?: boolean
 }
 
 export interface Death {
@@ -163,6 +168,25 @@ export interface DayState {
   voteless: string[]
   lynchesLeft: number
   lastLynch: LynchResult | null
+  lastShot?: ShotResult
+}
+
+// hit: the target was a wolf, so the ammo is kept
+export interface ShotResult {
+  shooterId: string
+  targetId: string
+  hit: boolean
+}
+
+export interface RelicCandidate {
+  fromId: string
+  roleId: RoleId
+}
+
+// no candidates means a fake call, and playerId is null when nobody alive holds the card
+export interface RelicOffer {
+  playerId: string | null
+  candidates: RelicCandidate[]
 }
 
 export interface LynchResult {
@@ -191,6 +215,12 @@ export interface GameState {
   wolvesSickRound: number | null
   doubleLynchRound: number | null
   doubleBiteRound: number | null
+  // the round of the last bounty shot
+  shotRound: number | null
+  // players hanged today with the role they died with
+  hanged: RelicCandidate[]
+  // the relic keeper's call, which comes before the night turns
+  relicOffer: RelicOffer | null
   // new roles the holders have not seen yet
   notices: RoleNotice[]
   bonus: { playerId: string; turn: NightTurn } | null
