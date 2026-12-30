@@ -51,7 +51,7 @@ Bảo cả làng nhắm mắt, rồi bấm **Bắt đầu đêm 1**. Mỗi role 
 Một số lượt khác đi:
 
 - **Có bài, đêm 1:** ai mở mắt thì bấm tên người đó, rồi bấm **Gán** (tên role). Người chưa được gán là Dân thường.
-- **Đàn Sói:** khi còn Sói Đầu Đàn chưa dùng kỹ năng, có ô **Dùng kỹ năng Sói Đầu Đàn**. Đêm sau khi Sói Con chết, đàn Sói được chọn tối đa 2 người.
+- **Đàn Sói:** khi còn Sói Đầu Đàn chưa dùng kỹ năng, có ô **Dùng kỹ năng Sói Đầu Đàn**. Đêm sau khi Sói Con chết, đàn Sói được chọn tối đa 2 người, trừ khi ván chọn cho làng treo 2 người. App nhắc riêng bạn. Báo cho đàn Sói bằng ký hiệu tay, đừng nói thành tiếng.
 - **Phù Thủy:** chọn **Cứu** hoặc **Độc** rồi chọn người.
 - **Con Bạc, và Khăn Đỏ khi Bà Ngoại đã chết:** bấm **Xem kết quả**, app tự chọn ngẫu nhiên. Kết quả của Con Bạc không cần báo cho người chơi.
 - **Cupid:** sau khi chọn, chạm vai hai người để họ mở mắt nhận ra nhau.

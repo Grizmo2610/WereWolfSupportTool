@@ -51,6 +51,7 @@ Bổ sung 29/12/2026.
 ## Thời điểm đổi vai
 
 - Ván mới lưu `roleChangesAtNight` cùng thiết lập. Thay đổi chờ đến đầu đêm được suy ra khi phát lại chuỗi sự kiện, nên tải lại và hoàn tác giữ đúng thời điểm áp dụng.
-- Ván cũ thiếu trường này phát lại theo luật đổi vai tại thời điểm được ghi. Khi tiếp tục ván cũ, app chỉ hiện thông báo riêng vào ban đêm.
+- Ván mới lưu `options.wolf_cub_lynch`. Ván cũ thiếu trường này nghĩa là dùng luật cũ: Sói Con chết thì làng được treo 2 người. Khi mở ván đã lưu, không điền giá trị mặc định cho trường này.
+- Ván cũ thiếu `roleChangesAtNight` phát lại theo luật đổi vai tại thời điểm được ghi. Khi tiếp tục ván cũ, app chỉ hiện thông báo riêng vào ban đêm.
 - Ván mới lưu thêm `delayedBites: true`. Trường này bật luật vết cắn và thứ tự đổi vai đầu đêm ở `03` mục 15 và 16. Vết cắn và người chờ hóa Sói cũng được suy ra khi phát lại, không lưu riêng.
 - Ván thiếu `delayedBites` phát lại và chơi tiếp theo luật vết cắn và thứ tự đổi vai cũ, kể cả ván đã có `roleChangesAtNight`.
