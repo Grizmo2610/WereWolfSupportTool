@@ -222,3 +222,44 @@ Còn chờ:
 - App chỉ nhắc quản trò, không đưa Sói Con vào phần đọc cho cả làng. Quản trò báo cho đàn Sói bằng ký hiệu tay.
 - Sói Con chết theo người khác vào ban ngày và còn chờ công bố: đêm đó vẫn thức cùng đàn (mục 5), và đàn Sói vẫn được cắn 2 người. Không cần chờ công bố.
 - Chỉ công bố tác dụng của Sói Con cho cả làng khi ván dùng biến thể làng treo 2 người. Luật cắn 2 người thì không công bố.
+
+## 18. Bảy vai bổ sung
+
+### Sói Cuồng Săn
+
+- Đề xuất dùng một lần mỗi ván trong lượt Đàn Sói để chọn thêm một người còn sống khác phe Sói. Chốt lượt với đòn cắn thêm thì mất kỹ năng, kể cả khi mục tiêu được bảo vệ hoặc cứu.
+- Đề xuất cộng với đêm được cắn thêm do Sói Con chết, tối đa ba mục tiêu khác nhau. Đòn thêm là đòn cắn thường. Khi đàn Sói mất lượt do nhiễm bệnh thì không thể kích hoạt kỹ năng.
+
+### Xạ Thủ Lĩnh Thưởng
+
+- Khi còn sống và còn đạn, có thể ra hiệu cho quản trò ở bất kỳ bước ban ngày nào trước khi ván kết thúc. Công khai vai Xạ Thủ khi dùng lần đầu. Quản trò xác nhận người được chỉ định. Xét phe thật tại thời điểm bắn, nên Con Lai được tính là Dân làng.
+- Bắn Sói thì giữ đạn. Bắn người ngoài phe Sói thì hết đạn và chuyển thành Dân thường. Cả hai trường hợp đều xử lý đòn bắn và chuỗi chết liên quan trước khi xét thắng.
+- Tối đa một phát mỗi ngày. Bắn trúng Sói thì giữ đạn và sớm nhất được bắn lại vào ngày hôm sau.
+
+### Người Thế Thân
+
+- Đề xuất mỗi đêm chọn một người còn sống khác mình. Lựa chọn có hiệu lực trong đêm đó và ngày kế tiếp. Khi vào đêm mới thì hết hiệu lực.
+- Đề xuất mỗi lần chọn chịu thay đòn có tác dụng đầu tiên. Xét bảo vệ và bình cứu trước khi thế thân. Người được chọn thoát đòn đó, Người Thế Thân chết thay. Đòn sau vẫn có thể trúng mục tiêu ban đầu.
+- Đề xuất tính các đòn tấn công trực tiếp bất kể người ra đòn, gồm cắn, độc, đòn giết ban đêm và phát bắn của Xạ Thủ. Bỏ phiếu treo, chết theo người yêu, tự chết và vết thương có từ đêm trước nằm ngoài kỹ năng này.
+
+### Vệ Binh Gươm Mẻ
+
+- Kích hoạt nếu đàn Sói cắn chết Vệ Binh trong đêm N. Sói mang vết thương tiếp tục hành động trong ngày N và đêm N+1. Nếu vẫn còn sống, chết cuối đêm N+1 và được công bố sáng N+1.
+- Đề xuất vết thương theo người, kể cả khi người đó đổi vai. Bình cứu có thể cứu trong đêm vết thương đến hạn, theo luật bình cứu hiện có.
+- Từ ghế Vệ Binh, đi theo hướng số ghế giảm và vòng từ ghế đầu về ghế cuối. Bỏ qua người không phải Sói và người đã chết. Dừng ở con Sói còn sống đầu tiên. Nếu đi hết vòng mà không gặp con Sói nào còn sống, không ai mang vết thương.
+
+### Người Nhặt Di Vật
+
+- Sau khi có người thực sự chết do treo, Người Nhặt Di Vật còn sống và không thuộc cặp do Cupid ghép có thể công khai thẻ cũ để nhận vai của đúng người bị treo. Người chết theo và Hoàng Tử được tha không tạo lượt nhận vai.
+- Đề xuất nhận đúng vai tại thời điểm người bị treo chết. Thẻ mới được xem riêng. Người nhận có kỹ năng như mới, theo quy ước kế thừa hiện tại.
+- Đề xuất quản trò cho dùng hoặc bỏ qua trước khi chốt thắng của lượt treo, vì vai nhận được có thể làm đổi phe.
+
+### Người Đọc Dấu
+
+- Mỗi đêm có thể soi một nhóm gồm đúng ba người còn sống khác nhau. Quản trò chỉ báo có ít nhất một Sói hay không, tính theo phe thật như Thám Tử. Có Sói thì đêm sau vẫn được dùng. Không có Sói thì mất kỹ năng tới hết ván. Bỏ qua không làm mất kỹ năng.
+- Chọn một người còn sống làm vị trí giữa. Hai người còn lại là hàng xóm còn sống gần nhất ở mỗi phía theo vòng ghế hiện tại. Nếu không đủ ba người khác nhau thì không soi được.
+
+### Sói Bạc
+
+- Đi săn cùng đàn mỗi đêm. Đề xuất gọi săn riêng vào các đêm chẵn, bắt đầu từ đêm 2. Chọn một người còn sống khác mình và có thể chọn cả Sói. Đòn săn riêng vẫn có thể dùng khi đàn bỏ qua lượt săn.
+- Chỉ thắng riêng khi còn sống một mình. Đề xuất khi Sói Bạc còn sống cùng người khác, điều kiện ngang quân số của đàn chưa kết thúc ván. Sói Bạc vẫn tính là Sói khi bị soi và khi xét mục tiêu của lượt săn chung.

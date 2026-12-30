@@ -8,6 +8,8 @@
 
 ### Tài liệu
 
+- Bổ sung bảy mặt thẻ SVG, tên, phe và luật dự kiến trong tài liệu Nhân vật.
+- Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
 - Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.
 
 ## [0.1.1] — 2026-12-30

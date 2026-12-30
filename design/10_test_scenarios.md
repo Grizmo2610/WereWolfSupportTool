@@ -359,3 +359,26 @@ Ván 10 người. An là Sói Con, Dũng là Sói Đầu Đàn, Khoa là Sói, C
 | R10 | Bật "Phù Thủy được báo người bị cắn". Ngày 1 treo An. Đêm 2 cắn Hà và Lan | Lượt Phù Thủy hiện tên cả Hà và Lan |
 | R11 | Ở R1, hoàn tác lần chốt đêm 2, tải lại trang rồi chốt lại | Kết quả không đổi |
 | R12 | Mở tiếp ván lưu trước khi đổi luật, trong đó Sói Con vừa chết | Đêm kế tiếp chỉ cắn 1 người. Ngày hôm sau được treo 2 người như luật cũ |
+
+## 18. Bảy vai bổ sung
+
+Các kịch bản ở mục này dành cho bước triển khai kỹ năng sau khi hoàn thành thẻ.
+
+Dùng ván mẫu có bài, trừ khi ghi khác. Vai ghi trong cột **Chuẩn bị** thay cho vai mặc định của người đó.
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| S1 | An là Sói Cuồng Săn | Đêm 1, bật kỹ năng trong lượt Đàn Sói, chọn Bình và Chi rồi chốt đêm. Sang đêm 2 | Bình và Chi chết. Đêm 2 đàn chỉ được cắn một người và An đã mất kỹ năng. |
+| S2 | Ván 10 người ở mục 17. Dũng là Sói Cuồng Săn | Ngày 1 treo An là Sói Con. Đêm 2 bật kỹ năng của Dũng, chọn Hà, Lan và Nam rồi chốt đêm | Đàn chọn được ba người khác nhau và cả ba chết. Đêm sau đàn trở lại một đòn. |
+| S3 | An là Xạ Thủ Lĩnh Thưởng, Khoa là Sói, Bình là Con Lai | Ngày 1 bắn Dũng. Thử bắn tiếp khi vẫn trong ngày 1. Ngày 2 bắn Bình | Vai Xạ Thủ của An được công khai khi bắn lần đầu. Dũng chết, An còn đạn nhưng không bắn tiếp trong ngày 1. Bình chết ở ngày 2, An thành Dân thường. |
+| S4 | An là Người Thế Thân | Đêm 1 An chọn Bình. Đàn Sói cắn Bình. Chốt đêm | An chết thay, Bình sống. Sáng hôm sau chỉ công bố An chết. |
+| S5 | An là Người Thế Thân, Chi là Bảo Vệ hoặc Phù Thủy | Chạy hai ván. An chọn Bình, đàn Sói cắn Bình. Ván đầu Chi bảo vệ Bình. Ván sau Chi dùng bình cứu Bình. Chốt mỗi đêm | Đòn cắn bị chặn trước khi thế thân ở cả hai ván. An và Bình đều sống. |
+| S6 | An là Người Thế Thân | Đêm 1 An chọn Bình, đàn Sói bỏ qua. Ngày 1 treo Bình | Bình chết do bị treo. An vẫn sống. |
+| S7 | An là Vệ Binh Gươm Mẻ, Lan là Sói, Minh là Dân thường | Đêm 1 đàn Sói cắn chết An. Ngày 1 không treo ai. Sang đêm 2, kiểm tra Lan vẫn được gọi cùng đàn rồi chốt đêm | Sáng 1 chỉ An chết. Vết thương đi từ ghế An qua Minh đến Lan, bỏ qua Dũng ở phía xa hơn. Lan hành động đến hết đêm 2 rồi được công bố chết sáng 2. |
+| S8 | An là Vệ Binh Gươm Mẻ, Chi là Bảo Vệ | Chi bảo vệ An khi đàn Sói cắn An đêm 1. Chốt tiếp đêm 2 sau khi đàn bỏ qua | An không chết vì đòn cắn. Sáng 2 không có Sói chết do vết thương từ An. |
+| S9 | An là Người Nhặt Di Vật, Dũng là Sói duy nhất | Đêm 1 đàn bỏ qua. Ngày 1 treo Dũng, rồi chọn cho An dùng kỹ năng | Quản trò được xử lý kỹ năng trước khi chốt thắng. Thẻ cũ của An được công khai và vai Sói mới được báo riêng. Phe Dân làng chưa thắng vì An nhận vai Sói. |
+| S10 | An là Người Nhặt Di Vật, Chi là Cupid, Khoa là Sói cùng Dũng | Cupid ghép An với Bình ở đêm 1. Ngày 1 treo Dũng | An giữ vai Người Nhặt Di Vật. Quản trò không thể cho An nhận vai từ Dũng. |
+| S11 | An là Người Đọc Dấu | Đêm 1 soi Chi. Ngày 1 treo Chi. Đêm 2 soi Bình. Đêm 3 soi Lan. Sang đêm 4 | Hai lần đầu đều có Sói. Đêm 2 bỏ qua ghế Chi đã chết nên Dũng là hàng xóm còn sống của Bình. Đêm 3 nhóm Khoa, Lan, Minh không có Sói. Đêm 4 An đã mất quyền soi. |
+| S12 | Ván 6 người. Bình là Sói thường, Dũng là Sói Bạc, những người khác là Dân thường | Đêm 1 cả đàn cắn Hà. Ngày 1 treo Khoa. Đêm 2 đàn bỏ qua và Dũng săn riêng Bình. Ngày 2 treo Chi. Đêm 3 đàn cắn An | Đêm 1 không có lượt săn riêng. Ván chưa kết thúc khi phe Sói ngang quân số sau ngày 1. Đêm 2 Dũng cắn được Bình và sáng 2 công bố Bình chết. Đêm 3 không có lượt săn riêng. Dũng thắng riêng khi là người duy nhất còn sống. |
+| S13 | Ván 8 người, không bài. Chọn bảy vai mới và một Dân thường | Phát thẻ bằng cách truyền máy. Lần lượt mở và úp cả tám thẻ | Mỗi người chỉ xem được thẻ của mình. Cả bảy thẻ mới đều có hình, tên, phe và mô tả. Các thao tác úp thẻ và chuyển máy hoạt động như cũ. |
+| S14 | Như S3 | Ngày 1 cho An bắn Dũng. Tải lại trang, mở tiếp ván, hoàn tác rồi bắn Dũng lại | Sau khi mở tiếp, Dũng vẫn chết và An đã bắn trong ngày 1. Sau khi hoàn tác, Dũng sống và An có quyền bắn. Bắn lại cho cùng kết quả. |

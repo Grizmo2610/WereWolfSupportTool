@@ -17,6 +17,7 @@ playwright-report/
 playwright/.cache/
 playwright/.auth/
 test-results/
+images/role-previews/
 
 # Biến môi trường cục bộ
 .env

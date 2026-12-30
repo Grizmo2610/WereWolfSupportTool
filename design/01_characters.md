@@ -6,57 +6,70 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 
 ## Phe Dân làng
 
-| Role | Tên tiếng Việt | Mô tả |
-|---|---|---|
-| Villager | Dân thường | Không có kỹ năng đặc biệt. Chỉ thảo luận và bỏ phiếu. |
-| Seer | Tiên Tri | Mỗi đêm chọn 1 người, biết người đó là Sói hay Dân làng. Phe Trung lập hiện là Dân làng, trừ khi bật tùy chọn hiện Trung lập. |
-| Apprentice Seer | Tiên Tri Tập Sự | Ngủ yên cho đến khi Tiên Tri thật chết — kế thừa kỹ năng của Tiên Tri. |
-| Mystic Seer | Tiên Tri Bí Ẩn | Phiên bản mạnh hơn: biết đúng role, không chỉ phe. |
-| Clairvoyant | Ngoại Cảm | Mỗi đêm chọn 2 người, biết 2 người đó có cùng phe không (không biết phe nào). |
-| Detective | Thám Tử | Dùng một lần: chọn 1 người, biết trong 3 người gồm người đó và 2 người còn sống ngồi gần nhất hai bên có ít nhất 1 Sói hay không. |
-| Guard | Bảo Vệ | Mỗi đêm bảo vệ 1 người khỏi bị Sói giết. Không được chọn cùng người 2 đêm liên tiếp. |
-| Priest | Mục Sư | Dùng một lần: làm mục tiêu miễn nhiễm hoàn toàn với đòn Sói (các nguyên nhân chết khác vẫn áp dụng). Không gỡ được vết cắn từ đêm trước. |
-| Witch | Phù Thủy | 1 bình cứu + 1 bình độc, mỗi bình dùng một lần trong cả ván. |
-| Hunter | Thợ Săn | Chỉ đêm 1: bắt buộc đánh dấu 1 mục tiêu, dấu giữ đến hết ván. Nếu Hunter chết, mục tiêu đã đánh dấu chết theo. |
-| Huntress | Nữ Thợ Săn | Dùng một lần: giết 1 người bất kỳ lúc nào trong đêm. |
-| Plague Bearer | Người Bị Bệnh | Nếu bị Sói giết, Sói bị "lây bệnh" và bỏ qua lượt giết đêm tiếp theo. |
-| Cupid | Cupid | Chỉ đêm 1: liên kết 2 người thành cặp đôi — người này chết thì người kia chết theo, bất kể phe. |
-| Terrorist | Khủng Bố | Khi chết, 2 người ngồi cạnh (theo thứ tự ghế) cũng chết theo. |
-| Halfbreed | Con Lai | Dân làng thật, nhưng Tiên Tri điều tra thấy là Sói. |
-| Cursed | Kẻ Bị Nguyền | Dân làng bình thường; nếu bị Sói cắn chết, chuyển thành Sói thay vì chết. Được bảo vệ hoặc được cứu thì vẫn là Kẻ Bị Nguyền. Chết vì nguyên nhân khác thì chết luôn. |
-| Clone | Nhân Bản | Đêm 1 chọn mục tiêu; nếu mục tiêu chết, kế thừa role của họ với kỹ năng như mới. |
-| Grandmother | Bà Ngoại | Dân làng bình thường, được ghép cặp với Khăn Đỏ. Hai người nhận ra nhau từ đêm 1. |
-| Red Hood | Khăn Đỏ | Sau khi Bà Ngoại chết, mỗi đêm biết được danh tính của 1 con Sói. |
-| Twins (×2) | Song Sinh | Nhận ra nhau từ đêm 1; thắng riêng nếu là cặp sống sót cuối cùng. |
-| Sorcerer | Pháp Sư | Mỗi đêm im lặng hóa 1 người — hôm sau người đó không được nói (vẫn được bỏ phiếu). |
-| Old Hag | Mụ Già | Mỗi đêm buộc 1 người nghỉ ngày tiếp theo (không nói, không bỏ phiếu). |
-| Prince | Hoàng Tử | Miễn nhiễm với lần bỏ phiếu trục xuất đầu tiên — bị lật bài công khai thay vì chết. |
-| Tough Youth | Thanh Niên Cứng | Nếu bị Sói cắn, chết vào cuối đêm kế tiếp thay vì ngay lập tức. Bị cắn bằng kỹ năng của Sói Đầu Đàn thì giữ vai hết đêm kế tiếp, sang đầu đêm sau đó mới thành Sói. Bình cứu gỡ được vết cắn trong cả hai đêm. |
-| Gambler | Con Bạc | Mỗi đêm (trừ đêm 1): nhắm ngẫu nhiên 1 người — nếu là Sói người đó chết; nếu không, Gambler chết. |
-| Drunkard | Bợm Nhậu | Dân làng bình thường; từ đêm 2 có xác suất ngẫu nhiên "tỉnh rượu" và nhận role mới ngẫu nhiên. |
-
----
+| Role | Tên tiếng Việt | Mô tả | Thẻ nhân vật | Ngày update | Trạng thái |
+|---|---|---|:---:|---|---|
+| Villager | Dân thường | Không có kỹ năng đặc biệt. Chỉ thảo luận và bỏ phiếu. | <img src="../assets/roles/villager.svg" alt="Thẻ Dân thường" width="96"> | 29/12/2026 | Hiện tại |
+| Seer | Tiên Tri | Mỗi đêm chọn 1 người, biết người đó là Sói hay Dân làng. Phe Trung lập hiện là Dân làng, trừ khi bật tùy chọn hiện Trung lập. | <img src="../assets/roles/seer.svg" alt="Thẻ Tiên Tri" width="96"> | 30/12/2026 | Hiện tại |
+| Apprentice Seer | Tiên Tri Tập Sự | Ngủ yên cho đến khi Tiên Tri thật chết — kế thừa kỹ năng của Tiên Tri. | <img src="../assets/roles/apprentice_seer.svg" alt="Thẻ Tiên Tri Tập Sự" width="96"> | 30/12/2026 | Hiện tại |
+| Mystic Seer | Tiên Tri Bí Ẩn | Phiên bản mạnh hơn: biết đúng role, không chỉ phe. | <img src="../assets/roles/mystic_seer.svg" alt="Thẻ Tiên Tri Bí Ẩn" width="96"> | 30/12/2026 | Hiện tại |
+| Clairvoyant | Ngoại Cảm | Mỗi đêm chọn 2 người, biết 2 người đó có cùng phe không (không biết phe nào). | <img src="../assets/roles/clairvoyant.svg" alt="Thẻ Ngoại Cảm" width="96"> | 29/12/2026 | Hiện tại |
+| Detective | Thám Tử | Dùng một lần: chọn 1 người, biết trong 3 người gồm người đó và 2 người còn sống ngồi gần nhất hai bên có ít nhất 1 Sói hay không. | <img src="../assets/roles/detective.svg" alt="Thẻ Thám Tử" width="96"> | 29/12/2026 | Hiện tại |
+| Guard | Bảo Vệ | Mỗi đêm bảo vệ 1 người khỏi bị Sói giết. Không được chọn cùng người 2 đêm liên tiếp. | <img src="../assets/roles/guard.svg" alt="Thẻ Bảo Vệ" width="96"> | 29/12/2026 | Hiện tại |
+| Priest | Mục Sư | Dùng một lần: làm mục tiêu miễn nhiễm hoàn toàn với đòn Sói (các nguyên nhân chết khác vẫn áp dụng). Không gỡ được vết cắn từ đêm trước. | <img src="../assets/roles/priest.svg" alt="Thẻ Mục Sư" width="96"> | 30/12/2026 | Hiện tại |
+| Witch | Phù Thủy | 1 bình cứu + 1 bình độc, mỗi bình dùng một lần trong cả ván. | <img src="../assets/roles/witch.svg" alt="Thẻ Phù Thủy" width="96"> | 30/12/2026 | Hiện tại |
+| Hunter | Thợ Săn | Chỉ đêm 1: bắt buộc đánh dấu 1 mục tiêu, dấu giữ đến hết ván. Nếu Hunter chết, mục tiêu đã đánh dấu chết theo. | <img src="../assets/roles/hunter.svg" alt="Thẻ Thợ Săn" width="96"> | 29/12/2026 | Hiện tại |
+| Huntress | Nữ Thợ Săn | Dùng một lần: giết 1 người bất kỳ lúc nào trong đêm. | <img src="../assets/roles/huntress.svg" alt="Thẻ Nữ Thợ Săn" width="96"> | 29/12/2026 | Hiện tại |
+| Plague Bearer | Người Bị Bệnh | Nếu bị Sói giết, Sói bị "lây bệnh" và bỏ qua lượt giết đêm tiếp theo. | <img src="../assets/roles/plague_bearer.svg" alt="Thẻ Người Bị Bệnh" width="96"> | 29/12/2026 | Hiện tại |
+| Cupid | Cupid | Chỉ đêm 1: liên kết 2 người thành cặp đôi — người này chết thì người kia chết theo, bất kể phe. | <img src="../assets/roles/cupid.svg" alt="Thẻ Cupid" width="96"> | 29/12/2026 | Hiện tại |
+| Terrorist | Khủng Bố | Khi chết, 2 người ngồi cạnh (theo thứ tự ghế) cũng chết theo. | <img src="../assets/roles/terrorist.svg" alt="Thẻ Khủng Bố" width="96"> | 29/12/2026 | Hiện tại |
+| Halfbreed | Con Lai | Dân làng thật, nhưng Tiên Tri điều tra thấy là Sói. | <img src="../assets/roles/halfbreed.svg" alt="Thẻ Con Lai" width="96"> | 29/12/2026 | Hiện tại |
+| Cursed | Kẻ Bị Nguyền | Dân làng bình thường; nếu bị Sói cắn chết, chuyển thành Sói thay vì chết. Được bảo vệ hoặc được cứu thì vẫn là Kẻ Bị Nguyền. Chết vì nguyên nhân khác thì chết luôn. | <img src="../assets/roles/cursed.svg" alt="Thẻ Kẻ Bị Nguyền" width="96"> | 30/12/2026 | Hiện tại |
+| Clone | Nhân Bản | Đêm 1 chọn mục tiêu; nếu mục tiêu chết, kế thừa role của họ với kỹ năng như mới. | <img src="../assets/roles/clone.svg" alt="Thẻ Nhân Bản" width="96"> | 30/12/2026 | Hiện tại |
+| Grandmother | Bà Ngoại | Dân làng bình thường, được ghép cặp với Khăn Đỏ. Hai người nhận ra nhau từ đêm 1. | <img src="../assets/roles/grandmother.svg" alt="Thẻ Bà Ngoại" width="96"> | 29/12/2026 | Hiện tại |
+| Red Hood | Khăn Đỏ | Sau khi Bà Ngoại chết, mỗi đêm biết được danh tính của 1 con Sói. | <img src="../assets/roles/red_hood.svg" alt="Thẻ Khăn Đỏ" width="96"> | 29/12/2026 | Hiện tại |
+| Twins (×2) | Song Sinh | Nhận ra nhau từ đêm 1; thắng riêng nếu là cặp sống sót cuối cùng. | <img src="../assets/roles/twin.svg" alt="Thẻ Song Sinh" width="96"> | 29/12/2026 | Hiện tại |
+| Sorcerer | Pháp Sư | Mỗi đêm im lặng hóa 1 người — hôm sau người đó không được nói (vẫn được bỏ phiếu). | <img src="../assets/roles/sorcerer.svg" alt="Thẻ Pháp Sư" width="96"> | 29/12/2026 | Hiện tại |
+| Old Hag | Mụ Già | Mỗi đêm buộc 1 người nghỉ ngày tiếp theo (không nói, không bỏ phiếu). | <img src="../assets/roles/old_hag.svg" alt="Thẻ Mụ Già" width="96"> | 29/12/2026 | Hiện tại |
+| Prince | Hoàng Tử | Miễn nhiễm với lần bỏ phiếu trục xuất đầu tiên — bị lật bài công khai thay vì chết. | <img src="../assets/roles/prince.svg" alt="Thẻ Hoàng Tử" width="96"> | 29/12/2026 | Hiện tại |
+| Tough Youth | Thanh Niên Cứng | Nếu bị Sói cắn, chết vào cuối đêm kế tiếp thay vì ngay lập tức. Bị cắn bằng kỹ năng của Sói Đầu Đàn thì giữ vai hết đêm kế tiếp, sang đầu đêm sau đó mới thành Sói. Bình cứu gỡ được vết cắn trong cả hai đêm. | <img src="../assets/roles/tough_youth.svg" alt="Thẻ Thanh Niên Cứng" width="96"> | 30/12/2026 | Hiện tại |
+| Gambler | Con Bạc | Mỗi đêm (trừ đêm 1): nhắm ngẫu nhiên 1 người — nếu là Sói người đó chết; nếu không, Gambler chết. | <img src="../assets/roles/gambler.svg" alt="Thẻ Con Bạc" width="96"> | 30/12/2026 | Hiện tại |
+| Drunkard | Bợm Nhậu | Dân làng bình thường; từ đêm 2 có xác suất ngẫu nhiên "tỉnh rượu" và nhận role mới ngẫu nhiên. | <img src="../assets/roles/drunkard.svg" alt="Thẻ Bợm Nhậu" width="96"> | 30/12/2026 | Hiện tại |
+| Bounty Hunter | Xạ Thủ Lĩnh Thưởng | Công khai thẻ vào ban ngày để bắn, tối đa một phát mỗi ngày. Bắn trúng Sói thì giữ đạn cho ngày sau. Bắn người ngoài phe Sói thì hết đạn và thành Dân thường. | <img src="../assets/roles/bounty_hunter.svg" alt="Thẻ Xạ Thủ Lĩnh Thưởng" width="96"> | 30/12/2026 | Đề xuất |
+| Stand-in | Người Thế Thân | Mỗi đêm chọn một người. Nếu đòn tấn công vào người đó có tác dụng, Người Thế Thân chết thay. | <img src="../assets/roles/stand_in.svg" alt="Thẻ Người Thế Thân" width="96"> | 30/12/2026 | Đề xuất |
+| Rust Guard | Vệ Binh Gươm Mẻ | Nếu bị đàn Sói cắn chết, để lại một vết thương chết chậm cho con Sói còn sống đầu tiên về phía trái. | <img src="../assets/roles/rust_guard.svg" alt="Thẻ Vệ Binh Gươm Mẻ" width="96"> | 30/12/2026 | Đề xuất |
+| Relic Keeper | Người Nhặt Di Vật | Khi có người bị treo chết, có thể công khai thẻ để lấy vai của người đó. Người đang trong cặp do Cupid ghép mất quyền dùng kỹ năng. | <img src="../assets/roles/relic_keeper.svg" alt="Thẻ Người Nhặt Di Vật" width="96"> | 30/12/2026 | Đề xuất |
+| Trail Reader | Người Đọc Dấu | Kiểm tra một người được chọn ở giữa và hai hàng xóm còn sống gần nhất của họ. Có Sói thì giữ kỹ năng. Không có Sói thì mất kỹ năng. | <img src="../assets/roles/trail_reader.svg" alt="Thẻ Người Đọc Dấu" width="96"> | 30/12/2026 | Đề xuất |
 
 ## Phe Sói
 
-| Role | Tên tiếng Việt | Mô tả |
-|---|---|---|
-| Werewolf | Sói | Thấy đồng đội Sói từ đêm 1. Mỗi đêm cùng vote chọn 1 mục tiêu cắn. |
-| Alpha Wolf | Sói Đầu Đàn | Một lần/ván: chuyển mục tiêu thành Sói thay vì giết; vô hiệu nếu mục tiêu được bảo vệ hoặc được cứu, và vẫn mất lượt kỹ năng. Thanh Niên Cứng thành Sói muộn hơn người khác 1 đêm. |
-| Wolf Cub | Sói Con | Chết trong đêm hoặc bị treo ban ngày thì đêm kế tiếp đàn Sói được cắn 2 người. Khi bật "Lộ role khi chết", quản trò có thể chọn thay bằng ngày hôm sau làng được treo 2 người. |
-| Lone Wolf | Sói Cô Độc | Hoạt động như Sói thường nhưng có điều kiện thắng riêng: là con Sói cuối cùng còn sống. |
-| Vegetarian Wolf | Sói Ăn Chay | Không tham gia vote giết; vẫn thắng cùng phe Sói. |
-| Wolf Seer | Sói Tiên Tri | Sói có kỹ năng điều tra phe như Tiên Tri. |
-| Medium | Bà Đồng | Không thức cùng đàn; bí mật theo dõi Tiên Tri — trở thành Sói Tiên Tri nếu Tiên Tri thật chết. |
-
----
+| Role | Tên tiếng Việt | Mô tả | Thẻ nhân vật | Ngày update | Trạng thái |
+|---|---|---|:---:|---|---|
+| Werewolf | Sói | Thấy đồng đội Sói từ đêm 1. Mỗi đêm cùng vote chọn 1 mục tiêu cắn. | <img src="../assets/roles/werewolf.svg" alt="Thẻ Sói" width="96"> | 30/12/2026 | Hiện tại |
+| Alpha Wolf | Sói Đầu Đàn | Một lần/ván: chuyển mục tiêu thành Sói thay vì giết; vô hiệu nếu mục tiêu được bảo vệ hoặc được cứu, và vẫn mất lượt kỹ năng. Thanh Niên Cứng thành Sói muộn hơn người khác 1 đêm. | <img src="../assets/roles/alpha_wolf.svg" alt="Thẻ Sói Đầu Đàn" width="96"> | 30/12/2026 | Hiện tại |
+| Wolf Cub | Sói Con | Chết trong đêm hoặc bị treo ban ngày thì đêm kế tiếp đàn Sói được cắn 2 người. Khi bật "Lộ role khi chết", quản trò có thể chọn thay bằng ngày hôm sau làng được treo 2 người. | <img src="../assets/roles/wolf_cub.svg" alt="Thẻ Sói Con" width="96"> | 30/12/2026 | Hiện tại |
+| Lone Wolf | Sói Cô Độc | Hoạt động như Sói thường nhưng có điều kiện thắng riêng: là con Sói cuối cùng còn sống. | <img src="../assets/roles/lone_wolf.svg" alt="Thẻ Sói Cô Độc" width="96"> | 29/12/2026 | Hiện tại |
+| Vegetarian Wolf | Sói Ăn Chay | Không tham gia vote giết; vẫn thắng cùng phe Sói. | <img src="../assets/roles/vegetarian_wolf.svg" alt="Thẻ Sói Ăn Chay" width="96"> | 29/12/2026 | Hiện tại |
+| Wolf Seer | Sói Tiên Tri | Sói có kỹ năng điều tra phe như Tiên Tri. | <img src="../assets/roles/wolf_seer.svg" alt="Thẻ Sói Tiên Tri" width="96"> | 30/12/2026 | Hiện tại |
+| Medium | Bà Đồng | Không thức cùng đàn; bí mật theo dõi Tiên Tri — trở thành Sói Tiên Tri nếu Tiên Tri thật chết. | <img src="../assets/roles/medium.svg" alt="Thẻ Bà Đồng" width="96"> | 30/12/2026 | Hiện tại |
+| Ravenous Wolf | Sói Cuồng Săn | Kích hoạt để đàn Sói được cắn thêm một mục tiêu trong đêm. | <img src="../assets/roles/ravenous_wolf.svg" alt="Thẻ Sói Cuồng Săn" width="96"> | 30/12/2026 | Đề xuất |
+| Silver Wolf | Sói Bạc | Cứ hai đêm được săn riêng và có thể chọn cả Sói. Thắng khi là người sống duy nhất. | <img src="../assets/roles/silver_wolf.svg" alt="Thẻ Sói Bạc" width="96"> | 30/12/2026 | Đề xuất |
 
 ## Phe Trung lập
 
-| Role | Tên tiếng Việt | Mô tả |
-|---|---|---|
-| Fool | Kẻ Chán Đời | Thắng một mình nếu bị trục xuất bằng vote (chỉ nguyên nhân đó mới tính). |
-| Solo Killer | Sát Nhân Đơn Độc | Giết 1 người/đêm, kể cả Sói; thắng khi là người sống sót duy nhất. |
-| Cult Leader | Chủ Giáo Phái | Mỗi đêm chiêu mộ 1 người vào giáo phái; thắng khi tất cả người sống đều là thành viên. |
-| Vampire | Ma Cà Rồng | Hút máu 1 người/đêm — cái chết chỉ được công bố sau khi cuộc họp ngày hôm sau kết thúc; vẫn có thể được cứu. *Tạm ẩn, chưa chọn được khi tạo ván (xem `03` mục 11).* |
-| Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Vết cắn ở lại với người bị cắn, không đổi theo role. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. |
+| Role | Tên tiếng Việt | Mô tả | Thẻ nhân vật | Ngày update | Trạng thái |
+|---|---|---|:---:|---|---|
+| Fool | Kẻ Chán Đời | Thắng một mình nếu bị trục xuất bằng vote (chỉ nguyên nhân đó mới tính). | <img src="../assets/roles/fool.svg" alt="Thẻ Kẻ Chán Đời" width="96"> | 29/12/2026 | Hiện tại |
+| Solo Killer | Sát Nhân Đơn Độc | Giết 1 người/đêm, kể cả Sói; thắng khi là người sống sót duy nhất. | <img src="../assets/roles/solo_killer.svg" alt="Thẻ Sát Nhân Đơn Độc" width="96"> | 29/12/2026 | Hiện tại |
+| Cult Leader | Chủ Giáo Phái | Mỗi đêm chiêu mộ 1 người vào giáo phái; thắng khi tất cả người sống đều là thành viên. | <img src="../assets/roles/cult_leader.svg" alt="Thẻ Chủ Giáo Phái" width="96"> | 29/12/2026 | Hiện tại |
+| Vampire | Ma Cà Rồng | Hút máu 1 người/đêm — cái chết chỉ được công bố sau khi cuộc họp ngày hôm sau kết thúc; vẫn có thể được cứu. | <img src="../assets/roles/vampire.svg" alt="Thẻ Ma Cà Rồng" width="96"> | 29/12/2026 | Vô hiệu hóa |
+| Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Vết cắn ở lại với người bị cắn, không đổi theo role. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. | <img src="../assets/roles/saboteur.svg" alt="Thẻ Kẻ Phá Rối" width="96"> | 30/12/2026 | Hiện tại |
+
+## Trạng thái thẻ
+
+- **TODO**. Thẻ đã chốt mô tả, lời dẫn và các nội dung cần để triển khai. Kỹ năng chưa được lập trình.
+- **Đề xuất**. Thẻ đang được xem xét và còn có thể thay đổi, dù đã có một phần hay đầy đủ nội dung.
+- **Vô hiệu hóa**. Thẻ tạm thời bị ẩn và không thể chọn trong app.
+- **Sửa đổi**. Thẻ đã phát hành chính thức, sau đó có thay đổi so với thiết kế tại mốc chuẩn.
+- **Hiện tại**. Thẻ đang được dùng và giữ thiết kế tại mốc chuẩn.
+
+Dùng v0.1.1 làm mốc cho các thẻ đã có trong bản này. Với thẻ phát hành về sau, lấy phiên bản chính thức đầu tiên có thẻ làm mốc. Cột **Ngày update** ghi ngày phát hành của lần gần nhất cập nhật vai đã phát hành, hoặc ngày cập nhật nội dung của thẻ đang chuẩn bị.

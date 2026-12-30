@@ -258,3 +258,11 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Duyệt mẫu Trang chủ cho điện thoại dọc, điện thoại ngang và máy tính.
 - [x] Tích hợp hai tranh SVG cho màn dọc và ngang. Tranh phủ kín màn hình, kể cả sau các nút.
 - [x] Kiểm tra trên web ở 320×568, 390×844, 844×390 và 1440×900. PWA tải được cả hai SVG khi tắt mạng. Bản tài nguyên Android đã build và đồng bộ.
+
+## Bảy vai bổ sung
+
+- [x] Ghi tên đề xuất, phe, kỹ năng và tương tác với luật hiện tại trong `design/01_characters.md` và `design/03_game_engine.md`.
+- [x] Chốt số phát bắn trong một ngày, cách chọn nhóm của Người Đọc Dấu và cách tìm Sói bên trái Vệ Binh.
+- [x] Thêm minh họa vector và đủ bảy mặt thẻ vào tài liệu Nhân vật.
+- [x] Cập nhật bảng Nhân vật theo mẫu sáu cột, ghi ngày cập nhật và trạng thái.
+- [ ] Triển khai kỹ năng trong app theo kịch bản S1–S14 khi tiếp tục phần luật chơi.
