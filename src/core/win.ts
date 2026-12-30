@@ -1,4 +1,4 @@
-import { isWolf, listPlayers, winsWithWolves } from './players.ts'
+import { getPlayer, isWolf, listPlayers, winsWithWolves } from './players.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import type { GameState, PlayerState, Winner } from './types.ts'
 
@@ -27,6 +27,7 @@ export function findWinner(state: GameState, foolHanged = false): Winner | null 
   if (foolHanged) return 'fool'
   const { thirdSideRules } = state.setup
   if (thirdSideRules && living.length === 0) return 'nobody'
+  if (living.some((player) => hasHoodlumWon(state, player))) return 'hoodlum'
   // the two killers cannot share a win, so they play on until one of them is gone
   if (living.length <= 2 && has('solo_killer') !== has('arsonist')) return has('solo_killer') ? 'solo_killer' : 'arsonist'
   if (has('cult_leader') && living.every((player) => player.inCult || player.roleId === 'cult_leader')) return 'cult_leader'
@@ -38,6 +39,11 @@ export function findWinner(state: GameState, foolHanged = false): Winner | null 
     return wolves.length === 1 && wolves[0]?.roleId === 'lone_wolf' ? 'lone_wolf' : 'wolf'
   }
   return wolves.length === 0 && !contested && !has('solo_killer') && !has('vampire') ? 'village' : null
+}
+
+function hasHoodlumWon(state: GameState, player: PlayerState): boolean {
+  return player.roleId === 'hoodlum' &&
+    player.hoodlumTargets?.every((id) => getPlayer(state, id).life !== 'alive') === true
 }
 
 export function listAlsoWinners(state: GameState): PlayerState[] {

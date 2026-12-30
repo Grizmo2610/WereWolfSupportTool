@@ -24,6 +24,11 @@ export function winsWithWolves(player: PlayerState): boolean {
   return isWolf(player) || player.roleId === 'traitor'
 }
 
+// the fang wolf bites on night 1 and then sleeps until no other wolf can bite
+export function isSleepingFang(state: GameState, player: PlayerState): boolean {
+  return player.roleId === 'fang_wolf' && state.round > 1 && !player.fangAwake
+}
+
 export function listHolders(state: GameState, roles: readonly RoleId[]): PlayerState[] {
   return listPlayers(state).filter((player) => player.roleId !== null && roles.includes(player.roleId))
 }
@@ -41,6 +46,9 @@ export function changeRole(state: GameState, id: string, roleId: RoleId): GameSt
     lastGuarded: undefined,
     markedTarget: undefined,
     cloneTarget: undefined,
+    hoodlumTargets: undefined,
+    seenAuras: undefined,
+    fangAwake: undefined,
     lastStoodFor: undefined,
   })
 }

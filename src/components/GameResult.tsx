@@ -20,6 +20,7 @@ const RESULT_STYLES: Record<Winner, string> = {
   village: 'border-village bg-village/10 text-village',
   wolf: 'border-wolf bg-wolf/10 text-wolf',
   arsonist: NEUTRAL_STYLE,
+  hoodlum: NEUTRAL_STYLE,
   nobody: 'border-line-strong bg-surface-2 text-text',
 }
 

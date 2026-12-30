@@ -5,12 +5,12 @@ import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from '.
 import { changeRole, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { buildRelicOffer } from './relic.ts'
 import { resolveNight } from './resolver.ts'
-import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
+import { giveRole, passOnRoles, soberUp, swapRoles, wakeFangWolves } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import { getStandIn, redirectAim } from './standIn.ts'
 import { buildTurns, getBonusTurn } from './turns.ts'
-import type { DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TurnId } from './types.ts'
+import type { ChosenSide, DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TurnId } from './types.ts'
 import { awaitsLastCouple, findWinner, settleWinner } from './win.ts'
 
 export function createInitialState(setup: GameSetup): GameState {
@@ -64,7 +64,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'notice_done':
       return settleAfterNotice(state, closeNotice(state))
     case 'bonus_action':
-      return settleAfterNotice(state, { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null })
+      return settleBonus(state, event.data.turn, { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null })
     case 'bonus_skip':
       return settleAfterNotice(state, { ...state, bonus: null })
     case 'resolve_night':
@@ -108,6 +108,7 @@ function startNight(state: GameState): GameState {
   if (!roleChangesAtNight || next.round > 1) next = soberUp(next)
   next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
   if (roleChangesAtNight && next.round > 1) next = settleWinner(next)
+  if (next.round > 1) next = wakeFangWolves(next)
   next = { ...next, relicOffer: buildRelicOffer(next), hanged: [] }
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
@@ -118,7 +119,7 @@ function takeRelic(state: GameState, fromId: string | undefined): GameState {
   const { relicOffer, night } = state
   const taken = relicOffer?.candidates.find((candidate) => candidate.fromId === fromId)
   if (!relicOffer?.playerId || !taken || !night) return state
-  const next = { ...giveRole(state, relicOffer.playerId, taken.roleId), relicOffer: null }
+  const next = wakeFangWolves({ ...giveRole(state, relicOffer.playerId, taken.roleId), relicOffer: null })
   return settleWinner(openTurn({ ...next, night: { ...night, turns: buildTurns(next) } }, 0))
 }
 
@@ -141,7 +142,13 @@ function recordAction(state: GameState, event: Extract<GameEvent, { type: 'night
   const turn = getCurrentTurn(state)
   const targetIds = turn?.kind === 'draw' ? drawTargets(state, turn) : event.targetIds
   const actions = { ...state.night.actions, [data.turn]: { ...data, actorIds, targetIds } }
-  return applyMark(updateNight(state, { actions, stage: 'done' }), data.turn, actorIds, targetIds)
+  const next = applyMark(updateNight(state, { actions, stage: 'done' }), data.turn, actorIds, targetIds)
+  return data.side === undefined ? next : takeSide(next, actorIds, data.side)
+}
+
+// the holder picks the side in person, so there is nothing to tell them later
+function takeSide(state: GameState, actorIds: string[], side: ChosenSide): GameState {
+  return actorIds.reduce((current, id) => changeRole(current, id, side === 'wolf' ? 'werewolf' : 'villager'), state)
 }
 
 // these choices already count on the night they are made
@@ -155,7 +162,15 @@ function applyMark(state: GameState, turn: TurnId, actorIds: string[], targetIds
     return updateNight(marked, { newMarks: [...(marked.night?.newMarks ?? []), actorId] })
   }
   if (turn === 'clone') return updatePlayer(state, actorId, { cloneTarget: targetId })
+  if (turn === 'hoodlum') return updatePlayer(state, actorId, { hoodlumTargets: targetIds })
+  if (turn === 'aura_seer' && targetId !== undefined) return rememberAura(state, actorId, targetId)
   return state
+}
+
+// a name already on the list only comes up again when a new cycle starts
+function rememberAura(state: GameState, seerId: string, targetId: string): GameState {
+  const seen = getPlayer(state, seerId).seenAuras ?? []
+  return updatePlayer(state, seerId, { seenAuras: seen.includes(targetId) ? [targetId] : [...seen, targetId] })
 }
 
 function closeNotice(state: GameState): GameState {
@@ -166,6 +181,11 @@ function closeNotice(state: GameState): GameState {
 
 function settleAfterNotice(before: GameState, after: GameState): GameState {
   return awaitsLastCouple(before) ? settleWinner(after) : after
+}
+
+// a late hoodlum may pick two players whose deaths already hand over the win
+function settleBonus(before: GameState, turn: TurnId, after: GameState): GameState {
+  return turn === 'hoodlum' ? settleWinner(after) : settleAfterNotice(before, after)
 }
 
 function finishNight(state: GameState): GameState {

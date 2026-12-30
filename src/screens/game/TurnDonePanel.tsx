@@ -48,7 +48,10 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
   if (turn.kind === 'meet') return <p className="text-base text-text-2">{night.met}</p>
   if (!action && turn.id === 'silver_wolf') return <p className="text-xl font-semibold">{night.silver_wolf_skipped}</p>
   if (!action) return <p className="text-xl font-semibold">{turn.id === 'stand_in' ? night.stand_in_skipped : night.skipped}</p>
-  if (action.targetIds.length === 0 && turn.kind === 'draw') return <p className="text-xl font-semibold">{night.no_wolf_left}</p>
+  if (action.side !== undefined) return <p className="text-xl font-semibold">{night[`chose_${action.side}`]}</p>
+  if (action.targetIds.length === 0 && turn.kind === 'draw') {
+    return <p className="text-xl font-semibold">{turn.id === 'aura_seer' ? night.aura_none : night.no_wolf_left}</p>
+  }
 
   const result = getTurnResult(state, turn.id, action.targetIds)
   if (result) {
@@ -91,6 +94,7 @@ const RESULT_INTROS: Record<TurnResult['kind'], string> = {
   same_side: uiText.night.pair,
   has_wolf: uiText.night.around,
   wolf_name: uiText.night.one_wolf,
+  aura: uiText.night.aura_intro,
 }
 
 function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): string {

@@ -7,7 +7,7 @@ import { format } from '../../content/format.ts'
 import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { isWolf, listPlayers } from '../../core/players.ts'
+import { isWolf, listHolders, listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
 import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -67,6 +67,8 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
     state.couples.some((couple) => couple.includes(player.id)) && host.in_couple,
     player.inCult && host.in_cult,
     player.blessed && host.blessed,
+    listHolders(state, ['hoodlum']).some((hoodlum) => hoodlum.life === 'alive' && hoodlum.hoodlumTargets?.includes(player.id)) &&
+      host.hoodlum_target,
   ].filter(Boolean)
   const hasPendingWound = player.doomedRound !== undefined && player.doomedRound >= state.round
   let woundNote

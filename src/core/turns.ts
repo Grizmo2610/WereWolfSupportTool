@@ -4,11 +4,12 @@ import type { GameState, NightTurn, TurnId } from './types.ts'
 
 const PACK_ROLE_IDS: RoleId[] = [
   'werewolf', 'alpha_wolf', 'wolf_cub', 'lone_wolf', 'vegetarian_wolf', 'wolf_seer',
-  'ravenous_wolf', 'silver_wolf',
+  'ravenous_wolf', 'silver_wolf', 'fang_wolf',
 ]
 
 const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
   'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler', 'rust_guard', 'bounty_hunter', 'relic_keeper',
+  'traitor', 'old_man',
 ]
 
 const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
@@ -18,10 +19,12 @@ const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
   { id: 'grandmother', roles: ['grandmother'], kind: 'meet', targetCount: 0 },
   { id: 'red_hood', roles: ['red_hood'], kind: 'meet', targetCount: 0 },
   target('hunter', { required: true }),
+  target('hoodlum', { targetCount: 2, required: true }),
 ]
 
 const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
   target('stand_in'),
+  { id: 'trained_wolf', roles: ['trained_wolf'], kind: 'side', targetCount: 0, required: true },
   { id: 'wolf_pack', roles: PACK_ROLE_IDS, kind: 'target', targetCount: 1 },
   target('silver_wolf'),
   target('guard'),
@@ -30,6 +33,7 @@ const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
   target('mystic_seer'),
   target('wolf_seer'),
   target('clairvoyant', { targetCount: 2 }),
+  { id: 'aura_seer', roles: ['aura_seer'], kind: 'draw', targetCount: 1 },
   target('detective', { oncePerGame: true }),
   target('trail_reader'),
   { id: 'witch', roles: ['witch'], kind: 'witch', targetCount: 1 },
@@ -49,8 +53,10 @@ function target(roleId: RoleId, extra: Partial<NightTurn> = {}): NightTurn {
 }
 
 export function buildTurns(state: GameState): NightTurn[] {
+  // a trained wolf that sides with the pack turns into a plain werewolf in the middle of night 1
   const inGame = (roleId: RoleId) =>
-    !HIDDEN_ROLE_IDS.has(roleId) && (countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0)
+    !HIDDEN_ROLE_IDS.has(roleId) && (countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0 ||
+      (roleId === 'werewolf' && countInDeck(state, 'trained_wolf') > 0))
   return listTurns(state).map((turn) => {
     const roles = turn.roles.filter(inGame)
     if (turn.id === 'wolf_pack' && state.doubleBiteRound === state.round) {
@@ -63,8 +69,10 @@ export function buildTurns(state: GameState): NightTurn[] {
 function listTurns(state: GameState): NightTurn[] {
   // the silver wolf hunts alone on even nights only
   const everyNight = EVERY_NIGHT_TURNS.filter((turn) => turn.id !== 'silver_wolf' || state.round % 2 === 0)
-  if (state.round > 1) return everyNight.filter((turn) => turn.id !== 'red_hood' || isGrandmotherDead(state))
-  const turns = [...FIRST_NIGHT_TURNS, ...everyNight.filter((turn) => turn.kind !== 'draw')]
+  if (state.round > 1) {
+    return everyNight.filter((turn) => turn.id !== 'trained_wolf' && (turn.id !== 'red_hood' || isGrandmotherDead(state)))
+  }
+  const turns = [...FIRST_NIGHT_TURNS, ...everyNight.filter((turn) => turn.id !== 'gambler' && turn.id !== 'red_hood')]
   if (state.setup.mode === 'no-card') return turns
 
   // with cards, a result that depends on every role has to wait until all of them are known
@@ -77,7 +85,7 @@ function listTurns(state: GameState): NightTurn[] {
 }
 
 function listLateTurns(state: GameState): ReadonlySet<TurnId> {
-  const late: TurnId[] = ['mystic_seer', 'clairvoyant']
+  const late: TurnId[] = ['mystic_seer', 'clairvoyant', 'aura_seer']
   return new Set(state.setup.options.seer_sees_neutral ? ['seer', 'wolf_seer', ...late] : late)
 }
 

@@ -35,6 +35,5 @@ export function getFaction(roleId: RoleId): Faction {
 export const HIDDEN_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>([
   'vampire',
   // declared ahead of their rules; each one leaves this list once it is playable
-  'mayor', 'aura_seer', 'monk', 'old_man', 'ghost', 'spirit_caller', 'scapegoat', 'tamer', 'trained_wolf',
-  'fang_wolf', 'traitor', 'hoodlum', 'arsonist',
+  'mayor', 'monk', 'ghost', 'spirit_caller', 'scapegoat', 'tamer', 'arsonist',
 ])

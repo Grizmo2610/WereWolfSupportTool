@@ -4,6 +4,7 @@ import {
 } from './night.ts'
 import { clearWound, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
+import { randomFraction } from './random.ts'
 import { findLivingFrom } from './seats.ts'
 import { getStandIn, redirectAim, type StandIn } from './standIn.ts'
 import type { Death, DeathCause, GameState, NightState } from './types.ts'
@@ -28,6 +29,10 @@ interface NightOutcome {
 }
 
 const DIRECT_KILLS = ['huntress', 'solo_killer'] as const
+
+// the chance of dying of old age, by night
+const OLD_AGE_CHANCES: Readonly<Record<number, number>> = { 3: 0.1, 4: 0.2, 5: 0.35, 6: 0.55, 7: 0.75 }
+const OLD_AGE_CERTAIN_ROUND = 8
 
 export function resolveNight(before: GameState): { state: GameState; deaths: Death[] } {
   const state = moveNewMarks(before)
@@ -100,6 +105,10 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
   for (const { id, rustRound } of listPlayers(state)) {
     if (rustRound === state.round) addDeath(state, causes, id, 'rust', savedId)
   }
+  // nobody can take over old age, and only the save potion holds it off for a night
+  for (const { id, roleId } of listPlayers(state)) {
+    if (roleId === 'old_man' && diesOfOldAge(state, id)) addDeath(state, causes, id, 'old_age', savedId)
+  }
   const attack = (id: string, cause: DeathCause) => {
     if (id !== standIn?.actorId) addNightDeath(state, causes, id, cause, savedId, standIn)
   }
@@ -116,6 +125,11 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
   }
   spreadDeaths(state, causes, savedId, standIn)
   return { causes, bites, convertedIds: convertedIds.filter((id) => !causes.has(id)), resolvedWounds, gamblerRight }
+}
+
+function diesOfOldAge(state: GameState, id: string): boolean {
+  const chance = state.round >= OLD_AGE_CERTAIN_ROUND ? 1 : OLD_AGE_CHANCES[state.round] ?? 0
+  return randomFraction(state.setup.seed, state.round, `old_age:${id}`) < chance
 }
 
 function judgeGambler(state: GameState, actions: NightActions, betId: string, convertedIds: readonly string[]): boolean {

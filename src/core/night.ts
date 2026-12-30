@@ -1,4 +1,4 @@
-import { getPlayer, isInPlay, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
+import { getPlayer, isInPlay, isSleepingFang, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
 import { pickRandom } from './random.ts'
 import { getFaction, type RoleId } from './roles/roleIds.ts'
 import { getNeighbors } from './seats.ts'
@@ -20,8 +20,9 @@ export type TurnResult =
   | { kind: 'same_side'; same: boolean }
   | { kind: 'has_wolf'; found: boolean }
   | { kind: 'wolf_name' }
+  | { kind: 'aura' }
 
-const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'silver_wolf', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
+const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'silver_wolf', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur', 'hoodlum'])
 
 export function getCurrentTurn(state: GameState): NightTurn | undefined {
   return state.night?.turns[state.night.turnIndex]
@@ -29,11 +30,14 @@ export function getCurrentTurn(state: GameState): NightTurn | undefined {
 
 export function getRoleToAssign(state: GameState, turn: NightTurn): RoleId | undefined {
   if (state.setup.mode !== 'with-card' || state.round !== 1) return undefined
-  return turn.roles.find((roleId) => listHolders(state, [roleId]).length < countInDeck(state, roleId))
+  // counted by the card dealt, since the trained wolf may already have become a werewolf
+  const cards = listPlayers(state).map((player) => player.previousRoles?.[0] ?? player.roleId)
+  return turn.roles.find((roleId) => cards.filter((card) => card === roleId).length < countInDeck(state, roleId))
 }
 
 export function getActors(state: GameState, turn: NightTurn): PlayerState[] {
-  return listHolders(state, turn.roles).filter((player) => isInPlay(player) && canAct(player, turn))
+  return listHolders(state, turn.roles).filter((player) =>
+    isInPlay(player) && !(turn.id === 'wolf_pack' && isSleepingFang(state, player)) && canAct(player, turn))
 }
 
 function canAct(player: PlayerState, turn: NightTurn): boolean {
@@ -48,6 +52,8 @@ export function isPackSick(state: GameState, turn: NightTurn): boolean {
 }
 
 export function isFakeTurn(state: GameState, turn: NightTurn): boolean {
+  // the trained wolf gives up the role by acting, which must not turn the call into a fake one
+  if (state.night?.actions[turn.id]) return false
   return getRoleToAssign(state, turn) === undefined && getActors(state, turn).length === 0
 }
 
@@ -81,6 +87,8 @@ export function findReadyRavenous(state: GameState): PlayerState | undefined {
 export function getInvalidReason(state: GameState, turn: NightTurn, targetId: string, potion?: Potion): InvalidReason | undefined {
   const target = state.players[targetId]
   if (!target || !isInPlay(target)) return 'dead'
+  // the hoodlum's targets must really be alive, or an unannounced death would count at once
+  if (turn.id === 'hoodlum' && target.life !== 'alive') return 'dead'
   if (turn.id === 'seer' || turn.id === 'mystic_seer' || turn.id === 'wolf_seer') {
     if (getActors(state, turn).some(({ id }) => id === targetId)) return 'seer_self'
   }
@@ -112,7 +120,8 @@ export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
   return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= (turn.minTargetCount ?? turn.targetCount)
 }
 
-export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite'>): boolean {
+export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite' | 'side'>): boolean {
+  if (turn.kind === 'side') return action.targetIds.length === 0 && action.side !== undefined
   if (turn.kind !== 'witch') {
     const { targetIds, extraBite } = action
     // the extra bite comes on top of a full set of targets
@@ -134,9 +143,21 @@ export function isActionComplete(state: GameState, turn: NightTurn, action: Pick
 
 // the draw depends only on the seed and the night, so undoing it brings the same name back
 export function drawTargets(state: GameState, turn: NightTurn): string[] {
+  if (turn.id === 'aura_seer') return drawAura(state, turn)
   const candidates = listPlayers(state).filter((player) =>
     isInPlay(player) && (turn.id === 'red_hood' ? isWolf(player) : player.roleId !== turn.id))
   const drawn = pickRandom(candidates, state.setup.seed, state.round, turn.id)
+  return drawn ? [drawn.id] : []
+}
+
+// nobody comes up twice until everyone who is not a plain villager has come up once
+function drawAura(state: GameState, turn: NightTurn): string[] {
+  const [seer] = getActors(state, turn)
+  if (!seer) return []
+  const candidates = listPlayers(state).filter((player) =>
+    isInPlay(player) && player.id !== seer.id && player.roleId !== null && player.roleId !== 'villager')
+  const unseen = candidates.filter(({ id }) => !seer.seenAuras?.includes(id))
+  const drawn = pickRandom(unseen.length > 0 ? unseen : candidates, state.setup.seed, state.round, turn.id)
   return drawn ? [drawn.id] : []
 }
 
@@ -190,6 +211,8 @@ export function getTurnResult(state: GameState, turnId: TurnId, targetIds: reado
       return { kind: 'has_wolf', found: getTrailGroup(state, first).some((id) => isWolf(getPlayer(state, id))) }
     case 'red_hood':
       return { kind: 'wolf_name' }
+    case 'aura_seer':
+      return { kind: 'aura' }
     default:
       return undefined
   }

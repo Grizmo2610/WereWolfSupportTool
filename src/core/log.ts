@@ -3,7 +3,7 @@ import { getCurrentTurn, getTurnResult, type TurnResult } from './night.ts'
 import { getPlayer, listPlayers } from './players.ts'
 import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
-import type { Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
+import type { ChosenSide, Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
 
 export type LogLine =
   | { kind: 'start_night'; round: number }
@@ -11,6 +11,7 @@ export type LogLine =
   | { kind: 'assign'; roleId: RoleId; names: string[] }
   | { kind: 'target'; turn: TurnId; names: string[]; convert?: boolean; extra?: string; result?: TurnResult }
   | { kind: 'hidden_target'; turn: TurnId }
+  | { kind: 'side_choice'; side: ChosenSide }
   | { kind: 'witch'; saved?: string; poisoned?: string }
   | { kind: 'skip'; turn: TurnId }
   | { kind: 'deaths'; deaths: { name: string; cause: DeathCause }[] }
@@ -115,6 +116,7 @@ function describeAction(
   if (data.turn === 'witch') {
     return { kind: 'witch', saved: data.save && nameOf(data.save), poisoned: data.poison && nameOf(data.poison) }
   }
+  if (data.side !== undefined) return { kind: 'side_choice', side: data.side }
   // the app may have drawn the target itself
   const targetIds = applyEvent(before, event).night?.actions[data.turn]?.targetIds ?? []
   const result = getTurnResult(before, data.turn, targetIds)

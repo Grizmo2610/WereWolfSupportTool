@@ -13,6 +13,7 @@ const TARGET_LINES: Partial<Record<TurnId, string>> = {
   guard: lines.target_guard,
   stand_in: lines.target_stand_in,
   silver_wolf: lines.target_silver_wolf,
+  aura_seer: lines.target_aura_seer,
 }
 
 export function getTurnName(turn: TurnId): string {
@@ -31,6 +32,7 @@ export function getResultText(result: TurnResult): string | undefined {
     case 'has_wolf':
       return result.found ? night.has_wolf : night.no_wolf
     case 'wolf_name':
+    case 'aura':
       return undefined
   }
 }
@@ -48,6 +50,8 @@ export function getLogText(line: LogLine): string {
       return format(lines.assign, { role: getRoleText(line.roleId).name, names: line.names.join(', ') })
     case 'target':
       return getTargetText(line)
+    case 'side_choice':
+      return lines[`side_choice_${line.side}`]
     case 'hidden_target':
       return format(lines.hidden_target, { role: getTurnName(line.turn) })
     case 'witch':
@@ -79,7 +83,7 @@ export function getLogText(line: LogLine): string {
 
 function getTargetText({ turn, names, convert, extra, result }: Extract<LogLine, { kind: 'target' }>): string {
   const [first, ...rest] = names
-  const name = names.join(', ') || uiText.night.no_wolf_left
+  const name = names.join(', ') || (turn === 'aura_seer' ? uiText.night.aura_none_short : uiText.night.no_wolf_left)
   if (turn === 'wolf_pack') {
     const biteNames = convert ? rest : names
     return [
