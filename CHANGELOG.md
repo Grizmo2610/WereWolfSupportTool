@@ -5,14 +5,19 @@
 ### Thêm mới
 
 - Chân Trang chủ có link tới GitHub, báo lỗi và đề xuất tính năng. Bản APK có thêm link mở bản web.
+- Bảy vai mới: Xạ Thủ Lĩnh Thưởng bắn vào ban ngày; Người Thế Thân chịu thay người khác trong đêm; Vệ Binh Gươm Mẻ để lại vết thương cho Sói; Người Nhặt Di Vật nhận vai của người bị treo; Người Đọc Dấu soi nhóm ba người; Sói Cuồng Săn giúp đàn cắn thêm một người; Sói Bạc săn riêng vào đêm chẵn và thắng một mình.
+- Chân Trang chủ hiện số phiên bản của app.
 
 ### Thay đổi
 
 - Trang chủ có cảnh làng vùng núi phủ kín màn hình, với bố cục SVG riêng cho hướng dọc và hướng ngang.
+- Tên app khi cài trên điện thoại hoặc máy tính và tên file APK đổi thành Werewolf. Tiêu đề trong app vẫn là Ma Sói.
 
 ### Tài liệu
 
 - Bổ sung bảy mặt thẻ SVG, tên, phe và luật dự kiến trong tài liệu Nhân vật.
+- Chốt luật bảy vai mới, thêm kịch bản test và hướng dẫn chơi cho các vai này.
+- Thêm tài liệu quy trình thêm thẻ nhân vật mới.
 - Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
 - Thêm mẫu GitHub để báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới.
 - Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.

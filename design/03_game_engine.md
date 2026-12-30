@@ -293,6 +293,9 @@ Còn chờ:
 - Kỹ năng kích hoạt khi chết (Thợ Săn, Khủng Bố, Sói Con...) chỉ tính theo người thực sự chết.
 - Người được chọn là Kẻ Bị Nguyền hoặc Thanh Niên Cứng thì tính kết quả theo vai đó rồi áp dụng lên Người Thế Thân.
 - Con Bạc trúng người được chọn thì xét Sói theo người được chọn, cái chết chuyển sang Người Thế Thân.
+- Đang thay cho người khác thì đòn không gây chết nhắm vào chính Người Thế Thân (Sói Đầu Đàn hóa Sói, cấm nói, cấm vote, chiêu mộ, tráo vai) cũng không có tác dụng.
+- Dấu Thợ Săn đã chuyển sang Người Thế Thân thì giữ ở đó các đêm sau.
+- Vết thương chờ chết từ đêm trước của người được chọn không chuyển.
 - Tiên Tri soi vẫn ra người được chọn.
 
 ### Sói Bạc
@@ -304,6 +307,10 @@ Còn chờ:
 - Phe Sói đạt điều kiện thắng thì ván kết thúc như thường, Sói Bạc thua. Sói Bạc chỉ thắng khi là người sống duy nhất.
 - Sói Bạc là Sói duy nhất còn sống thì chưa tính phe Sói thắng, ván tiếp tục đến khi Sói Bạc chết hoặc còn một mình.
 - Cặp đôi, Sát Nhân và Chủ Giáo Phái được xét thắng trước Sói Bạc.
+- Vẫn săn được khi đàn bỏ qua lượt cắn.
+- Phù Thủy được báo cả người Sói Bạc cắn.
+- Sói Đầu Đàn hóa Sói đúng người Sói Bạc cũng cắn thì người đó chết, kỹ năng vẫn mất.
+- Sói Con chết vì Sói Bạc vẫn cho đàn cắn 2 người đêm sau.
 
 ### Sói Cuồng Săn
 
@@ -312,6 +319,8 @@ Còn chờ:
 ### Vệ Binh Gươm Mẻ
 
 - Vết thương đi theo người.
+- Chỉ để lại vết thương khi Vệ Binh thực sự chết vì đòn cắn của Sói, kể cả đòn săn riêng của Sói Bạc.
+- Sói đang có vết thương thì không bị tính lại.
 
 ### Xạ Thủ Lĩnh Thưởng
 

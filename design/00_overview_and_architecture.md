@@ -18,6 +18,7 @@ Phạm vi bản đầu: đủ role trong `01` (Ma Cà Rồng viết code nhưng 
 | `03` | Luật và engine |
 | `04_flow` | Luồng và màn hình |
 | `05_storage` | Lưu trữ |
+| [`06_new_card`](06_new_card.md) | Quy trình thêm thẻ nhân vật mới |
 | `07` | Giao diện, màu, hiệu ứng |
 | `08` | Triển khai |
 | `09` | Code style |

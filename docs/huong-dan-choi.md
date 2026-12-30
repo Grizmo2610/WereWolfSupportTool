@@ -10,7 +10,7 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
 
 - Từ 4 đến 24 người chơi, chưa kể quản trò.
 - Một điện thoại hoặc máy tính.
-- Cho mọi người ngồi thành vòng. Thứ tự ngồi ảnh hưởng tới Khủng Bố và Thám Tử.
+- Cho mọi người ngồi thành vòng. Thứ tự ngồi ảnh hưởng tới Khủng Bố, Thám Tử, Người Đọc Dấu và Vệ Binh Gươm Mẻ.
 - Chọn cách phát vai trò:
   - **Không bài:** app chia vai trò ngẫu nhiên, mọi người chuyền máy để xem.
   - **Có bài:** bạn chia bài thật, người chơi tự xem bài của mình. Đêm 1 bạn ghi vai trò vào tên.
@@ -73,6 +73,38 @@ App hiện **Có người đổi vai trò** kèm tên và vai trò mới.
 3. Nhận lại máy, nhấn giữ **Quản trò: giữ để mở**.
 
 Nếu đã báo theo cách khác, bấm **Đã báo xong**. Ai vừa nhận Thợ Săn, Cupid hoặc Nhân Bản sẽ được dùng kỹ năng một lần ngay, app mở lượt đó cho bạn.
+
+### Bảy vai bổ sung
+
+**Người Thế Thân** (mỗi đêm):
+- Chọn một người khác mình, hoặc **Bỏ qua**. Không chọn được người của đêm trước.
+- Mọi thứ xảy ra với người được chọn trong đêm chuyển sang Người Thế Thân: cắn, độc, giết, hóa Sói, chết chậm, cấm nói, chiêu mộ, tráo vai, dấu Thợ Săn, Khủng Bố nổ. Riêng chết theo người yêu thì người được chọn vẫn chết.
+- Bảo vệ hoặc cứu người được chọn thì không ai chết. Che hoặc cứu Người Thế Thân không chặn được đòn chuyển sang.
+- Đang thay cho người khác thì đòn hay tác dụng nhắm thẳng vào Người Thế Thân bị vô hiệu. Đêm bỏ qua thì bị nhắm như người thường.
+- Ban ngày không thay: bị treo hoặc bị Xạ Thủ bắn thì ai bị người đó chịu.
+- Tiên Tri soi người được chọn vẫn ra người đó.
+
+**Người Đọc Dấu** (mỗi đêm): chọn người ở giữa; app xét người đó và hai người còn sống ngồi gần nhất hai bên. Có Sói thì đêm sau soi tiếp. Không có Sói thì mất kỹ năng tới hết ván. **Bỏ qua** không mất kỹ năng.
+
+**Vệ Binh Gươm Mẻ:** không có lượt riêng. Khi Vệ Binh thực sự chết vì đòn cắn của Sói, kể cả đòn săn riêng của Sói Bạc, con Sói còn sống đầu tiên theo chiều số ghế giảm mang vết thương. Con Sói đó hành động đến hết đêm kế tiếp rồi chết.
+
+**Sói Cuồng Săn** (trong lượt đàn Sói): một lần trong ván, bật **Dùng kỹ năng Sói Cuồng Săn** để chọn thêm một người, sau khi đã chọn đủ mục tiêu thường. Chỉ mất kỹ năng khi xác nhận đòn cắn thêm.
+
+**Sói Bạc** (đêm chẵn, từ đêm 2):
+- Sau lượt cắn của đàn, gọi Sói Bạc chọn một người khác mình, kể cả Sói. Đàn bỏ qua lượt cắn thì Sói Bạc vẫn săn được.
+- Đòn này tính như đòn cắn của Sói: Bảo Vệ và bình cứu chặn được. Đàn Sói đang bị bệnh thì không có lượt săn riêng.
+- Phe Sói đạt điều kiện thắng thì Sói Bạc thua. Khi Sói Bạc là Sói duy nhất còn sống, ván tiếp tục đến khi Sói Bạc chết hoặc còn một mình.
+
+**Người Nhặt Di Vật** (đầu mỗi đêm từ đêm 2):
+- Đêm nào cũng gọi. Không có gì để nhận hoặc người này đã chết thì gọi giả.
+- Nếu hôm trước có người bị treo chết, gọi riêng để họ nhận hoặc bỏ qua vai của người đó. Nhận thì dùng vai mới ngay đêm đó. Không công khai vai.
+- Ngày treo 2 người thì được chọn một. Bỏ qua chỉ mất lượt đó.
+- Lượt treo vẫn xét thắng theo vai cũ. Người đang trong cặp đôi không dùng được kỹ năng này.
+
+**Xạ Thủ Lĩnh Thưởng** (ban ngày):
+- Khi Xạ Thủ ra hiệu, ghi người bị bắn. Vai Xạ Thủ được công khai từ phát đầu. Mỗi ngày tối đa một phát.
+- Bắn trúng Sói thì giữ đạn. Bắn người ngoài phe Sói thì hết đạn và thành Dân thường.
+- Bị cấm nói hoặc cấm vote vẫn được bắn. Bắn chết Kẻ Chán Đời không làm vai đó thắng. Người chết theo phát bắn được công bố sáng hôm sau.
 
 ### Ban ngày
 
@@ -141,8 +173,9 @@ Phe và điều kiện thắng của bạn ghi trong **Xem chi tiết**.
 | Sát Nhân Đơn Độc | Sống sót cuối cùng, hoặc chỉ còn mình và 1 người khác |
 | Chủ Giáo Phái | Mọi người còn sống đều trong giáo phái |
 | Kẻ Phá Rối | Còn sống khi ván kết thúc thì thắng cùng phe thắng |
+| Sói Bạc | Là người sống duy nhất |
 
-Nhiều điều kiện đạt cùng lúc thì ưu tiên Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, rồi đến Sói Cô Độc, Sói, Dân làng.
+Nhiều điều kiện đạt cùng lúc thì ưu tiên Cặp đôi, Song Sinh, Kẻ Chán Đời, Sát Nhân Đơn Độc, Chủ Giáo Phái, rồi đến Sói Bạc, Sói Cô Độc, Sói, Dân làng.
 
 ## Tình huống thường gặp
 

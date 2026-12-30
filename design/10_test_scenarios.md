@@ -422,6 +422,10 @@ Theo luật ở mục 19 của `03_game_engine.md`. S9a, S9b và S9c thay cho S9
 | S33 | An là Người Thế Thân, Chi là Sát Nhân Đơn Độc | Đêm 1 An chọn Bình, đàn cắn An, Chi giết An. Đêm 2 An bỏ qua, đàn cắn An | An sống qua đêm 1. An chết ở đêm 2 |
 | S34 | An là Người Thế Thân, Chi là Bảo Vệ hoặc Phù Thủy | Chạy hai ván. An chọn Bình, đàn cắn Bình. Chi bảo vệ hoặc cứu An | An chết, Bình sống ở cả hai ván |
 | S35 | An là Người Thế Thân, Bình là Khủng Bố | Đêm 1 An chọn Chi, đàn cắn Bình | Bình chết. Khủng Bố nổ trúng An và Chi: An chết thay Chi và cũng chịu phần của mình. Chi sống |
+| S37 | An là Người Thế Thân, Dũng là Sói Đầu Đàn, Khoa là Sói | Đêm 1 An chọn Bình, đàn cắn An và bật kỹ năng. Sang đêm 2 | An giữ vai, không thức cùng đàn. Dũng mất kỹ năng |
+| S38 | An là Người Thế Thân, Chi là Pháp Sư | Đêm 1 An chọn Bình, Chi cấm nói An | Sáng 1 không ai bị cấm nói |
+| S39 | An là Người Thế Thân, Chi là Thợ Săn | Đêm 1 An chọn Bình, Chi đánh dấu Bình. Đêm 2 An bỏ qua, đàn cắn Chi | Chi và An chết. Bình sống |
+| S40 | An là Người Thế Thân, Bình là Thanh Niên Cứng | Đêm 1 đàn cắn Bình. Đêm 2 An chọn Bình, đàn bỏ qua | Bình chết cuối đêm 2. An sống |
 
 ### Sói Bạc
 
@@ -437,6 +441,11 @@ Ván mẫu, Dũng là Sói Bạc, Khoa là Sói, Chi là Bảo Vệ hoặc Phù 
 | S30 | Bình là Thanh Niên Cứng. Đêm 2 Sói Bạc săn Bình. Qua đêm 3 | Sáng 2 Bình còn sống. Bình chết cuối đêm 3 |
 | S31 | Bình là Người Bị Bệnh. Đêm 2 Sói Bạc săn Bình. Sang đêm 3 | Bình chết. Đêm 3 đàn Sói mất lượt cắn |
 | S32 | Bình là Người Bị Bệnh. Đêm 1 đàn cắn Bình. Sang đêm 2 | Đêm 2 đàn mất lượt cắn và không có lượt săn riêng |
+| S41 | An là Vệ Binh Gươm Mẻ. Đêm 2 Sói Bạc săn An. Qua đêm 3 | An chết. Khoa mang vết thương, chết cuối đêm 3 |
+| S42 | Đêm 2 đàn bỏ qua, Sói Bạc săn Bình | Bình chết |
+| S43 | Chi là Phù Thủy, bật "Phù Thủy được báo người bị cắn". Đêm 2 đàn cắn Hà, Sói Bạc săn Bình | Lượt Phù Thủy hiện cả Hà và Bình |
+| S44 | Khoa là Sói Đầu Đàn. Đêm 2 đàn cắn Bình và bật kỹ năng, Sói Bạc săn Bình | Bình chết. Khoa mất kỹ năng |
+| S45 | Khoa là Sói Con. Đêm 2 Sói Bạc săn Khoa. Sang đêm 3 | Khoa chết. Đêm 3 đàn được cắn 2 người |
 
 ### Sói Cuồng Săn
 

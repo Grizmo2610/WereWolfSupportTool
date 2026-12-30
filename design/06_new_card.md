@@ -1,0 +1,40 @@
+# 06 - Thêm thẻ nhân vật mới
+
+## 1. Trạng thái thẻ
+
+Cột **Trạng thái** trong `01_characters.md` đi theo thứ tự: **Đề xuất** → **TODO** → **In review** → **Hiện tại**.
+
+## 2. Các bước
+
+| # | Bước | Việc phải làm | Nơi ghi | Xong khi |
+|---|---|---|---|---|
+| 1 | Đề xuất | Đặt id, tên tiếng Anh, tên tiếng Việt, phe, mô tả ngắn. Có thể mở issue bằng mẫu đề xuất thẻ trên GitHub | Bảng ở `01_characters.md`, trạng thái **Đề xuất** | Thẻ có dòng trong bảng |
+| 2 | Chốt luật | Trả lời các câu ở mục 3 | Mục mới trong `03_game_engine.md`; quyết định ghi vào `ROADMAP.md`, mục "Quyết định đã chốt" | Không còn điểm phải đoán |
+| 3 | Viết mô tả | `name`, `short` (tối đa 90 ký tự), `skill`, `when`, `limit`, `win`; `wake` và `sleep` đi cùng nhau nếu quản trò gọi vai dậy | `content/roles.yaml` | `npm run build` không báo lỗi nội dung |
+| 4 | Viết kịch bản test | Trường hợp chính, trường hợp biên, tương tác với vai khác, hoàn tác và mở lại ván | `10_test_scenarios.md` | Mỗi luật ở bước 2 có ít nhất một kịch bản |
+| 5 | Vẽ thẻ | SVG `viewBox="0 0 512 512"` và PNG mặt thẻ 800×1200, cùng phong cách `07_ui.md` | `assets/roles/<id>.svg`, `assets/cards/<id>.png` | Xem được ở màn hình dọc và ngang |
+| 6 | Viết code | Luật, giao diện, nội dung theo mục 4 | `src/`, `content/` | `npm run typecheck`, `lint`, `build`, `build:app` đạt |
+| 7 | Kiểm tra | Chạy kịch bản của thẻ và của các vai bị ảnh hưởng trên app | Ghi mã đã chạy và kết quả thực tế | Đạt, không lỗi |
+| 8 | In review | Đổi trạng thái khi code đã xong, giữ tới khi bước 7 đạt | `01_characters.md` | Người duyệt chấp nhận |
+| 9 | Phát hành | Đổi trạng thái thành **Hiện tại**, cập nhật ngày, hướng dẫn chơi, số vai trong README, chuyển mục changelog | `01_characters.md`, `docs/huong-dan-choi.md`, `README.md`, `CHANGELOG.md` | Bản phát hành có thẻ |
+
+## 3. Câu hỏi khi chốt luật
+
+- Thức lúc nào, gọi ở vị trí nào trong đêm, có gọi giả không.
+- Được chọn ai, có được chọn mình, có được bỏ qua, có được chọn lại người cũ.
+- Dùng được mấy lần, mất kỹ năng khi nào.
+- Bảo Vệ, Mục Sư, bình cứu tác động ra sao.
+- Người chết theo, người chờ công bố, tráo vai, kế thừa, Bợm Nhậu xử lý thế nào.
+- Thắng cùng ai, xét trước hay sau điều kiện thắng nào.
+- Ván đã lưu trước khi có thẻ giữ nguyên kết quả khi mở lại.
+
+## 4. Phần code
+
+| Phần | File |
+|---|---|
+| Id và phe | `src/core/roles/roleIds.ts`. Giữ id trong `HIDDEN_ROLE_IDS` cho tới khi đủ luật, giao diện và nội dung |
+| Luật | `src/core/`: lượt đêm ở `turns.ts`, chọn mục tiêu ở `night.ts`, chốt đêm ở `resolver.ts`, thắng thua ở `win.ts`, sự kiện và trạng thái ở `types.ts`, `reducer.ts` |
+| Giao diện | `src/screens/`, `src/components/` |
+| Nội dung | `content/roles.yaml`, `content/ui.yaml`, `content/log.yaml`; khóa chữ khai báo ở `src/content/schema.ts` |
+
+Luật giữ trong `src/core/` dưới dạng TypeScript thuần. Mỗi thao tác của quản trò là một event, phát lại event phải cho cùng kết quả. Quy ước mã nguồn theo `09_code_style.md`.
