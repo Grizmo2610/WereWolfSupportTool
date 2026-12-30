@@ -29,7 +29,9 @@ export function DayView({ day }: { day: DayState }) {
   if (canOpenShotPanel && shotPanelOpen) return <BountyShotPanel onClose={() => setShotPanelOpen(false)} />
   if (spiritPanelOpen) return <SpiritPanel onClose={() => setSpiritPanelOpen(false)} />
 
-  const announceShot = game.events.findLast(({ type }) => type !== 'reorder_seats')?.type === 'bounty_shot'
+  const announceShot = game.events.findLast(
+    ({ type }) => !['reorder_seats', 'ghost_clue', 'spirit_reveal', 'spirit_ask'].includes(type),
+  )?.type === 'bounty_shot'
   const lastType = game.events.findLast(({ type }) => type !== 'reorder_seats')?.type
   const readAloud = getDayLines(state, day, announceShot)
   const caller = findSpiritCaller(state)
