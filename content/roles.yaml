@@ -78,7 +78,7 @@ priest:
   short: "Một lần trong ván, bạn giúp một người miễn đòn Sói đến hết ván."
   skill: "Bạn chỉ định một người chơi còn sống cho quản trò để ban phước. Người đó sẽ vĩnh viễn không bị Sói cắn chết đến hết ván, nhưng vẫn có thể chết vì nguyên nhân khác."
   when: "Bạn có thể sử dụng kỹ năng vào bất kỳ đêm nào trong ván khi quản trò gọi thức dậy."
-  limit: "Kỹ năng này chỉ được sử dụng một lần duy nhất trong cả ván chơi."
+  limit: "Kỹ năng này chỉ được sử dụng một lần duy nhất trong cả ván chơi và không gỡ được vết cắn từ đêm trước."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
   wake: "Mục Sư hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ cho quản trò một người bạn muốn ban phước."
   sleep: "Mục Sư hãy nhắm mắt lại đi ngủ."
@@ -230,10 +230,10 @@ prince:
 tough_youth:
   name: "Thanh Niên Cứng"
   short: "Nếu bị Sói cắn, bạn không chết ngay mà sống thêm một đêm nữa."
-  skill: "Khi bị Sói cắn, bạn vẫn sống qua ngày hôm sau và chết vào cuối đêm kế tiếp. Nếu được bình cứu, bạn không chết."
+  skill: "Khi bị Sói cắn, bạn giữ vai trò và chết vào cuối đêm kế tiếp. Nếu Sói Đầu Đàn dùng kỹ năng, bạn sống qua đêm kế tiếp rồi thành Sói ở đầu đêm sau đó. Bình cứu gỡ được vết cắn trong cả hai đêm."
   when: "Tự động xảy ra khi bạn bị Sói cắn."
-  limit: "Chỉ làm chậm cái chết do Sói cắn, không có tác dụng với nguyên nhân khác."
-  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc."
+  limit: "Chỉ có tác dụng với đòn Sói. Sau đêm bị cắn, Bảo Vệ và Mục Sư không gỡ được vết cắn."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn Sát Nhân Đơn Độc. Nếu đã thành Sói, bạn thắng cùng phe Sói."
 
 gambler:
   name: "Con Bạc"
@@ -265,7 +265,7 @@ werewolf:
 alpha_wolf:
   name: "Sói Đầu Đàn"
   short: "Một lần trong ván, bạn biến người bị đàn Sói cắn thành Sói thay vì giết."
-  skill: "Khi đàn Sói đã chọn mục tiêu, bạn có thể ra hiệu để người đó sống sót và gia nhập đàn ở đầu đêm kế tiếp."
+  skill: "Khi đàn Sói đã chọn mục tiêu, bạn có thể ra hiệu để người đó sống sót và gia nhập đàn ở đầu đêm kế tiếp. Thanh Niên Cứng gia nhập muộn hơn một đêm."
   when: "Trong lượt của đàn Sói, vào một đêm bạn chọn."
   limit: "Chỉ dùng một lần. Nếu mục tiêu được bảo vệ hoặc được cứu thì người đó giữ nguyên vai trò và bạn vẫn mất kỹ năng."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
