@@ -252,3 +252,9 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 2026-12-29: nhánh `android-app` build APK debug trên GitHub (run 52463822786), kịch bản máy ảo Android 35 và 26 đạt. Còn lại: thử trên điện thoại thật (bước 6), khóa ký và phát hành 0.2.0 (bước 7).
 
 2026-12-30: APK debug của commit `e1ad379` (run 52673594892) build xong, kịch bản máy ảo Android 35 và 26 đạt. Cùng ngày, Hazel xác nhận APK dùng được trên điện thoại. Phiên bản nâng lên 0.1.1.
+
+## Nền làng vùng núi
+
+- [x] Duyệt mẫu Trang chủ cho điện thoại dọc, điện thoại ngang và máy tính.
+- [x] Tích hợp hai tranh SVG cho màn dọc và ngang. Tranh phủ kín màn hình, kể cả sau các nút.
+- [x] Kiểm tra trên web ở 320×568, 390×844, 844×390 và 1440×900. PWA tải được cả hai SVG khi tắt mạng. Bản tài nguyên Android đã build và đồng bộ.

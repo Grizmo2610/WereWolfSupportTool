@@ -2,6 +2,10 @@
 
 ## Chưa phát hành
 
+### Thay đổi
+
+- Trang chủ có cảnh làng vùng núi phủ kín màn hình, với bố cục SVG riêng cho hướng dọc và hướng ngang.
+
 ### Tài liệu
 
 - Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.
