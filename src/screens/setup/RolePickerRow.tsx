@@ -9,7 +9,9 @@ import { Stepper } from '../../components/Stepper.tsx'
 import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { CHOICE_OPTION_VALUES, getRoleChoices, getRoleOptions, type RoleRuleOptionId } from '../../core/options.ts'
+import {
+  CHOICE_OPTION_VALUES, getRoleChoices, getRoleOptions, type ChoiceOptionId, type RoleRuleOptionId,
+} from '../../core/options.ts'
 import type { RoleId } from '../../core/roles/roleIds.ts'
 import { getMaxCount } from '../../core/setup.ts'
 import { OptionHelpDialog } from './OptionHelpDialog.tsx'
@@ -55,15 +57,7 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
                 help={{ label: format(uiText.option_help.open, { option: uiText.rules[id] }), onOpen: () => setHelpOption(id) }}
               />
             ))}
-            {choiceIds.map((id) => (
-              <OptionChoice
-                key={id}
-                label={uiText[id].label}
-                value={draft.options[id]}
-                choices={CHOICE_OPTION_VALUES[id].map((value) => ({ value, label: uiText[id][value], hint: uiText[id][`${value}_hint`] }))}
-                onChange={(value) => draft.chooseOption(id, value)}
-              />
-            ))}
+            {choiceIds.map((id) => <RoleChoice key={id} id={id} draft={draft} />)}
           </div>
           {helpOption && <OptionHelpDialog option={helpOption} onClose={() => setHelpOption(null)} />}
         </Collapse>
@@ -78,5 +72,29 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
         onChange={(step) => draft.changeRole(roleId, step)}
       />
     </RoleRow>
+  )
+}
+
+function RoleChoice({ id, draft }: { id: ChoiceOptionId; draft: GameDraft }) {
+  if (id === 'scapegoat_min_voters') {
+    const playerCount = draft.players.length
+    const text = uiText[id]
+    return (
+      <OptionChoice
+        label={text.label}
+        value={Math.min(draft.options[id], playerCount)}
+        choices={CHOICE_OPTION_VALUES[id].filter((value) => value <= playerCount)
+          .map((value) => ({ value, label: String(value), hint: text.hint }))}
+        onChange={(value) => draft.chooseOption(id, value)}
+      />
+    )
+  }
+  return (
+    <OptionChoice
+      label={uiText[id].label}
+      value={draft.options[id]}
+      choices={CHOICE_OPTION_VALUES[id].map((value) => ({ value, label: uiText[id][value], hint: uiText[id][`${value}_hint`] }))}
+      onChange={(value) => draft.chooseOption(id, value)}
+    />
   )
 }

@@ -66,6 +66,14 @@ export function getLogText(line: LogLine): string {
       return getDeathsText(line.deaths)
     case 'lynch':
       return getLynchText(line)
+    case 'spirit_reveal':
+      return format(lines.spirit_reveal, { name: line.name })
+    case 'spirit_ask':
+      return format(lines.spirit_ask, { name: line.name, answer: line.answer ? uiText.spirit.yes : uiText.spirit.no })
+    case 'ghost_clue':
+      return format(lines.ghost_clue, { clue: line.clue })
+    case 'ghost_death':
+      return format(lines.ghost_death, { name: line.name })
     case 'shot':
       return getShotText(line)
     case 'relic':
@@ -100,8 +108,13 @@ function getTargetText({ turn, names, convert, extra, result }: Extract<LogLine,
   return format(template, { role: getTurnName(turn), name, result: resultText ?? '' })
 }
 
-function getLynchText({ name, spared, followers }: Extract<LogLine, { kind: 'lynch' }>): string {
+function getLynchText({ name, spared, followers, tie, mayor }: Extract<LogLine, { kind: 'lynch' }>): string {
+  if (tie) {
+    const outcome = name === undefined ? lines.tie_nobody : getLynchText({ kind: 'lynch', name, spared, followers, mayor })
+    return format(lines.tie, { outcome })
+  }
   if (name === undefined) return lines.lynch_nobody
+  if (mayor !== undefined) return format(lines.lynch_pardoned, { name, mayor })
   if (spared) return format(lines.lynch_spared, { name })
   return followers.length > 0 ? format(lines.lynch_followers, { name, followers: followers.join(', ') }) : format(lines.lynch, { name })
 }

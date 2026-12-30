@@ -9,8 +9,11 @@ const PACK_ROLE_IDS: RoleId[] = [
 
 const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
   'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler', 'rust_guard', 'bounty_hunter', 'relic_keeper',
-  'traitor', 'old_man',
+  'traitor', 'old_man', 'mayor', 'spirit_caller', 'scapegoat',
 ]
+
+// called before everyone else, since the ghost can no longer be chosen afterwards
+const GHOST_TURN: NightTurn = { id: 'ghost', roles: ['ghost'], kind: 'meet', targetCount: 0 }
 
 const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
   target('clone'),
@@ -73,11 +76,12 @@ function listTurns(state: GameState): NightTurn[] {
     return everyNight.filter((turn) => turn.id !== 'trained_wolf' && (turn.id !== 'red_hood' || isGrandmotherDead(state)))
   }
   const turns = [...FIRST_NIGHT_TURNS, ...everyNight.filter((turn) => turn.id !== 'gambler' && turn.id !== 'red_hood')]
-  if (state.setup.mode === 'no-card') return turns
+  if (state.setup.mode === 'no-card') return [GHOST_TURN, ...turns]
 
   // with cards, a result that depends on every role has to wait until all of them are known
   const late = listLateTurns(state)
   return [
+    GHOST_TURN,
     ...ASSIGN_ONLY_ROLE_IDS.map((id): NightTurn => ({ id, roles: [id], kind: 'assign', targetCount: 0 })),
     ...turns.filter((turn) => !late.has(turn.id)),
     ...turns.filter((turn) => late.has(turn.id)),

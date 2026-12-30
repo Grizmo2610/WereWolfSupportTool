@@ -1,8 +1,9 @@
 import { canShootAt, getBountyShooter } from './bounty.ts'
+import { canPardon, findReadyMayor, findSpiritCaller, getLynchVictimId } from './day.ts'
 import { dealRoles } from './deal.ts'
 import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
-import { changeRole, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { changeRole, getPlayer, isWolf, listHolders, listPlayers, updatePlayer } from './players.ts'
 import { buildRelicOffer } from './relic.ts'
 import { resolveNight } from './resolver.ts'
 import { giveRole, passOnRoles, soberUp, swapRoles, wakeFangWolves } from './roleChanges.ts'
@@ -60,7 +61,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'skip_action':
       return updateNight(state, { stage: 'done' })
     case 'next_turn':
-      return openTurn(state, (state.night?.turnIndex ?? 0) + 1)
+      return openTurn(leaveGhostTurn(state), (state.night?.turnIndex ?? 0) + 1)
     case 'notice_done':
       return settleAfterNotice(state, closeNotice(state))
     case 'bonus_action':
@@ -74,7 +75,13 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'start_vote':
       return updateDay(state, { step: 'vote' })
     case 'lynch':
-      return lynch(state, event.targetIds[0])
+      return lynch(state, event.targetIds[0], event.data)
+    case 'spirit_reveal':
+      return revealSpirit(state)
+    case 'spirit_ask':
+      return updateDay(state, { asked: { targetId: event.targetIds[0] ?? '', answer: event.data.answer } })
+    case 'ghost_clue':
+      return updateDay(state, { clue: event.data.clue })
     case 'bounty_shot':
       return shoot(state, event.targetIds[0])
     case 'relic_take':
@@ -112,6 +119,17 @@ function startNight(state: GameState): GameState {
   next = { ...next, relicOffer: buildRelicOffer(next), hanged: [] }
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
+}
+
+// the ghost dies once called, which sets off nothing at all
+function leaveGhostTurn(state: GameState): GameState {
+  if (getCurrentTurn(state)?.id !== 'ghost') return state
+  return listHolders(state, ['ghost']).reduce((current, { id }) => markDeath(current, id, 'dead'), state)
+}
+
+function revealSpirit(state: GameState): GameState {
+  const caller = findSpiritCaller(state)
+  return caller ? updatePlayer(state, caller.id, { usedAbilities: [...caller.usedAbilities, 'spirit_caller'] }) : state
 }
 
 // the new role is used this very night, so the turns are worked out again
@@ -212,16 +230,25 @@ function assignVillagers(state: GameState): GameState {
     .reduce((current, player) => updatePlayer(current, player.id, { roleId: 'villager' }), state)
 }
 
-function lynch(state: GameState, targetId: string | undefined): GameState {
+function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boolean; pardon?: boolean } = {}): GameState {
+  const targetId = getLynchVictimId(state, chosenId, data.tie)
   const lynchesLeft = (state.day?.lynchesLeft ?? 1) - 1
-  const show = (next: GameState, spared = false) =>
-    updateDay(next, { step: 'result', lynchesLeft, lastLynch: { playerId: targetId ?? null, spared } })
+  const show = (next: GameState, spared = false, pardonedBy?: string) => updateDay(next, {
+    step: 'result',
+    lynchesLeft,
+    lastLynch: { playerId: targetId ?? null, spared, pardonedBy, tie: data.tie },
+  })
   if (targetId === undefined) return show(state)
 
   const { roleId, life, usedAbilities } = getPlayer(state, targetId)
   if (life === 'pending') return show(announceEarly(state, targetId))
   if (roleId === 'prince' && !usedAbilities.includes('prince')) {
     return show(updatePlayer(state, targetId, { usedAbilities: [...usedAbilities, 'prince'] }), true)
+  }
+  const mayor = data.pardon && canPardon(state, targetId) ? findReadyMayor(state) : undefined
+  if (mayor) {
+    const next = updatePlayer(state, mayor.id, { usedAbilities: [...mayor.usedAbilities, 'mayor'] })
+    return { ...show(next, false, mayor.id), winner: findWinner(next) }
   }
   const next = killDuringDay(state, targetId, 'lynch', 'dead')
   const hanged = roleId === null ? next.hanged : [...next.hanged, { fromId: targetId, roleId }]

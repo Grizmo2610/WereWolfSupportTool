@@ -37,7 +37,7 @@ export function useGameDraft() {
       seed: crypto.randomUUID(),
       players: players.map(({ id, name }, seat) => ({ id, name: name.trim(), seat })),
       roleCounts: fillWithVillagers(roleCounts, players.length),
-      options,
+      options: { ...options, scapegoat_min_voters: Math.min(options.scapegoat_min_voters, players.length) },
       discussionSeconds: minutes * 60,
       playerPasswords: mode === 'no-card' && playerPasswords,
     }

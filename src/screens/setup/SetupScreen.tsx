@@ -58,6 +58,9 @@ export function SetupScreen() {
           {isRoleStep && missingRoles > 0 && draft.mode === 'with-card' && (
             <p className="text-text-2">{format(setup.roles_filled, { count: missingRoles })}</p>
           )}
+          {isRoleStep && (draft.roleCounts.ghost ?? 0) > 0 && (draft.roleCounts.spirit_caller ?? 0) > 0 && (
+            <p className="text-warning">{setup.ghost_spirit_note}</p>
+          )}
           {problems.length > 0 && (
             <ul className="text-warning">
               {problems.map((problem) => (

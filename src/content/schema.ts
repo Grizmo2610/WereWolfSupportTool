@@ -22,7 +22,7 @@ export const UI_SCHEMA = {
   setup: [
     'title', 'step', 'mode_heading', 'mode_no_card', 'mode_no_card_hint', 'mode_with_card', 'mode_with_card_hint', 'names_heading',
     'names_hint', 'name_placeholder', 'add_player', 'remove_player', 'roles_heading', 'roles_total',
-    'roles_filled', 'role_settings', 'rules_heading', 'player_passwords', 'time_heading', 'time_value', 'minute', 'start',
+    'roles_filled', 'role_settings', 'ghost_spirit_note', 'rules_heading', 'player_passwords', 'time_heading', 'time_value', 'minute', 'start',
   ],
   problems: [
     'too_few_players', 'too_many_players', 'empty_name', 'duplicate_name', 'no_wolf', 'too_many_roles',
@@ -34,6 +34,9 @@ export const UI_SCHEMA = {
   option_on: ROLE_RULE_KEYS,
   option_off: ROLE_RULE_KEYS,
   clairvoyant_sides: ['label', 'all', 'current', 'original', 'all_hint', 'current_hint', 'original_hint', 'all_note', 'current_note', 'original_note'],
+  scapegoat_min_voters: ['label', 'hint', 'note'],
+  spirit: ['open_reveal', 'open_ask', 'unavailable', 'reveal_hint', 'reveal', 'reveal_public', 'ask_hint', 'alive', 'yes', 'no', 'answer_public', 'revealed'],
+  ghost: ['reminder', 'label', 'hint', 'save', 'saved', 'public'],
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
@@ -51,7 +54,7 @@ export const UI_SCHEMA = {
     'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
     'trail_group', 'trail_lost', 'stand_in_summary',
-    'fang_asleep', 'pick_side', 'side_wolf', 'side_village', 'chose_wolf', 'chose_village', 'draw_aura', 'aura_intro', 'aura_none', 'aura_none_short',
+    'fang_asleep', 'ghost_done', 'pick_side', 'side_wolf', 'side_village', 'chose_wolf', 'chose_village', 'draw_aura', 'aura_intro', 'aura_none', 'aura_none_short',
   ],
   invalid: [
     'dead', 'wolf_teammate', 'guarded_last_night', 'stood_last_night', 'guard_self', 'assigned', 'self', 'seer_self',
@@ -66,6 +69,8 @@ export const UI_SCHEMA = {
     'effects', 'muted', 'voteless', 'muted_line', 'voteless_line', 'double_lynch', 'spared', 'waiting', 'waiting_hint', 'second_vote',
     'open_shot', 'shot_hint', 'shot_host_only', 'shot_unavailable', 'shot_title', 'shot_message', 'shoot',
     'shot_public', 'shot_public_with_role', 'shot_done', 'shot_hit', 'shot_miss', 'shot_revealed',
+    'tie', 'tie_hint', 'lynch_tie_message', 'lynch_tie_nobody_message', 'tie_hanged', 'tie_hanged_with_role', 'tie_nobody',
+    'pardon', 'pardon_message', 'pardoned', 'mayor_revealed',
   ],
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [
@@ -87,6 +92,7 @@ export const LOG_SCHEMA = {
     'witch_poison', 'skip', 'skip_stand_in', 'skip_silver_wolf', 'nobody_died', 'deaths', 'death', 'start_discussion', 'start_vote', 'lynch',
     'lynch_spared', 'lynch_followers', 'role_change', 'notice_done', 'lynch_nobody', 'reorder_seats', 'winner', 'cancelled', 'end_game',
     'shot_hit', 'shot_miss', 'shot_followers', 'target_aura_seer', 'side_choice_wolf', 'side_choice_village',
+    'tie', 'tie_nobody', 'lynch_pardoned', 'spirit_reveal', 'spirit_ask', 'ghost_clue', 'ghost_death',
   ],
   causes: ['wolf', 'silver_wolf', 'poison', 'huntress', 'solo_killer', 'gambler', 'vampire', 'couple', 'hunter', 'terrorist', 'rust', 'lynch', 'bounty', 'old_age'],
 } as const

@@ -1,6 +1,7 @@
+import { findSpiritCaller, getLynchVictimId } from './day.ts'
 import { getUndoEvent } from './game.ts'
 import { getCurrentTurn, getTurnResult, type TurnResult } from './night.ts'
-import { getPlayer, listPlayers } from './players.ts'
+import { getPlayer, listHolders, listPlayers } from './players.ts'
 import { applyEvent, createInitialState, replay } from './reducer.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import type { ChosenSide, Death, DeathCause, Game, GameEvent, GameState, TurnId, Winner } from './types.ts'
@@ -17,7 +18,11 @@ export type LogLine =
   | { kind: 'deaths'; deaths: { name: string; cause: DeathCause }[] }
   | { kind: 'start_discussion' }
   | { kind: 'start_vote' }
-  | { kind: 'lynch'; name?: string; spared: boolean; followers: string[] }
+  | { kind: 'lynch'; name?: string; spared: boolean; followers: string[]; tie?: boolean; mayor?: string }
+  | { kind: 'spirit_reveal'; name: string }
+  | { kind: 'spirit_ask'; name: string; answer: boolean }
+  | { kind: 'ghost_clue'; clue: string }
+  | { kind: 'ghost_death'; name: string }
   | { kind: 'shot'; shooter: string; target: string; hit: boolean; followers: string[] }
   // no name: a fake call, which only the undo button mentions
   | { kind: 'relic'; name?: string; roleId?: RoleId; skipped: boolean }
@@ -89,6 +94,12 @@ export function describeEvent(before: GameState, event: GameEvent): LogLine | nu
       return { kind: 'deaths', deaths: describeDeaths(applyEvent(before, event).day?.announced ?? [], nameOf) }
     case 'lynch':
       return describeLynch(before, event, nameOf)
+    case 'spirit_reveal':
+      return { kind: 'spirit_reveal', name: findSpiritCaller(before)?.name ?? '' }
+    case 'spirit_ask':
+      return { kind: 'spirit_ask', name: nameOf(event.targetIds[0] ?? ''), answer: event.data.answer }
+    case 'ghost_clue':
+      return { kind: 'ghost_clue', clue: event.data.clue }
     case 'bounty_shot':
       return describeShot(before, event, nameOf)
     case 'relic_take':
@@ -101,7 +112,10 @@ export function describeEvent(before: GameState, event: GameEvent): LogLine | nu
       return { kind: event.type }
     case 'cancel_game':
       return { kind: 'cancelled' }
-    case 'next_turn':
+    case 'next_turn': {
+      const ghost = getCurrentTurn(before)?.id === 'ghost' ? listHolders(before, ['ghost'])[0] : undefined
+      return ghost ? { kind: 'ghost_death', name: ghost.name } : null
+    }
     case 'end_game':
       return null
   }
@@ -124,12 +138,19 @@ function describeAction(
   return { kind: 'target', turn: data.turn, names: targetIds.map(nameOf), convert: data.convert, extra, result }
 }
 
-function describeLynch(before: GameState, event: GameEvent, nameOf: (id: string) => string): LogLine {
-  const [targetId] = event.targetIds
+function describeLynch(
+  before: GameState,
+  event: Extract<GameEvent, { type: 'lynch' }>,
+  nameOf: (id: string) => string,
+): LogLine {
+  const targetId = getLynchVictimId(before, event.targetIds[0], event.data?.tie)
   const after = applyEvent(before, event)
   const known = new Set(before.pendingDeaths.map(({ playerId }) => playerId))
+  const mayorId = after.day?.lastLynch?.pardonedBy
   return {
     kind: 'lynch',
+    tie: event.data?.tie,
+    mayor: mayorId === undefined ? undefined : nameOf(mayorId),
     name: targetId === undefined ? undefined : nameOf(targetId),
     spared: after.day?.lastLynch?.spared ?? false,
     followers: after.pendingDeaths.filter(({ playerId }) => !known.has(playerId)).map(({ playerId }) => nameOf(playerId)),

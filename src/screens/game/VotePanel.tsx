@@ -3,8 +3,10 @@ import { useState } from 'react'
 
 import { Button } from '../../components/Button.tsx'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
+import { OptionSwitch } from '../../components/OptionSwitch.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
+import { canPardon, getLynchVictimId, isInGame } from '../../core/day.ts'
 import { getPlayer, isInPlay } from '../../core/players.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -12,6 +14,7 @@ import { PlayerPicker } from './PlayerPicker.tsx'
 import { StickyActions } from './StickyActions.tsx'
 
 const NOBODY = 'nobody'
+const TIE = 'tie'
 
 export function VotePanel() {
   const { day, common, invalid } = uiText
@@ -19,12 +22,39 @@ export function VotePanel() {
   const dispatch = useGameStore((store) => store.dispatch)
   const [choice, setChoice] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [pardonChecked, setPardonChecked] = useState(false)
   const nobodyChosen = choice === NOBODY
-  const targetIds = choice === null || nobodyChosen ? [] : [choice]
-  const [targetId] = targetIds
-  const message = targetId === undefined
-    ? day.lynch_nobody_message
-    : format(day.lynch_message, { name: getPlayer(state, targetId).name })
+  const tie = choice === TIE
+  const targetIds = choice === null || nobodyChosen || tie ? [] : [choice]
+  const victimId = getLynchVictimId(state, targetIds[0], tie)
+  const victim = victimId === undefined ? undefined : getPlayer(state, victimId).name
+  const pardonable = canPardon(state, victimId)
+  const pardon = pardonable && pardonChecked
+  const data = tie || pardon ? { tie: tie || undefined, pardon: pardon || undefined } : undefined
+
+  function getMessage() {
+    if (victim === undefined) return tie ? day.lynch_tie_nobody_message : day.lynch_nobody_message
+    if (pardon) return format(day.pardon_message, { name: victim })
+    return format(tie ? day.lynch_tie_message : day.lynch_message, { name: victim })
+  }
+
+  function select(next: string) {
+    setChoice(next)
+    setPardonChecked(false)
+  }
+
+  function choiceButton(value: string, label: string) {
+    return (
+      <button
+        type="button"
+        aria-pressed={choice === value}
+        onClick={() => select(value)}
+        className="control-surface min-h-16 rounded-xl border px-3 text-base font-semibold"
+      >
+        {choice === value && '\u2713 '}{label}
+      </button>
+    )
+  }
 
   return (
     <>
@@ -37,18 +67,22 @@ export function VotePanel() {
           const labels = [state.day?.muted.includes(player.id) && day.muted, state.day?.voteless.includes(player.id) && day.voteless]
           return labels.filter(Boolean).join(', ') || undefined
         }}
-        onSelect={setChoice}
+        onSelect={select}
         extra={(
-          <button
-            type="button"
-            aria-pressed={nobodyChosen}
-            onClick={() => setChoice(NOBODY)}
-            className="control-surface min-h-16 rounded-xl border px-3 text-base font-semibold"
-          >
-            {nobodyChosen && '\u2713 '}{day.nobody}
-          </button>
+          <>
+            {choiceButton(NOBODY, day.nobody)}
+            {isInGame(state, 'scapegoat') && choiceButton(TIE, day.tie)}
+          </>
         )}
       />
+      {isInGame(state, 'scapegoat') && state.setup.options.scapegoat_min_voters !== undefined && (
+        <p className="mt-3 text-sm text-text-2">{format(day.tie_hint, { count: state.setup.options.scapegoat_min_voters })}</p>
+      )}
+      {pardonable && (
+        <div className="mt-4">
+          <OptionSwitch label={day.pardon} checked={pardonChecked} onChange={() => setPardonChecked(!pardonChecked)} />
+        </div>
+      )}
       <StickyActions>
         <Button className="col-span-2" disabled={choice === null} onClick={() => setConfirming(true)}>{common.confirm}</Button>
       </StickyActions>
@@ -56,9 +90,9 @@ export function VotePanel() {
         {confirming && (
           <ConfirmDialog
             title={day.lynch_title}
-            message={message}
+            message={getMessage()}
             onCancel={() => setConfirming(false)}
-            onConfirm={() => dispatch({ type: 'lynch', targetIds })}
+            onConfirm={() => dispatch({ type: 'lynch', targetIds, data })}
           />
         )}
       </AnimatePresence>

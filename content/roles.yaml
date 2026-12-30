@@ -41,12 +41,12 @@ clairvoyant:
   short: "Mỗi đêm, bạn chọn hai người để biết họ có cùng phe hay không."
   skill: "Vào ban đêm, bạn chỉ định hai người chơi bất kỳ cho quản trò. Quản trò sẽ cho bạn biết hai người đó có cùng phe hay khác phe."
   when: "Bạn sử dụng kỹ năng vào mỗi đêm khi quản trò gọi thức dậy."
-  limit: "Tính theo phe thật, nên Con Lai là Dân. Mỗi vai Trung lập là một phe riêng. Bạn không được biết đó là phe nào."
+  limit: "Bạn không được biết đó là phe nào."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
   options:
     seer_sees_neutral:
-      on: "Ván này: phe Trung lập được tính là một phe riêng."
-      off: "Ván này: phe Trung lập được tính cùng phe với Dân làng."
+      on: "Ván này: phe Trung lập được tính là một phe riêng. Con Lai được tính cùng phe với Sói."
+      off: "Ván này: phe Trung lập được tính cùng phe với Dân làng. Con Lai được tính cùng phe với Sói."
   wake: "Ngoại Cảm hãy thức dậy. Hãy chỉ cho quản trò hai người bạn muốn kiểm tra xem có cùng phe hay không."
   sleep: "Ngoại Cảm hãy nhắm mắt lại đi ngủ."
 

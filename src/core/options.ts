@@ -15,12 +15,14 @@ export const DEFAULT_RULE_OPTIONS = {
 // settings where the host picks one value out of several
 export const CHOICE_OPTION_VALUES = {
   clairvoyant_sides: ['all', 'current', 'original'],
+  // the number of votes a tie needs before the scapegoat pays for it, never above the player count
+  scapegoat_min_voters: Array.from({ length: 23 }, (_, index) => index + 2),
 } as const
 
 export type ChoiceOptionId = keyof typeof CHOICE_OPTION_VALUES
 export type ChoiceOptions = { [Id in ChoiceOptionId]: (typeof CHOICE_OPTION_VALUES)[Id][number] }
 
-export const DEFAULT_CHOICE_OPTIONS: ChoiceOptions = { clairvoyant_sides: 'all' }
+export const DEFAULT_CHOICE_OPTIONS: ChoiceOptions = { clairvoyant_sides: 'all', scapegoat_min_voters: 4 }
 
 export type RuleOptionId = keyof typeof DEFAULT_RULE_OPTIONS
 export type RoleRuleOptionId = Exclude<RuleOptionId, 'reveal_role_on_death' | 'announce_saboteur'>
@@ -41,6 +43,7 @@ const ROLE_OPTION_IDS: Partial<Record<RoleId, readonly RoleRuleOptionId[]>> = {
 
 const ROLE_CHOICE_IDS: Partial<Record<RoleId, readonly ChoiceOptionId[]>> = {
   clairvoyant: ['clairvoyant_sides'],
+  scapegoat: ['scapegoat_min_voters'],
 }
 
 export function getRoleOptions(roleId: RoleId): readonly RoleRuleOptionId[] {

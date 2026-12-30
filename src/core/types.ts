@@ -84,7 +84,11 @@ export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
   | { type: 'resolve_night' }
   | { type: 'start_discussion' }
   | { type: 'start_vote' }
-  | { type: 'lynch' }
+  // tie: the vote is level, pardon: the mayor saves whoever was about to die
+  | { type: 'lynch'; data?: { tie?: boolean; pardon?: boolean } }
+  | { type: 'spirit_reveal' }
+  | { type: 'spirit_ask'; data: { answer: boolean } }
+  | { type: 'ghost_clue'; data: { clue: string } }
   | { type: 'bounty_shot' }
   | { type: 'relic_take' }
   | { type: 'relic_skip' }
@@ -181,6 +185,10 @@ export interface DayState {
   lynchesLeft: number
   lastLynch: LynchResult | null
   lastShot?: ShotResult
+  // the spirit caller's question of the day
+  asked?: { targetId: string; answer: boolean }
+  // the ghost's hint of the day
+  clue?: string
 }
 
 // hit: the target was a wolf, so the ammo is kept
@@ -204,6 +212,8 @@ export interface RelicOffer {
 export interface LynchResult {
   playerId: string | null
   spared: boolean
+  pardonedBy?: string
+  tie?: boolean
 }
 
 export interface RoleNotice {

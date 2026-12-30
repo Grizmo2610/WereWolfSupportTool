@@ -3,6 +3,7 @@ import {
   getRoleChoices, getRoleOptions, usesWolfCubLynch, type RoleRuleOptionId, type RuleOptionId, type RuleOptions,
 } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
+import { format } from './format.ts'
 import { uiText } from './ui.ts'
 
 export type CardId = RoleId | 'couple'
@@ -39,6 +40,10 @@ export function getRoleNotes(cardId: CardId, options: RuleOptions): string[] {
     return notes?.[id]?.[enabled ? 'on' : 'off'] ?? []
   })
   const picked = getRoleChoices(cardId).flatMap((id) => {
+    if (id === 'scapegoat_min_voters') {
+      const count = options[id]
+      return count === undefined ? [] : format(uiText[id].note, { count })
+    }
     const value = options[id]
     return value === undefined ? [] : uiText[id][`${value}_note`]
   })

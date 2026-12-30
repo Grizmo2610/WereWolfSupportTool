@@ -7,6 +7,7 @@ import { format } from '../../content/format.ts'
 import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
+import { isSpiritRevealed } from '../../core/day.ts'
 import { isWolf, listHolders, listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
 import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
@@ -107,6 +108,12 @@ function PublicNotes({ player }: { player: PlayerState }) {
     <>
       {player.life === 'dead' && <p className="text-center text-xs text-danger">{host.dead}</p>}
       {notes.length > 0 && <p className="text-center text-xs text-text-2">{notes.join(', ')}</p>}
+      {player.roleId === 'mayor' && player.usedAbilities.includes('mayor') && (
+        <p className="text-center text-xs text-text-2">{day.mayor_revealed}</p>
+      )}
+      {player.roleId === 'spirit_caller' && isSpiritRevealed(player) && (
+        <p className="text-center text-xs text-text-2">{uiText.spirit.revealed}</p>
+      )}
       {player.revealed && <p className="text-center text-xs text-text-2">{day.shot_revealed}</p>}
     </>
   )
