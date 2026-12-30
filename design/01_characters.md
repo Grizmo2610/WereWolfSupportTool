@@ -1,10 +1,10 @@
 # 01 - Nhân vật (Role)
 
-Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role` trong `backend/roles/`. Tên tiếng Việt giữ nguyên song song với tiếng Anh — văn bản trong game hiển thị tiếng Việt.
+Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song song với tiếng Anh — văn bản trong game hiển thị tiếng Việt.
 
 ---
 
-## Phe Dân làng (`backend/roles/villagers.py`)
+## Phe Dân làng
 
 | Role | Tên tiếng Việt | Mô tả |
 |---|---|---|
@@ -37,7 +37,7 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 
 ---
 
-## Phe Sói (`backend/roles/wolves.py`)
+## Phe Sói
 
 | Role | Tên tiếng Việt | Mô tả |
 |---|---|---|
@@ -51,7 +51,7 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 
 ---
 
-## Phe Trung lập (`backend/roles/neutral.py`)
+## Phe Trung lập
 
 | Role | Tên tiếng Việt | Mô tả |
 |---|---|---|
@@ -60,44 +60,3 @@ Ba phe: Dân làng, Sói, Trung lập. Mỗi role map tới một subclass `Role
 | Cult Leader | Chủ Giáo Phái | Mỗi đêm chiêu mộ 1 người vào giáo phái; thắng khi tất cả người sống đều là thành viên. |
 | Vampire | Ma Cà Rồng | Hút máu 1 người/đêm — cái chết chỉ được công bố sau khi cuộc họp ngày hôm sau kết thúc; vẫn có thể được cứu. *Tạm ẩn, chưa chọn được khi tạo ván (xem `03` mục 11).* |
 | Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Vết cắn ở lại với người bị cắn, không đổi theo role. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. |
-
----
-
-## Ghi chú triển khai
-
-### Role metadata (định nghĩa trong `base.py`)
-
-Mỗi role định nghĩa các thuộc tính sau trên class:
-
-```python
-@dataclass
-class RoleMeta:
-    id: str                  # VD: "werewolf", "seer"
-    display_name_vi: str     # Tên tiếng Việt
-    faction: Faction         # VILLAGER | WOLF | NEUTRAL
-    acts_at_night: bool      # Có hành động đêm không
-    first_night_only: bool   # Chỉ hành động đêm 1
-    max_uses: int | None     # None = không giới hạn
-    priority: int            # Thứ tự resolve (thấp hơn = trước)
-    can_target_self: bool    # Có thể tự nhắm vào mình không
-    can_target_dead: bool    # Có thể nhắm người chết không
-    hidden: bool             # Tạm ẩn, chưa đưa vào chơi
-```
-
-### Player.role_state
-
-State thay đổi theo từng người (số bình còn lại, mục tiêu đang theo dõi, đêm cuối bảo vệ ai...) lưu trên `Player.role_state: dict`, không bao giờ lưu trên class `Role` — vì một class có thể share cho nhiều người (VD: nhiều Sói).
-
-### Sói nhận dạng nhau trên UI
-
-Khi đêm bắt đầu, Sói nhận được danh sách `wolf_seat_ids` qua WebSocket (private). FE render tên các ghế Sói với **màu đỏ + nền tối** thay vì trắng bình thường — chỉ client của người Sói nhận được payload này. Sói không thể chọn chính mình hoặc Sói khác làm mục tiêu vote đêm (FE disable + BE validate).
-
-### Reveal role khi chết
-
-Host cấu hình `reveal_on_death: bool` trước khi bắt đầu ván:
-- `true` → khi người chơi chết, BE broadcast role của họ kèm event `PLAYER_DEAD`
-- `false` → chỉ broadcast tên + nguyên nhân chết; role ẩn đến khi ván kết thúc
-
-### Tooltip mô tả role trong UI phòng chờ
-
-Khi Host cấu hình danh sách role, mỗi role hiển thị tooltip với: tên, phe, mô tả ngắn, các ràng buộc quan trọng (VD: "Không được bảo vệ cùng người 2 đêm liên tiếp"). Dữ liệu tooltip lấy từ `RoleMeta`, không hardcode trên FE.

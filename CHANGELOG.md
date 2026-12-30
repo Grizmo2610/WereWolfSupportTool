@@ -2,6 +2,10 @@
 
 ## Chưa phát hành
 
+### Tài liệu
+
+- Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.
+
 ## [0.1.1] — 2026-12-30
 
 ### Thêm mới

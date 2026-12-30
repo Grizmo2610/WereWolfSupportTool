@@ -23,27 +23,24 @@
 
 **Nên có:**
 - Comment ngắn 1 dòng cho hàm **dài và phức tạp** — giải thích *tại sao*, không phải *cái gì*
-- Comment cho logic không hiển nhiên (VD: lý do dùng lookbehind regex, lý do chờ đủ 60s dù đã submit)
-- `# TODO:` hoặc `# FIXME:` khi có điểm cần quay lại
+- Comment cho logic không hiển nhiên (VD: lý do dùng lookbehind regex, lý do kết quả ngẫu nhiên chỉ phụ thuộc vào `seed`)
+- `// TODO:` hoặc `// FIXME:` khi có điểm cần quay lại
 
 **Ví dụ đúng:**
-```python
-# wait full 60s even if all submitted — early end leaks timing info
-await asyncio.sleep(remaining)
-
-def resolve_night(game_state, actions):
-    # tier 0 (wolves) always resolves before tier 1
-    ...
+```ts
+// a result depends only on its inputs, so undo and replay cannot re-roll it
+export function randomFraction(seed: string, round: number, purpose: string): number {
+  ...
+}
 ```
 
 **Ví dụ sai:**
-```python
-# This function resolves the night phase actions
-def resolve_night(game_state, actions):
-    # Get the wolf votes from actions
-    wolf_votes = get_wolf_votes(actions)
-    # Count the votes
-    target = count_votes(wolf_votes)
+```ts
+// This function resolves the night
+function resolveNight(state: GameState) {
+  // Get the wolf target
+  const target = getWolfTarget(state)
+}
 ```
 
 ---
@@ -53,22 +50,17 @@ def resolve_night(game_state, actions):
 **Nguyên tắc: 1 hàm làm 1 việc.**
 
 - Hàm không làm quá nhiều việc cùng lúc — nếu cần mô tả hàm bằng "và", đó là dấu hiệu cần tách.
-- Không có hàm vừa validate input, vừa query DB, vừa gửi WebSocket event.
+- Không có hàm vừa kiểm tra dữ liệu nhập, vừa tính luật, vừa lưu ván.
 - Hàm dài hơn ~30–40 dòng nên xem lại xem có tách được không.
 
-**Ví dụ cấu trúc đúng (`resolver.py`):**
+**Ví dụ cấu trúc đúng (minh họa):**
 
-```python
-def resolve_night(game_state, actions):
-    protected = collect_protected(actions)
-    kills = collect_kills(actions, protected)
-    kills = apply_counter_effects(game_state, kills)
-    return apply_deaths(game_state, kills)
-
-def collect_protected(actions): ...
-def collect_kills(actions, protected): ...
-def apply_counter_effects(game_state, kills): ...
-def apply_deaths(game_state, kills): ...
+```ts
+function resolveNight(state: GameState, actions: NightAction[]) {
+  const protectedIds = collectProtected(actions)
+  const kills = collectKills(actions, protectedIds)
+  return applyDeaths(state, applyCounterEffects(state, kills))
+}
 ```
 
 Mỗi hàm nhỏ có thể test độc lập, dễ đọc, dễ sửa.
@@ -79,30 +71,29 @@ Mỗi hàm nhỏ có thể test độc lập, dễ đọc, dễ sửa.
 
 **Rõ ràng hơn ngắn gọn.** Không dùng tên viết tắt mơ hồ.
 
-```python
-# Sai
-def chk_conn(): ...
-usr = get_u(uid)
-res = proc(d)
+```ts
+// Sai
+function chkSt() {}
+const usr = getU(uid)
+const res = proc(d)
 
-# Đúng
-def can_accept_connection(): ...
-user = get_user(user_id)
-result = process_action(data)
+// Đúng
+function canStartGame() {}
+const player = getPlayer(playerId)
+const result = processAction(action)
 ```
 
 **Convention:**
-- Python: `snake_case` cho biến/hàm, `PascalCase` cho class.
-- JavaScript/React: `camelCase` cho biến/hàm, `PascalCase` cho component.
-- Hằng số: `UPPER_SNAKE_CASE` ở cả hai.
-- File Python: `snake_case.py`. File React component: `PascalCase.jsx`. File hook/util: `camelCase.js`.
+- `camelCase` cho biến và hàm, `PascalCase` cho component và type.
+- Hằng số: `UPPER_SNAKE_CASE`.
+- File component: `PascalCase.tsx`. File hook, util: `camelCase.ts`.
 
 ---
 
 ## 5. Cấu trúc file
 
 - Không có summary/description ở đầu file.
-- Import sắp xếp theo nhóm: stdlib → third-party → local. Mỗi nhóm cách nhau 1 dòng trống.
+- Import sắp xếp theo nhóm: module có sẵn → thư viện → file trong dự án. Mỗi nhóm cách nhau 1 dòng trống.
 - Các hàm/class liên quan nhau đặt gần nhau trong file.
 - Nếu một file bắt đầu cảm thấy dài (> ~200 dòng), xem xét tách module.
 
@@ -110,12 +101,7 @@ result = process_action(data)
 
 ## 6. Một số quy tắc cụ thể
 
-**Python:**
-- Dùng type hint cho function signature — không cần annotation ở mọi nơi, nhưng signature hàm public nên có.
-- Dùng `dataclass` cho data container, không dùng dict thuần khi có schema cố định.
-- Không catch exception quá rộng (`except Exception`) trừ ở top-level error handler.
-
-**React/JavaScript:**
+**React/TypeScript:**
 - Mỗi component trong file riêng.
 - Không put business logic trong component — logic vào hook hoặc store.
 - Tránh `useEffect` với dependency array phức tạp — nếu cần, tách ra hook riêng.
@@ -124,11 +110,11 @@ result = process_action(data)
 **Chung:**
 - Không commit code có `console.log` debug còn sót.
 - Magic number → đặt thành hằng có tên rõ ràng.
-  ```python
-  # Sai
-  await asyncio.sleep(30)
-  
-  # Đúng
-  AFK_TIMEOUT_SECONDS = 30
-  await asyncio.sleep(AFK_TIMEOUT_SECONDS)
+  ```ts
+  // Sai
+  setTimeout(unlockButtons, 300)
+
+  // Đúng
+  const UNLOCK_DELAY_MS = 300
+  setTimeout(unlockButtons, UNLOCK_DELAY_MS)
   ```

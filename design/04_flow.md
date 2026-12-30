@@ -7,7 +7,7 @@
 | Tạo ván | Quản trò | Chế độ → tên và thứ tự ghế (kéo thả) → số lượng role, kèm cài đặt của từng role → luật chung và thời gian |
 | Phát role | Người chơi, lần lượt | Không bài |
 | Gán role | Quản trò | Có bài, lồng trong đêm 1 |
-| Bảng quản trò | Quản trò | Đêm, ngày, vòng ghế, role của từng người, nút Log, Hoàn tác, Xem lại thẻ, Các role trong ván, Sửa chỗ ngồi, Hủy ván |
+| Bảng quản trò | Quản trò | Đêm, ngày, bảng người chơi, role của từng người, nút Log, Hoàn tác, Xem lại thẻ, Các role trong ván, Sửa chỗ ngồi, Hủy ván |
 | Xem lại thẻ | Người chơi | Không bài, tách riêng khỏi bảng quản trò |
 | Chi tiết role | Người đang cầm máy | Giải thích một role, mở từ thẻ hoặc từ trang Các role trong ván |
 | Các role trong ván | Quản trò hoặc người chơi | Giải thích mọi role đang dùng, không gắn với tên ai |

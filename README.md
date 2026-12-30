@@ -11,7 +11,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/Grizmo2610/WereWolfSupportTool">
-    <img src="images/Werewolf-logo.png" alt="Logo" width="80" height="80">
+    <img src="assets/icons/icon-512.png" alt="Logo" width="80" height="80">
   </a>
 
 <h3 align="center">Ma Sói (Werewolf Host Assistant)</h3>
