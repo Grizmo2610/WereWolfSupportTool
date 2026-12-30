@@ -220,4 +220,5 @@ Còn chờ:
 - Đêm đó đàn Sói đang mất lượt vì Người Bị Bệnh thì không cắn được ai, lượt cắn thêm cũng mất.
 - Bật "Phù Thủy được báo người bị cắn" thì Phù Thủy được báo cả hai người.
 - App chỉ nhắc quản trò, không đưa Sói Con vào phần đọc cho cả làng. Quản trò báo cho đàn Sói bằng ký hiệu tay.
-- Sói Con chết theo người khác vào ban ngày và còn chờ công bố: đêm đó vẫn thức cùng đàn (mục 5), và đàn Sói vẫn được cắn 2 người.
+- Sói Con chết theo người khác vào ban ngày và còn chờ công bố: đêm đó vẫn thức cùng đàn (mục 5), và đàn Sói vẫn được cắn 2 người. Không cần chờ công bố.
+- Chỉ công bố tác dụng của Sói Con cho cả làng khi ván dùng biến thể làng treo 2 người. Luật cắn 2 người thì không công bố.
