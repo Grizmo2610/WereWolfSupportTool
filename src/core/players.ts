@@ -19,6 +19,11 @@ export function isWolf(player: PlayerState): boolean {
   return player.roleId !== null && getFaction(player.roleId) === 'wolf'
 }
 
+// the traitor shares the wolves' victory without counting as one of them
+export function winsWithWolves(player: PlayerState): boolean {
+  return isWolf(player) || player.roleId === 'traitor'
+}
+
 export function listHolders(state: GameState, roles: readonly RoleId[]): PlayerState[] {
   return listPlayers(state).filter((player) => player.roleId !== null && roles.includes(player.roleId))
 }

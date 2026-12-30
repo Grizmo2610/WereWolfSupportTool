@@ -2,13 +2,14 @@ import { useId, useState } from 'react'
 
 import { Collapse } from '../../components/Collapse.tsx'
 import { GearIcon } from '../../components/GearIcon.tsx'
+import { OptionChoice } from '../../components/OptionChoice.tsx'
 import { OptionSwitch } from '../../components/OptionSwitch.tsx'
 import { RoleRow } from '../../components/RoleRow.tsx'
 import { Stepper } from '../../components/Stepper.tsx'
 import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { getRoleOptions, type RoleRuleOptionId } from '../../core/options.ts'
+import { CHOICE_OPTION_VALUES, getRoleChoices, getRoleOptions, type RoleRuleOptionId } from '../../core/options.ts'
 import type { RoleId } from '../../core/roles/roleIds.ts'
 import { getMaxCount } from '../../core/setup.ts'
 import { OptionHelpDialog } from './OptionHelpDialog.tsx'
@@ -22,8 +23,10 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
   const { name } = getRoleText(roleId)
   const count = draft.roleCounts[roleId] ?? 0
   const optionIds = count > 0 && roleId !== 'wolf_cub' ? getRoleOptions(roleId) : []
+  const choiceIds = count > 0 ? getRoleChoices(roleId) : []
+  const hasSettings = optionIds.length > 0 || choiceIds.length > 0
 
-  const gear = optionIds.length > 0 && (
+  const gear = hasSettings && (
     <button
       type="button"
       aria-label={format(setup.role_settings, { name })}
@@ -40,7 +43,7 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
     <RoleRow
       roleId={roleId}
       aside={gear}
-      details={optionIds.length > 0 && (
+      details={hasSettings && (
         <Collapse id={settingsId} open={open}>
           <div className="space-y-2 pt-3">
             {optionIds.map((id) => (
@@ -50,6 +53,15 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
                 checked={draft.options[id]}
                 onChange={() => draft.toggleOption(id)}
                 help={{ label: format(uiText.option_help.open, { option: uiText.rules[id] }), onOpen: () => setHelpOption(id) }}
+              />
+            ))}
+            {choiceIds.map((id) => (
+              <OptionChoice
+                key={id}
+                label={uiText[id].label}
+                value={draft.options[id]}
+                choices={CHOICE_OPTION_VALUES[id].map((value) => ({ value, label: uiText[id][value], hint: uiText[id][`${value}_hint`] }))}
+                onChange={(value) => draft.chooseOption(id, value)}
               />
             ))}
           </div>

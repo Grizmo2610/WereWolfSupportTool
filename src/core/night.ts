@@ -1,4 +1,4 @@
-import { getPlayer, isInPlay, isWolf, listHolders, listPlayers } from './players.ts'
+import { getPlayer, isInPlay, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
 import { pickRandom } from './random.ts'
 import { getFaction, type RoleId } from './roles/roleIds.ts'
 import { getNeighbors } from './seats.ts'
@@ -148,6 +148,23 @@ export function getSeerResult(state: GameState, targetId: string): SeerResult {
   return faction === 'neutral' && !state.setup.options.seer_sees_neutral ? 'village' : faction
 }
 
+// a neutral role is a side of its own, and the cult is one side with its leader
+function getRoleSide(player: PlayerState): string {
+  const { roleId } = player
+  if (roleId === 'cult_leader') return 'cult'
+  if (winsWithWolves(player)) return 'wolf'
+  return roleId !== null && getFaction(roleId) === 'neutral' ? roleId : 'village'
+}
+
+function isSameSide(state: GameState, firstId: string, secondId: string): boolean {
+  const mode = state.setup.options.clairvoyant_sides
+  if (mode === undefined) return getSeerResult(state, firstId) === getSeerResult(state, secondId)
+  const pair = [getPlayer(state, firstId), getPlayer(state, secondId)] as const
+  const inCult = (player: PlayerState) => player.inCult === true || player.roleId === 'cult_leader'
+  const sideOf = (player: PlayerState) => (mode === 'current' && inCult(player) ? 'cult' : getRoleSide(player))
+  return sideOf(pair[0]) === sideOf(pair[1]) || (mode === 'all' && pair.every(inCult))
+}
+
 export function getAskedNeighbors(state: GameState, playerId: string): string[] {
   return getNeighbors(state.seatOrder, playerId, (id) => isInPlay(getPlayer(state, id)))
 }
@@ -167,7 +184,7 @@ export function getTurnResult(state: GameState, turnId: TurnId, targetIds: reado
     case 'mystic_seer':
       return { kind: 'role', roleId: getPlayer(state, first).roleId ?? 'villager' }
     case 'clairvoyant':
-      return { kind: 'same_side', same: second !== undefined && getSeerResult(state, first) === getSeerResult(state, second) }
+      return { kind: 'same_side', same: second !== undefined && isSameSide(state, first, second) }
     case 'detective':
     case 'trail_reader':
       return { kind: 'has_wolf', found: getTrailGroup(state, first).some((id) => isWolf(getPlayer(state, id))) }

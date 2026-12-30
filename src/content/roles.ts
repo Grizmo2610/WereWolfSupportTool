@@ -1,6 +1,9 @@
 import roles from '../../content/roles.yaml'
-import { getRoleOptions, usesWolfCubLynch, type RuleOptionId, type RuleOptions } from '../core/options.ts'
+import {
+  getRoleChoices, getRoleOptions, usesWolfCubLynch, type RoleRuleOptionId, type RuleOptionId, type RuleOptions,
+} from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
+import { uiText } from './ui.ts'
 
 export type CardId = RoleId | 'couple'
 
@@ -28,8 +31,16 @@ export function getRoleText(cardId: CardId): RoleText {
 export function getRoleNotes(cardId: CardId, options: RuleOptions): string[] {
   if (cardId === 'couple') return []
   const notes = getRoleText(cardId).options
-  return getRoleOptions(cardId).flatMap((id) => {
+  // older games judged the clairvoyant by what the seer sees
+  const legacy: readonly RoleRuleOptionId[] =
+    cardId === 'clairvoyant' && options.clairvoyant_sides === undefined ? ['seer_sees_neutral'] : []
+  const switches = [...getRoleOptions(cardId), ...legacy].flatMap((id) => {
     const enabled = id === 'wolf_cub_lynch' ? usesWolfCubLynch(options) : options[id]
     return notes?.[id]?.[enabled ? 'on' : 'off'] ?? []
   })
+  const picked = getRoleChoices(cardId).flatMap((id) => {
+    const value = options[id]
+    return value === undefined ? [] : uiText[id][`${value}_note`]
+  })
+  return [...switches, ...picked]
 }

@@ -148,6 +148,7 @@ function judgeBite(state: GameState, actions: NightActions, targetId: string, co
   if (targetId === actions.witch?.save || isProtected(state, actions, targetId)) return {}
   // the chosen player's role decides what the bite does, even when the stand-in takes it
   const target = getPlayer(state, targetId)
+  if (target.roleId === 'solo_killer' && state.setup.options.killer_wolf_immune) return {}
   const victimId = redirectAim(getStandIn(state, actions), targetId)
   if (target.life !== 'alive' || victimId === undefined) return {}
   if (state.setup.delayedBites) {

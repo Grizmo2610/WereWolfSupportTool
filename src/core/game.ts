@@ -1,6 +1,6 @@
 import { canShootAt } from './bounty.ts'
 import { getCurrentTurn, isActionComplete } from './night.ts'
-import { DEFAULT_RULE_OPTIONS } from './options.ts'
+import { DEFAULT_CHOICE_OPTIONS, DEFAULT_RULE_OPTIONS } from './options.ts'
 import { replay } from './reducer.ts'
 import { canTakeRelic } from './relic.ts'
 import { isSeatOrderAllowed } from './seats.ts'
@@ -13,8 +13,13 @@ const NIGHT_STEPS: ReadonlySet<EventInput['type']> = new Set<EventInput['type']>
 ])
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
-  const options = { ...setup.options, wolf_cub_lynch: setup.options.wolf_cub_lynch ?? DEFAULT_RULE_OPTIONS.wolf_cub_lynch }
-  return { ...setup, options, roleChangesAtNight: true, delayedBites: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
+  const options = {
+    ...setup.options,
+    wolf_cub_lynch: setup.options.wolf_cub_lynch ?? DEFAULT_RULE_OPTIONS.wolf_cub_lynch,
+    clairvoyant_sides: setup.options.clairvoyant_sides ?? DEFAULT_CHOICE_OPTIONS.clairvoyant_sides,
+  }
+  const rules = { roleChangesAtNight: true, delayedBites: true, thirdSideRules: true } as const
+  return { ...setup, ...rules, options, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
 export function getGameState(game: Game): GameState {

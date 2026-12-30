@@ -4,7 +4,7 @@ import type { RoleId } from './roles/roleIds.ts'
 export type GameMode = 'no-card' | 'with-card'
 export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
-export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village'
+export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village' | 'arsonist' | 'nobody'
 export type DeathCause =
   | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty'
 
@@ -31,6 +31,8 @@ export interface GameSetup {
   roleChangesAtNight?: true
   // Older saved games replay with their original bite rules and order of role changes.
   delayedBites?: true
+  // Older saved games ignore third sides when deciding whether the village or the wolves have won.
+  thirdSideRules?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board

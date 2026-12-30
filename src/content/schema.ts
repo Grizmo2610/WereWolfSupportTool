@@ -1,6 +1,6 @@
 const ROLE_RULE_KEYS = [
   'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
-  'seer_sees_neutral', 'wolf_cub_lynch',
+  'seer_sees_neutral', 'wolf_cub_lynch', 'killer_wolf_immune',
 ] as const
 
 export const UI_SCHEMA = {
@@ -32,6 +32,7 @@ export const UI_SCHEMA = {
   option_help: ['open', 'on', 'off'],
   option_on: ROLE_RULE_KEYS,
   option_off: ROLE_RULE_KEYS,
+  clairvoyant_sides: ['label', 'all', 'current', 'original', 'all_hint', 'current_hint', 'original_hint', 'all_note', 'current_note', 'original_note'],
   host: [
     'night', 'day', 'deal', 'deal_hint', 'start_deal', 'dealt_hint', 'ready', 'ready_hint', 'start_night', 'undo', 'nothing_to_undo', 'menu', 'log', 'players',
     'roles_in_game', 'cancel_game', 'cancel_title', 'cancel_message', 'unknown_role', 'flip_hint', 'flip_card', 'flip_all', 'cover_all', 'dead', 'pending',
@@ -67,7 +68,7 @@ export const UI_SCHEMA = {
   timer: ['start', 'pause', 'resume', 'finish', 'expired', 'ended'],
   end: [
     'role_changes', 'earlier_role_changes',
-    'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'silver_wolf', 'silver_wolf_loses', 'village', 'wolf',
+    'couple', 'twin', 'fool', 'solo_killer', 'cult_leader', 'lone_wolf', 'silver_wolf', 'silver_wolf_loses', 'village', 'wolf', 'arsonist', 'nobody',
     'also_wins', 'finish', 'cancelled', 'all_roles', 'alive',
   ],
   player_cards: ['hold', 'details'],
