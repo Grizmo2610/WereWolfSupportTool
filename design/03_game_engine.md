@@ -331,3 +331,188 @@ Còn chờ:
 ### Bợm Nhậu
 
 - Tỉnh rượu không nhận bảy vai bổ sung.
+
+## 20. Mười ba vai mới, Ngoại Cảm và luật kết thúc ván
+
+Áp dụng cho ván tạo từ phiên bản 0.1.3. Mục này thay các dòng trái ngược ở mục 2–18. Ván đã lưu trước đó giữ luật lúc tạo ván, kể cả điều kiện thắng và cách so phe của Ngoại Cảm. Vai chưa code xong vẫn bị ẩn (mục 11). Chỗ ghi "(mặc định)" là chi tiết chưa được chốt riêng, sửa khi có yêu cầu.
+
+### 20.1. Điều kiện thắng
+
+Vai **phe thứ ba** là Sát Nhân Đơn Độc, Kẻ Phóng Hỏa, Chủ Giáo Phái và Du Côn. Còn một người trong số này sống thì phe Dân và phe Sói chưa thắng, kể cả khi số Sói đã bằng hoặc hơn số người còn lại. Kẻ Chán Đời và Kẻ Phá Rối không giữ ván.
+
+Thắng cùng lúc thì ưu tiên từ trên xuống:
+
+| Ai thắng | Điều kiện |
+|---|---|
+| Cặp đôi | Là 2 người sống cuối cùng |
+| Song Sinh | Là 2 người sống cuối cùng |
+| Kẻ Chán Đời | Bị treo |
+| Du Côn | Du Côn còn sống và cả hai mục tiêu đã chết |
+| Sát Nhân | Còn một mình, hoặc còn nó và 1 người khác không phải Kẻ Phóng Hỏa |
+| Kẻ Phóng Hỏa | Còn một mình, hoặc còn nó và 1 người khác không phải Sát Nhân |
+| Chủ Giáo Phái | Mọi người sống đều trong giáo phái |
+| Sói Bạc | Là người sống duy nhất |
+| Sói Cô Độc | Sói đạt điều kiện thắng và nó là Sói duy nhất |
+| Sói | Số Sói ≥ số người không phải Sói, không còn vai phe thứ ba, và Sói duy nhất còn sống không phải Sói Bạc |
+| Dân | Hết Sói, không còn vai phe thứ ba và Ma Cà Rồng |
+| Không ai thắng | Không còn ai sống |
+
+- Người chờ công bố tính là đã chết khi xét thắng, như mục 5.
+- Sát Nhân và Kẻ Phóng Hỏa còn lại một mình với nhau thì ván tiếp tục đến khi còn một người.
+- Sát Nhân hoặc Kẻ Phóng Hỏa cùng Du Côn là 2 người cuối thì người giết thắng (mặc định).
+- Du Côn chết cùng lúc hoặc trước mục tiêu cuối thì không thắng.
+- "Không ai thắng" thì Kẻ Phá Rối cũng không thắng.
+
+### 20.2. Chỉ còn Sói và Sát Nhân
+
+- Còn từ 2 Sói thì đêm và ngày vẫn chạy tiếp. Còn 1 Sói và Sát Nhân thì Sát Nhân thắng. Sát Nhân chết trước thì Sói thắng.
+- Tùy chọn **Sát Nhân không thể bị Sói cắn** nằm trong cài đặt của Sát Nhân Đơn Độc, mặc định tắt.
+- Khi bật, Sói vẫn chỉ được Sát Nhân nhưng đòn không có tác dụng: đòn cắn, đòn cắn thêm của Sói Cuồng Săn, đòn săn riêng của Sói Bạc và kỹ năng Sói Đầu Đàn. Kỹ năng dùng một lần vẫn mất. Phù Thủy vẫn được báo như thường nếu bật tùy chọn đó.
+- Người Thế Thân chọn Sát Nhân thì đòn cắn xét theo Sát Nhân: không có tác dụng và không chuyển sang Người Thế Thân (mặc định).
+- Tùy chọn không áp dụng cho Kẻ Phóng Hỏa.
+
+### 20.3. Ngoại Cảm
+
+Cài đặt riêng của Ngoại Cảm, ba lựa chọn. "Tiên Tri thấy phe Trung lập" không còn tác động đến Ngoại Cảm, Tiên Tri giữ nguyên.
+
+| Lựa chọn | Cách so hai người |
+|---|---|
+| Tính mọi phe (mặc định) | Cùng phe nếu chung phe theo vai, hoặc cả hai thuộc giáo phái |
+| Phe hiện tại | Người đã bị chiêu mộ chỉ còn là người của giáo phái |
+| Phe ban đầu | Chỉ xét phe theo vai, bỏ qua việc bị chiêu mộ |
+
+- Tính theo phe thật: Con Lai là Dân, Kẻ Phản Bội cùng phe với Sói.
+- Mỗi vai Trung lập là một phe riêng. Chủ Giáo Phái và người đã được chiêu mộ là một phe (trừ "Phe ban đầu").
+- "Theo vai" là vai đang giữ, nên đổi vai, Kẻ Bị Nguyền hóa Sói và lựa chọn của Sói Huấn Luyện đều được tính (mặc định).
+- Cặp đôi không được tính là một phe (mặc định).
+
+### 20.4. Vị trí gọi trong đêm
+
+Đầu đêm, theo thứ tự: nạn nhân Ma Cà Rồng chết, tráo vai, **Người Thuần Hóa đổi vai Sói** (mặc định), hóa Sói, kế thừa, Bợm Nhậu, kiểm tra thắng, xét Nanh Sói thức lại, rồi lượt Người Nhặt Di Vật.
+
+Đêm 1: **Hồn Ma**, các lượt chỉ gán tên (thêm **Thị Trưởng, Ông Già, Gọi Hồn, Kẻ Thế Tội, Kẻ Phản Bội**), Nhân Bản, Cupid, Song Sinh, Bà Ngoại, Khăn Đỏ, Thợ Săn, **Du Côn**, rồi các lượt hằng đêm.
+
+Lượt hằng đêm: Người Thế Thân, **Sói Huấn Luyện (chỉ đêm 1)**, Đàn Sói (gồm Nanh Sói), Sói Bạc, Bảo Vệ, Mục Sư, **Thầy Tu**, Tiên Tri, Tiên Tri Bí Ẩn, Sói Tiên Tri, Ngoại Cảm, **Tiên Tri Hào Quang**, Thám Tử, Người Đọc Dấu, **Người Thuần Hóa**, Phù Thủy, Nữ Thợ Săn, Sát Nhân, **Kẻ Phóng Hỏa**, Ma Cà Rồng, Chủ Giáo Phái, Con Bạc, Pháp Sư, Mụ Già, Kẻ Phá Rối, Khăn Đỏ.
+
+- Chế độ có bài, đêm 1: Tiên Tri Hào Quang được gọi sau cùng như Tiên Tri Bí Ẩn và Ngoại Cảm.
+- Vai chết hoặc hết kỹ năng vẫn gọi giả. Hồn Ma, Sói Huấn Luyện và Du Côn chỉ gọi đêm 1. Ông Già, Thị Trưởng, Gọi Hồn, Kẻ Thế Tội, Kẻ Phản Bội không có lượt đêm.
+- Người nhận vai chỉ gọi ở đêm 1 sau lượt đó: Du Côn được dùng một lần như mục 13. Sói Huấn Luyện và Hồn Ma không thể được nhận sau đêm 1.
+- Bợm Nhậu tỉnh rượu không nhận vai nào trong 13 vai này.
+
+### 20.5. Thị Trưởng (`mayor`, phe Dân)
+
+- Sau khi quản trò chọn người bị treo và trước khi người đó chết, Thị Trưởng được lộ vai để cứu, kể cả cứu chính mình. Dùng một lần mỗi ván.
+- Người được cứu không chết, không kéo ai chết theo. Kẻ Chán Đời được cứu thì không thắng. Lượt treo coi như đã dùng, không bỏ phiếu lại.
+- Hoàng Tử tự thoát lần đầu nên không cần cứu. Cứu được Kẻ Thế Tội.
+- Người được cứu không tạo lượt cho Người Nhặt Di Vật và không kích hoạt Sói Con.
+- Bị cấm nói hoặc cấm vote vẫn cứu được. Đã chết nhưng chưa công bố thì không cứu được (mặc định, giống Xạ Thủ).
+- Thẻ đã lộ thì ghi là đã công khai. Nhận vai này qua đổi vai hoặc kế thừa thì có lại một lần (mặc định).
+
+### 20.6. Tiên Tri Hào Quang (`aura_seer`, phe Dân)
+
+- Mỗi đêm app chọn ngẫu nhiên theo `seed` một người còn sống không phải Dân thường, trừ chính mình. Quản trò chỉ cho biết đó là ai, không nói phe hay vai. Có thể ra Sói.
+- Không chỉ lại người cũ khi còn người chưa được chỉ. Đã chỉ hết thì bắt đầu vòng mới. Không còn ai hợp lệ thì quản trò lắc đầu (mặc định).
+- "Dân thường" xét theo vai đang giữ: người đã thành Dân thường không được chỉ (mặc định).
+- Tạo ván phải có từ 2 Dân thường trở lên, tính cả Dân thường app tự thêm.
+- Hoàn tác rồi làm lại vẫn ra đúng người đó.
+
+### 20.7. Thầy Tu (`monk`, phe Dân)
+
+- Vào một đêm bất kỳ, chọn một người, được chọn mình. Chọn rồi không đổi được. Được bỏ qua để dùng đêm khác.
+- Có hiệu lực ngay đêm đó đến hết ván, theo người chứ không theo vai, vẫn giữ khi Thầy Tu chết.
+- Người được ban phép không chết ban đêm vì bất kỳ nguyên nhân nào: cắn, săn riêng, độc, Nữ Thợ Săn, Sát Nhân, Con Bạc, Ông Già, vết thương, vết cắn chờ chết, chết theo người yêu, Thợ Săn, Khủng Bố.
+- Vẫn chết vì lửa, bị treo, phát bắn của Xạ Thủ và các cái chết ban ngày. Người chết theo trong đêm vì một người bị đốt vẫn được Thầy Tu giữ (mặc định).
+- Đòn cắn không có tác dụng: Kẻ Bị Nguyền không hóa Sói, Sói Đầu Đàn không biến được và vẫn mất kỹ năng, Người Bị Bệnh không lây, Vệ Binh không để lại vết thương.
+- Vết cắn hoặc vết thương chờ từ đêm trước được gỡ khi được ban phép, gồm cả chờ hóa Sói (mặc định).
+- Không chặn chiêu mộ, cấm nói, cấm vote, tráo vai, Người Thuần Hóa (mặc định).
+- **Người Thế Thân:** Người Thế Thân đã được ban phép thì không chết khi chịu đòn thay. Đây là ngoại lệ của luật "che Người Thế Thân không chặn đòn chuyển sang". Lượt chọn của Thầy Tu không chuyển sang Người Thế Thân (mặc định).
+- Thầy Tu khác Mục Sư: Mục Sư chỉ chống đòn Sói.
+
+### 20.8. Ông Già (`old_man`, phe Dân)
+
+| Đêm | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| Khả năng chết trong đêm, nếu còn sống | 10% | 20% | 35% | 55% | 75% | 100% |
+
+- Không có lượt gọi. App quyết theo `seed` khi chốt đêm. Từ đêm 8 luôn 100%.
+- Bình cứu chỉ giữ được đêm đó, đêm sau xét tiếp. Thầy Tu giữ được đến hết ván. Bảo Vệ và Mục Sư không cứu được.
+- Sáng công bố như người chết bình thường, chỉ quản trò thấy nguyên nhân.
+- Số đêm tính theo ván, người nhận vai giữa ván dùng tỉ lệ của đêm hiện tại (mặc định).
+- Người Thế Thân đang thay cho Ông Già không nhận cái chết này (mặc định, giống vết thương từ đêm trước).
+
+### 20.9. Hồn Ma (`ghost`, phe Dân)
+
+- Được gọi đầu tiên trong đêm 1, chết ngay và quản trò báo cho cả làng. Không bị ghép đôi hay bị chọn làm mục tiêu.
+- Mở mắt suốt ván, không bỏ phiếu, không ra dấu. Mỗi ngày đưa ra đúng 1 chữ cái, 1 chữ số hoặc 1 icon, không nói thẳng tên người hoặc số ghế. App nhắc quản trò và có ô ghi lại, được bỏ trống. Ô ghi chấp nhận một ký tự, quản trò tự giữ luật cấm (mặc định).
+- Thắng cùng phe Dân. Không tính là người sống, nên ván có Hồn Ma bắt đầu với ít hơn một người.
+- Cái chết này không kích hoạt gì, không tạo lượt cho Người Nhặt Di Vật.
+
+### 20.10. Gọi Hồn (`spirit_caller`, phe Dân)
+
+- Lộ vai ở bất kỳ bước ban ngày nào. Từ đó mỗi ngày hỏi tối đa một câu có/không, trước khi chốt người bị treo, kể cả ngày vừa lộ (mặc định: còn hỏi được khi đang ở màn bỏ phiếu).
+- Chỉ hỏi người cả làng đã biết là chết. Người chết phải nói thật, cả làng nghe. Hỏi được cả Hồn Ma, kể cả về những gì Hồn Ma thấy ban đêm.
+- Bị cấm nói vẫn được hỏi. Đã chết, kể cả chưa công bố, thì không hỏi được.
+- App ghi ai được hỏi và trả lời có hay không, không ghi nội dung câu hỏi.
+
+### 20.11. Kẻ Thế Tội (`scapegoat`, phe Dân)
+
+- Ván có Kẻ Thế Tội thì màn bỏ phiếu thêm **Hòa phiếu** bên cạnh **Không ai**, kể cả khi vai này đã chết, để không lộ vai (mặc định).
+- Cài đặt của vai: **số người bỏ phiếu tối thiểu**, là tổng số người đã bỏ phiếu. Chọn từ 2 đến số người chơi, mặc định 4 (mặc định).
+- App không đếm phiếu. Quản trò tự đếm, app nhắc mức đã cài. Chưa đủ mức thì bấm **Không ai**.
+- Hòa đủ mức thì Kẻ Thế Tội chết như bị treo: chết dây chuyền, Người Nhặt Di Vật và Thị Trưởng áp dụng như người bị treo.
+- Kẻ Thế Tội đã chết thì hòa phiếu không giết ai. Ngày treo 2 người, mỗi lượt đều chọn được **Hòa phiếu**.
+
+### 20.12. Người Thuần Hóa (`tamer`, phe Dân)
+
+- Một đêm bất kỳ, một lần mỗi ván, chọn **trái** hoặc **phải**. Trái là chiều số ghế giảm, như Vệ Binh Gươm Mẻ (mặc định).
+- App tìm con Sói còn sống gần nhất theo hướng đó, bỏ qua Bà Đồng. Người Thuần Hóa không được biết đó là ai.
+- Người bị tìm thấy được xác định lúc xác nhận lượt (mặc định). Sói thường thành Dân thường. Sói có kỹ năng, gồm cả Sói Bạc, Sói Cô Độc và Nanh Sói, thành Sói thường.
+- Đổi vai ở đầu đêm kế tiếp và báo riêng, nên đòn cắn đêm đó vẫn có tác dụng. Người đó chết trước lúc đổi, hoặc đã bị tráo sang vai không phải Sói, thì không có gì xảy ra. Kỹ năng vẫn mất.
+- Con Sói cuối cùng bị thuần hóa thì Dân thắng ở đầu đêm kế tiếp, nếu không còn phe thứ ba.
+- Sói Con bị thuần hóa không tạo đêm cắn 2 người. Người bị Người Thế Thân thay không ảnh hưởng tới lượt này (mặc định).
+
+### 20.13. Sói Huấn Luyện (`trained_wolf`, tự chọn phe)
+
+- Đêm 1, được gọi trước đàn Sói và bắt buộc chọn. Theo Sói thì thành Sói thường, dậy cùng đàn ngay đêm đó. Theo Dân thì thành Dân thường.
+- Từ đó mọi vai soi và mọi điều kiện thắng thấy theo vai mới. Không gửi thêm thông báo đổi vai vì người chơi tự chọn.
+- Không được tính là con Sói bắt buộc khi tạo ván. Ván cần ít nhất một Sói khác.
+- Trước khi chọn thì không phải Sói (mặc định).
+
+### 20.14. Nanh Sói (`fang_wolf`, phe Sói)
+
+- Đêm 1 thức và cắn cùng đàn, sau đó ngủ cho đến khi không còn con Sói nào khác biết cắn. Sói Ăn Chay và Bà Đồng không tính là biết cắn.
+- Xét ở đầu mỗi đêm. Đã thức lại thì thức đến hết ván.
+- Luôn tính là Sói khi bị soi, khi xét quân số, khi Người Thuần Hóa tìm Sói và khi đàn chọn mục tiêu.
+- Người nhận vai này sau đêm 1 cũng ngủ cho đến khi đủ điều kiện (mặc định).
+- Quản trò gọi đàn như thường, không báo cho cả làng là Nanh Sói đang ngủ hay đã thức.
+
+### 20.15. Kẻ Phản Bội (`traitor`, phe Dân)
+
+- Không biết ai là Sói, Sói cũng không biết vai này. Không có lượt đêm.
+- Không phải Sói: tính vào số người không phải Sói, Sói cắn được, Tiên Tri thấy Dân làng, Thám Tử, Người Đọc Dấu, Con Bạc và Xạ Thủ không tính là Sói. Ngoại Cảm thấy cùng phe với Sói.
+- Thắng khi phe Sói thắng, dù còn sống hay đã chết. Không thắng cùng phe Dân.
+- Phe Sói đạt điều kiện với Sói Cô Độc là Sói duy nhất thì Kẻ Phản Bội vẫn thắng. Sói Bạc thắng một mình thì không (mặc định).
+
+### 20.16. Du Côn (`hoodlum`, Trung lập)
+
+- Đêm 1 bắt buộc chọn 2 người khác mình. Chết vì lý do nào cũng tính.
+- Cả hai đã chết mà Du Côn còn sống thì Du Côn thắng một mình và ván kết thúc ngay, ban ngày hay ban đêm.
+- Nhận vai giữa ván thì được chọn 2 người còn sống một lần, giống Thợ Săn. Không đủ 2 người thì bỏ qua (mặc định).
+- Mục tiêu gắn với người được chọn, không chuyển sang Người Thế Thân và không đổi theo tráo vai (mặc định).
+
+### 20.17. Kẻ Phóng Hỏa (`arsonist`, Trung lập)
+
+- Mỗi đêm chọn một: tẩm xăng 1 người, đốt tất cả người đã tẩm, hoặc bỏ qua. Không tự tẩm mình, không tẩm lại người đang có xăng (mặc định).
+- Đốt xong thì hết xăng, phải tẩm lại. Xăng theo người, không theo vai. Người nhận vai Kẻ Phóng Hỏa sau này đốt được những người đã tẩm (mặc định).
+- Bảo Vệ, Mục Sư và Thầy Tu không chặn được lửa. Bình cứu của Phù Thủy cứu được 1 người.
+- Chết vì lửa vẫn kéo theo cặp đôi, Thợ Săn, Khủng Bố như các cái chết trong đêm. Kẻ Bị Nguyền chết luôn.
+- Tẩm xăng hoặc đốt trúng người đang được Người Thế Thân thay thì chuyển sang Người Thế Thân. Người Thế Thân đã có xăng từ đêm trước vẫn cháy khi bị đốt (mặc định).
+- Thắng theo mục 20.1.
+
+### 20.18. Với các vai đã có
+
+- **Người Nhặt Di Vật** nhận được các vai mới của người bị treo, kỹ năng như mới. Không thể có Hồn Ma hay Sói Huấn Luyện.
+- **Kẻ Phá Rối** tráo được các vai mới. Dấu Thầy Tu, xăng và mục tiêu Du Côn đã ghi trên người thì ở lại với người đó.
+- **Sói Bạc:** đòn săn riêng theo luật đòn cắn, nên Thầy Tu chặn được và tùy chọn của Sát Nhân áp dụng được.
+- **Phù Thủy** chỉ được báo người bị Sói cắn, không được báo người bị tẩm xăng hay Ông Già.
+- **Nhân Bản** kế thừa các vai mới như thường. Mục tiêu là Sói Huấn Luyện thì kế thừa vai người đó đã chọn (Sói hoặc Dân thường).

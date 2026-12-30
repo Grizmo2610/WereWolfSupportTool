@@ -19,6 +19,7 @@
 
 - Bổ sung bảy mặt thẻ SVG, tên, phe và luật dự kiến trong tài liệu Nhân vật.
 - Chốt luật bảy vai mới, thêm kịch bản test và hướng dẫn chơi cho các vai này.
+- Ghi luật và kịch bản test cho mười ba vai tiếp theo, Ngoại Cảm ba lựa chọn và luật kết thúc ván mới. Các vai này còn ẩn trong app.
 - Thêm tài liệu quy trình thêm thẻ nhân vật mới.
 - Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
 - Cập nhật ảnh bảng quản trò trong README theo giao diện mới.

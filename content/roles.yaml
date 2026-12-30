@@ -425,6 +425,124 @@ silver_wolf:
   wake: "Sói Bạc hãy thức dậy. Hãy chỉ một người mà bạn muốn săn riêng đêm nay."
   sleep: "Sói Bạc hãy nhắm mắt lại và đi ngủ."
 
+mayor:
+  name: "Thị Trưởng"
+  short: "Một lần trong ván, bạn lộ vai để cứu người vừa bị làng chọn treo."
+  skill: "Khi làng đã chọn người bị treo và trước khi người đó chết, bạn có thể lộ vai để cứu, kể cả cứu chính mình."
+  when: "Ban ngày, ngay sau khi có người bị chọn treo."
+  limit: "Chỉ dùng một lần. Người được cứu không kéo ai chết theo và làng không bỏ phiếu lại. Bị cấm nói vẫn cứu được."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+
+aura_seer:
+  name: "Tiên Tri Hào Quang"
+  short: "Mỗi đêm bạn được chỉ một người không phải Dân thường."
+  skill: "Quản trò chỉ cho bạn một người còn sống không phải Dân thường, khác bạn. Bạn không biết phe hay vai của họ, và đó có thể là Sói."
+  when: "Mỗi đêm, khi quản trò gọi bạn dậy."
+  limit: "Không bị chỉ lại người cũ khi còn người chưa được chỉ."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+  wake: "Tiên Tri Hào Quang hãy thức dậy. Hãy nhìn người mà quản trò chỉ cho bạn."
+  sleep: "Tiên Tri Hào Quang hãy nhắm mắt lại đi ngủ."
+
+monk:
+  name: "Thầy Tu"
+  short: "Một lần, bạn ban phép cho một người để họ không chết ban đêm đến hết ván."
+  skill: "Vào một đêm bất kỳ, bạn chọn một người, được chọn mình. Từ đêm đó người ấy không chết ban đêm, và đòn cắn không có tác dụng với họ."
+  when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
+  limit: "Chỉ chọn một lần, không đổi người. Không chặn được lửa, treo cổ và các cái chết ban ngày."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+  wake: "Thầy Tu hãy thức dậy. Nếu muốn ban phép, hãy chỉ cho quản trò một người."
+  sleep: "Thầy Tu hãy nhắm mắt lại đi ngủ."
+
+old_man:
+  name: "Ông Già"
+  short: "Từ đêm thứ ba, bạn có thể qua đời vì tuổi già bất cứ đêm nào."
+  skill: "Bạn không có lượt gọi. Từ đêm 3, mỗi đêm bạn có thể chết vì tuổi già, khả năng tăng dần và chắc chắn ở đêm 8."
+  when: "Tự động từ đêm thứ ba."
+  limit: "Bình cứu chỉ giữ được đêm đó. Bảo Vệ và Mục Sư không cứu được."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+
+ghost:
+  name: "Hồn Ma"
+  short: "Bạn chết ngay đêm đầu, mỗi ngày gợi ý cho làng bằng một ký hiệu."
+  skill: "Bạn được gọi đầu tiên trong đêm 1 và chết ngay. Bạn mở mắt suốt ván. Mỗi ngày bạn đưa ra 1 chữ cái, 1 chữ số hoặc 1 icon."
+  when: "Mỗi ngày, sau đêm đầu tiên."
+  limit: "Không bỏ phiếu, không ra dấu, không nói thẳng tên người hoặc số ghế."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+  wake: "Hồn Ma hãy thức dậy và cho quản trò biết bạn là ai."
+  sleep: "Hồn Ma đã rời khỏi cõi sống và được mở mắt từ bây giờ."
+
+spirit_caller:
+  name: "Gọi Hồn"
+  short: "Ban ngày lộ vai, rồi mỗi ngày hỏi người đã chết một câu có hoặc không."
+  skill: "Bạn lộ vai ở bất kỳ bước ban ngày nào. Từ đó mỗi ngày bạn hỏi tối đa một câu có/không trước khi bỏ phiếu. Người chết phải nói thật và cả làng nghe."
+  when: "Ban ngày, sau khi lộ vai."
+  limit: "Chỉ hỏi người cả làng đã biết là chết. Bị cấm nói vẫn được hỏi. Bạn chết thì mất quyền hỏi."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+
+scapegoat:
+  name: "Kẻ Thế Tội"
+  short: "Khi làng hòa phiếu đủ số người bỏ phiếu, bạn chết thay."
+  skill: "Nếu cuộc bỏ phiếu hòa và số người đã bỏ phiếu đạt mức đã cài, bạn chết như bị treo."
+  when: "Ban ngày, khi hòa phiếu."
+  limit: "Chưa đủ số người bỏ phiếu thì không ai chết."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+
+tamer:
+  name: "Người Thuần Hóa"
+  short: "Một lần, chọn trái hoặc phải để thuần hóa con Sói gần nhất bên đó."
+  skill: "Bạn chọn một hướng. Con Sói còn sống gần nhất theo hướng đó mất bản chất Sói từ đầu đêm kế tiếp: Sói thường thành Dân thường, Sói có kỹ năng thành Sói thường."
+  when: "Một đêm bất kỳ, khi quản trò gọi bạn dậy."
+  limit: "Chỉ dùng một lần. Bạn không được biết đó là ai. Bỏ qua Bà Đồng."
+  win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
+  wake: "Người Thuần Hóa hãy thức dậy. Nếu muốn dùng kỹ năng, hãy chỉ cho quản trò bên trái hoặc bên phải."
+  sleep: "Người Thuần Hóa hãy nhắm mắt lại đi ngủ."
+
+trained_wolf:
+  name: "Sói Huấn Luyện"
+  short: "Đêm đầu, bạn chọn làm Sói hoặc làm Dân làng."
+  skill: "Đêm 1 bạn bắt buộc chọn. Theo Sói thì bạn thành Sói thường và dậy cùng đàn ngay đêm đó. Theo Dân thì bạn thành Dân thường."
+  when: "Đêm đầu tiên, trước lượt của đàn Sói."
+  limit: "Đã chọn thì không đổi được."
+  win: "Bạn thắng theo phe đã chọn."
+  wake: "Sói Huấn Luyện hãy thức dậy. Hãy cho quản trò biết bạn theo Sói hay theo Dân làng."
+  sleep: "Sói Huấn Luyện hãy nhắm mắt lại đi ngủ."
+
+fang_wolf:
+  name: "Nanh Sói"
+  short: "Bạn cắn đêm đầu rồi ngủ, thức lại khi đàn không còn ai biết cắn."
+  skill: "Đêm 1 bạn thức và cắn cùng đàn Sói. Sau đó bạn ngủ cho đến khi không còn con Sói nào khác biết cắn, rồi thức đến hết ván."
+  when: "Đêm đầu, và từ khi bạn là Sói cuối cùng biết cắn."
+  limit: "Bạn luôn tính là Sói khi bị soi và khi xét quân số."
+  win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại và không còn vai phe thứ ba."
+
+traitor:
+  name: "Kẻ Phản Bội"
+  short: "Bạn là Dân làng nhưng thắng cùng phe Sói."
+  skill: "Bạn không có kỹ năng ban đêm. Bạn không biết ai là Sói và Sói cũng không biết bạn. Hãy âm thầm giúp Sói."
+  when: "Ban ngày, khi thảo luận và bỏ phiếu."
+  limit: "Bạn không phải Sói: vẫn tính vào số Dân và Sói có thể cắn bạn."
+  win: "Bạn thắng khi phe Sói thắng, dù còn sống hay đã chết."
+
+hoodlum:
+  name: "Du Côn"
+  short: "Đêm đầu chọn hai người. Cả hai chết mà bạn còn sống thì bạn thắng."
+  skill: "Đêm 1 bạn bắt buộc chỉ hai người khác mình. Họ chết vì bất kỳ lý do nào cũng được tính."
+  when: "Đêm đầu tiên."
+  limit: "Chết cùng lúc với mục tiêu cuối thì không thắng."
+  win: "Bạn thắng một mình ngay khi cả hai mục tiêu đã chết mà bạn còn sống."
+  wake: "Du Côn hãy thức dậy. Hãy chỉ cho quản trò hai người."
+  sleep: "Du Côn hãy nhắm mắt lại đi ngủ."
+
+arsonist:
+  name: "Kẻ Phóng Hỏa"
+  short: "Mỗi đêm tẩm xăng một người, hoặc đốt tất cả người đã tẩm."
+  skill: "Mỗi đêm bạn chọn một trong ba: tẩm xăng một người, đốt tất cả người đã tẩm, hoặc bỏ qua."
+  when: "Mỗi đêm, khi quản trò gọi bạn dậy."
+  limit: "Không tự tẩm mình. Đốt xong phải tẩm lại. Bảo Vệ, Mục Sư và Thầy Tu không chặn được lửa, bình cứu cứu được một người."
+  win: "Bạn thắng một mình nếu là người sống cuối cùng, hoặc khi chỉ còn bạn và một người khác."
+  wake: "Kẻ Phóng Hỏa hãy thức dậy. Hãy chọn tẩm xăng, đốt hoặc bỏ qua."
+  sleep: "Kẻ Phóng Hỏa hãy nhắm mắt lại đi ngủ."
+
 # not a role: the second card of the two people Cupid ties together
 couple:
   name: "Cặp đôi"
