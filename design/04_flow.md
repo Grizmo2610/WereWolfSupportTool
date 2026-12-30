@@ -58,12 +58,12 @@ Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ t
 - Người có nhãn "Chờ công bố" vẫn được gọi dậy và chọn được như người còn sống (`03` mục 5).
 - Gọi giả: màn ghi rõ "Gọi giả" và chỉ có nút **Lượt kế**. Quản trò vẫn đọc lời dẫn và chờ như lượt thật.
 - Hết các lượt thì hiện tóm tắt. Quản trò kiểm tra, hoàn tác nếu bấm nhầm, rồi bấm **Chốt đêm**.
-- Có người đổi role: app báo cho quản trò ai đổi và đổi thành gì. Đổi trong đêm thì báo ngay sau khi xét hoặc sau **Chốt đêm**, trước khi cả làng dậy; đổi vào ban ngày, hoặc Kẻ Phá Rối đổi khi bật thông báo, thì báo đầu đêm kế tiếp. Kế thừa từ người chờ công bố thì báo sau khi đã công bố, ở đầu đêm kế tiếp. Quản trò chạm vai để đánh thức người đó, không đọc tên hay role, bấm **Cho xem role mới** rồi đưa máy; người chơi xem thẻ theo mục 7. Áp dụng cho cả hai chế độ. Người đã chết không được gọi dậy xem role mới.
+- Có người đổi role: app báo cho quản trò ai đổi và đổi thành gì. Đổi trong đêm thì báo ngay sau khi xét hoặc sau **Chốt đêm**, trước khi cả làng dậy; đổi vào ban ngày, hoặc Kẻ Phá Rối đổi khi bật thông báo, thì báo đầu đêm kế tiếp. Kế thừa từ người chờ công bố thì báo sau khi đã công bố, ở đầu đêm kế tiếp. Quản trò chạm vai để đánh thức người đó, không đọc tên hay role, bấm **Cho xem role mới** rồi đưa máy; người chơi xem thẻ theo mục 7. Áp dụng cho cả hai chế độ. Người đã chết không được gọi dậy xem role mới. Ở ván mới, mọi lần đổi role đều báo riêng ở đầu đêm kế tiếp theo mục 10.
 - Role mới là Thợ Săn, Cupid hoặc Nhân Bản: sau khi người chơi trả máy, app mở luôn lượt của role đó một lần (`03` mục 13). Cupid không đủ 2 người để ghép thì app báo và bỏ qua lượt.
 
 ## 5. Ban ngày
 1. Quản trò gọi cả làng dậy. App hiện ai chết, gồm người chết trong đêm và người chết theo từ hôm trước chưa công bố; quản trò đọc cho cả làng. Nạn nhân đang chờ chết của Ma Cà Rồng chỉ hiện cho quản trò, chưa đọc. Chỉ đọc role khi bật "Lộ role khi chết".
-2. App nhắc hiệu ứng trong ngày: ai không được nói, ai không được vote, hôm nay có được treo 2 người không. Nếu bật thông báo và đêm qua Kẻ Phá Rối đã dùng kỹ năng, app nhắc quản trò báo cho cả làng, không nói đổi ai.
+2. App nhắc hiệu ứng trong ngày: ai không được nói, ai không được vote, hôm nay có được treo 2 người không. Nếu bật thông báo và đêm qua Kẻ Phá Rối đã dùng kỹ năng, app nhắc quản trò báo cho cả làng, không nói đổi ai. Lời nhắc về Kẻ Phá Rối chỉ còn ở ván cũ.
 3. Quản trò bật đồng hồ thảo luận, có thể tạm dừng hoặc kết thúc sớm. Hết giờ app chỉ báo, quản trò quyết định khi nào vote.
 4. Cả làng vote ngoài đời. Quản trò bấm người bị treo hoặc "Không ai", rồi **Xác nhận**.
 5. App xử lý hết chuỗi chết theo rồi kiểm tra thắng, và hiện kết quả: người chết, người chết theo, hoặc Hoàng Tử lộ bài và không chết.
@@ -73,7 +73,7 @@ Quản trò bấm bắt đầu đêm. Mỗi lượt là một màn, theo thứ t
 6. Nạn nhân của Ma Cà Rồng (nếu có) chết lúc này, sau buổi họp. Quản trò công bố.
 7. Chưa ai thắng thì quản trò bấm **Sang đêm**.
 
-App kiểm tra thắng khi **Chốt đêm**, kể cả đêm không ai chết, và sau mỗi lần treo khi đã xử lý hết chuỗi chết theo, và ở đầu đêm nếu Kẻ Phá Rối vừa đổi role. Khi có phe thắng, app báo cho quản trò; quản trò bấm **Kết thúc ván** để sang màn Kết thúc, hoặc hoàn tác nếu đã bấm nhầm.
+App kiểm tra thắng khi **Chốt đêm**, kể cả đêm không ai chết, và sau mỗi lần treo khi đã xử lý hết chuỗi chết theo, và ở đầu đêm nếu Kẻ Phá Rối vừa đổi role. Ván mới kiểm tra ở đầu mọi đêm từ đêm 2, sau khi áp dụng hết đổi vai. Khi có phe thắng, app báo cho quản trò; quản trò bấm **Kết thúc ván** để sang màn Kết thúc, hoặc hoàn tác nếu đã bấm nhầm.
 
 Hủy ván: quản trò bấm **Hủy ván** ở bảng quản trò và xác nhận. Ván được lưu với trạng thái đã hủy.
 
