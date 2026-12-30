@@ -184,7 +184,7 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Chốt luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai đầu đêm, cập nhật đặc tả, thẻ và kịch bản.
 - [x] Sửa app theo luật vết cắn và thứ tự đổi vai mới, giữ nguyên kết quả của ván cũ.
 - [x] Thao tác trên bản web: Q2, Q3, Q4, Q9, Q12, Q16, Q18, Q23–Q28 và ghi chú ở Q32. Các tình huống khác mới kiểm bằng script.
-- [ ] Reviewer kiểm tra luật vết cắn và thứ tự đổi vai.
+- [x] Reviewer kiểm tra luật vết cắn và thứ tự đổi vai.
 - [ ] Chạy Q1–Q32 cùng N4, P3 trên APK Android.
 
 ## Phần 9. App Android mở được
