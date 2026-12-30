@@ -257,7 +257,7 @@ Các kịch bản dưới đây cập nhật kết quả mong đợi của A2, A
 | N1 | Có bài, tên Sói là 1, Tiên Tri là Bình | Gán Sói và Tiên Tri trong đêm 1. Thử soi Bình rồi soi người khác | Có số ghế, tên và vai ở đầu lượt. Bình bị khóa với lý do **Không thể tự soi**. Khi hiện kết quả riêng thì ẩn danh sách đầu lượt |
 | N2 | Sói cắn đúng Phù Thủy | Chọn bình độc rồi chọn bình cứu | Bình độc khóa chính Phù Thủy. Bình cứu cho chọn chính Phù Thủy và cứu được khi chốt đêm |
 | N3 | Dũng là Kẻ Bị Nguyền | Sói cắn Dũng, chốt đêm, kết thúc ván rồi mở lại trong Lịch sử | Cả hai màn hiện **Kẻ Bị Nguyền → Sói**. Khi hoàn tác lần chốt đêm, lần đổi vai được gỡ khỏi kết quả |
-| N4 | Chế độ có bài, gồm Sói, Tiên Tri, Kẻ Bị Nguyền và Kẻ Phá Rối, tắt thông báo đổi vai | Sói cắn Kẻ Bị Nguyền, Kẻ Phá Rối đổi vai người đó với Tiên Tri. Chốt đêm, hoàn tác, chốt lại, kết thúc và mở ván trong Lịch sử | Cả hai màn hiện **Kẻ Bị Nguyền → Sói → Tiên Tri** một lần. Việc gán vai ban đầu không xuất hiện thành lần đổi |
+| N4 | Chế độ có bài, gồm Sói, Tiên Tri, Kẻ Bị Nguyền và Kẻ Phá Rối, tắt thông báo đổi vai | Sói cắn Kẻ Bị Nguyền, Kẻ Phá Rối đổi vai người đó với Tiên Tri. Chốt đêm, hoàn tác, chốt lại, sang đêm kế tiếp, kết thúc và mở ván trong Lịch sử | Cả hai màn hiện **Kẻ Bị Nguyền → Tiên Tri → Sói** một lần. Việc gán vai ban đầu không xuất hiện thành lần đổi |
 | N5 | Màn chọn vai có tùy chọn Tiên Tri, Bảo Vệ, Phù Thủy và Kẻ Phá Rối | Tắt mạng sau khi tải app. Mở từng hộp **ⓘ**. Đóng bằng **Đóng**, Escape hoặc Back | Hiện đúng ví dụ bật/tắt, trở về phần cài đặt đang xem và giữ nguyên trạng thái công tắc |
 
 ## 15. Đổi vai riêng vào ban đêm
@@ -268,5 +268,75 @@ Các kịch bản dưới đây cập nhật kết quả mong đợi của A2, A
 |---|---|---|---|
 | P1 | Sói cắn đúng Kẻ Bị Nguyền, không ai cứu | Chốt đêm, xem vai trong ngày, tải lại rồi vào đêm sau | Ngày hiện vai cũ, không hiện thông báo. Khi vào đêm sau, chỉ hiện nhắc nhắm mắt. Bấm **Tiếp theo** mới thấy thông báo riêng và sau đó người chơi xem được thẻ Sói |
 | P2 | Như P1 | Treo Kẻ Bị Nguyền vào ban ngày | Không hóa Sói ở đêm sau, không có thông báo cho người đã chết |
-| P3 | Kẻ Phá Rối chọn tráo Tiên Tri và Kẻ Bị Nguyền cùng đêm người đó bị cắn | Chốt đêm, bỏ phiếu không treo ai, sang đêm kế tiếp. Hoàn tác rồi vào lại đêm và kết thúc ván | Ban ngày không đổi vai hay nhắc cả làng. Đầu đêm áp dụng đúng thứ tự. Kết quả và Lịch sử hiện **Kẻ Bị Nguyền → Sói → Tiên Tri** một lần |
+| P3 | Kẻ Phá Rối chọn tráo Tiên Tri và Kẻ Bị Nguyền cùng đêm người đó bị cắn | Chốt đêm, bỏ phiếu không treo ai, sang đêm kế tiếp. Hoàn tác rồi vào lại đêm và kết thúc ván | Ban ngày không đổi vai hay nhắc cả làng. Đầu đêm áp dụng đúng thứ tự. Kết quả và Lịch sử hiện **Kẻ Bị Nguyền → Tiên Tri → Sói** một lần, người kia thành Kẻ Bị Nguyền |
 | P4 | Tiên Tri chết trong đêm, có Tiên Tri Tập Sự | Chốt đêm rồi sang đêm kế tiếp | Buổi sáng chỉ công bố cái chết. Đầu đêm, Tiên Tri Tập Sự nhận vai riêng và sau đó có lượt soi |
+
+## 16. Vết cắn của Thanh Niên Cứng và thứ tự đổi vai
+
+Dùng ván mẫu, trong đó Bình là Thanh Niên Cứng, Dũng là Sói Đầu Đàn, Chi là Phù Thủy khi cần. "Kỹ năng" là kỹ năng của Sói Đầu Đàn. Áp dụng cho ván mới, trừ Q24.
+
+Riêng mục này, sáng 1 là buổi sáng nhận vai, sáng 2 là buổi sáng sau đêm 1, sáng 3 sau đêm 2, sáng 4 sau đêm 3. Các mục khác vẫn gọi sáng 1 là buổi sáng sau đêm 1.
+
+### Đòn cắn
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q1 | Đêm 1 cắn Bình. Đêm 2 Sói bỏ qua | Sáng 2 không ai chết. Sáng 3 Bình chết |
+| Q2 | Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 Sói bỏ qua | Bình giữ vai đến hết đêm 2, sáng 3 còn sống. Đầu đêm 3 Bình hóa Sói. Từ đêm 2 không còn nút kỹ năng |
+| Q3 | Đêm 1 cắn Bình. Đêm 2 cắn Bình, có và không bật kỹ năng | Vẫn chọn được Bình. Bật kỹ năng thì mất lượt. Sáng 3 Bình chết |
+| Q4 | Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 cắn Bình | Vẫn chọn được Bình. Sáng 3 Bình còn sống. Đầu đêm 3 hóa Sói |
+| Q5 | Đêm 1 cắn Bình. Đêm 2 cắn An | Sáng 3 An và Bình cùng chết |
+
+### Bảo Vệ, Mục Sư, Phù Thủy
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q6 | Đêm 1 cắn Bình, bật kỹ năng, Bảo Vệ che Bình. Đêm 2 cắn Bình | Đêm 1 coi như không bị cắn, kỹ năng đã mất. Sáng 4 Bình chết |
+| Q7 | Như Q6, thay Bảo Vệ bằng Mục Sư | Không đòn cắn nào có tác dụng, kỹ năng đã mất |
+| Q8 | Đêm 1 cắn Bình. Đêm 2 Bảo Vệ che hoặc Mục Sư ban phước cho Bình | Sáng 3 Bình vẫn chết |
+| Q9 | Như Q8, đêm 1 có bật kỹ năng | Đầu đêm 3 Bình vẫn hóa Sói |
+| Q10 | Đêm 1 cắn Bình, bật kỹ năng, Chi cứu Bình. Đêm 2 cắn Bình | Đêm 1 coi như không bị cắn, bình cứu và kỹ năng đã mất. Sáng 4 Bình chết |
+| Q11 | Đêm 1 cắn Bình. Đêm 2 Chi cứu Bình. Đêm 3 cắn Bình | Sáng 3 Bình sống, coi như chưa bị cắn. Sáng 4 còn sống. Sáng 5 Bình chết |
+| Q12 | Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 Chi cứu Bình | Bình không hóa Sói, giữ vai Thanh Niên Cứng |
+| Q13 | Chạy Q10, Q11, Q12 khi tắt "Cứu nhầm vẫn mất bình" | Bình cứu vẫn mất, vì Bình đang có vết cắn |
+
+### Chết do nguồn khác và vai khác
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q14 | Đêm 1 cắn Bình, Chi độc Bình | Sáng 2 Bình chết vì độc. Sáng 3 không công bố lại |
+| Q15 | Đêm 1 cắn Bình. Ban ngày sau đó treo Bình | Bình chết ngay. Sáng 3 không công bố lại |
+| Q16 | Đêm 1 cắn Bình, bật kỹ năng. Bình bị treo hoặc bị độc trước đêm 3 | Bình chết, không hóa Sói |
+| Q17 | Cupid ghép Bình với Hà. Đêm 1 cắn Bình | Sáng 2 cả hai còn sống. Sáng 3 cả hai chết |
+| Q18 | Đêm 2 cắn Bình, bật kỹ năng, Con Bạc trúng Bình. App chọn người khác thì chơi lại bằng ván mới | Tính là trượt: Con Bạc chết, Bình còn sống và hóa Sói ở đầu đêm 4 |
+| Q19 | Đêm 1 cắn Bình, Kẻ Phá Rối tráo Bình với Tiên Tri | Đầu đêm 2 hai người đổi vai. Sáng 3 Bình chết dù đang là Tiên Tri. Người kia không có vết cắn |
+| Q20 | Cắn Kẻ Bị Nguyền, có và không bật kỹ năng | Hóa Sói ở đầu đêm kế tiếp. Bật kỹ năng thì mất lượt |
+| Q21 | Cắn Người Bị Bệnh, bật kỹ năng | Hóa Sói ở đầu đêm kế tiếp, Sói không mất lượt cắn |
+| Q22 | Bảo Vệ che Người Bị Bệnh khi bị cắn | Không chết, đêm sau Sói vẫn cắn được |
+
+### Hoàn tác, mở lại, ván cũ
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q23 | Ở Q2, hoàn tác rồi chốt lại đêm 1 và đêm 2. Tải lại trang sau mỗi lần chốt | Kết quả không đổi |
+| Q24 | Trên bản app trước khi đổi luật, chơi hai ván có Kẻ Bị Nguyền là Minh và An là Kẻ Phá Rối, đêm 1 cắn Bình bằng kỹ năng. Ván đầu chơi đến khi kết thúc. Ván sau dừng ở đêm 2, ghi lại vai và log của cả hai. Cập nhật app trên cùng máy, mở ván đầu trong Lịch sử, bấm **Tiếp tục** ở ván sau. Đêm 2 cắn Minh, An tráo Minh với Hà là Tiên Tri, rồi sang đêm 3 | Ván đầu giữ nguyên diễn biến, người chết và phe thắng. Ván sau vẫn ghi Bình hóa Sói từ đầu đêm 2. Đầu đêm 3 vẫn theo thứ tự cũ: Minh hiện **Kẻ Bị Nguyền → Sói → Tiên Tri**, Hà thành Sói |
+
+### Kẻ Phá Rối tráo vai
+
+An là Kẻ Phá Rối và chọn tráo ở đêm 1. Đầu đêm kế tiếp, app tráo vai trước, sau đó mới xét hóa Sói, kế thừa và Bợm Nhậu. Vết cắn theo người bị cắn.
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q25 | Đêm 1 cắn Bình bằng kỹ năng, tráo Bình với Hà là Tiên Tri | Đầu đêm 2 Bình thành Tiên Tri, Hà thành Thanh Niên Cứng. Đầu đêm 3 Bình hóa Sói |
+| Q26 | Đêm 1 cắn Minh là Kẻ Bị Nguyền, tráo Minh với Hà là Tiên Tri | Đầu đêm 2 Minh thành Tiên Tri rồi hóa Sói, Hà thành Kẻ Bị Nguyền. Diễn biến của Minh: **Kẻ Bị Nguyền → Tiên Tri → Sói** |
+| Q27 | Đêm 1 cắn chết Hà là Tiên Tri, tráo Hà với Lan là Dân thường. Có Tiên Tri Tập Sự | Đầu đêm 2 Lan thành Tiên Tri. Tiên Tri Tập Sự giữ vai cũ |
+| Q28 | Nhân Bản chọn Hà là Bảo Vệ. Đêm 1 cắn chết Hà, tráo Hà với Lan là Dân thường | Đầu đêm 2 Lan thành Bảo Vệ, Nhân Bản thành Dân thường |
+
+### Tình huống bổ sung
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Q29 | Minh là Kẻ Bị Nguyền. Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 cắn Minh | Sáng 3 cả hai còn sống và giữ vai cũ. Đầu đêm 3 Bình và Minh cùng hóa Sói, mỗi người được báo riêng |
+| Q30 | Đêm 1 cắn Bình, bật kỹ năng. Đêm 2 Sói bỏ qua, Con Bạc trúng Bình. App chọn người khác thì chơi lại bằng ván mới. Làm thêm một ván có Chi cứu Bình ở đêm 2 | Không cứu: tính là trúng, Bình chết. Có cứu: tính là trượt, Con Bạc chết, Bình sống và giữ vai Thanh Niên Cứng |
+| Q31 | An là Kẻ Phá Rối. Đêm 1 cắn Bình, bật kỹ năng, An tráo Bình với Dũng. Đêm 2 Sói bỏ qua | Đầu đêm 2 Bình thành Sói Đầu Đàn, Dũng thành Thanh Niên Cứng và không có vết cắn. Đầu đêm 3 Bình vẫn là Sói Đầu Đàn, không đổi thành Sói thường |
+| Q32 | Đêm 1 cắn Bình, chốt đêm. Mở **Người chơi**, lật thẻ của Bình. Làm lại ở ván khác có bật kỹ năng | Mặt thẻ đã lật ghi "Chờ chết vì vết cắn" ở ván đầu, "Chờ hóa Sói" ở ván sau. Thẻ còn úp không hiện ghi chú |
