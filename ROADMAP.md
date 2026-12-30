@@ -258,6 +258,10 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Duyệt mẫu Trang chủ cho điện thoại dọc, điện thoại ngang và máy tính.
 - [x] Tích hợp hai tranh SVG cho màn dọc và ngang. Tranh phủ kín màn hình, kể cả sau các nút.
 - [x] Kiểm tra trên web ở 320×568, 390×844, 844×390 và 1440×900. PWA tải được cả hai SVG khi tắt mạng. Bản tài nguyên Android đã build và đồng bộ.
+- [x] Mở rộng cảnh làng sang Tạo ván, quản trò, truyền máy, kết quả và Lịch sử. Thêm sắc độ ngày và đêm cho màn quản trò.
+- [x] Chạy U1–U4 trên web. Bản PWA mở lại đúng lượt khi tắt mạng và hiển thị cả hai hướng. Bản tài nguyên Android đã build và đồng bộ.
+- [x] Chỉnh màu nút, công tắc và thanh thao tác theo cảnh làng và khung thẻ.
+- [x] Chạy V1–V5 trên web, kiểm tra khung dọc 320×568 và 390×844, ngang 844×390 và máy tính 1440×900.
 - [x] Cập nhật ảnh bảng quản trò trong README.
 
 ## Bảy vai bổ sung
@@ -326,3 +330,55 @@ Mặc định đã chọn, chỉ đổi khi Hazel yêu cầu:
 - Người Nhặt Di Vật thấy vai của người bị treo trước khi chọn nhận hay bỏ qua, kể cả khi tắt "Lộ role khi chết". Người Nhặt Di Vật trong cặp do Cupid ghép thì không nhận được vai, quản trò gọi giả.
 - Xạ Thủ Lĩnh Thưởng bắn trượt thì chỉ quản trò thấy người bắn đã thành Dân thường, app không đọc cho cả làng. Phát bắn giết được Hoàng Tử.
 - Xạ Thủ Lĩnh Thưởng đã chết nhưng chưa công bố thì không bắn được, quản trò từ chối ra hiệu.
+
+## Mười ba vai mới, Ngoại Cảm và luật kết thúc ván
+
+Hazel duyệt luật ngày 31/12/2026. Luật chi tiết từng vai ở [bản đề xuất](https://claude.ai/artifact/DrjSHYTMTDkNhKakKiur5J), Đợt 0 chép vào `design/`. Kế hoạch dưới đây chờ Hazel duyệt rồi mới làm.
+
+### Luồng và người làm
+
+| Luồng | Người làm | Phạm vi file | Khi Codex hết hạn mức |
+|---|---|---|---|
+| Hình | Codex, có subagent quản lý | `assets/roles/`, `assets/cards/` | Dừng chờ, app dùng hình tạm |
+| Luật | Subagent Claude | `src/core/` | Làm tiếp |
+| Giao diện | Subagent Claude, chia cho Codex khi còn hạn mức | `src/screens/`, `src/components/` | Claude làm hết |
+| Nội dung | Subagent Claude | `content/`, `design/`, `docs/` | Làm tiếp |
+
+- Codex ưu tiên vẽ. Còn dưới 10% hạn mức thì chỉ dừng luồng Hình. Có hạn mức trở lại thì vẽ trước, phần còn lại nhận việc giao diện, chạy nhiều phiên cùng lúc, mỗi phiên giữ một nhóm file riêng.
+- Hình tạm: vai chưa có SVG thì app mượn hình của một vai có sẵn, khai báo ở `src/content/roleArt.ts`. Có `assets/roles/<id>.svg` thì app tự dùng hình thật. Còn hình tạm thì thẻ chưa chuyển sang Hiện tại.
+- Code xong hết các đợt rồi mới chạy kịch bản. Mỗi đợt chỉ cần `typecheck`, `lint`, `build` đạt rồi commit.
+
+### Các đợt
+
+- [ ] Đợt 0, chuẩn bị: commit riêng phần cảnh làng và màu nút đang để trong máy. Ghi luật vào `design/01`, `design/03`, kịch bản vào `design/10`. Khai báo 13 id đang ẩn, chữ cho 13 vai, hình tạm, cài đặt chọn mức, phiên bản 0.1.3.
+- [ ] Đợt 1, luật chung: ván tiếp tục khi còn phe thứ ba, kết quả "Không ai thắng", tùy chọn Sói không cắn được Sát Nhân, Ngoại Cảm ba lựa chọn, tách "là Sói" với "thắng cùng Sói". Ván đã lưu giữ luật cũ.
+- [ ] Đợt 2, vai ban đêm: Kẻ Phản Bội, Nanh Sói, Sói Huấn Luyện, Tiên Tri Hào Quang, Ông Già, Du Côn.
+- [ ] Đợt 3, vai ban ngày: Thị Trưởng, Kẻ Thế Tội, Gọi Hồn, Hồn Ma.
+- [ ] Đợt 4, vai đụng nhiều luật: Thầy Tu, Kẻ Phóng Hỏa, Người Thuần Hóa.
+- [ ] Đợt 5, kiểm tra: đọc chéo từng dòng luật thắng thua, Thầy Tu và Kẻ Phóng Hỏa. Chạy kịch bản của 13 vai, các vai bị ảnh hưởng, mở lại ván cũ và chơi khi tắt mạng. Sửa lỗi, chạy lại phần đã sửa.
+- [ ] Đợt 6, hoàn tất: hướng dẫn chơi, README, `CHANGELOG.md`, thẻ chuyển sang In review. Push khi Hazel cho phép.
+
+Luồng Hình, song song từ Đợt 0 khi Codex có hạn mức:
+- [ ] Hình đợt 1: Hồn Ma, Kẻ Phóng Hỏa, Nanh Sói, Sói Huấn Luyện, Thị Trưởng.
+- [ ] Hình đợt 2: Thầy Tu, Gọi Hồn, Tiên Tri Hào Quang, Du Côn.
+- [ ] Hình đợt 3: Kẻ Phản Bội, Ông Già, Kẻ Thế Tội, Người Thuần Hóa.
+- [ ] Xuất 13 thẻ PNG, so cả bộ, sửa hình dễ nhầm (Thầy Tu với Mục Sư, Gọi Hồn với Bà Đồng, Nanh Sói với các Sói khác).
+
+### Quyết định đã chốt (không hỏi lại)
+
+- Du Côn: thắng riêng và kết thúc ván ngay khi hai mục tiêu đã chết mà Du Côn còn sống. Khi Du Côn còn sống, ván chưa kết thúc cho Dân hay Sói.
+- Hồn Ma: mỗi ngày đưa ra 1 chữ cái, 1 chữ số hoặc 1 icon. Cấm nói thẳng tên người hoặc số ghế.
+- Gọi Hồn: người chết phải nói thật. Hỏi được cả Hồn Ma.
+- Người Thuần Hóa: gặp Bà Đồng thì bỏ qua, tìm con Sói kế tiếp theo hướng đã chọn.
+- Kẻ Phản Bội: vẫn là Dân, tính vào số Dân khi so với số Sói. Giúp Sói và thắng cùng Sói.
+- Thầy Tu và Mục Sư là hai vai khác nhau, giữ cả hai. Thầy Tu chọn 1 người vào một đêm bất kỳ, sau đó không đổi được.
+- Ngoại Cảm: cài đặt ba lựa chọn "Tính mọi phe" (mặc định), "Phe hiện tại", "Phe ban đầu".
+- Nanh Sói: thức lại khi không còn con Sói nào khác biết cắn.
+- Kẻ Thế Tội: mức tối thiểu là tổng số người bỏ phiếu. Ví dụ mức 4 mà chỉ có 2 người bỏ phiếu thì hòa phiếu không ai chết.
+- Thị Trưởng tự cứu mình được.
+- Số Sói bằng hoặc hơn số người còn lại mà còn phe thứ ba (Sát Nhân, Kẻ Phóng Hỏa...) thì ván vẫn tiếp tục, đến khi chỉ còn Sói và phe thứ ba.
+- Thêm tùy chọn bật/tắt "Sát Nhân không thể bị Sói cắn".
+- Chỉ còn Sói và Sát Nhân: còn từ 2 Sói thì ván chạy tiếp, còn 1 Sói thì Sát Nhân thắng, Sát Nhân chết thì Sói thắng.
+- Tùy chọn "Sát Nhân không thể bị Sói cắn" mặc định tắt. Khi bật, Sói vẫn chỉ được Sát Nhân nhưng đòn cắn không có tác dụng. Không áp dụng cho Kẻ Phóng Hỏa.
+- Review: chạy kịch bản trên app đạt và không lỗi. Đọc chéo từng dòng cho luật thắng thua, Thầy Tu và Kẻ Phóng Hỏa.
+- Codex ưu tiên vẽ. Hết hạn mức thì luồng vẽ chờ, app dùng hình tạm, Claude vẫn làm các phần khác.
