@@ -29,6 +29,8 @@
 ### Tài liệu
 
 - Thêm hướng dẫn tải và cài APK thử trên điện thoại Android.
+- Chốt luật vết cắn của Thanh Niên Cứng, gồm đòn cắn bằng kỹ năng Sói Đầu Đàn, bình cứu, tráo vai và Con Bạc. Đầu đêm tráo vai trước rồi mới hóa Sói và kế thừa.
+- Cập nhật mô tả thẻ Thanh Niên Cứng, Sói Đầu Đàn và Mục Sư theo luật vết cắn. Bổ sung kịch bản Q1–Q32.
 
 ## [0.1.0] — 2026-12-29
 

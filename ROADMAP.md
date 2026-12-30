@@ -181,6 +181,9 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Thêm nút giải thích bật/tắt trong phần cài đặt vai.
 - [x] Áp dụng đổi vai đầu đêm tiếp theo và báo riêng cho người nhận vai.
 - [ ] Kiểm tra giải thích, ràng buộc mục tiêu, màn đầu lượt và diễn biến đổi vai trên APK Android.
+- [x] Chốt luật vết cắn của Thanh Niên Cứng và thứ tự đổi vai đầu đêm, cập nhật đặc tả, thẻ và kịch bản.
+- [ ] Sửa app theo luật vết cắn và thứ tự đổi vai mới, giữ nguyên kết quả của ván cũ.
+- [ ] Chạy Q1–Q32 cùng N4, P3 trên app.
 
 ## Phần 9. App Android mở được
 
