@@ -191,6 +191,7 @@ night:
   pack_sick: "Đêm nay Sói bị bệnh, không cắn được. Báo bằng ký hiệu tay cho đàn Sói."
   use_convert: "Dùng kỹ năng Sói Đầu Đàn"
   use_convert_hint: "Người bị cắn hóa Sói vào đầu đêm sau thay vì chết. Thanh Niên Cứng hóa Sói muộn hơn một đêm. Dùng là mất kỹ năng, kể cả khi đòn cắn bị chặn."
+  use_convert_hint_old: "Biến người được chọn thành Sói thay vì giết. Chỉ dùng được 1 lần."
   converting: "Sói Đầu Đàn dùng kỹ năng lên: {name}"
   pick_targets: "Chọn {count} người được chỉ"
   neighbor: "Hỏi cùng"

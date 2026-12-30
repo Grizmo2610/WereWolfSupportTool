@@ -7,7 +7,7 @@ import { format } from '../../content/format.ts'
 import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { listPlayers } from '../../core/players.ts'
+import { isWolf, listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
 import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -72,7 +72,7 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
   let woundNote
   if (open && player.life === 'alive') {
     if (state.pendingConversions.includes(player.id) || (hasPendingWound && player.doomedAs === 'wolf')) {
-      woundNote = host.awaiting_conversion
+      if (!isWolf(player)) woundNote = host.awaiting_conversion
     } else if (hasPendingWound) {
       woundNote = host.awaiting_bite_death
     }

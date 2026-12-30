@@ -41,7 +41,7 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
           />
           <span>
             <span className="block font-semibold">{night.use_convert}</span>
-            <span className="mt-1 block text-sm text-text-2">{night.use_convert_hint}</span>
+            <span className="mt-1 block text-sm text-text-2">{state.setup.delayedBites ? night.use_convert_hint : night.use_convert_hint_old}</span>
           </span>
         </label>
       )}

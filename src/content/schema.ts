@@ -41,7 +41,7 @@ export const UI_SCHEMA = {
     'wolf_pack', 'turn_count', 'fake', 'fake_hint', 'assign', 'assign_count', 'assign_confirm',
     'pick_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped', 'result', 'result_wolf',
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
-    'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'converting',
+    'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'use_convert_hint_old', 'converting',
     'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
