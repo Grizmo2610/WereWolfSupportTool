@@ -38,11 +38,7 @@ function listLiving(state: GameState, roleId: RoleId) {
 
 export function swapRoles(state: GameState, pair: readonly string[]): GameState {
   const [first, second] = pair.map((id) => getPlayer(state, id))
-  if (!first?.roleId || !second?.roleId) return state
-  const bothDead = state.setup.delayedBites
-    ? first.life !== 'alive' && second.life !== 'alive'
-    : first.life === 'dead' && second.life === 'dead'
-  if (bothDead) return state
+  if (!first?.roleId || !second?.roleId || (first.life === 'dead' && second.life === 'dead')) return state
   return giveRole(giveRole(state, first.id, second.roleId), second.id, first.roleId)
 }
 

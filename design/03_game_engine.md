@@ -183,7 +183,7 @@ Còn chờ:
 Áp dụng từ các ván tạo theo luật mới. Mục này cập nhật thời điểm áp dụng trong mục 4, 7, 8 và cách kiểm tra thắng ở mục 6.
 
 - Khi chốt đêm, xác định ai đủ điều kiện hóa Sói, ai sẽ kế thừa vai và cặp nào được Kẻ Phá Rối chọn. Xử lý bảo vệ, bình cứu, cái chết và tiêu hao kỹ năng theo luật hiện hành. Trong ngày, người đang chờ đổi vẫn có vai và phe cũ.
-- Đầu đêm kế tiếp, trước khi gọi lượt đầu tiên, áp dụng lần lượt: nạn nhân của Ma Cà Rồng chết cuối ngày, tráo vai, biến thành Sói, kế thừa, xét Bợm Nhậu, rồi kiểm tra thắng. Người chờ hóa Sói mà đã chết thì không hóa. Người kế thừa phải còn sống. Với Kẻ Phá Rối vẫn đổi khi một trong hai người chết, bỏ qua khi cả hai chết.
+- Đầu đêm kế tiếp, trước khi gọi lượt đầu tiên, áp dụng lần lượt: nạn nhân của Ma Cà Rồng chết cuối ngày, tráo vai, biến thành Sói, kế thừa, xét Bợm Nhậu, rồi kiểm tra thắng. Người chờ hóa Sói mà đã chết thì không hóa. Người kế thừa phải còn sống. Với Kẻ Phá Rối vẫn đổi khi một trong hai người chết, bỏ qua khi cả hai chết. Người chờ công bố được coi như còn sống khi xét điều kiện này.
 - Bợm Nhậu tỉnh rượu ngay ở đầu đêm mà kết quả xảy ra, sớm nhất đêm 2. Người nhận kỹ năng chỉ gọi ở đêm đầu vẫn có lượt bổ sung như mục 13.
 - Kế thừa đọc vai sau khi tráo. Người chết đã bị tráo vai thì người kế thừa nhận vai mới của người đó. Tiên Tri chết và bị tráo sang vai khác thì Tiên Tri Tập Sự và Bà Đồng giữ vai cũ.
 - Đến hạn hóa Sói mà đã mang một vai phe Sói do tráo vai thì giữ vai đó. Nhiều người có thể cùng hóa Sói ở một đầu đêm.
