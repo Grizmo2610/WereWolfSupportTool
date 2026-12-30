@@ -6,6 +6,7 @@ const ROLE_RULE_KEYS = [
 export const UI_SCHEMA = {
   app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload', 'update_ready', 'update'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
+  links: ['source', 'report_bug', 'request_feature', 'website'],
   history: [
     'loading', 'empty', 'players', 'finished', 'back', 'delete', 'delete_title', 'delete_message',
     'deleting', 'read_failed', 'detail_failed', 'delete_failed',

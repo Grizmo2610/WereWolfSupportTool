@@ -36,6 +36,7 @@ const isMissing = (error: unknown) =>
   typeof error === 'object' && error !== null && 'code' in error && error.code === FILE_NOT_FOUND
 
 export const platform: Platform = {
+  isApp: true,
   vibrate: (duration) => ignoreFailure(Haptics.vibrate({ duration })),
   setScreenAwake: (awake) => ignoreFailure(awake ? KeepAwake.keepAwake() : KeepAwake.allowSleep()),
   setPrivate: (isPrivate) => ignoreFailure(isPrivate ? PrivacyScreen.enable() : PrivacyScreen.disable()),

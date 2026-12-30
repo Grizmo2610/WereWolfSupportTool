@@ -146,3 +146,8 @@ Phần này cập nhật thao tác tạo ván và thời điểm mở chi tiết
 - Áp dụng thời điểm đổi vai theo mục 15 của `03_game_engine.md`. Ban ngày đi thẳng theo luồng công bố, thảo luận và bỏ phiếu.
 - Đầu đêm có thông báo riêng, app trước hết chỉ nhắc cả làng nhắm mắt. Quản trò nhấn **Tiếp theo** để thấy người cần gọi, rồi chạm vai và đưa máy để chỉ người đó xem vai mới.
 - Nếu có nhiều người, quản trò lần lượt xử lý thông báo trước lượt gọi đêm. Người đã chết không có thông báo riêng. Khi app xuống nền trên Android, màn thông báo đang mở quay về lời nhắc nhắm mắt.
+
+## 11. Link ở chân Trang chủ
+
+- Chân Trang chủ có ba link: **GitHub** mở kho mã, **Báo lỗi** và **Đề xuất tính năng** mở trang tạo issue với nhãn `bug` hoặc `enhancement`. Bản APK có thêm **Mở bản web**.
+- Link mở ở tab mới trên web và ở trình duyệt của máy trên APK. Cần có mạng. Người gửi issue cần đăng nhập GitHub.

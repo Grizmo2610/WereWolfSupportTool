@@ -3,6 +3,7 @@ import type { Platform } from './types.ts'
 const nothing = () => undefined
 
 export const platform: Platform = {
+  isApp: false,
   vibrate: (durationMs) => void navigator.vibrate?.(durationMs),
   setScreenAwake: nothing,
   setPrivate: nothing,

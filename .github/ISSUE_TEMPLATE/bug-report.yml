@@ -1,0 +1,54 @@
+name: Báo lỗi
+description: Gửi các bước tái hiện lỗi trong app Ma Sói.
+title: "[Lỗi] "
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Nền tảng
+      options:
+        - Web hoặc PWA
+        - Android APK
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản app
+      placeholder: "Ví dụ 0.1.1. Nếu không rõ, ghi Không rõ."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Thiết bị và trình duyệt
+      placeholder: "Ví dụ Samsung A54, Android 14, Chrome 132."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      description: Nếu lỗi xảy ra trong ván, ghi chế độ có bài hay không bài, vai liên quan và bước đang chơi.
+      placeholder: |
+        1. Tạo ván ở chế độ…
+        2. Chọn…
+        3. Bấm…
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ảnh, video hoặc thông báo lỗi
+      description: Đính kèm nếu có. Có thể ghi thêm lỗi xảy ra mỗi lần hay thỉnh thoảng.

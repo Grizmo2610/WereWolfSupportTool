@@ -59,6 +59,11 @@
   text-shadow: 0 1px 6px #000;
 }
 
+.home-links {
+  margin-top: 0.75rem;
+  text-shadow: 0 1px 6px #000;
+}
+
 @media (orientation: portrait) {
   .home-scene img {
     object-position: center;

@@ -1,0 +1,38 @@
+name: Yêu cầu tính năng
+description: Đề xuất một tính năng hoặc thay đổi luật, giao diện hay thẻ nhân vật.
+title: "[Tính năng] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Với vai mới, hãy dùng [mẫu Đề xuất thẻ nhân vật mới](https://github.com/Grizmo2610/WereWolfSupportTool/issues/new?template=new-role.yml) để điền phe, kỹ năng và điều kiện thắng.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Tag yêu cầu
+      options:
+        - Thẻ nhân vật mới
+        - Luật chơi hoặc vai hiện có
+        - Giao diện và thao tác
+        - Khác
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Tình huống cần cải thiện
+      description: Ghi lúc nào bạn cần tính năng này và thao tác hiện tại gặp khó khăn gì.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Thay đổi đề xuất
+      description: Mô tả thao tác và kết quả bạn muốn thấy. Nếu đề xuất vai mới, ghi tên, phe, kỹ năng và điều kiện thắng.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Ví dụ hoặc hình minh họa
+      description: Đính kèm ảnh hoặc mô tả một tình huống trong ván nếu có.

@@ -14,6 +14,11 @@ home:
   no_active_game: "Chưa có ván nào đang chơi"
   replace_title: "Bắt đầu ván khác?"
   replace_message: "Ván đang chơi sẽ được lưu vào Lịch sử với trạng thái đã hủy."
+links:
+  source: "GitHub"
+  report_bug: "Báo lỗi"
+  request_feature: "Đề xuất tính năng"
+  website: "Mở bản web"
 history:
   loading: "Đang tải lịch sử…"
   empty: "Chưa có ván nào đã kết thúc hoặc đã hủy. Ván đang chơi được ẩn để giữ kín vai trò."

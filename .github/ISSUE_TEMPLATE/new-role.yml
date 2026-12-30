@@ -1,0 +1,47 @@
+name: Đề xuất thẻ nhân vật mới
+description: Đề xuất một vai mới và cách vai đó hoạt động trong ván.
+title: "[Thẻ nhân vật mới] "
+labels: [enhancement, new-role]
+body:
+  - type: input
+    id: role-name
+    attributes:
+      label: Tên nhân vật
+      description: Ghi tên tiếng Việt dự kiến và tên tiếng Anh nếu có.
+    validations:
+      required: true
+  - type: dropdown
+    id: faction
+    attributes:
+      label: Phe
+      options:
+        - Dân làng
+        - Sói
+        - Trung lập
+        - Chưa chốt
+    validations:
+      required: true
+  - type: textarea
+    id: ability
+    attributes:
+      label: Kỹ năng
+      description: Ghi nhân vật làm gì, chọn ai, dùng vào lúc nào và có bao nhiêu lượt.
+    validations:
+      required: true
+  - type: textarea
+    id: win-condition
+    attributes:
+      label: Điều kiện thắng
+      description: Ghi vai thắng cùng phe hay có mục tiêu riêng.
+    validations:
+      required: true
+  - type: textarea
+    id: interactions
+    attributes:
+      label: Ví dụ và tương tác với vai hiện có
+      description: Nếu có, ghi một ví dụ trong ván hoặc trường hợp cần chốt thêm.
+  - type: textarea
+    id: artwork
+    attributes:
+      label: Ý tưởng minh họa
+      description: Có thể mô tả dáng, trang phục hoặc đạo cụ của nhân vật.

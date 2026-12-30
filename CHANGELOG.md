@@ -2,6 +2,10 @@
 
 ## Chưa phát hành
 
+### Thêm mới
+
+- Chân Trang chủ có link tới GitHub, báo lỗi và đề xuất tính năng. Bản APK có thêm link mở bản web.
+
 ### Thay đổi
 
 - Trang chủ có cảnh làng vùng núi phủ kín màn hình, với bố cục SVG riêng cho hướng dọc và hướng ngang.
@@ -10,6 +14,7 @@
 
 - Bổ sung bảy mặt thẻ SVG, tên, phe và luật dự kiến trong tài liệu Nhân vật.
 - Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
+- Thêm mẫu GitHub để báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới.
 - Tài liệu thiết kế chỉ còn nội dung app đang dùng, ví dụ code viết bằng TypeScript. README dùng logo của app.
 
 ## [0.1.1] — 2026-12-30

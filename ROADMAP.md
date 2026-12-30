@@ -266,3 +266,7 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 - [x] Thêm minh họa vector và đủ bảy mặt thẻ vào tài liệu Nhân vật.
 - [x] Cập nhật bảng Nhân vật theo mẫu sáu cột, ghi ngày cập nhật và trạng thái.
 - [ ] Triển khai kỹ năng trong app theo kịch bản S1–S14 khi tiếp tục phần luật chơi.
+
+## Nhận góp ý
+
+- [x] Thêm mẫu GitHub cho lỗi, tính năng và thẻ nhân vật mới. Trỏ liên kết từ Trang chủ và README đến mẫu tương ứng.

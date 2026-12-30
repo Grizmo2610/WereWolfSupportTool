@@ -1,6 +1,8 @@
 import type { Game } from '../core/types.ts'
 
 export interface Platform {
+  // true only in the phone app, false on the website
+  isApp: boolean
   vibrate: (durationMs: number) => void
   setScreenAwake: (awake: boolean) => void
   // hides the screen from screenshots and from the list of recent apps

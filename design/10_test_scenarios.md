@@ -382,3 +382,10 @@ Dùng ván mẫu có bài, trừ khi ghi khác. Vai ghi trong cột **Chuẩn b�
 | S12 | Ván 6 người. Bình là Sói thường, Dũng là Sói Bạc, những người khác là Dân thường | Đêm 1 cả đàn cắn Hà. Ngày 1 treo Khoa. Đêm 2 đàn bỏ qua và Dũng săn riêng Bình. Ngày 2 treo Chi. Đêm 3 đàn cắn An | Đêm 1 không có lượt săn riêng. Ván chưa kết thúc khi phe Sói ngang quân số sau ngày 1. Đêm 2 Dũng cắn được Bình và sáng 2 công bố Bình chết. Đêm 3 không có lượt săn riêng. Dũng thắng riêng khi là người duy nhất còn sống. |
 | S13 | Ván 8 người, không bài. Chọn bảy vai mới và một Dân thường | Phát thẻ bằng cách truyền máy. Lần lượt mở và úp cả tám thẻ | Mỗi người chỉ xem được thẻ của mình. Cả bảy thẻ mới đều có hình, tên, phe và mô tả. Các thao tác úp thẻ và chuyển máy hoạt động như cũ. |
 | S14 | Như S3 | Ngày 1 cho An bắn Dũng. Tải lại trang, mở tiếp ván, hoàn tác rồi bắn Dũng lại | Sau khi mở tiếp, Dũng vẫn chết và An đã bắn trong ngày 1. Sau khi hoàn tác, Dũng sống và An có quyền bắn. Bắn lại cho cùng kết quả. |
+
+## 19. Link ở chân Trang chủ
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| T1 | Mở bản web, có mạng | Ở Trang chủ, bấm lần lượt **GitHub**, **Báo lỗi**, **Đề xuất tính năng** | Mỗi link mở tab mới, đúng kho mã hoặc trang tạo issue (GitHub có thể yêu cầu đăng nhập). Không có link **Mở bản web**. |
+| T2 | Mở APK, có mạng | Bấm lần lượt bốn link, sau mỗi lần quay lại app | Link mở ở trình duyệt của máy, **Mở bản web** vào đúng trang web. App vẫn ở Trang chủ. |

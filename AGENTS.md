@@ -46,6 +46,7 @@
 | Nền làng vùng núi | đã tích hợp mẫu Trang chủ được duyệt, có SVG cho màn dọc và ngang |
 | Bảy vai bổ sung | đã có bảy mặt thẻ trong tài liệu Nhân vật và chốt ba tình huống về kỹ năng; phần luật chơi để sau |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
+| Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
 
