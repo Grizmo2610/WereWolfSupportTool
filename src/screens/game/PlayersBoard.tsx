@@ -84,6 +84,11 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
       <span className="shrink-0 text-xs leading-tight font-bold wrap-anywhere">{player.roleId ? getRoleText(player.roleId).name : host.unknown_role}</span>
       {secrets.length > 0 && <span className="shrink-0 text-xs leading-tight wrap-anywhere text-neutral">{secrets.join(', ')}</span>}
       {woundNote && <span className="shrink-0 text-sm leading-tight wrap-anywhere text-neutral">{woundNote}</span>}
+      {open && player.life === 'alive' && player.rustRound !== undefined && player.rustRound >= state.round && (
+        <span className="shrink-0 text-sm leading-tight wrap-anywhere text-neutral">
+          {format(host.awaiting_rust_death, { round: player.rustRound })}
+        </span>
+      )}
     </span>
   )
 }

@@ -276,8 +276,8 @@ Bản 0.1.0 là bản demo ý tưởng. Phần này mở khi Hazel có danh sác
 Kế hoạch được Hazel duyệt ngày 30/12/2026. Luật bổ sung ở `design/03_game_engine.md` mục 19, kịch bản ở `design/10_test_scenarios.md` mục 20–21. Subagent Luật giữ `src/core/`, Codex (có subagent quản lý) giữ giao diện, subagent Nội dung giữ chữ và tài liệu.
 
 - [x] Đợt 0: khai báo bảy vai (đang ẩn), chữ cho bảy vai, phiên bản 0.1.2 ở chân Trang chủ, tên cài đặt Werewolf.
-- [ ] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn (S1, S2, S11). Đã xong luật và giao diện, đang chạy kịch bản.
-- [ ] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân (S4–S8, S15–S21).
+- [x] Đợt 1: Người Đọc Dấu, Sói Cuồng Săn. S1, S2, S11, T3 đạt trên bản web; S36 đã sửa, chờ chạy lại.
+- [ ] Đợt 2: Vệ Binh Gươm Mẻ, Người Thế Thân (S4–S8, S15–S21, S26–S28, S33–S35). Đã xong luật và giao diện, đang chạy kịch bản.
 - [ ] Đợt 3: Sói Bạc (S12, S22–S25).
 - [ ] Đợt 4: Xạ Thủ Lĩnh Thưởng, Người Nhặt Di Vật (S3, S9a–S9c, S10, S14).
 - [ ] Đợt 5: thẻ PNG, tài liệu, chạy lại toàn bộ kịch bản.
@@ -318,3 +318,5 @@ Mặc định đã chọn, chỉ đổi khi Hazel yêu cầu:
 - Dấu Thợ Săn hoặc Khủng Bố nổ trúng chính Thế Thân vẫn có tác dụng, vì không phải đòn nhắm vào.
 - Bợm Nhậu tỉnh rượu không nhận bảy vai mới. Cặp đôi, Sát Nhân và Chủ Giáo Phái được xét thắng trước Sói Bạc.
 - Đòn không gây chết nhắm vào chính Thế Thân (ví dụ Sói Đầu Đàn hóa Sói) cũng không có tác dụng trong đêm Thế Thân đang thay cho người khác.
+- Cấm nói, cấm vote, chiêu mộ hoặc tráo vai nhắm vào chính Thế Thân cũng không có tác dụng trong đêm đang thay. Dấu Thợ Săn đã chuyển sang Thế Thân thì giữ ở đó các đêm sau. Vết thương chờ chết từ đêm trước của người được chọn không chuyển.
+- Vệ Binh Gươm Mẻ chỉ để lại vết thương khi thực sự chết vì đòn cắn của Sói. Đòn săn riêng của Sói Bạc tính như đòn cắn nên cũng để lại vết thương. Sói đang có vết thương thì không bị tính lại.

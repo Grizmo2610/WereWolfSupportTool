@@ -11,6 +11,7 @@ const { sections, lines, causes } = log as TextOf<typeof LOG_SCHEMA>
 
 const TARGET_LINES: Partial<Record<TurnId, string>> = {
   guard: lines.target_guard,
+  stand_in: lines.target_stand_in,
 }
 
 export function getTurnName(turn: TurnId): string {
@@ -54,7 +55,7 @@ export function getLogText(line: LogLine): string {
         line.poisoned && format(lines.witch_poison, { name: line.poisoned }),
       ].filter(Boolean).join('. ')
     case 'skip':
-      return format(lines.skip, { role: getTurnName(line.turn) })
+      return line.turn === 'stand_in' ? lines.skip_stand_in : format(lines.skip, { role: getTurnName(line.turn) })
     case 'deaths':
       return getDeathsText(line.deaths)
     case 'lynch':

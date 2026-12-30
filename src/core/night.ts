@@ -11,7 +11,7 @@ export const ALPHA_CONVERT = 'alpha_convert'
 export const RAVENOUS_BITE = 'ravenous_bite'
 
 export type InvalidReason = 'dead' | 'wolf_teammate' | 'guarded_last_night' | 'guard_self' | 'self' |
-  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult' | 'no_three'
+  'seer_self' | 'witch_poison_self' | 'in_couple' | 'in_cult' | 'no_three' | 'stood_last_night'
 export type Potion = 'save' | 'poison'
 export type SeerResult = 'wolf' | 'village' | 'neutral'
 export type TurnResult =
@@ -21,7 +21,7 @@ export type TurnResult =
   | { kind: 'has_wolf'; found: boolean }
   | { kind: 'wolf_name' }
 
-const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
+const NOT_SELF: ReadonlySet<TurnId> = new Set<TurnId>(['stand_in', 'clone', 'hunter', 'huntress', 'solo_killer', 'vampire', 'cult_leader', 'saboteur'])
 
 export function getCurrentTurn(state: GameState): NightTurn | undefined {
   return state.night?.turns[state.night.turnIndex]
@@ -88,10 +88,16 @@ export function getInvalidReason(state: GameState, turn: NightTurn, targetId: st
   if (NOT_SELF.has(turn.id) && getActors(state, turn).some((actor) => actor.id === targetId)) return 'self'
   if (turn.id === 'wolf_pack' && isWolf(target)) return 'wolf_teammate'
   if (turn.id === 'trail_reader' && getTrailGroup(state, targetId).length < 3) return 'no_three'
+  if (turn.id === 'stand_in' && stoodForLastNight(state, turn, targetId)) return 'stood_last_night'
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
   if (turn.id === 'cupid' && state.couples.some((couple) => couple.includes(targetId))) return 'in_couple'
   if (turn.id === 'cult_leader' && target.inCult) return 'in_cult'
   return undefined
+}
+
+function stoodForLastNight(state: GameState, turn: NightTurn, targetId: string): boolean {
+  return getActors(state, turn).some(({ lastStoodFor }) =>
+    lastStoodFor?.targetId === targetId && lastStoodFor.round === state.round - 1)
 }
 
 function getGuardProblem(state: GameState, turn: NightTurn, targetId: string): InvalidReason | undefined {
@@ -109,7 +115,9 @@ export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
 export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison' | 'extraBite'>): boolean {
   if (turn.kind !== 'witch') {
     const { targetIds, extraBite } = action
-    if (extraBite !== undefined && (!canExtraBite(state, turn) || targetIds.includes(extraBite) || getInvalidReason(state, turn, extraBite))) {
+    // the extra bite comes on top of a full set of targets
+    if (extraBite !== undefined && (targetIds.length < turn.targetCount || !canExtraBite(state, turn) ||
+      targetIds.includes(extraBite) || getInvalidReason(state, turn, extraBite))) {
       return false
     }
     return targetIds.length >= (turn.minTargetCount ?? turn.targetCount) && targetIds.length <= turn.targetCount &&

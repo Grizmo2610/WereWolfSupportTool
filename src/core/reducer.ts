@@ -6,6 +6,7 @@ import { resolveNight } from './resolver.ts'
 import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import { isSeatOrderAllowed } from './seats.ts'
+import { getStandIn, redirectAim } from './standIn.ts'
 import { buildTurns, getBonusTurn } from './turns.ts'
 import type { DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TurnId } from './types.ts'
 import { awaitsLastCouple, findWinner, settleWinner } from './win.ts'
@@ -128,7 +129,10 @@ function applyMark(state: GameState, turn: TurnId, actorIds: string[], targetIds
   const [targetId] = targetIds
   if (actorId === undefined) return state
   if (turn === 'cupid') return { ...state, couples: [...state.couples, targetIds] }
-  if (turn === 'hunter') return updatePlayer(state, actorId, { markedTarget: targetId })
+  if (turn === 'hunter') {
+    const marked = updatePlayer(state, actorId, { markedTarget: targetId })
+    return updateNight(marked, { newMarks: [...(marked.night?.newMarks ?? []), actorId] })
+  }
   if (turn === 'clone') return updatePlayer(state, actorId, { cloneTarget: targetId })
   return state
 }
@@ -146,11 +150,13 @@ function settleAfterNotice(before: GameState, after: GameState): GameState {
 function finishNight(state: GameState): GameState {
   const { state: resolved, deaths } = resolveNight(assignVillagers(state))
   const { sorcerer, old_hag: hag } = state.night?.actions ?? {}
-  const voteless = hag?.targetIds ?? []
+  const standIn = getStandIn(state)
+  const redirect = (ids: string[] = []) => ids.flatMap((id) => redirectAim(standIn, id) ?? [])
+  const voteless = redirect(hag?.targetIds)
   const day: DayState = {
     step: 'announce',
     announced: deaths,
-    muted: [...new Set([...(sorcerer?.targetIds ?? []), ...voteless])],
+    muted: [...new Set([...redirect(sorcerer?.targetIds), ...voteless])],
     voteless,
     lynchesLeft: resolved.doubleLynchRound === state.round ? 2 : 1,
     lastLynch: null,

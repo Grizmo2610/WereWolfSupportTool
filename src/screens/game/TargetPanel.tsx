@@ -26,12 +26,13 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   const [firstId] = targetIds
   const extraBiteAvailable = canExtraBite(state, turn)
   const pickingExtraBite = extraBiteAvailable && extraBiteEnabled
-  const extraBite = pickingExtraBite ? extraTargetId : undefined
-  const complete = (!pickingExtraBite || extraBite !== undefined) &&
-    isActionComplete(state, turn, { targetIds, extraBite })
+  const canPickExtraBite = targetIds.length === targetCount
+  const extraBite = pickingExtraBite && canPickExtraBite ? extraTargetId : undefined
+  const complete = isActionComplete(state, turn, { targetIds, extraBite })
   const doubleBite = turn.id === 'wolf_pack' && targetCount === 2
   const readsNeighbors = turn.id === 'detective' || turn.id === 'trail_reader'
   const heading = turn.id === 'trail_reader' ? night.pick_trail_middle
+    : turn.id === 'stand_in' ? night.pick_stand_in_target
     : doubleBite ? night.pick_bite_targets
     : targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })
   const askedIds = readsNeighbors && firstId !== undefined ? getAskedNeighbors(state, firstId) : []
@@ -42,8 +43,10 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   }
 
   function toggle(id: string) {
-    if (targetIds.includes(id)) setTargetIds(targetIds.filter((other) => other !== id))
-    else if (doubleBite && firstId !== undefined) setTargetIds([firstId, id])
+    if (targetIds.includes(id)) {
+      setTargetIds(targetIds.filter((other) => other !== id))
+      setExtraTargetId(undefined)
+    } else if (doubleBite && firstId !== undefined) setTargetIds([firstId, id])
     else setTargetIds([...targetIds, id].slice(-targetCount))
   }
 
@@ -96,11 +99,14 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
       {pickingExtraBite && (
         <>
           <h2 className="mb-3 mt-5 text-base font-bold">{night.pick_extra_bite}</h2>
-          <PlayerPicker
-            selectedIds={extraBite === undefined ? [] : [extraBite]}
-            getProblem={({ id }) => targetProblem(id) ?? (targetIds.includes(id) ? invalid.pack_target : undefined)}
-            onSelect={(id) => setExtraTargetId((selected) => selected === id ? undefined : id)}
-          />
+          {!canPickExtraBite && <p className="mb-3 text-sm text-text-2">{format(night.extra_bite_requires_targets, { count: targetCount })}</p>}
+          <fieldset disabled={!canPickExtraBite} className="min-w-0 disabled:opacity-50">
+            <PlayerPicker
+              selectedIds={extraBite === undefined ? [] : [extraBite]}
+              getProblem={({ id }) => targetProblem(id) ?? (targetIds.includes(id) ? invalid.pack_target : undefined)}
+              onSelect={(id) => setExtraTargetId((selected) => selected === id ? undefined : id)}
+            />
+          </fieldset>
         </>
       )}
       <StickyActions>
@@ -109,7 +115,11 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
           className={turn.required ? 'col-span-2' : ''}
           disabled={!complete}
           onClick={() => {
-            if (complete) onConfirm(targetIds, { turn: turn.id, convert: converting || undefined, extraBite })
+            if (complete) onConfirm(targetIds, {
+              turn: turn.id,
+              convert: converting || undefined,
+              ...(extraBite === undefined ? {} : { extraBite }),
+            })
           }}
         >
           {common.confirm}

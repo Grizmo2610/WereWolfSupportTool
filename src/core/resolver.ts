@@ -1,10 +1,12 @@
-import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
+import { addDeath, addNightDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import {
   ALPHA_CONVERT, findReadyAlpha, findReadyRavenous, getTurnResult, POTION_POISON, POTION_SAVE, RAVENOUS_BITE,
 } from './night.ts'
 import { clearWound, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
-import type { Death, GameState, NightState } from './types.ts'
+import { findLivingFrom } from './seats.ts'
+import { getStandIn, redirectAim, type StandIn } from './standIn.ts'
+import type { Death, DeathCause, GameState, NightState } from './types.ts'
 
 type NightActions = NightState['actions']
 
@@ -25,12 +27,14 @@ interface NightOutcome {
 
 const DIRECT_KILLS = ['huntress', 'solo_killer'] as const
 
-export function resolveNight(state: GameState): { state: GameState; deaths: Death[] } {
+export function resolveNight(before: GameState): { state: GameState; deaths: Death[] } {
+  const state = moveNewMarks(before)
+  const standIn = getStandIn(state)
   const actions = state.night?.actions ?? {}
   const { causes, bites, convertedIds, resolvedWounds } = judgeNight(state, actions)
   const deaths = [...state.pendingDeaths, ...listDeaths(state, causes)]
 
-  let next = rememberActions(spendAbilities(state, actions), actions)
+  let next = rememberActions(spendAbilities(state, actions), actions, standIn)
   next = scheduleWolfCubDeath(next, causes, 'resolve_night')
   for (const id of resolvedWounds) next = clearWound(next, id)
   for (const { killedId, doomedId, doomedAs } of bites) {
@@ -42,6 +46,11 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
     }
   }
   for (const { playerId } of deaths) next = markDeath(next, playerId, 'dead')
+  // a rust wound that came due has either killed or been cured by the save potion
+  for (const { id, rustRound } of listPlayers(next)) {
+    if (rustRound === state.round) next = updatePlayer(next, id, { rustRound: undefined })
+  }
+  next = woundWolves(next, state, bites, causes)
   const { roleChangesAtNight } = state.setup
   if (convertedIds.length > 0) {
     next = roleChangesAtNight
@@ -54,7 +63,7 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
   next = roleChangesAtNight
     ? { ...next, heirsWaiting: [...new Set([...causes.keys(), ...next.heirsWaiting])] }
     : passOnRoles(next, [...causes.keys()])
-  const swap = actions.saboteur?.targetIds
+  const swap = redirectSwap(standIn, actions.saboteur?.targetIds)
   if (swap) next = roleChangesAtNight || state.setup.options.announce_saboteur
     ? { ...next, pendingSwap: swap }
     : swapRoles(next, swap)
@@ -63,13 +72,15 @@ export function resolveNight(state: GameState): { state: GameState; deaths: Deat
 
 function judgeNight(state: GameState, actions: NightActions, betId = actions.gambler?.targetIds[0]): NightOutcome {
   const savedId = actions.witch?.save
+  const standIn = getStandIn(state, actions)
   const causes: DeathCauses = new Map()
   const bites = judgeBites(state, actions)
   const convertedIds: string[] = []
   const resolvedWounds: string[] = []
   for (const { convertedId, killedId } of bites) {
     if (convertedId !== undefined) convertedIds.push(convertedId)
-    if (killedId !== undefined) addDeath(state, causes, killedId, 'wolf', savedId)
+    // the save and protection were judged on the player the wolves chose
+    if (killedId !== undefined) addDeath(state, causes, killedId, 'wolf')
   }
   for (const { id, life, doomedRound, doomedAs } of listPlayers(state)) {
     if (doomedRound !== state.round) continue
@@ -83,17 +94,24 @@ function judgeNight(state: GameState, actions: NightActions, betId = actions.gam
     }
     addDeath(state, causes, id, 'wolf', savedId)
   }
-  if (actions.witch?.poison !== undefined) addDeath(state, causes, actions.witch.poison, 'poison', savedId)
+  for (const { id, rustRound } of listPlayers(state)) {
+    if (rustRound === state.round) addDeath(state, causes, id, 'rust', savedId)
+  }
+  const attack = (id: string, cause: DeathCause) => {
+    if (id !== standIn?.actorId) addNightDeath(state, causes, id, cause, savedId, standIn)
+  }
+  if (actions.witch?.poison !== undefined) attack(actions.witch.poison, 'poison')
   for (const turn of DIRECT_KILLS) {
     const targetId = actions[turn]?.targetIds[0]
-    if (targetId !== undefined) addDeath(state, causes, targetId, turn, savedId)
+    if (targetId !== undefined) attack(targetId, turn)
   }
   const [gamblerId] = actions.gambler?.actorIds ?? []
   const gamblerRight = betId !== undefined && judgeGambler(state, actions, betId, convertedIds)
   if (gamblerId !== undefined && betId !== undefined) {
-    addDeath(state, causes, gamblerRight ? betId : gamblerId, 'gambler', savedId)
+    if (gamblerRight) attack(betId, 'gambler')
+    else addNightDeath(state, causes, gamblerId, 'gambler', savedId, standIn)
   }
-  spreadDeaths(state, causes, savedId)
+  spreadDeaths(state, causes, savedId, standIn)
   return { causes, bites, convertedIds: convertedIds.filter((id) => !causes.has(id)), resolvedWounds, gamblerRight }
 }
 
@@ -123,15 +141,17 @@ function judgeBites(state: GameState, actions: NightActions): BiteOutcome[] {
 
 function judgeBite(state: GameState, actions: NightActions, targetId: string, convert: boolean): BiteOutcome {
   if (targetId === actions.witch?.save || isProtected(state, actions, targetId)) return {}
+  // the chosen player's role decides what the bite does, even when the stand-in takes it
   const target = getPlayer(state, targetId)
-  if (target.life !== 'alive') return {}
+  const victimId = redirectAim(getStandIn(state, actions), targetId)
+  if (target.life !== 'alive' || victimId === undefined) return {}
   if (state.setup.delayedBites) {
-    if (target.doomedRound !== undefined) return {}
-    if (target.roleId === 'tough_youth' && convert) return { doomedId: targetId, doomedAs: 'wolf' }
+    if (getPlayer(state, victimId).doomedRound !== undefined) return {}
+    if (target.roleId === 'tough_youth' && convert) return { doomedId: victimId, doomedAs: 'wolf' }
   }
-  if (convert || target.roleId === 'cursed') return { convertedId: targetId }
-  if (target.roleId === 'tough_youth') return { doomedId: targetId }
-  return { killedId: targetId }
+  if (convert || target.roleId === 'cursed') return { convertedId: victimId }
+  if (target.roleId === 'tough_youth') return { doomedId: victimId }
+  return { killedId: victimId }
 }
 
 function isProtected(state: GameState, actions: NightActions, id: string): boolean {
@@ -163,11 +183,49 @@ function spendAbilities(state: GameState, actions: NightActions): GameState {
 
 function isSavePotionSpent(state: GameState, actions: NightActions, savedId: string): boolean {
   if (state.setup.options.wasted_save_uses_potion || !actions.witch) return true
-  const { causes, convertedIds, bites } = judgeNight(state, { ...actions, witch: { ...actions.witch, save: undefined } })
+  const unsaved = judgeNight(state, { ...actions, witch: { ...actions.witch, save: undefined } })
+  const standIn = getStandIn(state, actions)
+  // with a stand-in the save may matter to someone else, or not at all, so compare both nights
+  if (standIn && (savedId === standIn.actorId || savedId === standIn.targetId)) {
+    return describeOutcome(judgeNight(state, actions)) !== describeOutcome(unsaved)
+  }
+  const { causes, convertedIds, bites } = unsaved
   return causes.has(savedId) || convertedIds.includes(savedId) || bites.some(({ doomedId }) => doomedId === savedId)
 }
 
-function rememberActions(state: GameState, actions: NightActions): GameState {
+function describeOutcome({ causes, convertedIds, bites }: NightOutcome): string {
+  const doomedIds = bites.flatMap(({ doomedId }) => doomedId ?? [])
+  return JSON.stringify([[...causes.keys()].sort(), [...convertedIds].sort(), doomedIds.sort()])
+}
+
+// a mark placed tonight on the chosen player stays on the stand-in
+function moveNewMarks(state: GameState): GameState {
+  const standIn = getStandIn(state)
+  if (!standIn) return state
+  return (state.night?.newMarks ?? [])
+    .filter((id) => getPlayer(state, id).markedTarget === standIn.targetId)
+    .reduce((current, id) => updatePlayer(current, id, { markedTarget: standIn.actorId }), state)
+}
+
+// the first living wolf counting seats downwards from a guard the pack has bitten to death
+function woundWolves(next: GameState, before: GameState, bites: readonly BiteOutcome[], causes: DeathCauses): GameState {
+  return bites.reduce((current, { killedId }) => {
+    if (killedId === undefined || !causes.has(killedId) || getPlayer(before, killedId).roleId !== 'rust_guard') return current
+    const wolfId = findLivingFrom(current.seatOrder, killedId, -1, (id) => {
+      const player = getPlayer(current, id)
+      return player.life === 'alive' && isWolf(player)
+    })
+    return wolfId === undefined ? current : updatePlayer(current, wolfId, { rustRound: before.round + 1 })
+  }, next)
+}
+
+// a swap that reaches the stand-in itself does not happen
+function redirectSwap(standIn: StandIn | undefined, pair: string[] | undefined): string[] | undefined {
+  const moved = pair?.flatMap((id) => redirectAim(standIn, id) ?? [])
+  return moved && moved.length === pair?.length && new Set(moved).size === moved.length ? moved : undefined
+}
+
+function rememberActions(state: GameState, actions: NightActions, standIn: StandIn | undefined): GameState {
   let next = state
   const [guardedId] = actions.guard?.targetIds ?? []
   const [blessedId] = actions.priest?.targetIds ?? []
@@ -178,6 +236,14 @@ function rememberActions(state: GameState, actions: NightActions): GameState {
     }
   }
   if (blessedId !== undefined) next = updatePlayer(next, blessedId, { blessed: true })
-  if (recruitId !== undefined) next = updatePlayer(next, recruitId, { inCult: true })
-  return { ...next, drainedId: actions.vampire?.targetIds[0] ?? null }
+  const convertId = recruitId === undefined ? undefined : redirectAim(standIn, recruitId)
+  if (convertId !== undefined) next = updatePlayer(next, convertId, { inCult: true })
+  const [chosenId] = actions.stand_in?.targetIds ?? []
+  if (chosenId !== undefined) {
+    for (const id of actions.stand_in?.actorIds ?? []) {
+      next = updatePlayer(next, id, { lastStoodFor: { targetId: chosenId, round: state.round } })
+    }
+  }
+  const [drainId] = actions.vampire?.targetIds ?? []
+  return { ...next, drainedId: (drainId === undefined ? undefined : redirectAim(standIn, drainId)) ?? null }
 }

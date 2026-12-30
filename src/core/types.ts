@@ -6,7 +6,7 @@ export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
 export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'wolf' | 'village'
 export type DeathCause =
-  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch'
+  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust'
 
 export type RoleCounts = Partial<Record<RoleId, number>>
 
@@ -110,6 +110,9 @@ export interface PlayerState {
   // the night at whose end a bite wound takes effect; it kills unless doomedAs is set
   doomedRound?: number
   doomedAs?: 'wolf'
+  // the night at whose end a rusty blade wound kills
+  rustRound?: number
+  lastStoodFor?: { targetId: string; round: number }
 }
 
 export interface Death {
@@ -149,6 +152,8 @@ export interface NightState {
   turnIndex: number
   stage: TurnStage
   actions: Partial<Record<TurnId, TurnAction>>
+  // hunters who placed their mark tonight
+  newMarks?: string[]
 }
 
 export interface DayState {

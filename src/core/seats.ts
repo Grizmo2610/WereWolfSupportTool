@@ -1,7 +1,7 @@
 import { getCurrentTurn } from './night.ts'
 import type { GameState } from './types.ts'
 
-type SeatDirection = 1 | -1
+export type SeatDirection = 1 | -1
 
 export function canReorderSeats(state: GameState): boolean {
   return state.status === 'active' && !getCurrentTurn(state)
@@ -18,7 +18,7 @@ export function getNeighbors(seatOrder: readonly string[], playerId: string, isA
   return [...new Set([previous, next])].filter((id) => id !== undefined)
 }
 
-function findLivingFrom(
+export function findLivingFrom(
   seatOrder: readonly string[],
   playerId: string,
   direction: SeatDirection,

@@ -36,6 +36,7 @@ export function changeRole(state: GameState, id: string, roleId: RoleId): GameSt
     lastGuarded: undefined,
     markedTarget: undefined,
     cloneTarget: undefined,
+    lastStoodFor: undefined,
   })
 }
 

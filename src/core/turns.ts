@@ -8,7 +8,7 @@ const PACK_ROLE_IDS: RoleId[] = [
 ]
 
 const ASSIGN_ONLY_ROLE_IDS: readonly RoleId[] = [
-  'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler',
+  'halfbreed', 'medium', 'prince', 'cursed', 'terrorist', 'plague_bearer', 'tough_youth', 'drunkard', 'apprentice_seer', 'fool', 'gambler', 'rust_guard',
 ]
 
 const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
@@ -21,6 +21,7 @@ const FIRST_NIGHT_TURNS: readonly NightTurn[] = [
 ]
 
 const EVERY_NIGHT_TURNS: readonly NightTurn[] = [
+  target('stand_in'),
   { id: 'wolf_pack', roles: PACK_ROLE_IDS, kind: 'target', targetCount: 1 },
   target('guard'),
   target('priest', { oncePerGame: true }),
