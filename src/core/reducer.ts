@@ -1,5 +1,5 @@
 import { dealRoles } from './deal.ts'
-import { addDeath, includesWolfCub, listDeaths, markDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
+import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
 import { getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { resolveNight } from './resolver.ts'
@@ -29,6 +29,7 @@ export function createInitialState(setup: GameSetup): GameState {
     drainedId: null,
     wolvesSickRound: null,
     doubleLynchRound: null,
+    doubleBiteRound: null,
     notices: [],
     bonus: null,
     night: null,
@@ -80,6 +81,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
 function startNight(state: GameState): GameState {
   const { delayedBites, roleChangesAtNight } = state.setup
   let next: GameState = { ...state, phase: 'night', round: state.round + 1, day: null, drainedId: null, pendingConversions: [] }
+  if (next.doubleBiteRound !== next.round) next = { ...next, doubleBiteRound: null }
   if (state.drainedId !== null) next = killDuringDay(next, state.drainedId, 'vampire', 'pending')
   if (delayedBites && state.pendingSwap) next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
   for (const id of state.pendingConversions) {
@@ -194,14 +196,14 @@ function killDuringDay(state: GameState, id: string, cause: DeathCause, life: 'd
   addDeath(state, causes, id, cause)
   spreadDeaths(state, causes)
   const deaths = listDeaths(state, causes)
+  const scheduled = scheduleWolfCubDeath(state, causes, state.phase === 'night' ? 'start_night' : 'day')
   const next = deaths.reduce(
     (current, { playerId }) => markDeath(current, playerId, playerId === id ? life : 'pending'),
-    state,
+    scheduled,
   )
   return {
     ...next,
     pendingDeaths: [...state.pendingDeaths, ...deaths.filter(({ playerId }) => playerId !== id || life === 'pending')],
-    doubleLynchRound: includesWolfCub(state, causes) ? state.round + 1 : state.doubleLynchRound,
   }
 }
 

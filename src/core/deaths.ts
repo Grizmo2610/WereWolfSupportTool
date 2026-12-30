@@ -1,3 +1,4 @@
+import { usesWolfCubLynch } from './options.ts'
 import { clearWound, getPlayer, isInPlay, updatePlayer } from './players.ts'
 import { getNeighbors } from './seats.ts'
 import type { Death, DeathCause, GameState } from './types.ts'
@@ -32,6 +33,10 @@ export function markDeath(state: GameState, id: string, life: 'dead' | 'pending'
   return updatePlayer(next, id, { life })
 }
 
-export function includesWolfCub(state: GameState, causes: DeathCauses): boolean {
-  return [...causes.keys()].some((id) => getPlayer(state, id).roleId === 'wolf_cub')
+export function scheduleWolfCubDeath(state: GameState, causes: DeathCauses, timing: 'resolve_night' | 'day' | 'start_night'): GameState {
+  if (![...causes.keys()].some((id) => getPlayer(state, id).roleId === 'wolf_cub')) return state
+  if (usesWolfCubLynch(state.setup.options)) {
+    return { ...state, doubleLynchRound: state.round + (timing === 'resolve_night' ? 0 : 1) }
+  }
+  return { ...state, doubleBiteRound: state.round + (timing === 'start_night' ? 0 : 1) }
 }

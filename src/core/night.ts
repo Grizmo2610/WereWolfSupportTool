@@ -91,13 +91,14 @@ function getGuardProblem(state: GameState, turn: NightTurn, targetId: string): I
 }
 
 export function hasEnoughTargets(state: GameState, turn: NightTurn): boolean {
-  return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= turn.targetCount
+  return listPlayers(state).filter((player) => !getInvalidReason(state, turn, player.id)).length >= (turn.minTargetCount ?? turn.targetCount)
 }
 
 export function isActionComplete(state: GameState, turn: NightTurn, action: Pick<TurnAction, 'targetIds' | 'save' | 'poison'>): boolean {
   if (turn.kind !== 'witch') {
     const { targetIds } = action
-    return new Set(targetIds).size === turn.targetCount && targetIds.length === turn.targetCount &&
+    return targetIds.length >= (turn.minTargetCount ?? turn.targetCount) && targetIds.length <= turn.targetCount &&
+      new Set(targetIds).size === targetIds.length &&
       targetIds.every((id) => !getInvalidReason(state, turn, id))
   }
   const count = Number(action.save !== undefined) + Number(action.poison !== undefined)
@@ -155,6 +156,6 @@ export function isResultShown(state: GameState): boolean {
   return state.night?.stage === 'done' && action !== undefined && getTurnResult(state, action.turn, action.targetIds) !== undefined
 }
 
-export function getWolfTarget(state: GameState): string | undefined {
-  return state.night?.actions.wolf_pack?.targetIds[0]
+export function getWolfTargets(state: GameState): readonly string[] {
+  return state.night?.actions.wolf_pack?.targetIds ?? []
 }

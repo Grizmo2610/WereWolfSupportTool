@@ -22,15 +22,20 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
   const [converting, setConverting] = useState(false)
   const { targetCount } = turn
   const [firstId] = targetIds
+  const doubleBite = turn.id === 'wolf_pack' && targetCount === 2
+  const heading = doubleBite ? night.pick_bite_targets
+    : targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })
   const askedIds = turn.id === 'detective' && firstId !== undefined ? getAskedNeighbors(state, firstId) : []
 
   function toggle(id: string) {
     if (targetIds.includes(id)) setTargetIds(targetIds.filter((other) => other !== id))
+    else if (doubleBite && firstId !== undefined) setTargetIds([firstId, id])
     else setTargetIds([...targetIds, id].slice(-targetCount))
   }
 
   return (
     <>
+      {doubleBite && <p className="mb-4 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 font-semibold">{night.double_bite_hint}</p>}
       {canConvert(state, turn) && (
         <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-2 p-4">
           <input
@@ -42,10 +47,11 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
           <span>
             <span className="block font-semibold">{night.use_convert}</span>
             <span className="mt-1 block text-sm text-text-2">{state.setup.delayedBites ? night.use_convert_hint : night.use_convert_hint_old}</span>
+            {doubleBite && <span className="mt-1 block text-sm text-text-2">{night.convert_first_hint}</span>}
           </span>
         </label>
       )}
-      <h2 className="mb-3 text-base font-bold">{targetCount === 1 ? night.pick_target : format(night.pick_targets, { count: targetCount })}</h2>
+      <h2 className="mb-3 text-base font-bold">{heading}</h2>
       <PlayerPicker
         selectedIds={targetIds}
         relatedIds={askedIds}
@@ -53,7 +59,10 @@ export function TargetPanel({ turn, onConfirm, onSkip }: TargetPanelProps) {
           const reason = getInvalidReason(state, turn, player.id)
           return reason && invalid[reason]
         }}
-        getNote={(player) => (askedIds.includes(player.id) ? night.neighbor : undefined)}
+        getNote={(player) => {
+          if (doubleBite && converting && player.id === firstId) return night.convert_first_note
+          return askedIds.includes(player.id) ? night.neighbor : undefined
+        }}
         onSelect={toggle}
       />
       <StickyActions>

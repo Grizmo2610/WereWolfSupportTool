@@ -21,7 +21,7 @@ export function RolePickerRow({ roleId, draft }: { roleId: RoleId; draft: GameDr
   const settingsId = useId()
   const { name } = getRoleText(roleId)
   const count = draft.roleCounts[roleId] ?? 0
-  const optionIds = count > 0 ? getRoleOptions(roleId) : []
+  const optionIds = count > 0 && roleId !== 'wolf_cub' ? getRoleOptions(roleId) : []
 
   const gear = optionIds.length > 0 && (
     <button

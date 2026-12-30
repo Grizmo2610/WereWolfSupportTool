@@ -45,7 +45,13 @@ function target(roleId: RoleId, extra: Partial<NightTurn> = {}): NightTurn {
 export function buildTurns(state: GameState): NightTurn[] {
   const inGame = (roleId: RoleId) =>
     !HIDDEN_ROLE_IDS.has(roleId) && (countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0)
-  return listTurns(state).map((turn) => ({ ...turn, roles: turn.roles.filter(inGame) })).filter((turn) => turn.roles.length > 0)
+  return listTurns(state).map((turn) => {
+    const roles = turn.roles.filter(inGame)
+    if (turn.id === 'wolf_pack' && state.doubleBiteRound === state.round) {
+      return { ...turn, roles, targetCount: 2, minTargetCount: 1 }
+    }
+    return { ...turn, roles }
+  }).filter((turn) => turn.roles.length > 0)
 }
 
 function listTurns(state: GameState): NightTurn[] {

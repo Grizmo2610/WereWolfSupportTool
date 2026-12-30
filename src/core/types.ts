@@ -125,6 +125,7 @@ export interface NightTurn {
   roles: RoleId[]
   kind: TurnKind
   targetCount: number
+  minTargetCount?: number
   oncePerGame?: boolean
   required?: boolean
 }
@@ -181,6 +182,7 @@ export interface GameState {
   drainedId: string | null
   wolvesSickRound: number | null
   doubleLynchRound: number | null
+  doubleBiteRound: number | null
   // new roles the holders have not seen yet
   notices: RoleNotice[]
   bonus: { playerId: string; turn: NightTurn } | null

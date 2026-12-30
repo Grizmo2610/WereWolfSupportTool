@@ -5,6 +5,7 @@ import { uiText } from './ui.ts'
 
 export function getNarration(turn: NightTurn): { wake?: string; sleep?: string } {
   const [roleId] = turn.roles
+  // read aloud, so it must not change on the night after the wolf cub dies
   if (turn.id === 'wolf_pack') return getRoleText('werewolf')
   if (roleId === undefined) return {}
   const text = getRoleText(roleId)

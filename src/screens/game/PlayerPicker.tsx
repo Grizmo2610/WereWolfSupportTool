@@ -24,12 +24,13 @@ export function PlayerPicker({ selectedIds, getProblem, onSelect, getNote, relat
       {listPlayers(state).map((player, index) => {
         const problem = getProblem(player)
         const pendingNote = player.life === 'pending' ? uiText.host.pending : undefined
+        const note = getNote?.(player)
         return (
           <PlayerTile
             key={player.id}
             seat={index + 1}
             name={player.name}
-            note={problem ?? pendingNote ?? getNote?.(player)}
+            note={problem ?? ([pendingNote, note].filter(Boolean).join(' · ') || undefined)}
             selected={selectedIds.includes(player.id)}
             related={relatedIds.includes(player.id)}
             disabled={problem !== undefined}

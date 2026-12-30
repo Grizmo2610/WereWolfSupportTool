@@ -1,4 +1,5 @@
 import { getCurrentTurn, isActionComplete } from './night.ts'
+import { DEFAULT_RULE_OPTIONS } from './options.ts'
 import { replay } from './reducer.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.ts'
@@ -6,7 +7,8 @@ import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.
 export const SCHEMA_VERSION = 1
 
 export function createGame(setup: GameSetup, id: string, createdAt: string): Game {
-  return { ...setup, roleChangesAtNight: true, delayedBites: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
+  const options = { ...setup.options, wolf_cub_lynch: setup.options.wolf_cub_lynch ?? DEFAULT_RULE_OPTIONS.wolf_cub_lynch }
+  return { ...setup, options, roleChangesAtNight: true, delayedBites: true, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
 export function getGameState(game: Game): GameState {

@@ -1,5 +1,5 @@
 import roles from '../../content/roles.yaml'
-import { getRoleOptions, type RuleOptionId, type RuleOptions } from '../core/options.ts'
+import { getRoleOptions, usesWolfCubLynch, type RuleOptionId, type RuleOptions } from '../core/options.ts'
 import type { RoleId } from '../core/roles/roleIds.ts'
 
 export type CardId = RoleId | 'couple'
@@ -28,5 +28,8 @@ export function getRoleText(cardId: CardId): RoleText {
 export function getRoleNotes(cardId: CardId, options: RuleOptions): string[] {
   if (cardId === 'couple') return []
   const notes = getRoleText(cardId).options
-  return getRoleOptions(cardId).flatMap((id) => notes?.[id]?.[options[id] ? 'on' : 'off'] ?? [])
+  return getRoleOptions(cardId).flatMap((id) => {
+    const enabled = id === 'wolf_cub_lynch' ? usesWolfCubLynch(options) : options[id]
+    return notes?.[id]?.[enabled ? 'on' : 'off'] ?? []
+  })
 }

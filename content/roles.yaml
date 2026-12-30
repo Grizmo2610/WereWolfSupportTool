@@ -260,7 +260,7 @@ werewolf:
   when: "Mỗi đêm, khi quản trò gọi đàn Sói dậy."
   limit: "Không được chọn đồng đội Sói. Đàn Sói mất lượt cắn vào đêm sau khi cắn chết Người Bị Bệnh."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
-  wake: "Đàn Sói hãy thức dậy và nhìn nhau. Hãy cùng chọn một người để cắn đêm nay."
+  wake: "Đàn Sói hãy thức dậy và nhìn nhau. Hãy ra hiệu cho quản trò biết mục tiêu đêm nay."
   sleep: "Đàn Sói hãy nhắm mắt lại và đi ngủ."
 
 alpha_wolf:
@@ -273,10 +273,14 @@ alpha_wolf:
 
 wolf_cub:
   name: "Sói Con"
-  short: "Bạn săn mồi cùng đàn Sói. Khi bạn chết, hôm sau làng được treo hai người."
-  skill: "Bạn thức dậy và chọn mục tiêu cùng đàn Sói. Cái chết của bạn cho làng thêm một lượt treo vào ngày hôm sau."
+  short: "Bạn săn mồi cùng đàn Sói. Khi bạn chết, đàn Sói nổi giận."
+  skill: "Bạn thức dậy và chọn mục tiêu cùng đàn Sói. Khi bạn chết trong đêm hoặc ban ngày, cái chết đó có tác dụng về sau, tùy luật của ván."
   when: "Mỗi đêm, trong lượt của đàn Sói."
   win: "Bạn thắng cùng phe Sói khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại."
+  options:
+    wolf_cub_lynch:
+      on: "Ván này: bạn chết thì ngày hôm sau làng được treo 2 người."
+      off: "Ván này: bạn chết thì đêm kế tiếp đàn Sói được cắn 2 người."
 
 lone_wolf:
   name: "Sói Cô Độc"

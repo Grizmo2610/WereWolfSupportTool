@@ -1,7 +1,9 @@
+import { useState } from 'react'
+
 import { Stepper } from '../../components/Stepper.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { GENERAL_OPTION_IDS } from '../../core/options.ts'
+import { OptionHelpDialog } from './OptionHelpDialog.tsx'
 import { OptionSwitch } from './OptionSwitch.tsx'
 import type { GameDraft } from './useGameDraft.ts'
 
@@ -10,7 +12,9 @@ const MAX_MINUTES = 30
 
 export function RulesStep({ draft }: { draft: GameDraft }) {
   const { setup, common } = uiText
-  const { minutes } = draft
+  const { minutes, options } = draft
+  const [showCubHelp, setShowCubHelp] = useState(false)
+  const showCubOption = options.reveal_role_on_death && (draft.roleCounts.wolf_cub ?? 0) > 0
 
   return (
     <div className="space-y-8">
@@ -28,9 +32,23 @@ export function RulesStep({ draft }: { draft: GameDraft }) {
       <section>
         <h2 className="mb-3 text-lg font-bold">{setup.rules_heading}</h2>
         <div className="space-y-2">
-          {GENERAL_OPTION_IDS.map((id) => (
-            <OptionSwitch key={id} label={uiText.rules[id]} checked={draft.options[id]} onChange={() => draft.toggleOption(id)} />
-          ))}
+          <OptionSwitch
+            label={uiText.rules.reveal_role_on_death}
+            checked={options.reveal_role_on_death}
+            onChange={() => draft.toggleOption('reveal_role_on_death')}
+          />
+          {showCubOption && (
+            <OptionSwitch
+              label={uiText.rules.wolf_cub_lynch}
+              checked={options.wolf_cub_lynch}
+              onChange={() => draft.toggleOption('wolf_cub_lynch')}
+              help={{
+                label: format(uiText.option_help.open, { option: uiText.rules.wolf_cub_lynch }),
+                onOpen: () => setShowCubHelp(true),
+              }}
+            />
+          )}
+          {showCubOption && showCubHelp && <OptionHelpDialog option="wolf_cub_lynch" onClose={() => setShowCubHelp(false)} />}
           {draft.mode === 'no-card' && (
             <OptionSwitch label={setup.player_passwords} checked={draft.playerPasswords} onChange={draft.setPlayerPasswords} />
           )}

@@ -64,7 +64,10 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
   }
   return (
     <>
-      <p className="text-xl font-semibold">{format(getChosenText(state, turn, action), { name: names.join(', ') })}</p>
+      <p className="text-xl font-semibold">{format(getChosenText(state, turn, action), { name: action.convert ? name : names.join(', ') })}</p>
+      {action.convert && names.length > 1 && (
+        <p className="text-xl font-semibold">{format(night.biting, { name: names.slice(1).join(', ') })}</p>
+      )}
       {turn.id === 'cupid' && <p className="text-base text-text-2">{night.cupid_hint}</p>}
     </>
   )

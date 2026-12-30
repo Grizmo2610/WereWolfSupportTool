@@ -1,6 +1,6 @@
 const ROLE_RULE_KEYS = [
   'witch_sees_victim', 'wasted_save_uses_potion', 'witch_two_potions', 'guard_self',
-  'seer_sees_neutral',
+  'seer_sees_neutral', 'wolf_cub_lynch',
 ] as const
 
 export const UI_SCHEMA = {
@@ -42,7 +42,8 @@ export const UI_SCHEMA = {
     'pick_target', 'skip', 'next_turn', 'sleep', 'chosen', 'skipped', 'result', 'result_wolf',
     'result_village', 'result_neutral', 'save', 'poison', 'potion_left', 'potion_empty', 'victim',
     'no_victim', 'assign_wake', 'assign_sleep', 'assigned', 'met', 'pack_sick', 'use_convert', 'use_convert_hint', 'use_convert_hint_old', 'converting',
-    'pick_targets', 'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
+    'pick_targets', 'double_bite_hint', 'pick_bite_targets', 'convert_first_hint', 'convert_first_note', 'biting',
+    'neighbor', 'draw_gambler', 'draw_red_hood', 'draw_confirm', 'gambler_hit', 'gambler_miss', 'no_wolf_left',
     'cupid_hint', 'same_side', 'other_side', 'pair', 'around', 'has_wolf', 'no_wolf', 'one_wolf', 'summary', 'summary_hint', 'resolve', 'resolve_title', 'resolve_message',
   ],
   invalid: ['dead', 'wolf_teammate', 'guarded_last_night', 'guard_self', 'assigned', 'self', 'seer_self', 'witch_poison_self', 'in_couple', 'in_cult'],

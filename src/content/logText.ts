@@ -47,6 +47,13 @@ export function getLogText(line: LogLine): string {
       return format(lines.assign, { role: getRoleText(line.roleId).name, names: line.names.join(', ') })
     case 'target': {
       const result = line.result && getResultText(line.result)
+      const [first, ...rest] = line.names
+      if (line.convert && first !== undefined && rest.length > 0) {
+        return [
+          format(lines.target_convert, { name: first }),
+          format(lines.target_wolf_pack, { name: rest.join(', ') }),
+        ].join('. ')
+      }
       const name = line.names.join(', ') || uiText.night.no_wolf_left
       const template = line.convert ? lines.target_convert : result ? lines.target_result : TARGET_LINES[line.turn] ?? lines.target
       return format(template, { role: getTurnName(line.turn), name, result: result ?? '' })

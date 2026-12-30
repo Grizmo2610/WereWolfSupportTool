@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { canUsePotion, getActors, getInvalidReason, getWolfTarget, isActionComplete, POTION_POISON, POTION_SAVE, type Potion } from '../../core/night.ts'
+import { canUsePotion, getActors, getInvalidReason, getWolfTargets, isActionComplete, POTION_POISON, POTION_SAVE, type Potion } from '../../core/night.ts'
 import { getPlayer } from '../../core/players.ts'
 import type { NightTurn } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
@@ -86,9 +86,7 @@ export function WitchPanel({ turn }: { turn: NightTurn }) {
 
 function VictimNote() {
   const { state } = useGame()
-  const victimId = getWolfTarget(state)
-  const text = victimId === undefined
-    ? uiText.night.no_victim
-    : format(uiText.night.victim, { name: getPlayer(state, victimId).name })
+  const names = getWolfTargets(state).map((id) => getPlayer(state, id).name)
+  const text = names.length > 0 ? format(uiText.night.victim, { name: names.join(', ') }) : uiText.night.no_victim
   return <p className="mb-4 rounded-xl border border-danger/50 bg-danger/10 px-4 py-3 text-base font-semibold">{text}</p>
 }
