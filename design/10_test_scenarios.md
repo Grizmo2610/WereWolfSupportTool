@@ -644,3 +644,148 @@ Ván mẫu có Ngoại Cảm, Chủ Giáo Phái, Con Lai, Kẻ Chán Đời.
 | W16 | Ván lưu bằng bản 0.1.2, đang chơi và đã xong | Mở lại bằng bản 0.1.3 | Lượt, kết quả và log giữ nguyên |
 | W17 | Bản PWA đã tải đủ, ván có vai mới | Tắt mạng, tải lại, chơi tiếp một đêm và một ngày | Chạy bình thường, hình vai hiển thị |
 | W18 | Màn Tạo ván khi vai mới còn ẩn | Xem danh sách vai và trang xem thẻ | Không có vai đang ẩn |
+
+## 25. Bản online
+
+Theo [11 - Chơi online](11_online.md) và mục "Xử lý đặc biệt khi chơi online" của [01](01_characters.md). Chạy trên server thử với người chơi thử.
+
+- Ván mẫu có 8 người như mục 1, Dũng là Sói, gán vai bằng công cụ của server thử. Ván nhỏ có 4 người đầu.
+- Người không được ghi vai là Dân thường. Người không được nhắc tới thì bấm **Bỏ qua**. Ngày không được nhắc tới thì không ai bầu.
+- "Treo X" nghĩa là đủ số người có quyền bầu cùng bầu X để cuộc bỏ phiếu có hiệu lực và X nhiều phiếu nhất. Chỗ ghi số phiếu cụ thể thì theo đúng số đó.
+- "Sáng 1" là buổi sáng sau đêm 1, "ngày 1" là ban ngày tiếp theo đó.
+- Mỗi kịch bản có chuyện riêng tư thì xem thêm dữ liệu gửi tới máy của một người không liên quan.
+
+### Phòng, giờ và luật chung
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON1 | Phòng chờ đã có An | Vào phòng, đặt tên trùng với An, khác hoa thường. Bấm nút tên ngẫu nhiên | Báo trùng, không vào được. Nút ngẫu nhiên cho tên chưa ai dùng |
+| ON2 | An đã có ghế | Vào chỗ của An từ máy khác, sai rồi đúng mật khẩu | Sai thì không thấy vai. Đúng thì vào được và máy cũ mất quyền |
+| ON3 | Ván mẫu | Bắt đầu ván, không ai mở thẻ | Đủ 30 giây thì vào đêm 1, giờ đêm không bị trừ |
+| ON4 | Ván mẫu, An là Dân thường | Ban đêm, xem dữ liệu gửi tới máy của An | Có vai của An, danh sách vai trong ván và vai đã công khai. Không có vai còn kín của người khác, lựa chọn của họ hay tin ở kênh An không được đọc |
+| ON5 | Dũng và Khoa là Sói | Hai Sói chat, Dũng chọn An, Khoa chọn Bình | Chỉ Sói thấy chat. Bằng phiếu thì cắn ngẫu nhiên một trong hai |
+| ON6 | Dũng, Khoa là Sói, Hà là Sói Con. Ngày 1 treo Hà | Đêm 2 Dũng thử bầu An hai lần, rồi bầu An và Bình. Khoa bầu An và Chi | Không cho bầu trùng. An bị cắn, cùng một người ngẫu nhiên trong Bình và Chi |
+| ON7 | An là Tiên Tri | Soi ba đêm liền | Kênh Riêng còn đủ ba kết quả, người khác không thấy |
+| ON8 | Hai ván: bật và tắt hết đêm sớm | Mọi người chốt sớm | Ván đầu tính kết quả ngay khi đã qua 15 giây. Ván sau chờ đủ giờ |
+| ON9 | Ván mẫu, làm chậm mạng | Hai ván, cho lựa chọn tới server lúc 1,9 giây rồi 2,1 giây sau giờ hiện trên máy | Lần đầu được tính. Lần sau bị từ chối và máy báo hết giờ. Không máy nào sang sáng trước khi có kết quả |
+| ON10 | Bình là Bảo Vệ, Chi là Phù Thủy | Dũng cắn An, Bình và Chi cùng cứu An | An sống, bình cứu đã dùng, giống bản một máy. Phù Thủy không được báo nạn nhân |
+| ON11 | 8 người sống | Ba lượt bỏ phiếu ở ba ván: 4 người bầu An; 4 người bầu An và 2 người Bỏ qua; 5 người bầu An | Hai lần đầu không có hiệu lực. Lần ba An bị treo |
+| ON12 | Hai ván, ván sau có Hà là Kẻ Thế Tội | An 3 phiếu, Bình 3 phiếu | Ván đầu không ai bị treo. Ván sau Hà chết thay |
+| ON13 | Hai ván với hai lựa chọn của chủ phòng | Để hết giờ thảo luận | Tự mở bỏ phiếu, hoặc chờ chủ phòng bấm |
+| ON14 | An là Hoàng Tử | Ngày 1 treo An. Ngày 2 thử bầu An, rồi An bầu Bình | An lộ vai và sống. Ngày 2 không ai chọn được An, phiếu của An vẫn được tính |
+| ON15 | Bình là Pháp Sư, Chi là Mụ Già | Đêm 1 Bình chọn An, Chi chọn Hà. Ngày 1 An và Hà thử nhắn và bầu | An không nhắn được ở kênh Chung nhưng bầu được. Hà không nhắn và không bầu được. Ngày 2 cả hai bình thường |
+| ON16 | An là Kẻ Phá Rối, Bình là Tiên Tri. Hai ván: bật rồi tắt báo cho cả làng | Đêm 1 An tráo Bình với Hà | Sáng 1 hai người nhận vai mới. Kênh Chung chỉ báo khi bật và không ghi tên |
+| ON17 | An là Kẻ Bị Nguyền | Đêm 1 Dũng nhắn vài câu rồi cắn An | Sáng 1 An thấy kênh Sói, không thấy tin của đêm 1. Đêm 2 An nhắn và bầu được |
+| ON18 | An là Gọi Hồn. Bình đã công bố chết | Đêm 2 An và Bình nhắn cho nhau ở kênh Người chết | Hai người đọc được nhau, An hiện tên là "Gọi Hồn". Người sống khác không nhận được gì |
+| ON19 | An là Hồn Ma | Ngày 1 thử gửi câu 11 ký tự, rồi câu 10 ký tự, rồi thêm một câu. Ngày 2 gửi lại | Câu 11 ký tự bị chặn và không mất lượt. Câu 10 ký tự gửi được. Câu tiếp theo bị chặn tới ngày 2 |
+| ON20 | Ván đang chạy, đã có người chết | Một người mới vào phòng | Đọc được kênh Chung và kênh Người chết, không viết được, không thấy vai và kênh Sói. Cả phòng thấy tên người xem |
+| ON21 | Ván mẫu | Ở từng bước, khóa máy, đổi mạng, đóng trình duyệt rồi vào lại | Vào đúng chỗ, đúng bước, đủ tin nhắn, thẻ đang úp |
+| ON22 | Hai ván | Ván đầu chủ phòng mất mạng 2 phút. Ván sau 5 trong 8 người sống mất mạng quá 10 giây | Quyền chuyển cho người đang có mặt. Ván sau tự tạm dừng |
+| ON23 | Đang ở đêm 2, vài người đã chốt | Tạm dừng, khởi động lại server, hôm sau chạy tiếp | Ván còn nguyên, lựa chọn đã chốt và số giây còn lại đúng như trước |
+| ON24 | Ván 4 người và 24 người | Chơi trên điện thoại và laptop | Không chữ nào bị che hay quá nhỏ, laptop không phải cuộn lưới thẻ |
+| ON25 | Người chơi thử | Tự chơi 50 ván bằng kiểu có chọn và có bầu, đổi bộ vai để đủ 57 vai | Ván nào cũng kết thúc, không kẹt bước, không lỗi |
+| ON26 | Dũng là Sói, An là Gọi Hồn, đã có người chết | Ban ngày Dũng thử nhắn ở kênh Sói, An thử nhắn ở kênh Người chết. Làm lại ban đêm | Ban ngày bị chặn, vẫn đọc lại được. Ban đêm gửi được |
+| ON27 | App đã tải đủ, tắt mạng | Mở Luật chơi, Album thẻ, Cài đặt. Đổi cài đặt rồi mở lại app | Đủ 57 vai, không có Ma Cà Rồng. Cài đặt được nhớ |
+
+### Từng vai khi chơi online
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON28 | An là Tiên Tri, Bình là Tiên Tri Bí Ẩn, Chi là Ngoại Cảm, Hà là Thám Tử, Lan là Người Đọc Dấu | Đêm 1 cả năm người chốt trước khi Dũng chọn. Thử đổi lựa chọn | Kết quả hiện ngay cho từng người và đúng như bản một máy. Không đổi được nữa |
+| ON29 | Chi là Phù Thủy, tắt "Cứu nhầm vẫn mất bình" | Đêm 1 Dũng cắn An, Chi cứu Hà | Trong đêm không có tin về nạn nhân. An chết. Sáng 1 Chi còn bình cứu |
+| ON30 | An là Thợ Săn, Bình là Du Côn | Đêm 1 cả hai không bấm gì | Server chọn ngẫu nhiên: An có một người bị đánh dấu, Bình có hai người khác mình. Cả hai thấy lựa chọn đó trong kênh Riêng |
+| ON31 | An là Cupid | Đêm 1 An chốt Bình và Hà, thử đổi | Bình và Hà nhận báo ngay, không có chat riêng, người khác không thấy gì. An không đổi được |
+| ON32 | An là Cupid, Bình là Nhân Bản | Đêm 1 cả hai không bấm gì. Xem đêm 2 | Không có cặp đôi, Bình giữ vai. Đêm 2 cả hai chỉ có bảng **Bạn nghi ai** |
+| ON33 | An là Bà Ngoại, Bình là Khăn Đỏ, Hà và Lan là Song Sinh | Vào đêm 1. Dũng cắn An. Sang đêm 2 | Đầu đêm 1 hai cặp được báo tên nhau trong kênh Riêng. Đầu đêm 2 Bình được báo Dũng là Sói |
+| ON34 | Bình là Thanh Niên Cứng | Đêm 1 Dũng cắn Bình. Đêm 2 Dũng bỏ qua | Sáng 1 Bình không nhận tin nào về vết cắn. Sáng 2 Bình chết, không ghi nguyên nhân. Hết ván mới thấy vết cắn |
+| ON35 | An là Con Bạc | Qua đêm 2 | Trong đêm An chưa thấy server nhắm vào ai. Sáng 2 kênh Riêng của An ghi tên và trúng hay trượt |
+| ON36 | An là Xạ Thủ Lĩnh Thưởng, Khoa là Sói | Ngày 1 An bắn Dũng rồi thử bắn tiếp. Ngày 2 An bắn Bình | Kênh Chung chỉ ghi người bị bắn chết, không ghi An. Ngày 1 không bắn thêm được. Sau phát thứ hai chỉ An được báo thành Dân thường |
+| ON37 | An là Người Nhặt Di Vật, Bình là Tiên Tri | Ngày 1 treo Bình, An chọn nhận ở bước kết quả. Đêm 2 An soi Dũng | Người khác không thấy bảng của An. Đầu đêm 2 An là Tiên Tri, soi ra Sói ngay đêm đó |
+| ON38 | Như ON37 | An không bấm gì. Ngày 2 treo Chi | An giữ vai cũ, ngày 2 lại được chọn nhận vai của Chi |
+| ON39 | An là Thị Trưởng | Ngày 1 đủ phiếu treo Bình, An bấm cứu. Ngày 2 đủ phiếu treo Chi | Kênh Chung ghi Bình được tha, không ghi An. Ngày 2 vẫn chờ đủ 10 giây rồi Chi chết |
+| ON40 | Hà là Kẻ Thế Tội, 8 người sống | Ngày 1 An 2 phiếu, Bình 2 phiếu. Ngày 2 An 3 phiếu, Bình 3 phiếu | Ngày 1 không có hiệu lực, Hà sống. Ngày 2 Hà chết |
+| ON41 | An là Tiên Tri Hào Quang | Vào đêm 1 | Kênh Riêng ghi ngay một người không phải Dân thường, không ghi phe hay vai |
+| ON42 | An là Ông Già | Bỏ qua mọi đêm tới khi An chết | Kênh Chung và máy của An chỉ ghi An đã chết. Hết ván mới thấy nguyên nhân |
+| ON43 | An là Hồn Ma | Bắt đầu đêm 1. Ngày 1 gửi "Khoa là Sói", rồi "👨‍👩‍👧 có dấu" | Kênh Chung báo An là Hồn Ma ngay đầu đêm 1, An vào kênh Người chết, không ai chọn được An. Câu đầu có 11 ký tự nên bị chặn. Câu sau có 8 ký tự nên gửi được |
+| ON44 | An là Gọi Hồn, bị Pháp Sư cấm nói ở ngày 2. Bình đã chết | Đêm 3 An nhắn ở kênh Người chết. Đêm đó Dũng cắn An | An nhắn được. Sáng 3 An sang kênh Người chết bằng tên thật, tin cũ vẫn ghi "Gọi Hồn" |
+| ON45 | An là Người Thuần Hóa, Khoa là Sói | Đêm 1 An chọn hướng tới Dũng, Dũng và Khoa cắn Bình | Bình chết. An chỉ thấy đã dùng kỹ năng. Sáng 1 Dũng được báo thành Dân thường và rời kênh Sói |
+| ON46 | An là Sói Huấn Luyện | Đêm 1 Dũng chọn An trước. An chọn theo Sói | Phiếu của Dũng bị gỡ và Dũng được báo. An vào kênh Sói, chat và bầu được ngay |
+| ON47 | An là Sói Huấn Luyện | Đêm 1 An không bấm gì, Dũng chọn An. Chạy hai ván có `seed` khác nhau để ra cả hai phe | Ra Sói: phiếu cắn An bị bỏ, không ai chết. Ra Dân: An chết |
+| ON48 | An là Kẻ Phản Bội | Qua đêm 1, xem máy của An và Dũng | Không máy nào có tin về người kia |
+| ON49 | Dũng là Sói Đầu Đàn, Khoa là Sói | Đêm 1 cả hai không bầu ai, Dũng bật kỹ năng. Đêm 2 cả hai bầu An, Dũng bật kỹ năng | Đêm 1 không mất kỹ năng. Sáng 2 An thành Sói và vào kênh Sói |
+| ON50 | Dũng là Sói Ăn Chay, Khoa là Sói | Đêm 1 Dũng nhắn ở kênh Sói, Khoa bầu An | Dũng không có phiếu cắn. An bị cắn |
+| ON51 | Dũng là Sói Tiên Tri, Khoa là Sói | Đêm 1 Dũng bầu An và soi Bình | Kết quả soi hiện ngay ở kênh Riêng của Dũng, Khoa không thấy. An bị cắn |
+| ON52 | An là Bà Đồng, Dũng là Sói Đầu Đàn | Đêm 1 Dũng chọn An và bật kỹ năng | Ô của An không bị khóa. Sáng 1 không ai chết, An giữ vai. Kênh Sói vẫn ghi mục tiêu và việc dùng kỹ năng. Không ai được báo An là Bà Đồng hay vì sao đòn cắn không có tác dụng. Đêm 2 Dũng hết kỹ năng |
+| ON53 | Dũng là Sói Cuồng Săn, Khoa là Sói | Đêm 1 hai người bầu Bình, Dũng chọn thêm Chi. Ở ván khác không ai bầu, Dũng chỉ chọn thêm Chi | Ván đầu Bình và Chi chết, mất kỹ năng. Ván sau Chi chết, còn kỹ năng |
+| ON54 | Dũng là Sói Bạc, Khoa là Sói | Đêm 1 xem bảng của Dũng. Đêm 2 cả hai bầu An, Dũng săn riêng Khoa | Đêm 1 không có lượt săn riêng. Sáng 2 An và Khoa chết. Kênh Sói không ghi lượt săn riêng |
+| ON55 | An là Nanh Sói | Đêm 1 An chat với Dũng. Đêm 2 Dũng nhắn. Ngày 2 treo Dũng. Sang đêm 3 | Từ sáng 1 An không nhận tin mới ở kênh Sói. Đêm 3 An vào lại, đọc được tin đêm 1, không thấy tin đêm 2 |
+| ON56 | Chi là Chủ Giáo Phái, An là Người Thế Thân | Đêm 1 An chọn Bình, Chi chiêu mộ Bình. Đêm 2 An bỏ qua, Chi chiêu mộ lại Bình | Sáng 1 Chi được báo không thành công, không thấy tên An. Đêm 2 chọn được Bình. Sáng 2 báo thành công. An và Bình không được báo |
+| ON57 | Chi là Kẻ Phóng Hỏa, An là Người Thế Thân | Đêm 1 An chọn Bình, Chi tẩm Bình. Đêm 2 Chi bấm Đốt | Sáng 1 Chi được báo không thành công, danh sách rỗng. Nút Đốt vẫn bấm được. Sáng 2 An chết |
+
+### Đổi vai đầu ngày và đầu đêm
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON58 | An là Tiên Tri, Bình là Tiên Tri Tập Sự | Chạy hai ván. Ván đầu đêm 1 Dũng cắn An. Ván sau ngày 1 treo An | Ván đầu Bình nhận vai ở sáng 1. Ván sau Bình nhận vai ở đầu đêm 2. Cả hai ván Bình soi được ở đêm 2 |
+| ON59 | An là Kẻ Phá Rối, Bình là Tiên Tri, Chi là Kẻ Bị Nguyền, Khoa là Dân thường | Đêm 1 Dũng cắn Chi, An tráo Chi với Bình | Sáng 1 Bình thành Kẻ Bị Nguyền. Chi chỉ nhận một thông báo là thành Sói |
+| ON60 | An là Kẻ Phá Rối, Hà là Xạ Thủ Lĩnh Thưởng | Đêm 1 An tráo Hà với Bình. Ngày 1 Bình bắn Dũng | Bình bắn được ngay ngày 1, Dũng chết và Dân thắng |
+| ON61 | Ván nhỏ, An là Kẻ Bị Nguyền | Đêm 1 Dũng cắn An | Sáng 1 An hóa Sói, còn 2 Sói và 2 người khác nên Sói thắng ngay |
+| ON62 | An là Kẻ Bị Nguyền, Chi là Phù Thủy | Đêm 1 Dũng cắn An, Chi độc Dũng | Dân thắng ở lần xét đầu. An không hóa Sói |
+| ON63 | An là Kẻ Phá Rối, Bình là Thợ Săn | Đêm 1 Bình đánh dấu Lan, An tráo Bình với Hà. Đêm 2 Hà không bấm gì. Xem đêm 3 | Hà có lượt đánh dấu ở đêm 2, server chọn giúp. Đêm 3 không còn lượt này. Dấu trên Lan hết hiệu lực |
+| ON64 | Ván nhỏ, An là Nhân Bản, Bình là Cupid, Dũng là Sói Bạc | Đêm 1 An chọn Bình, Bình bỏ qua, Dũng cắn Bình. Ngày 1 treo Chi | Sáng 1 An thành Cupid. Đầu đêm 2 server ghép An với Dũng, cặp đôi thắng |
+| ON65 | An là Hoàng Tử đã lộ vai, Bình là Kẻ Phá Rối | Đêm 2 Bình tráo An với Chi. Ngày 2 bầu An, ngày 3 bầu Chi | Ngày 2 ô của An mở lại, không máy nào ghi vai mới, An chết. Ngày 3 Chi lộ vai và sống |
+| ON66 | An là Nhân Bản, Hà là Người Nhặt Di Vật, Bình là Bảo Vệ | Đêm 1 An chọn Bình. Ngày 1 treo Bình, Hà nhận vai. Đêm 2 An và Hà chọn hai người khác nhau | Đầu đêm 2 hai người cùng là Bảo Vệ và có kênh chung. Hết đêm chỉ một trong hai lựa chọn có tác dụng, chọn theo `seed` |
+
+### Lựa chọn phụ thuộc nhau
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON67 | An là Sói Huấn Luyện, Bình là Tiên Tri | Đêm 1 Bình soi An rồi An mới chọn theo Sói | Bình thấy phải chờ hết đêm. Sáng 1 kết quả là Sói |
+| ON68 | An là Người Thế Thân, Chi là Bảo Vệ | Đêm 1 cho Dũng, An, Chi chốt theo mọi thứ tự: Dũng cắn Bình, An chọn Bình, Chi bảo vệ Hà | Thứ tự nào An cũng chết và Bình sống |
+| ON69 | Dũng và Khoa là Sói | Đêm 1 Dũng chọn An, Khoa chọn Bình. Chạy lại cùng `seed`, đổi thứ tự gửi | Hai lần cắn cùng một người |
+| ON70 | Bình là Người Bị Bệnh | Đêm 1 Dũng cắn Bình. Vào đêm 2 | Dũng không có phiếu cắn, kênh Sói ghi đàn bị nhiễm bệnh. Người khác không thấy tin này |
+
+### Kiểm tra lộ thông tin
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON71 | An là Khủng Bố | Ngày 1 treo An. Xem dữ liệu của mọi máy tới sáng 2 | Kênh Chung chỉ ghi An. Không máy nào, kể cả của Bình và Minh, có dấu hiệu Bình và Minh đang chờ công bố. Hai người vẫn có bảng đêm. Sáng 2 mới công bố |
+| ON72 | An là Khủng Bố, Bình là Thị Trưởng, Khoa là Sói Con. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo Khoa, Bình không cứu. Ngày 2 lượt đầu treo An nên Bình chờ công bố, lượt hai treo Hà và Bình bấm cứu | Lượt hai vẫn chờ 10 giây. Hà chết, làng không biết Bình đã bấm |
+| ON73 | An là Kẻ Phá Rối, Bình là Du Côn, Hà là Khủng Bố | Đêm 1 An tráo Bình với Chi. Ngày 1 treo Hà. Đêm 2 Chi mở bảng Du Côn | Ô của Dũng và Khoa, đang chờ công bố, không bị khóa và không có ghi chú |
+| ON74 | An là Tiên Tri đã chết, Bình là Dân thường, Chi là Mục Sư đã dùng kỹ năng | Đêm 3 so màn hình của Bình và Chi. Mọi người còn sống chốt sớm | Hai màn cùng bố cục, cùng đồng hồ. Đêm hết sớm như thường, không có tin nào về vai Tiên Tri |
+| ON75 | Ván mẫu | Đêm 1 cho 3 người chốt, xem máy của chủ phòng và người khác | Không có số người đã chốt, không có tên người đã chốt |
+| ON76 | An là Khủng Bố | Đêm 1 Dũng cắn An. Xem danh sách chết sáng 1 | An, Bình, Minh xếp theo ghế, không ghi nguyên nhân |
+| ON77 | Ván mẫu | Tìm `seed`, vai còn kín của người khác, tin ở kênh không được đọc và nguyên nhân chết ban đêm trong mọi gói tin tới máy một Dân thường, từ lúc bắt đầu tới trước khi hết ván | Không có |
+| ON78 | Dùng công cụ gửi tin trực tiếp | Dân thường gửi tin vào kênh Sói, gửi lựa chọn của lượt Sói, gửi lệnh chủ phòng | Server từ chối cả ba với lý do chung, không máy nào khác nhận gì |
+
+### Vào lại phòng
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON79 | An là Tiên Tri | Đêm 1 An chốt soi Dũng, ngắt mạng trước khi có dấu đã nhận, rồi nối lại | Lựa chọn được tính một lần, kết quả hiện lại đúng |
+| ON80 | Dũng là Sói | Đêm 1 Dũng mở ghế trên trình duyệt thứ hai bằng tên và mật khẩu | Máy mới thấy đủ tin của kênh Sói và lựa chọn đã gửi. Máy cũ không nhận thêm gì |
+| ON81 | An quên mật khẩu | Chủ phòng cho đặt lại, An đặt mật khẩu mới | Cả phòng thấy thông báo. Mật khẩu cũ và khóa cũ không dùng được |
+| ON82 | Ván đã kết thúc | Chủ phòng bấm **Ván mới** | Giữ danh sách người, người xem được xếp ghế. Không còn vai và tin nhắn của ván cũ |
+| ON83 | Phòng không có thao tác nào | Trên server thử, đẩy giờ tới 7 ngày sau thao tác cuối | Phòng bị xóa, link cũ báo phòng không còn |
+
+### Vai và tình huống khác
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| ON84 | An là Bợm Nhậu | Bỏ qua mọi đêm tới khi An tỉnh rượu | Sớm nhất ở đầu đêm 2. An được báo vai mới ở kênh Riêng và có bảng của vai đó ngay đêm ấy. Kênh Chung không ghi gì |
+| ON85 | Dũng là Sói Cô Độc, Khoa là Sói | Đêm 1 xem kênh Sói trên hai máy | Hai người thấy nhau trong đàn, không thấy vai riêng của nhau |
+| ON86 | An là Thị Trưởng, Hà là Kẻ Thế Tội | Ngày 1 Bình 3 phiếu, Chi 3 phiếu, An bấm cứu. Ở ván khác Hà đã chết trước đó, phiếu cũng hòa | Cả hai ván đều chờ đủ 10 giây, làng chỉ thấy "Đang chờ kết quả" rồi "hòa phiếu, không ai chết". Chỉ máy của An thấy tên Hà ở ván đầu |
+| ON87 | An là Nhân Bản, Hà là Người Nhặt Di Vật, Bình là Phù Thủy | Đêm 1 An chọn Bình. Ngày 1 treo Bình, Hà nhận vai. Đêm 2 An cứu Lan, Hà độc Chi | Chỉ một trong hai cặp lựa chọn có tác dụng, theo `seed`. Bình đã dùng bị trừ ở cả An và Hà, bình kia còn ở cả hai |
+| ON88 | Như ON87 nhưng Bình là Thị Trưởng | Ngày 2 đủ phiếu treo Chi, An bấm cứu trước, Hà bấm sau. Ngày 3 đủ phiếu treo Lan, Hà bấm cứu | Ngày 2 Chi được tha, chỉ An mất kỹ năng. Ngày 3 Lan được tha |
+| ON89 | Như ON87 nhưng Bình là Xạ Thủ Lĩnh Thưởng, Khoa là Sói | Ngày 2 An bắn Dũng, Hà thử bắn Chi. Ngày 3 Hà bắn Chi | Ngày 2 chỉ Dũng chết. Ngày 3 Chi chết, Hà thành Dân thường, An còn đạn |
+| ON90 | An là Kẻ Phá Rối, Bình là Cupid | Đêm 1 Bình ghép Chi với Lan, An tráo Bình với Hà. Đêm 2 Hà chọn Chi và Khoa | Ô của Chi không khóa, không có nhãn. Lựa chọn được nhận như thường. Khoa không được báo gì, Chi và Lan vẫn là một cặp |
+| ON91 | Ván mẫu | Không ai gửi gì trong ba vòng. Chủ phòng cho chạy tiếp | Server tạm dừng trước khi mở đêm 4 và báo ở kênh Chung. Chạy tiếp thì vào đêm 4 |
+| ON92 | Server thử, cho thao tác lưu bị lỗi | Hết đêm 1. Để lỗi quá 5 lần thử, sửa lỗi rồi chủ phòng bấm **Thử lại** | Mọi máy hiện "Chưa lưu được kết quả", không máy nào thấy kết quả. Thử lại thì ra đúng kết quả của lựa chọn đã khóa |
+| ON93 | An là Thị Trưởng, ngày treo 2 người | Giữ lại lệnh cứu của lượt đầu, gửi tới server ở lượt hai. Bấm **Ván mới** rồi gửi lại lệnh của ván cũ | Cả hai lần bị từ chối, kỹ năng của An còn nguyên |
+| ON94 | Dũng và Khoa là Sói, An là Dân thường | Đêm 1 hai Sói nhắn 20 tin. An ngắt mạng rồi nối lại. So gói tin của An với ván Sói không nhắn | Con trỏ và số phiên bản của An không cho thấy có tin ở kênh khác |
+| ON95 | An là Tiên Tri | Đêm 1 An chốt soi Dũng. Khởi động lại server trước khi máy nhận trả lời, máy gửi lại lệnh cũ | Nhận đúng kết quả đã lưu, không bị báo là đã khóa |
+| ON96 | Ván mẫu | Hơn nửa người sống mất mạng, đủ 10 giây đúng lúc Tính kết quả | Server tính và lưu xong rồi tạm dừng ở bước Công bố |
+
+### Kịch bản cũ cho kết quả khác khi chơi online
+
+Khi chạy lại các mục trước trên bản online, những mã sau có kết quả khác: F1, F3, F4, F6, F7, F8, F18, F19, F20, F21, F22, F23, F25, F26, F27, H4, N3, N4, P1, P3, P4, Q16, Q19, Q20, Q21, Q25–Q29, Q31, R5, R6, S19, S29, J9, I20, I21, I23, I25 đổi vai ngay đầu buổi sáng thay vì đầu đêm; ở P2 người bị treo đã là Sói; ngoài ra F26 và F27 không còn khóa hay ghi nhãn người đang có cặp; D10, R10, S43 không còn báo nạn nhân; S3 và S14 không lộ Xạ Thủ; S9b–S9f chọn di vật ở bước kết quả bỏ phiếu và không có gọi giả; Z1–Z6 không lộ Thị Trưởng; Z7–Z9 dùng mức hơn 50% người tham gia; Z12–Z16 và Z21 thay bằng chat với người chết; Z18 thay bằng một câu mỗi ngày; mục 3, 10, 13, C17, E3, E4, G1, G8, G11 và các bước hoàn tác không áp dụng vì không có quản trò.
