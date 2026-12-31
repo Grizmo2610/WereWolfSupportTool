@@ -619,7 +619,7 @@ online_game:
   manage_players: "Quản lý người chơi"
   cancel_game: "Hủy ván"
   cancel_title: "Hủy ván này?"
-  cancel_message: "Ván dừng ngay cho tất cả mọi người."
+  cancel_message: "Ván dừng ngay và mọi người được xem vai."
   shoot_title: "Bắn người này?"
   shoot_message: "{name} sẽ bị bắn ngay. Không rút lại được."
   chat: "Tin nhắn"
