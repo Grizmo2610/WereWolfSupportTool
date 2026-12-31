@@ -6,8 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "send_metrics": false,
   "vars": {
-    // the site, then the Android and iOS shells of Capacitor
-    "ALLOWED_ORIGINS": "https://werewolfsupporttool.pages.dev,https://localhost,capacitor://localhost"
+    // the site, its preview for this branch, then the Android and iOS shells of Capacitor
+    "ALLOWED_ORIGINS": "https://werewolfsupporttool.pages.dev,https://online-v0-2-1.werewolfsupporttool.pages.dev,https://localhost,capacitor://localhost"
   },
   "durable_objects": {
     "bindings": [
