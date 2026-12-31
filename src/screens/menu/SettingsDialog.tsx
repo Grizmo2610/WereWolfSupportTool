@@ -6,10 +6,10 @@ import { uiText } from '../../content/ui.ts'
 import { SettingsFields } from './SettingsFields.tsx'
 import { useMenuHistory } from './useMenuHistory.ts'
 
-export function SettingsDialog({ onClose }: { onClose: () => void }) {
+export function SettingsDialog({ onClose, keepHistory = false }: { onClose: () => void; keepHistory?: boolean }) {
   const dialog = useDialog()
   const titleId = useId()
-  const close = useMenuHistory(onClose)
+  const close = useMenuHistory(onClose, undefined, !keepHistory)
 
   return (
     <dialog

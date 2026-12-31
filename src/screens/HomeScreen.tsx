@@ -11,6 +11,7 @@ import { Wisps } from '../components/Wisps.tsx'
 import { uiText } from '../content/ui.ts'
 import { loadSavedSeats } from '../online/seatStorage.ts'
 import { useGameStore } from '../store/gameStore.ts'
+import { SettingsButton } from './menu/SettingsButton.tsx'
 import './HomeScreen.css'
 
 const SECONDARY_SCREENS = ['guide', 'album', 'settings'] as const
@@ -49,6 +50,7 @@ export function HomeScreen() {
         </>
       }
     >
+      <SettingsButton className="home-settings" />
       <div className="home-layout">
         <header className="home-heading">
           <h1 className="font-display font-extrabold">{app.title}</h1>

@@ -6,6 +6,7 @@ import { VillageScene } from '../../components/VillageScene.tsx'
 import { uiText } from '../../content/ui.ts'
 import { useBackButton } from '../../platform/backButton.ts'
 import { useGameStore } from '../../store/gameStore.ts'
+import { SettingsButton } from './SettingsButton.tsx'
 import { useMenuHistory } from './useMenuHistory.ts'
 import './MenuPage.css'
 
@@ -42,7 +43,10 @@ export function MenuPage({ title, children, wide, closeDetail }: MenuPageProps) 
       <div className={wide ? 'mx-auto max-w-5xl' : 'mx-auto max-w-2xl'}>
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h1 ref={heading} tabIndex={-1} className="font-display text-3xl font-extrabold outline-none">{title}</h1>
-          <Button tone="secondary" onClick={back}>{uiText.common.back}</Button>
+          <div className="flex gap-2">
+            <Button tone="secondary" onClick={back}>{uiText.common.back}</Button>
+            {title !== uiText.menu.settings && <SettingsButton />}
+          </div>
         </header>
         {children}
       </div>

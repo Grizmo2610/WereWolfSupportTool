@@ -8,6 +8,7 @@ import { uiText } from '../../content/ui.ts'
 import { listDuplicateNames } from '../../core/setup.ts'
 import { useBackButton } from '../../platform/backButton.ts'
 import { useGameStore } from '../../store/gameStore.ts'
+import { SettingsButton } from '../menu/SettingsButton.tsx'
 import { PlayersStep } from './PlayersStep.tsx'
 import { RolesStep } from './RolesStep.tsx'
 import { RulesStep } from './RulesStep.tsx'
@@ -82,9 +83,10 @@ export function SetupScreen() {
   return (
     <Page backdrop={<VillageScene />} footer={footer}>
       <div className="mx-auto max-w-3xl">
-        <header className="mb-6 flex items-baseline justify-between gap-4">
-          <h1 className="font-display text-3xl font-extrabold">{setup.title}</h1>
+        <header className="mb-6 flex items-center gap-3">
+          <h1 className="min-w-0 flex-1 font-display text-3xl font-extrabold">{setup.title}</h1>
           <p className="shrink-0 text-sm text-text-2">{format(setup.step, { step: index + 1, total: STEPS.length })}</p>
+          <SettingsButton />
         </header>
         <div key={index} className="soft-in"><Step draft={draft} /></div>
       </div>

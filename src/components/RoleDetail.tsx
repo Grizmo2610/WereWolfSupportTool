@@ -44,6 +44,8 @@ export function RoleDetail({ roleIds, options, onClose }: RoleDetailProps) {
       className="popup fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-surface text-text"
       onCancel={(event) => {
         event.preventDefault()
+        // it may be opened from another dialog, which stays open
+        event.stopPropagation()
         onClose()
       }}
     >

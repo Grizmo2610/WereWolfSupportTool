@@ -15,7 +15,7 @@ import { canReorderSeats } from '../../core/seats.ts'
 import type { Game } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
-import { SettingsDialog } from '../menu/SettingsDialog.tsx'
+import { SettingsButton } from '../menu/SettingsButton.tsx'
 import { EditSeats } from './EditSeats.tsx'
 import { PlayersBoard } from './PlayersBoard.tsx'
 import { ResetPass } from './ResetPass.tsx'
@@ -43,7 +43,6 @@ export function HostBar() {
   const { game, state } = useGame()
   const { undo, dispatch, handOver, leave } = useGameStore.getState()
   const [panel, setPanel] = useState<Panel | null>(null)
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [cancelling, setCancelling] = useState(false)
   const undoLine = describeUndo(game)
   const relicOfferOpen = state.relicOffer !== null
@@ -53,10 +52,7 @@ export function HostBar() {
     : undoLine ? format(host.undo, { step: getLogText(undoLine) }) : host.nothing_to_undo
   // The host turns the phone toward the Relic Keeper during the offer.
   const hideLogAndMenu = isResultShown(state) || relicOfferOpen
-  const close = () => {
-    setSettingsOpen(false)
-    setPanel(null)
-  }
+  const close = () => setPanel(null)
 
   return (
     <div className="control-panel mb-6 flex items-stretch gap-1.5 rounded-2xl border p-1.5">
@@ -73,6 +69,7 @@ export function HostBar() {
           </Button>
         </>
       )}
+      <SettingsButton />
 
       <AnimatePresence>
         {panel === 'menu' && (
@@ -95,8 +92,6 @@ export function HostBar() {
               <Button tone="secondary" disabled={!canReorderSeats(state)} onClick={() => setPanel('edit_seats')}>
                 {host.edit_seats}
               </Button>
-              <Button tone="secondary" aria-haspopup="dialog" onClick={() => setSettingsOpen(true)}>{uiText.menu.settings}</Button>
-              {settingsOpen && !hideLogAndMenu && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
               <Button tone="secondary" onClick={leave}>{host.home}</Button>
               <Button tone="danger" className="mt-6" onClick={() => setCancelling(true)}>{host.cancel_game}</Button>
             </div>

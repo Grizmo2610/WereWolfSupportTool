@@ -13,6 +13,7 @@ import type { Game, GameState } from '../core/types.ts'
 import { useBackButton } from '../platform/backButton.ts'
 import { deleteGame, listGames } from '../storage/gameStorage.ts'
 import { useGameStore, waitForGameSaves } from '../store/gameStore.ts'
+import { SettingsButton } from './menu/SettingsButton.tsx'
 
 const GAME_DATE = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' })
 
@@ -96,8 +97,9 @@ export function HistoryScreen() {
   if (detail) {
     return (
       <Page backdrop={<VillageScene />}>
-        <div className="mx-auto mb-4 flex max-w-3xl flex-wrap justify-between gap-2">
-          <Button tone="secondary" disabled={deleting} onClick={closeGame}>{history.back}</Button>
+        <div className="mx-auto mb-4 flex max-w-3xl flex-wrap gap-2">
+          <Button tone="secondary" className="mr-auto" disabled={deleting} onClick={closeGame}>{history.back}</Button>
+          <SettingsButton className="order-last" />
           <Button tone="danger" disabled={deleting} onClick={() => setConfirming(true)}>{history.delete}</Button>
         </div>
         {deleting && <p role="status" className="mx-auto mb-4 max-w-3xl text-text-2">{history.deleting}</p>}
@@ -124,7 +126,10 @@ export function HistoryScreen() {
   return (
     <Page backdrop={<VillageScene />}>
       <section className="mx-auto max-w-3xl">
-        <Button tone="secondary" onClick={() => open('home')}>{host.home}</Button>
+        <div className="flex justify-between gap-2">
+          <Button tone="secondary" onClick={() => open('home')}>{host.home}</Button>
+          <SettingsButton />
+        </div>
         <div ref={heading} tabIndex={-1} className="mt-6 mb-4 outline-none"><h1 className="font-display text-3xl font-extrabold">{home.history}</h1></div>
         {problem && <p role="alert" className="mb-4 text-danger">{history[problem]}</p>}
         {games === null && !problem && <p role="status" className="text-text-2">{history.loading}</p>}

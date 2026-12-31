@@ -9,6 +9,7 @@ import type { Handover } from '../../core/types.ts'
 import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
+import { SettingsButton } from '../menu/SettingsButton.tsx'
 import { DealScreen } from './DealScreen.tsx'
 import { HandoverMessage } from './HandoverMessage.tsx'
 import { HostReturnButton } from './HostReturnButton.tsx'
@@ -37,6 +38,8 @@ export function PlayerScreen({ handover }: { handover: Handover }) {
     <main className="relative isolate bg-surface">
       <VillageScene />
       <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-8">
+        {/* on a phone held sideways the card needs the whole height */}
+        <SettingsButton key={locks} keepHistory className="z-10 mb-3 ml-auto [@media(max-height:500px)]:absolute [@media(max-height:500px)]:right-[max(1rem,env(safe-area-inset-right))]" />
         <CurrentScreen key={`${handover.screen}-${playerId}-${locks}`} handover={handover} />
       </div>
     </main>
@@ -56,7 +59,7 @@ function CurrentScreen({ handover }: { handover: Handover }) {
       return (
         <section className="flex flex-1 flex-col">
           <h1 className="mb-5 font-display text-3xl font-extrabold">{host.roles_in_game}</h1>
-          <GameRoles roleIds={ROLE_IDS.filter((id) => (game.roleCounts[id] ?? 0) > 0)} options={game.options} />
+          <GameRoles roleIds={ROLE_IDS.filter((id) => (game.roleCounts[id] ?? 0) > 0)} counts={game.roleCounts} options={game.options} />
           <HostReturnButton />
         </section>
       )
