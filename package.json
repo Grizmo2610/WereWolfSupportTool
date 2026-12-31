@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
+    "@cloudflare/workers-types": "^5.20261229.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -44,6 +45,7 @@
     "vite-plugin-pwa": "^2.0.0",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1",
+    "wrangler": "^4.177.0",
     "yaml": "^2.9.1"
   }
 }
