@@ -792,6 +792,18 @@ Theo [11 - Chơi online](11_online.md) và mục "Xử lý đặc biệt khi ch�
 | ON101 | An là Tiên Tri, đã nhận kết quả soi | Từ ghế của Bình gửi lại đúng `id` lệnh của An. Sau khi sang Công bố, từ ghế An gửi lại lệnh cũ | Bình không nhận được kết quả. An nhận lại đúng kết quả đã lưu |
 | ON102 | Server thử | Khởi động lại server lúc đang tạm dừng ở đêm 2, rồi ở ván khác lúc đang ở `error` | Tạm dừng: còn đúng bước và số giây. Lỗi lưu: không mất lựa chọn, tính lại ra cùng kết quả |
 
+### Thẻ trong ván, Cài đặt và bố cục
+
+| Mã | Chuẩn bị | Thao tác | Kết quả cần có |
+|---|---|---|---|
+| ON103 | Phòng 8 người, chủ phòng đã chọn vai | Mở **Các thẻ trong ván** ở phòng chờ, khi đang chơi, khi đã chết và bằng máy người xem | Mọi máy thấy cùng danh sách và số lượng. Bấm một thẻ thì đọc được chức năng. Không có tên người giữ thẻ |
+| ON104 | Đang ở đêm có Kẻ Phá Rối hoặc Sói Đầu Đàn | Tráo hoặc đổi vai một người, sang ngày rồi mở danh sách | Danh sách và số lượng như lúc đầu ván |
+| ON105 | Đang gõ dở một tin, đã chọn một người | Bấm nút Cài đặt ở góc, đổi âm lượng, đóng lại | Vẫn ở bước đang chơi, còn tin đang gõ và người đã chọn |
+| ON106 | Đang mở Thẻ của tôi | Chuyển app rồi quay lại; làm lại với mất kết nối | Thẻ đã úp, không tự mở lại |
+| ON107 | An là Phù Thủy, đêm 1 đã mở Đầu độc | Sang đêm 2 | Nút **Cứu** được chọn trước |
+| ON108 | Ván 6 và 24 người | Xem ở 360x640, 390x844, 844x390, 768x1024, 1366x768, 1920x1080, mở bàn phím khi chat | Nút thao tác luôn thấy, trang không cuộn ngang. Từ 1366x768 thấy đủ 24 ô. Bàn phím không che ô nhập |
+| ON109 | Ván một máy, không bài | Mở Cài đặt khi đang xem thẻ rồi đóng lại | Vẫn ở thẻ của người đó, thẻ đang úp |
+
 ### Kịch bản cũ cho kết quả khác khi chơi online
 
 Khi chạy lại các mục trước trên bản online, những mã sau có kết quả khác: F1, F3, F4, F6, F7, F8, F18, F19, F20, F21, F22, F23, F25, F26, F27, H4, N3, N4, P1, P3, P4, Q16, Q19, Q20, Q21, Q25–Q29, Q31, R5, R6, S19, S29, J9, I20, I21, I23, I25 đổi vai ngay đầu buổi sáng thay vì đầu đêm; ở P2 người bị treo đã là Sói; ngoài ra F26 và F27 không còn khóa hay ghi nhãn người đang có cặp; D10, R10, S43 không còn báo nạn nhân; S3 và S14 không lộ Xạ Thủ; S9b–S9f chọn di vật ở bước kết quả bỏ phiếu và không có gọi giả; Z1–Z6 không lộ Thị Trưởng; Z7–Z9 dùng mức hơn 50% người tham gia; Z12–Z16 và Z21 thay bằng chat với người chết; Z18 thay bằng một câu mỗi ngày; mục 3, 10, 13, C17, E3, E4, G1, G8, G11 và các bước hoàn tác không áp dụng vì không có quản trò.

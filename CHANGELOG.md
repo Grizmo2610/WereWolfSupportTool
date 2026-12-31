@@ -9,10 +9,14 @@
 - Chơi Ma Sói online qua phòng riêng với 4–24 người. Chủ phòng chọn bộ vai, luật và thời gian. Server chia vai, dẫn ván theo giờ, xử lý kỹ năng và bỏ phiếu.
 - Kênh chat Chung, Riêng, Sói, Người chết và Cùng vai. Có thể vào xem ván, trở lại ghế cũ, chuyển chủ phòng, tạm dừng và chơi ván mới cùng nhóm.
 - Trang web kết nối tới server phòng trên Cloudflare Workers. Hướng dẫn đưa server lên nằm trong `design/08_infrastructure.md`.
+- Chơi online xem được **Thẻ trong ván** ở phòng chờ, khi đang chơi, khi đã chết và khi vào xem. Danh sách có hình, tên, phe, số lượng; bấm một thẻ để đọc chức năng. Quản trò của ván một máy cũng thấy số lượng từng thẻ.
+- Nút **Cài đặt** nằm ở góc phải phía trên của mọi màn. Mở khi đang chơi không mất tin đang gõ hay lựa chọn đang có.
 
 ### Thay đổi
 
 - Nút **Hiệu ứng chuyển động** chuyển từ Trang chủ và bảng điều khiển vào Cài đặt.
+- Màn chơi online được sắp lại: chạm vào ô người chơi để chọn, câu hướng dẫn ở trên, nút **Chốt** và **Bỏ qua** luôn ở cùng một chỗ. Điện thoại có bàn chơi ở trên, chat ở dưới và thu gọn được. Laptop đủ 24 người không phải cuộn.
+- Mục **Cài đặt** trong bảng điều khiển của quản trò chuyển ra nút ở góc.
 - Hoàng Tử đã lộ bài thì làng không bỏ phiếu treo được nữa. Ván đã lưu giữ luật cũ.
 
 ### Sửa lỗi
