@@ -20,21 +20,22 @@ export function giveHostTo(context: RoomContext, member: MemberRow): StoredLine 
 
 export function checkHostPresence(context: RoomContext, handoverMs: number): StoredLine[] {
   const { db, room, members, online, now } = context
-  if (room.host_id && online.has(room.host_id)) {
-    if (room.host_offline_since !== null) db.setHostOfflineSince(null)
+  const isHostOnline = room.host_id !== null && online.has(room.host_id)
+  const isGraceOver = room.host_id === null
+    || (room.host_offline_since !== null && now >= room.host_offline_since + handoverMs)
+  if (!isGraceOver) {
+    if (isHostOnline && room.host_offline_since !== null) db.setHostOfflineSince(null)
+    if (!isHostOnline && room.host_offline_since === null) db.setHostOfflineSince(now)
     return []
   }
-  if (room.host_id && room.host_offline_since === null) {
-    db.setHostOfflineSince(now)
-    return []
-  }
-  if (room.host_id && now < (room.host_offline_since ?? now) + handoverMs) return []
 
   const nextHost = findNextHost(members, room.host_id, online)
-  return nextHost ? [giveHostTo(context, nextHost)] : []
+  if (nextHost) return [giveHostTo(context, nextHost)]
+  // an old host who comes back first is the first player to return, so a host who waits alone keeps the room
+  db.setHost(isHostOnline ? room.host_id : null)
+  return []
 }
 
-export function getHandoverTime({ room, members, online }: RoomContext, handoverMs: number): number | null {
-  if (room.host_offline_since === null || !findNextHost(members, room.host_id, online)) return null
-  return room.host_offline_since + handoverMs
+export function getHandoverTime({ room }: RoomContext, handoverMs: number): number | null {
+  return room.host_offline_since === null ? null : room.host_offline_since + handoverMs
 }

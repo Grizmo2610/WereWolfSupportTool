@@ -13,6 +13,8 @@ export interface DevEnv extends Env {
   SIMULATIONS: DurableObjectNamespace<Simulation>
   DEV_HANDOVER_MS?: string
   DEV_ROOM_LIFETIME_MS?: string
+  DEV_SILENCE_MS?: string
+  DEV_MAX_LINES?: string
 }
 
 const PLAYERS_PATH = /^\/dev\/rooms\/([^/]+)\/players$/

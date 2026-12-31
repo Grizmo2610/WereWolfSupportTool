@@ -14,6 +14,8 @@ export const CHAT_MAX_LENGTH = 200
 export const SETTINGS_MAX_LENGTH = 8000
 export const MESSAGE_MAX_LENGTH = 16_000
 
+// a command without an answer is given up after this time, long before the server forgets its saved answer
+export const COMMAND_LIFETIME_MS = 5 * 60 * 1000
 export const SEAT_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000
 
 export const PING = 'ping'
@@ -80,6 +82,8 @@ export interface LineAuthor {
 export type RoomEvent =
   | { code: 'member_joined' | 'member_left' | 'member_removed'; name: string; kind: MemberKind }
   | { code: 'member_renamed'; name: string; newName: string }
+  // lines before this one were deleted to save space
+  | { code: 'history_trimmed' }
   | { code: 'host_changed' | 'password_reset_allowed' | 'password_reset_done'; name: string }
 
 export type LineBody =
@@ -100,7 +104,7 @@ export type HostCommand =
 // parts 2 to 5 add submit, vote, shoot, pardon and relic here, and their rules in parseMessage.ts
 export type CommandBody =
   | { type: 'join'; as: MemberKind; name: string; password: string; avatar: number; seatKey: string }
-  | { type: 'claim_seat'; name: string; password: string; seatKey: string }
+  | { type: 'claim_seat'; name: string; password: string; seatKey: string; resetCode?: string }
   | { type: 'set_profile'; name: string; avatar: number }
   | { type: 'host'; command: HostCommand }
   | { type: 'chat'; channel: ChannelId; text: string }
@@ -134,13 +138,20 @@ export type RejectCode =
   | 'spectators_full'
   | 'game_running'
   | 'wrong_password'
+  | 'wrong_reset_code'
   | 'seat_locked'
   | 'seat_order_outdated'
   | 'unknown_member'
   | 'too_few_players'
 
+// private to the sender of the command
+export interface CommandValue {
+  // lets the owner of a seat set a new password; the host passes it on
+  resetCode?: string
+}
+
 export type CommandReply =
-  | { type: 'ack'; id: string }
+  | { type: 'ack'; id: string; value?: CommandValue }
   | { type: 'reject'; id: string | null; code: RejectCode; retryAfterMs?: number }
 
 export type ServerMessage =

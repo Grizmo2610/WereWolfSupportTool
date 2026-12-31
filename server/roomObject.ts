@@ -15,33 +15,34 @@ import { Connections } from './connections.ts'
 import { claimSeat, joinRoom } from './doorCommands.ts'
 import type { Env } from './env.ts'
 import { getGameDueTime } from './gameHook.ts'
-import { ADDRESS_HEADER } from './headers.ts'
+import { ADDRESS_HEADER, SEAT_ONLY_HEADER } from './headers.ts'
 import { checkHostPresence, getHandoverTime } from './host.ts'
 import { rejectWith, type Outcome, type RoomContext } from './outcome.ts'
 import { RoomDatabase, type StoredLine } from './roomDatabase.ts'
 import { runSeatCommand } from './seatCommands.ts'
 import { hashAddress, hashSeatKey } from './secrets.ts'
 import { SlidingWindow } from './slidingWindow.ts'
-import { buildEntrance, buildView, pickMissedLines, pickReadableLines } from './views.ts'
+import { buildEntrance, buildView, getMissedLines, pickReadableLines } from './views.ts'
 
 const SECOND_MS = 1000
 const MINUTE_MS = 60 * SECOND_MS
 
-const MAX_CONNECTIONS = 80
+const MAX_GUESTS = 60
 const MAX_BAD_MESSAGES = 10
-const GREETING_MS = 30 * SECOND_MS
 // a hidden browser tab may run its timers only once a minute
 const SILENCE_MS = 150 * SECOND_MS
-const SWEEP_MS = MINUTE_MS
+const MAX_STORED_LINES = 50_000
 const LAST_ACTION_PRECISION_MS = 10 * MINUTE_MS
 const LINES_PER_MESSAGE = 200
 
 const createChatWindow = () => new SlidingWindow(5, 10 * SECOND_MS)
 const createMessageWindow = () => new SlidingWindow(40, 10 * SECOND_MS)
 
-export interface RoomTimings {
+export interface RoomLimits {
   handoverMs: number
   lifetimeMs: number
+  silenceMs: number
+  maxLines: number
 }
 
 export class RoomObject extends DurableObject<Env> {
@@ -53,7 +54,7 @@ export class RoomObject extends DurableObject<Env> {
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
-    this.db = new RoomDatabase(ctx.storage.sql)
+    this.db = new RoomDatabase(ctx.storage.sql, this.getLimits().maxLines)
     this.connections = new Connections(ctx)
     void ctx.blockConcurrencyWhile(async () => {
       this.alarmAt = await ctx.storage.getAlarm()
@@ -61,8 +62,13 @@ export class RoomObject extends DurableObject<Env> {
     })
   }
 
-  protected getTimings(): RoomTimings {
-    return { handoverMs: 2 * MINUTE_MS, lifetimeMs: SEAT_LIFETIME_MS }
+  protected getLimits(): RoomLimits {
+    return {
+      handoverMs: 2 * MINUTE_MS,
+      lifetimeMs: SEAT_LIFETIME_MS,
+      silenceMs: SILENCE_MS,
+      maxLines: MAX_STORED_LINES,
+    }
   }
 
   protected getVisitorLabel(_request: Request): string | null {
@@ -78,11 +84,12 @@ export class RoomObject extends DurableObject<Env> {
 
   override async fetch(request: Request): Promise<Response> {
     if (!this.db.exists()) return new Response(null, { status: 404 })
-    if (this.connections.list().length >= MAX_CONNECTIONS) return new Response(null, { status: 503 })
+    this.connections.makeRoomForGuest(MAX_GUESTS)
 
     const { 0: client, 1: server } = new WebSocketPair()
     const address = hashAddress(request.headers.get(ADDRESS_HEADER) ?? '', this.db.getRoom().secret)
-    this.connections.accept(server, address, this.getVisitorLabel(request))
+    const isSeatOnly = request.headers.has(SEAT_ONLY_HEADER)
+    this.connections.accept(server, { address, label: this.getVisitorLabel(request), isSeatOnly })
     this.scheduleAlarm()
     return new Response(null, { status: 101, webSocket: client })
   }
@@ -112,7 +119,7 @@ export class RoomObject extends DurableObject<Env> {
     const now = Date.now()
     if (now >= this.getExpiry()) return this.expire()
     const onlineBefore = this.connections.getOnline().size
-    this.connections.closeSilent(now, SILENCE_MS, GREETING_MS)
+    this.connections.closeSilent(now, this.getLimits().silenceMs)
     this.settlePresence(this.connections.getOnline().size !== onlineBefore)
   }
 
@@ -142,6 +149,7 @@ export class RoomObject extends DurableObject<Env> {
     const { room, members } = this.getContext()
     const keyHash = hello.seatKey && hashSeatKey(hello.seatKey)
     const member = members.find((candidate) => candidate.key_hash === keyHash)
+    if (!member && connection.isSeatOnly) return this.connections.close(socket, 'too_many_attempts')
     if (!member) return this.connections.send(socket, { type: 'entrance', entrance: buildEntrance(room, members) })
 
     this.recordAction()
@@ -177,7 +185,7 @@ export class RoomObject extends DurableObject<Env> {
     const outcome = this.execute(socket, context, command, memberId)
     const reply: CommandReply = outcome.reject
       ? { type: 'reject', id: command.id, code: outcome.reject, retryAfterMs: outcome.retryAfterMs }
-      : { type: 'ack', id: command.id }
+      : { type: 'ack', id: command.id, value: outcome.value }
     const answeredSeat = memberId ?? outcome.seated
     if (answeredSeat && outcome.reject !== 'too_fast') {
       this.db.saveReply({ gameId: command.gameId, memberId: answeredSeat, commandId: command.id }, reply, context.now)
@@ -240,7 +248,7 @@ export class RoomObject extends DurableObject<Env> {
     const { room, members, now } = this.getContext()
     const viewer = members.find((member) => member.id === memberId)
     if (!viewer) return
-    const lines = pickMissedLines(room, viewer, this.db.getLines(), cursor)
+    const lines = getMissedLines(this.db, room, viewer, cursor)
     this.connections.send(socket, {
       type: 'welcome',
       version: this.connections.nextViewVersion(socket),
@@ -291,7 +299,7 @@ export class RoomObject extends DurableObject<Env> {
 
   private settlePresence(hasChanged: boolean) {
     const lines = this.ctx.storage.transactionSync(() =>
-      checkHostPresence(this.getContext(), this.getTimings().handoverMs),
+      checkHostPresence(this.getContext(), this.getLimits().handoverMs),
     )
     if (hasChanged) this.broadcastPresence()
     this.broadcastLines(lines)
@@ -323,16 +331,16 @@ export class RoomObject extends DurableObject<Env> {
   }
 
   private getExpiry(): number {
-    return this.db.getRoom().last_action_at + this.getTimings().lifetimeMs + LAST_ACTION_PRECISION_MS
+    return this.db.getRoom().last_action_at + this.getLimits().lifetimeMs + LAST_ACTION_PRECISION_MS
   }
 
   private scheduleAlarm() {
     const now = Date.now()
     const dueTimes = [
       this.getExpiry(),
-      getHandoverTime(this.getContext(), this.getTimings().handoverMs),
+      getHandoverTime(this.getContext(), this.getLimits().handoverMs),
       getGameDueTime(),
-      this.connections.list().length > 0 ? now + SWEEP_MS : null,
+      this.connections.getNextSilenceDeadline(this.getLimits().silenceMs),
     ].filter((time) => time !== null)
     const nearest = Math.min(...dueTimes)
     // an earlier alarm does no harm: it finds nothing due and schedules the next one

@@ -1,6 +1,6 @@
 import type { ChannelId, ChannelLine, Entrance, LineCursor, RoomSettings, RoomView } from '../src/online/protocol.ts'
-import { canReadLine, getChannelAccess, type ChannelAccess, type Viewer } from './channels.ts'
-import type { MemberRow, RoomRow, StoredLine } from './roomDatabase.ts'
+import { canReadLine, getChannelAccess, listChannels, type ChannelAccess, type Viewer } from './channels.ts'
+import type { MemberRow, RoomDatabase, RoomRow, StoredLine } from './roomDatabase.ts'
 
 export function buildView(room: RoomRow, members: readonly MemberRow[], youId: string, now: number): RoomView {
   return {
@@ -38,29 +38,27 @@ export function pickReadableLines(room: RoomRow, viewer: Viewer, lines: readonly
     .map(({ line }) => line)
 }
 
-export function pickMissedLines(
-  room: RoomRow,
-  viewer: Viewer,
-  lines: readonly StoredLine[],
-  cursor: LineCursor,
-): ChannelLine[] {
-  const getAccess = createAccessLookup(room, viewer)
-  const lastPositions = new Map<ChannelId, number>()
-  for (const { position, line } of lines) {
-    if (cursor[line.channel] === line.id && canReadLine(getAccess(line.channel), position)) {
-      lastPositions.set(line.channel, position)
+export function getMissedLines(db: RoomDatabase, room: RoomRow, viewer: Viewer, cursor: LineCursor): ChannelLine[] {
+  const missed = new Map<number, ChannelLine>()
+  for (const channel of listChannels(room.phase, viewer)) {
+    const access = getChannelAccess(room.phase, viewer, channel)
+    const lastPosition = getCursorPosition(db, channel, access, cursor[channel])
+    for (const { from, to, grantedAt } of access.readable) {
+      const start = grantedAt > lastPosition ? from : Math.max(from, lastPosition + 1)
+      for (const { position, line } of db.getLines(channel, start, to)) missed.set(position, line)
     }
   }
-  return lines
-    .filter(({ position, line }) => {
-      const lastPosition = lastPositions.get(line.channel) ?? -1
-      return getAccess(line.channel).readable.some(
-        (range) =>
-          position >= range.from && position <= range.to
-          && (position > lastPosition || range.grantedAt > lastPosition),
-      )
-    })
-    .map(({ line }) => line)
+  return [...missed].sort(([a], [b]) => a - b).map(([, line]) => line)
+}
+
+function getCursorPosition(
+  db: RoomDatabase,
+  channel: ChannelId,
+  access: ChannelAccess,
+  lineId: string | undefined,
+): number {
+  const position = lineId === undefined ? null : db.findLinePosition(channel, lineId)
+  return position !== null && canReadLine(access, position) ? position : -1
 }
 
 function createAccessLookup(room: RoomRow, viewer: Viewer): (channel: ChannelId) => ChannelAccess {

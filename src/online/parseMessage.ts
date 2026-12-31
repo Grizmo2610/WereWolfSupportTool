@@ -21,6 +21,7 @@ type Parser<T> = (fields: Fields) => T | null
 
 const ID_PATTERN = /^[\w-]{8,64}$/
 const SEAT_KEY_PATTERN = /^[0-9a-f]{64}$/
+const RESET_CODE_PATTERN = /^\d{6}$/
 const CHANNEL_PATTERN = /^(public|pack|dead|private:[\w-]{1,64}|role:[a-z_]{1,40})$/
 // control and direction characters could disguise a name or break a chat line
 const HIDDEN_CHARACTERS = /[\p{Cc}\p{Cs}\p{Co}\p{Zl}\p{Zp}\u00ad\u034f\u061c\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\u3164\ufeff\uffa0]/u
@@ -35,10 +36,11 @@ const COMMAND_PARSERS: { [Type in CommandBody['type']]: Parser<Extract<CommandBo
     if (!name || !isPassword(password) || !isAvatar(avatar) || !matches(seatKey, SEAT_KEY_PATTERN)) return null
     return { type: 'join', as, name, password, avatar, seatKey }
   },
-  claim_seat: ({ name: rawName, password, seatKey }) => {
+  claim_seat: ({ name: rawName, password, seatKey, resetCode }) => {
     const name = cleanName(rawName)
     if (!name || !isPassword(password) || !matches(seatKey, SEAT_KEY_PATTERN)) return null
-    return { type: 'claim_seat', name, password, seatKey }
+    if (resetCode === undefined) return { type: 'claim_seat', name, password, seatKey }
+    return matches(resetCode, RESET_CODE_PATTERN) ? { type: 'claim_seat', name, password, seatKey, resetCode } : null
   },
   set_profile: ({ name: rawName, avatar }) => {
     const name = cleanName(rawName)

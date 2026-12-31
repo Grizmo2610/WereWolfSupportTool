@@ -28,6 +28,11 @@ export function getChannelAccess(phase: RoomPhase, _viewer: Viewer, channel: Cha
   return { readable: [WHOLE_CHANNEL], canWrite: phase === 'lobby' }
 }
 
+// every channel this person has read or may read, so resuming looks at no other line
+export function listChannels(_phase: RoomPhase, _viewer: Viewer): ChannelId[] {
+  return ['public']
+}
+
 export function canReadLine(access: ChannelAccess, position: number): boolean {
   return access.readable.some((range) => position >= range.from && position <= range.to)
 }

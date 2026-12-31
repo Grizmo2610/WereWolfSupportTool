@@ -16,7 +16,7 @@ import {
 } from './protocol.ts'
 import { createSeatKey } from './randomHex.ts'
 import { RoomClient, type ClosedReason, type CommandResult, type ConnectionStatus } from './roomClient.ts'
-import { forgetSeat, loadSavedSeats, saveSeat, type SavedSeat } from './seatStorage.ts'
+import { forgetSeat, loadSavedSeats, saveSeat, touchSeat, type SavedSeat } from './seatStorage.ts'
 
 const CREATE_TIMEOUT_MS = 15_000
 
@@ -28,7 +28,7 @@ export type OnlineError =
   | 'too_many_rooms'
   | 'server_error'
 
-export type ActionResult = { ok: true } | { ok: false; error: OnlineError; retryAfterMs?: number }
+export type ActionResult = { ok: true; resetCode?: string } | { ok: false; error: OnlineError; retryAfterMs?: number }
 
 export interface OnlineMember extends RoomMember {
   isOnline: boolean
@@ -58,12 +58,13 @@ interface RoomActions {
   createRoom: () => Promise<ActionResult>
   openRoom: (code: string) => ActionResult
   join: (profile: { name: string; password: string; avatar: number; as?: MemberKind }) => Promise<ActionResult>
-  claimSeat: (credentials: { name: string; password: string }) => Promise<ActionResult>
+  claimSeat: (credentials: { name: string; password: string; resetCode?: string }) => Promise<ActionResult>
   setProfile: (profile: { name: string; avatar: number }) => Promise<ActionResult>
   sendChat: (text: string, channel?: ChannelId) => Promise<ActionResult>
   setSettings: (settings: RoomSettings) => Promise<ActionResult>
   setSeatOrder: (order: MemberId[]) => Promise<ActionResult>
   transferHost: (memberId: MemberId) => Promise<ActionResult>
+  // resolves with `resetCode`, which only the host sees and passes on; it works once within 10 minutes
   allowPasswordReset: (memberId: MemberId) => Promise<ActionResult>
   removeMember: (memberId: MemberId) => Promise<ActionResult>
   startGame: () => Promise<ActionResult>
@@ -72,6 +73,8 @@ interface RoomActions {
   leaveRoom: () => Promise<ActionResult>
   // goes away but keeps the seat for later
   disconnect: () => void
+  // after `closed`: tries again, or takes the seat back from another device
+  reconnect: () => void
   clearError: () => void
   refreshSavedSeats: () => void
 }
@@ -81,7 +84,7 @@ const NO_ROOM = { code: null, entrance: null, room: null, lines: [], closedReaso
 let client: RoomClient | null = null
 let stopWatchingWake: (() => void) | null = null
 
-export const useRoomStore = create<RoomState & RoomActions>((set) => {
+export const useRoomStore = create<RoomState & RoomActions>((set, get) => {
   const fail = (error: OnlineError, retryAfterMs?: number): ActionResult => {
     set({ error: { code: error, retryAfterMs } })
     return { ok: false, error, retryAfterMs }
@@ -90,16 +93,23 @@ export const useRoomStore = create<RoomState & RoomActions>((set) => {
   const send = async (body: CommandBody): Promise<ActionResult> => {
     set({ error: null })
     const result: CommandResult = client ? await client.send(body) : { ok: false, error: 'disconnected' }
-    return result.ok ? result : fail(result.error, result.retryAfterMs)
+    if (!result.ok) return fail(result.error, result.retryAfterMs)
+    const { code } = get()
+    if (code) touchSeat(code)
+    return { ok: true, ...result.value }
   }
 
   const sendHost = (command: HostCommand) => send({ type: 'host', command })
 
+  const stopWatching = () => {
+    stopWatchingWake?.()
+    stopWatchingWake = null
+  }
+
   const stopClient = () => {
     const oldClient = client
     client = null
-    stopWatchingWake?.()
-    stopWatchingWake = null
+    stopWatching()
     oldClient?.close()
   }
 
@@ -123,7 +133,7 @@ export const useRoomStore = create<RoomState & RoomActions>((set) => {
       openSocket: openBrowserSocket,
       seatKey,
       events: {
-        onStatus: (status) => update(() => ({ status })),
+        onStatus: (status) => update(() => (status === 'closed' ? { status } : { status, closedReason: null })),
         onEntrance: (entrance) => update(() => ({ entrance, room: null, lines: [] })),
         onSeat: (newSeatKey, view) => {
           const you = view.members.find((member) => member.id === view.youId)
@@ -139,6 +149,8 @@ export const useRoomStore = create<RoomState & RoomActions>((set) => {
         onLines: (lines) => update((state) => ({ lines: [...state.lines, ...lines] })),
         onClosed: (reason) => {
           if (reason === 'left' || reason === 'removed' || reason === 'room_not_found') forgetSeat(code)
+          // a network that comes back is still worth listening for
+          if (client === newClient && reason !== 'unreachable') stopWatching()
           update(() => ({ closedReason: reason, savedSeats: loadSavedSeats() }))
         },
       },
@@ -171,7 +183,8 @@ export const useRoomStore = create<RoomState & RoomActions>((set) => {
     },
     join: ({ name, password, avatar, as = 'player' }) =>
       send({ type: 'join', as, name, password, avatar, seatKey: createSeatKey() }),
-    claimSeat: ({ name, password }) => send({ type: 'claim_seat', name, password, seatKey: createSeatKey() }),
+    claimSeat: ({ name, password, resetCode }) =>
+      send({ type: 'claim_seat', name, password, seatKey: createSeatKey(), ...(resetCode && { resetCode }) }),
     setProfile: ({ name, avatar }) => send({ type: 'set_profile', name, avatar }),
     sendChat: (text, channel = 'public') => send({ type: 'chat', channel, text }),
     setSettings: (settings) => sendHost({ name: 'set_settings', settings }),
@@ -185,6 +198,13 @@ export const useRoomStore = create<RoomState & RoomActions>((set) => {
     disconnect: () => {
       stopClient()
       set({ ...NO_ROOM, status: 'idle', savedSeats: loadSavedSeats() })
+    },
+    reconnect: () => {
+      const { code, status, closedReason } = get()
+      const server = getRoomServer()
+      if (status !== 'closed' || !code || !server) return
+      if (closedReason === 'unreachable') client?.wake()
+      else startClient(server, code)
     },
     clearError: () => set({ error: null }),
     refreshSavedSeats: () => set({ savedSeats: loadSavedSeats() }),

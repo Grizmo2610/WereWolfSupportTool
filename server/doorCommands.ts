@@ -1,11 +1,12 @@
 import { toNameKey } from '../src/core/setup.ts'
 import { MAX_ROOM_PLAYERS, MAX_ROOM_SPECTATORS, type CommandBody, type MemberKind } from '../src/online/protocol.ts'
 import { logPublic, rejectWith, type Outcome, type RoomContext } from './outcome.ts'
-import type { MemberRow } from './roomDatabase.ts'
+import type { SecretKind, TryKey } from './roomDatabase.ts'
 import { createId, hashPassword, hashSeatKey, isRightPassword } from './secrets.ts'
 
-const MAX_PASSWORD_FAILURES = 5
-const PASSWORD_LOCK_MS = 10 * 60 * 1000
+const MAX_FAILED_TRIES = 5
+const TRY_WINDOW_MS = 10 * 60 * 1000
+const LOCK_MS = 10 * 60 * 1000
 // these characters change how a name is drawn little or not at all, so they do not make it a different name
 const INVISIBLE_JOINERS = /\u200c|\u200d|\ufe0e|\ufe0f/gu
 
@@ -29,7 +30,7 @@ export function joinRoom(context: RoomContext, command: JoinCommand, visitor: Vi
   const sameKind = members.filter((member) => member.kind === command.as).length
   if (sameKind >= getCapacity(command.as)) return rejectWith(command.as === 'player' ? 'room_full' : 'spectators_full')
 
-  const member: MemberRow = {
+  const member = {
     id: createId(),
     kind: command.as,
     name: command.name,
@@ -39,7 +40,6 @@ export function joinRoom(context: RoomContext, command: JoinCommand, visitor: Vi
     label: visitor.label,
     password: hashPassword(command.password),
     key_hash: hashSeatKey(command.seatKey),
-    reset_until: null,
     joined_at: now,
   }
   db.addMember(member)
@@ -52,16 +52,19 @@ export function claimSeat(context: RoomContext, command: ClaimCommand, visitor: 
   const { db, members, now } = context
   const nameKey = getNameKey(command.name)
   const member = members.find((candidate) => candidate.name_key === nameKey)
-  if (!member) return rejectWith('wrong_password')
+  if (!member) return rejectWith(command.resetCode === undefined ? 'wrong_password' : 'wrong_reset_code')
 
-  const isReset = member.reset_until !== null && now < member.reset_until
-  if (!isReset) {
-    const rejected = checkPassword(context, member, command.password, visitor.address)
-    if (rejected) return rejected
-  }
+  const { resetCode } = command
+  const kind: SecretKind = resetCode === undefined ? 'password' : 'reset_code'
+  const isRight = () =>
+    resetCode === undefined
+      ? isRightPassword(command.password, member.password)
+      : resetCode === member.reset_code && now < (member.reset_until ?? 0)
+  const rejected = trySecret(context, { memberId: member.id, address: visitor.address, kind }, isRight)
+  if (rejected) return rejected
+
   db.setSeatKey(member.id, hashSeatKey(command.seatKey))
-  if (!isReset) return { seated: member.id, lines: [], changesView: false }
-
+  if (resetCode === undefined) return { seated: member.id, lines: [], changesView: false }
   db.setPassword(member.id, hashPassword(command.password))
   return {
     seated: member.id,
@@ -70,20 +73,18 @@ export function claimSeat(context: RoomContext, command: ClaimCommand, visitor: 
   }
 }
 
-function checkPassword({ db, now }: RoomContext, member: MemberRow, password: string, address: string): Outcome | null {
-  const stored = db.getPasswordFailures(member.id, address)
-  const failures = stored && now < stored.since + PASSWORD_LOCK_MS ? stored : null
-  if (failures && failures.count >= MAX_PASSWORD_FAILURES) {
-    return rejectWith('seat_locked', failures.since + PASSWORD_LOCK_MS - now)
-  }
-  if (isRightPassword(password, member.password)) {
-    if (stored) db.clearPasswordFailures(member.id, address)
+function trySecret({ db, now }: RoomContext, key: TryKey, isRight: () => boolean): Outcome | null {
+  const { failedAt, lockedUntil } = db.getFailedTries(key)
+  if (lockedUntil !== null && now < lockedUntil) return rejectWith('seat_locked', lockedUntil - now)
+  if (isRight()) {
+    if (failedAt.length > 0 || lockedUntil !== null) db.clearFailedTries(key)
     return null
   }
-  const count = (failures?.count ?? 0) + 1
-  const isLocking = count >= MAX_PASSWORD_FAILURES
-  db.setPasswordFailures(member.id, address, { count, since: failures && !isLocking ? failures.since : now })
-  return isLocking ? rejectWith('seat_locked', PASSWORD_LOCK_MS) : rejectWith('wrong_password')
+  const recent = [...failedAt.filter((at) => at > now - TRY_WINDOW_MS), now]
+  const isLocking = recent.length >= MAX_FAILED_TRIES
+  db.setFailedTries(key, isLocking ? { failedAt: [], lockedUntil: now + LOCK_MS } : { failedAt: recent, lockedUntil: null })
+  if (isLocking) return rejectWith('seat_locked', LOCK_MS)
+  return rejectWith(key.kind === 'password' ? 'wrong_password' : 'wrong_reset_code')
 }
 
 function getCapacity(kind: MemberKind): number {

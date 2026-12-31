@@ -1,6 +1,7 @@
 import { SEAT_LIFETIME_MS } from './protocol.ts'
 
 const STORAGE_KEY = 'werewolf-online-seats'
+const TOUCH_INTERVAL_MS = 60 * 60 * 1000
 
 export interface SavedSeat {
   code: string
@@ -16,13 +17,20 @@ let seatsInMemory: SavedSeat[] = []
 // newest first
 export function loadSavedSeats(): SavedSeat[] {
   const oldest = Date.now() - SEAT_LIFETIME_MS
-  return readSeats()
-    .filter((seat) => seat.lastUsedAt > oldest)
-    .sort((a, b) => b.lastUsedAt - a.lastUsedAt)
+  const seats = readSeats()
+  const liveSeats = seats.filter((seat) => seat.lastUsedAt > oldest)
+  if (liveSeats.length < seats.length) writeSeats(liveSeats)
+  return liveSeats.sort((a, b) => b.lastUsedAt - a.lastUsedAt)
 }
 
 export function saveSeat(seat: Omit<SavedSeat, 'lastUsedAt'>) {
   writeSeats([{ ...seat, lastUsedAt: Date.now() }, ...loadSavedSeats().filter((other) => other.code !== seat.code)])
+}
+
+// called after every confirmed action, so it writes only once in a while
+export function touchSeat(code: string) {
+  const seat = loadSavedSeats().find((saved) => saved.code === code)
+  if (seat && Date.now() - seat.lastUsedAt > TOUCH_INTERVAL_MS) saveSeat(seat)
 }
 
 export function forgetSeat(code: string) {

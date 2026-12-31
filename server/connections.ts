@@ -1,9 +1,12 @@
 import { CLOSE_CODES, PING, PONG, type CloseReason, type MemberId, type ServerMessage } from '../src/online/protocol.ts'
 
+const GREETING_MS = 30_000
+
 // kept with the socket, so it survives hibernation
 export interface Connection {
   memberId: MemberId | null
   isGreeted: boolean
+  isSeatOnly: boolean
   address: string
   label: string | null
   openedAt: number
@@ -20,10 +23,10 @@ export class Connections {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG))
   }
 
-  accept(socket: WebSocket, address: string, label: string | null) {
+  accept(socket: WebSocket, visitor: Pick<Connection, 'address' | 'label' | 'isSeatOnly'>) {
     this.ctx.acceptWebSocket(socket)
     this.update(socket, {
-      memberId: null, isGreeted: false, address, label, openedAt: Date.now(), viewVersion: 0, badMessages: 0,
+      ...visitor, memberId: null, isGreeted: false, openedAt: Date.now(), viewVersion: 0, badMessages: 0,
     })
   }
 
@@ -76,12 +79,30 @@ export class Connections {
     this.closed.add(socket)
   }
 
+  // people without a seat never keep out someone who returns to one: the most crowded address gives way first
+  makeRoomForGuest(maxGuests: number) {
+    const guests = this.list().filter((socket) => this.get(socket).memberId === null)
+    if (guests.length < maxGuests) return
+    const byAddress = Map.groupBy(guests, (socket) => this.get(socket).address)
+    const crowd = [...byAddress.values()].reduce((largest, group) => (group.length > largest.length ? group : largest), [])
+    const oldest = crowd.reduce((first, socket) => (this.get(socket).openedAt < this.get(first).openedAt ? socket : first))
+    this.close(oldest, 'room_busy')
+  }
+
   // a phone that lost its network never says goodbye, only its pings stop
-  closeSilent(now: number, silenceMs: number, greetingMs: number) {
-    for (const socket of this.list()) {
-      const { openedAt, isGreeted } = this.get(socket)
-      const lastPing = this.ctx.getWebSocketAutoResponseTimestamp(socket)?.getTime() ?? openedAt
-      if (now - lastPing > silenceMs || (!isGreeted && now - openedAt > greetingMs)) this.close(socket, 'silent')
-    }
+  closeSilent(now: number, silenceMs: number) {
+    this.list().filter((socket) => now >= this.getSilenceDeadline(socket, silenceMs))
+      .forEach((socket) => this.close(socket, 'silent'))
+  }
+
+  getNextSilenceDeadline(silenceMs: number): number | null {
+    const deadlines = this.list().map((socket) => this.getSilenceDeadline(socket, silenceMs))
+    return deadlines.length > 0 ? Math.min(...deadlines) : null
+  }
+
+  private getSilenceDeadline(socket: WebSocket, silenceMs: number): number {
+    const { openedAt, isGreeted } = this.get(socket)
+    if (!isGreeted) return openedAt + GREETING_MS
+    return (this.ctx.getWebSocketAutoResponseTimestamp(socket)?.getTime() ?? openedAt) + silenceMs
   }
 }

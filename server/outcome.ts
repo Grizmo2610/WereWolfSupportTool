@@ -1,4 +1,4 @@
-import type { MemberId, RejectCode, RoomEvent } from '../src/online/protocol.ts'
+import type { CommandValue, MemberId, RejectCode, RoomEvent } from '../src/online/protocol.ts'
 import type { MemberRow, RoomDatabase, RoomRow, StoredLine } from './roomDatabase.ts'
 
 export interface RoomContext {
@@ -12,6 +12,7 @@ export interface RoomContext {
 export interface Outcome {
   reject?: RejectCode
   retryAfterMs?: number
+  value?: CommandValue
   // the member who takes this connection
   seated?: MemberId
   // the member whose connections are closed

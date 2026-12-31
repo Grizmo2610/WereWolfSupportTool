@@ -11,7 +11,8 @@ import {
 } from '../src/online/protocol.ts'
 import { createId, createSecret } from './secrets.ts'
 
-const MAX_STORED_LINES = 5000
+// deleting many lines at once keeps the next deletion far away
+const KEPT_SHARE_AFTER_TRIM = 0.9
 const REPLY_LIFETIME_MS = 24 * 60 * 60 * 1000
 
 const SCHEMA = `
@@ -36,6 +37,7 @@ const SCHEMA = `
     label TEXT,
     password TEXT NOT NULL,
     key_hash TEXT NOT NULL,
+    reset_code TEXT,
     reset_until INTEGER,
     joined_at INTEGER NOT NULL
   );
@@ -46,6 +48,8 @@ const SCHEMA = `
     at INTEGER NOT NULL,
     body TEXT NOT NULL
   );
+  CREATE INDEX lines_by_channel ON lines (channel);
+  CREATE INDEX lines_by_id ON lines (id);
   CREATE TABLE replies (
     game_id TEXT NOT NULL,
     member_id TEXT NOT NULL,
@@ -54,12 +58,13 @@ const SCHEMA = `
     at INTEGER NOT NULL,
     PRIMARY KEY (game_id, member_id, command_id)
   );
-  CREATE TABLE password_failures (
+  CREATE TABLE failed_tries (
     member_id TEXT NOT NULL,
     address TEXT NOT NULL,
-    count INTEGER NOT NULL,
-    since INTEGER NOT NULL,
-    PRIMARY KEY (member_id, address)
+    secret_kind TEXT NOT NULL,
+    failed_at TEXT NOT NULL,
+    locked_until INTEGER,
+    PRIMARY KEY (member_id, address, secret_kind)
   );
 `
 
@@ -85,6 +90,7 @@ export type MemberRow = {
   label: string | null
   password: string
   key_hash: string
+  reset_code: string | null
   reset_until: number | null
   joined_at: number
 }
@@ -101,17 +107,32 @@ export interface ReplyKey {
 }
 
 type LineRow = { position: number; id: string; channel: ChannelId; at: number; body: string }
-type FailureRow = { count: number; since: number }
+
+// a forgotten password must not lock out the reset code, so the two are counted apart
+export type SecretKind = 'password' | 'reset_code'
+
+export interface FailedTries {
+  failedAt: number[]
+  lockedUntil: number | null
+}
+
+export interface TryKey {
+  memberId: MemberId
+  address: string
+  kind: SecretKind
+}
 
 export class RoomDatabase {
   private readonly sql: SqlStorage
+  private readonly maxLines: number
 
-  constructor(sql: SqlStorage) {
+  constructor(sql: SqlStorage, maxLines: number) {
     this.sql = sql
+    this.maxLines = maxLines
   }
 
   exists(): boolean {
-    return this.sql.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'room'").toArray().length > 0
+    return this.sql.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'failed_tries'").toArray().length > 0
   }
 
   create(code: string, now: number) {
@@ -147,12 +168,12 @@ export class RoomDatabase {
     return this.sql.exec<MemberRow>('SELECT * FROM members ORDER BY seat IS NULL, seat, joined_at, id').toArray()
   }
 
-  addMember(member: MemberRow) {
+  addMember(member: Omit<MemberRow, 'reset_code' | 'reset_until'>) {
     this.sql.exec(
-      `INSERT INTO members (id, kind, name, name_key, avatar, seat, label, password, key_hash, reset_until, joined_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO members (id, kind, name, name_key, avatar, seat, label, password, key_hash, joined_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       member.id, member.kind, member.name, member.name_key, member.avatar, member.seat, member.label,
-      member.password, member.key_hash, member.reset_until, member.joined_at,
+      member.password, member.key_hash, member.joined_at,
     )
   }
 
@@ -165,12 +186,13 @@ export class RoomDatabase {
   }
 
   setPassword(memberId: MemberId, password: string) {
-    this.sql.exec('UPDATE members SET password = ?, reset_until = NULL WHERE id = ?', password, memberId)
-    this.sql.exec('DELETE FROM password_failures WHERE member_id = ?', memberId)
+    this.sql.exec('UPDATE members SET password = ?, reset_code = NULL, reset_until = NULL WHERE id = ?', password, memberId)
+    this.sql.exec('DELETE FROM failed_tries WHERE member_id = ?', memberId)
   }
 
-  allowPasswordReset(memberId: MemberId, until: number) {
-    this.sql.exec('UPDATE members SET reset_until = ? WHERE id = ?', until, memberId)
+  allowPasswordReset(memberId: MemberId, code: string, until: number) {
+    this.sql.exec('UPDATE members SET reset_code = ?, reset_until = ? WHERE id = ?', code, until, memberId)
+    this.sql.exec("DELETE FROM failed_tries WHERE member_id = ? AND secret_kind = 'reset_code'", memberId)
   }
 
   setSeats(order: readonly MemberId[]) {
@@ -179,7 +201,7 @@ export class RoomDatabase {
 
   removeMember(memberId: MemberId) {
     this.sql.exec('DELETE FROM members WHERE id = ?', memberId)
-    this.sql.exec('DELETE FROM password_failures WHERE member_id = ?', memberId)
+    this.sql.exec('DELETE FROM failed_tries WHERE member_id = ?', memberId)
   }
 
   addLine(channel: ChannelId, body: LineBody, at: number): StoredLine {
@@ -190,18 +212,27 @@ export class RoomDatabase {
         id, channel, at, JSON.stringify(body),
       )
       .one()
-    this.sql.exec('DELETE FROM lines WHERE position <= ?', position - MAX_STORED_LINES)
+    this.trimLines(position)
     return { position, line: { id, channel, at, ...body } }
   }
 
-  getLines(): StoredLine[] {
+  getLines(channel: ChannelId, from: number, to: number): StoredLine[] {
     return this.sql
-      .exec<LineRow>('SELECT * FROM lines ORDER BY position')
+      .exec<LineRow>(
+        'SELECT * FROM lines WHERE channel = ? AND position BETWEEN ? AND ? ORDER BY position', channel, from, to,
+      )
       .toArray()
-      .map(({ position, id, channel, at, body }) => ({
+      .map(({ position, id, at, body }) => ({
         position,
         line: { id, channel, at, ...(JSON.parse(body) as LineBody) },
       }))
+  }
+
+  findLinePosition(channel: ChannelId, id: string): number | null {
+    const row = this.sql
+      .exec<{ position: number }>('SELECT position FROM lines WHERE id = ? AND channel = ?', id, channel)
+      .toArray()[0]
+    return row?.position ?? null
   }
 
   getReply({ gameId, memberId, commandId }: ReplyKey): CommandReply | null {
@@ -224,21 +255,40 @@ export class RoomDatabase {
     this.sql.exec('DELETE FROM replies WHERE at < ?', now - REPLY_LIFETIME_MS)
   }
 
-  getPasswordFailures(memberId: MemberId, address: string): FailureRow | null {
-    const rows = this.sql.exec<FailureRow>(
-      'SELECT count, since FROM password_failures WHERE member_id = ? AND address = ?', memberId, address,
-    )
-    return rows.toArray()[0] ?? null
+  getFailedTries({ memberId, address, kind }: TryKey): FailedTries {
+    const row = this.sql
+      .exec<{ failed_at: string; locked_until: number | null }>(
+        'SELECT failed_at, locked_until FROM failed_tries WHERE member_id = ? AND address = ? AND secret_kind = ?',
+        memberId, address, kind,
+      )
+      .toArray()[0]
+    return { failedAt: row ? (JSON.parse(row.failed_at) as number[]) : [], lockedUntil: row?.locked_until ?? null }
   }
 
-  setPasswordFailures(memberId: MemberId, address: string, { count, since }: FailureRow) {
+  setFailedTries({ memberId, address, kind }: TryKey, { failedAt, lockedUntil }: FailedTries) {
     this.sql.exec(
-      'INSERT OR REPLACE INTO password_failures (member_id, address, count, since) VALUES (?, ?, ?, ?)',
-      memberId, address, count, since,
+      `INSERT OR REPLACE INTO failed_tries (member_id, address, secret_kind, failed_at, locked_until)
+       VALUES (?, ?, ?, ?, ?)`,
+      memberId, address, kind, JSON.stringify(failedAt), lockedUntil,
     )
   }
 
-  clearPasswordFailures(memberId: MemberId, address: string) {
-    this.sql.exec('DELETE FROM password_failures WHERE member_id = ? AND address = ?', memberId, address)
+  clearFailedTries({ memberId, address, kind }: TryKey) {
+    this.sql.exec(
+      'DELETE FROM failed_tries WHERE member_id = ? AND address = ? AND secret_kind = ?', memberId, address, kind,
+    )
+  }
+
+  // only a safety net against a flooded room; the last deleted line is replaced by a notice everyone can read
+  private trimLines(newest: number) {
+    const { oldest } = this.sql.exec<{ oldest: number }>('SELECT min(position) AS oldest FROM lines').one()
+    if (newest - oldest < this.maxLines) return
+    const lastTrimmed = newest - Math.ceil(this.maxLines * KEPT_SHARE_AFTER_TRIM)
+    const notice: LineBody = { kind: 'event', event: { code: 'history_trimmed' } }
+    this.sql.exec('DELETE FROM lines WHERE position < ?', lastTrimmed)
+    this.sql.exec(
+      "UPDATE lines SET id = ?, channel = 'public', body = ? WHERE position = ?",
+      createId(), JSON.stringify(notice), lastTrimmed,
+    )
   }
 }

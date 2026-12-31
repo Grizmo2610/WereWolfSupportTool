@@ -1,6 +1,6 @@
 import { CLOSE_CODES, normalizeRoomCode, type CloseReason } from '../src/online/protocol.ts'
 import type { Env } from './env.ts'
-import { ADDRESS_HEADER } from './headers.ts'
+import { ADDRESS_HEADER, SEAT_ONLY_HEADER } from './headers.ts'
 import { isAllowedOrigin } from './origins.ts'
 import { createRoomCode } from './secrets.ts'
 
@@ -22,7 +22,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 
 async function createRoom(request: Request, env: Env, origin: string): Promise<Response> {
   const headers = getCorsHeaders(origin)
-  if (!(await getLimiter(request, env).take('create_room'))) {
+  if (!(await getLimiter(request, env).takeRoomCreation())) {
     return Response.json({ error: 'too_many_rooms' }, { status: 429, headers })
   }
   for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
@@ -38,14 +38,16 @@ async function openSocket(request: Request, env: Env, rawCode: string): Promise<
   if (!code) return refuseSocket('room_not_found')
 
   const limiter = getLimiter(request, env)
-  if (await limiter.isBlocked('wrong_code')) return refuseSocket('too_many_attempts')
+  const codeTry = await limiter.startCodeTry()
+  if (codeTry === 'refused') return refuseSocket('too_many_attempts')
   const headers = new Headers(request.headers)
   headers.set(ADDRESS_HEADER, getAddress(request))
+  if (codeTry === 'seat_only') headers.set(SEAT_ONLY_HEADER, '1')
+  else headers.delete(SEAT_ONLY_HEADER)
   const response = await env.ROOMS.getByName(code).fetch(new Request(request, { headers }))
+  if (codeTry === 'open') await limiter.finishCodeTry(response.status !== 404)
   if (response.status === 101) return response
-  if (response.status !== 404) return refuseSocket('room_busy')
-  await limiter.take('wrong_code')
-  return refuseSocket('room_not_found')
+  return refuseSocket(codeTry === 'open' ? 'room_not_found' : 'too_many_attempts')
 }
 
 // a browser page cannot read the status of a refused upgrade, only the code of a closed socket
