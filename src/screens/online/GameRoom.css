@@ -338,6 +338,11 @@ button.game-tile:disabled:not([aria-pressed='true']) .game-tile-face,
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  /* a single row of players */
+  .game-board:not(:has(> :nth-child(5))) {
+    max-height: 12rem;
+  }
+
   .game-board[data-size='small'] .game-tile-face {
     width: 4rem;
     height: 4rem;
