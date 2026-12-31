@@ -396,7 +396,7 @@ Kết quả (31/12/2026): 13 vai đã code, review, vẽ và chạy kịch bản
 
 ## Bản 0.2.1: chơi online, menu và cài đặt
 
-**Hazel duyệt ngày 31/12/2026, đang làm.** Thiết kế chi tiết ở [plan chơi online](https://claude.ai/artifact/Tyw6sUeTd9JLQcaz5qh8nA). Chế độ một máy và chơi khi tắt mạng giữ nguyên.
+**Hazel duyệt ngày 31/12/2026. Đã có trên trang chính, chưa phát hành bản 0.2.1.** Thiết kế chi tiết ở [plan chơi online](https://claude.ai/artifact/Tyw6sUeTd9JLQcaz5qh8nA). Chế độ một máy và chơi khi tắt mạng giữ nguyên.
 
 Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker trong `server/`, mỗi phòng là một Durable Object, dùng chung luật ở `src/core/`.
 
@@ -415,7 +415,35 @@ Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker tr
 
 Hình: 12 avatar mẫu đã có trong app.
 
+### Còn lại trước khi phát hành 0.2.1
+
+- [ ] Thử trên điện thoại thật, 4G và bàn phím thật. Tìm nguyên nhân kết nối thỉnh thoảng khựng khoảng 8 giây.
+- [ ] Chạy ON24, ON75, ON94 và phần còn thiếu của ON4, ON21, ON25, ON77, ON93, ON102.
+- [ ] Thử trên giao diện mới: Thị Trưởng, Người Nhặt Di Vật, đêm được cắn 2 người, hai người cùng vai.
+- [ ] Build APK có chơi online và thử. APK 0.1.3 hiện chưa có.
+- [ ] Nâng số phiên bản, gắn tag và phát hành. Chờ Hazel duyệt.
+
+Lỗi đã soát ra, chưa sửa, chờ Hazel chọn:
+
+- [ ] Bấm Back, Escape hoặc nút quay lại thì rời màn chơi mà không hỏi. Chỗ ngồi vẫn giữ.
+- [ ] Bỏ chốt trong 2 giây sau khi đêm đóng sớm thì đêm mở lại.
+- [ ] Chủ Giáo Phái chọn lại người đã theo mình thì bị báo thất bại, trong khi `design/01` ghi là báo thành công.
+- [ ] Máy chỉ đọc chat có thể bị ngắt rồi nối lại khi phòng nhắn nhiều.
+- [ ] Đồng hồ có thể lệch sau khi máy ngủ.
+- [ ] Vắng mặt từ ván trước tới khi ván sau đã bắt đầu thì chat còn tin của ván cũ.
+- [ ] Đổi kênh chat thì mất tin đang gõ.
+- [ ] Server khởi động lại lúc đang lỗi lưu thì chờ chủ phòng bấm **Thử lưu lại**, trong khi `design/11` ghi là tự tính lại.
+- [ ] Đang chơi thì không có nút **Rời phòng**, chỉ có ở phòng chờ.
+- [ ] Khi chơi online, app không giữ sáng màn hình, không có âm báo hay rung khi đổi bước.
+- [ ] Phòng đủ người chơi thì người mới không có nút vào xem.
+- [ ] Còn chữ tiếng Việt viết thẳng trong mã, chưa đưa vào `content/ui.yaml`.
+- [ ] Vài lỗi kiểm tra dữ liệu và giới hạn kết nối ở server.
+
+Chờ Hazel quyết: người vào xem đang đọc được chat của người chết. Luật chơi trong app chưa có mục chơi online.
+
 ### Tiến độ lúc tạm dừng ngày 31/12/2026
+
+Ghi lại thời điểm tạm dừng. Các việc trong mục này đã làm tiếp ở mục sau.
 
 - **Phần 0, 0b, 0c, 1:** xong, đã commit và đẩy lên nhánh `online-v0.2.1`. Phần 1 chưa thử điện thoại thật, 4G và APK.
 - **Phần 2, 3, 4, phần luật:** `src/core/online/` đã commit, có luật cho đủ 57 vai. Lượt soát tìm ra 10 lỗi. Bản sửa đang nằm trong thư mục làm việc, chưa commit, chưa thử xong và chưa soát lại.
@@ -449,7 +477,8 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Trang chính đã có Chơi online: chơi trọn một ván 6 người, ván một máy đã lưu từ bản trước vẫn mở được, tạo được ván một máy mới. Khi thử từ một máy, kết nối bị khựng khoảng 8 giây vài lần; lúc đó tải trang web thường cũng khựng. Cần thử lại ở mạng khác và 4G.
 - 31/12/2026, sửa theo góp ý của Hazel trên trang chính: thêm Thẻ trong ván, đưa Cài đặt ra góc mọi màn, sắp lại màn chơi online (`design/07_ui.md` mục 13). Chỉ đổi giao diện, server giữ nguyên.
 - Đã thử ON103–ON109 trên trình duyệt với server cục bộ: chơi trọn ván 6 người, ván 24 người tới đêm 2, tám vai có thao tác đêm khác nhau và Xạ Thủ Lĩnh Thưởng bắn ban ngày. Trang thử nối được server thật. Còn điện thoại thật và APK. Đưa lên trang chính chờ Hazel duyệt.
-- 31/12/2026: Hazel cho đưa giao diện mới lên trang chính, commit `a2feaf5`, server giữ nguyên. Đã thử trên trang chính: tạo phòng, 4 người vào, bắt đầu ván, mở Thẻ trong ván và Cài đặt giữa ván, tải lại trang vẫn giữ chỗ, hủy ván; ván một máy lưu từ bản cũ mở lại đúng màn. Chưa thử điện thoại thật và APK.
+- 31/12/2026: Hazel cho đưa giao diện mới lên trang chính, commit `a2feaf5`, server giữ nguyên. Đưa lên trang chính xong đã thử lại: tạo phòng, 4 người vào, bắt đầu ván, mở Thẻ trong ván và Cài đặt giữa ván, tải lại trang vẫn giữ chỗ, hủy ván; ván một máy lưu từ bản cũ mở lại đúng màn. Chưa thử điện thoại thật và APK.
+- 31/12/2026: đối chiếu README, `AGENTS.md`, `CHANGELOG.md`, `design/` và `docs/` với app hiện tại. Từ nay mỗi thay đổi phải cập nhật README cùng lúc, quy định ở `AGENTS.md` mục 2.
 
 ### Quyết định đã chốt (không hỏi lại)
 

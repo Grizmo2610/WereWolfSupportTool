@@ -5,7 +5,7 @@
 ### Thêm mới
 
 - Trang chủ có thêm **Luật chơi**, **Album thẻ** đủ 57 vai và **Cài đặt**. Cả ba dùng được khi tắt mạng, Cài đặt mở được khi đang trong ván.
-- Âm báo khi sang đêm, sang ngày và sắp hết giờ thảo luận. Chỉnh âm lượng, tắt âm thanh, rung và cảnh nền động trong Cài đặt.
+- Ván một máy có âm báo khi sang đêm, sang ngày và sắp hết giờ thảo luận. Chỉnh âm lượng, tắt âm thanh, rung và cảnh nền động trong Cài đặt.
 - Chơi Ma Sói online qua phòng riêng với 4–24 người. Chủ phòng chọn bộ vai, luật và thời gian. Server chia vai, dẫn ván theo giờ, xử lý kỹ năng và bỏ phiếu.
 - Kênh chat Chung, Riêng, Sói, Người chết và Cùng vai. Có thể vào xem ván, trở lại ghế cũ, chuyển chủ phòng, tạm dừng và chơi ván mới cùng nhóm.
 - Trang web kết nối tới server phòng trên Cloudflare Workers. Hướng dẫn đưa server lên nằm trong `design/08_infrastructure.md`.
@@ -27,10 +27,14 @@
 ### Tài liệu
 
 - Giải thích trạng thái thẻ chuyển từ tài liệu Nhân vật sang hướng dẫn thêm thẻ mới. Tài liệu Nhân vật chỉ còn bảng các vai.
-- Thêm `design/11_online.md`, mục "Xử lý đặc biệt khi chơi online" trong tài liệu Nhân vật và kịch bản ON1–ON102.
+- Thêm `design/11_online.md`, mục "Xử lý đặc biệt khi chơi online" trong tài liệu Nhân vật và kịch bản ON1–ON109.
+- Đối chiếu README, `design/` và `docs/` với app hiện tại: thêm chơi online, server phòng, Cài đặt ở góc và Thẻ trong ván; thay ảnh bảng quản trò trong README.
+- Hướng dẫn chơi có mục **Chơi online**, sửa phần đặt mật khẩu và xem thẻ cho đúng app.
+- `AGENTS.md` quy định mỗi thay đổi phải cập nhật README, ROADMAP, AGENTS và CHANGELOG trong cùng lần làm.
+- Trả tên mục 0.1.3 đã bị ghi nhầm thành 0.1.2.
 - Ghi kế hoạch bản 0.2.1 vào `ROADMAP.md`: chơi online, màn Luật chơi, Album thẻ và Cài đặt.
 
-## [0.1.2] — 2026-12-31
+## [0.1.3] — 2026-12-31
 
 ### Thêm mới
 
