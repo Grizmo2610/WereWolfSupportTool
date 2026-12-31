@@ -2,6 +2,11 @@
 
 ## Chưa phát hành
 
+### Tài liệu
+
+- Giải thích trạng thái thẻ chuyển từ tài liệu Nhân vật sang hướng dẫn thêm thẻ mới. Tài liệu Nhân vật chỉ còn bảng các vai.
+- Ghi kế hoạch bản 0.2.1 vào `ROADMAP.md`: chơi online, màn Luật chơi, Album thẻ và Cài đặt.
+
 ## [0.1.3] — 2026-12-31
 
 ### Thêm mới

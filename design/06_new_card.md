@@ -4,6 +4,17 @@
 
 Cột **Trạng thái** trong `01_characters.md` đi theo thứ tự: **Đề xuất** → **TODO** → **In review** → **Hiện tại**.
 
+- **TODO**. Thẻ đã chốt mô tả, lời dẫn và các nội dung cần để triển khai. Kỹ năng chưa được lập trình.
+- **Đề xuất**. Thẻ đang được xem xét và còn có thể thay đổi, dù đã có một phần hay đầy đủ nội dung.
+- **In review**. Luật đã chốt và code đã xong, đang chờ chạy kịch bản trên app cho đạt và không lỗi. Các bước ở mục 2.
+- **Vô hiệu hóa**. Thẻ tạm thời bị ẩn và không thể chọn trong app.
+- **Sửa đổi**. Thẻ đã phát hành chính thức, sau đó có thay đổi so với thiết kế tại mốc chuẩn.
+- **Hiện tại**. Thẻ đang được dùng và giữ thiết kế tại mốc chuẩn.
+
+Dùng v0.1.1 làm mốc cho các thẻ đã có trong bản này. Với thẻ phát hành về sau, lấy phiên bản chính thức đầu tiên có thẻ làm mốc. Cột **Ngày update** trong bảng ghi ngày phát hành của lần gần nhất cập nhật vai đã phát hành, hoặc ngày cập nhật nội dung của thẻ đang chuẩn bị.
+
+Thay đổi của từng bản ghi trong [CHANGELOG.md](../CHANGELOG.md), không ghi trong `01_characters.md`.
+
 ## 2. Các bước
 
 | # | Bước | Việc phải làm | Nơi ghi | Xong khi |

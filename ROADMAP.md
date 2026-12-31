@@ -164,6 +164,13 @@ Nếu tới mục **(Codex)** mà Codex còn đang vẽ, Claude Code làm mục 
 - [x] Nút bật tắt hiệu ứng trong app
 - [x] Sửa lỗi kéo một người xong không kéo được nữa
 
+### 6.4 Kiểm tra lại bản web 0.1.3 ngày 31/12
+
+- Đạt trên Chromium ở các lượt đã chạy: A1–A6, B6–B7, N1, V2, V4–V5, W1–W2, J3–J5 và W17. Trang chủ hiển thị 0.1.3 theo T4, công tắc hiệu ứng dùng được bằng phím cách và giữ lựa chọn sau khi tải lại theo V1. `typecheck`, `lint` và `build` thành công.
+- V3 lỗi khi cuộn danh sách mục tiêu ở 320 × 640 và 844 × 390. Ô mục tiêu đổi viền, Log và Bảng điều khiển mở được, thanh xác nhận vẫn thấy, nhưng thanh trên cuộn khỏi màn hình.
+- A9 và F17 còn nhắc tùy chọn thông báo của Kẻ Phá Rối. Theo luật hiện hành, tùy chọn chỉ áp dụng với ván lưu cũ. Với ván mới đã thử, app không báo công khai sáng 1, báo riêng Bình và Hà đầu đêm 2, rồi Hà soi Dũng ra Sói.
+- Đợt này kiểm tra một phần bộ kịch bản. Chưa kiểm tra APK, máy thật hoặc nâng cấp ván lưu từ bản cũ.
+
 ## Phần 7. Đưa lên mạng
 - [x] Triển khai lên Cloudflare Pages, nối với nhánh `main`: https://werewolfsupporttool.pages.dev
 - [x] Chạy thử trên bản mạng: A1–A9, A11, B16, chơi trọn ván khi tắt mạng
@@ -386,3 +393,46 @@ Kết quả (31/12/2026): 13 vai đã code, review, vẽ và chạy kịch bản
 - Tùy chọn "Sát Nhân không thể bị Sói cắn" mặc định tắt. Khi bật, Sói vẫn chỉ được Sát Nhân nhưng đòn cắn không có tác dụng. Không áp dụng cho Kẻ Phóng Hỏa.
 - Review: chạy kịch bản trên app đạt và không lỗi. Đọc chéo từng dòng cho luật thắng thua, Thầy Tu và Kẻ Phóng Hỏa.
 - Codex ưu tiên vẽ. Hết hạn mức thì luồng vẽ chờ, app dùng hình tạm, Claude vẫn làm các phần khác.
+
+## Bản 0.2.1: chơi online, menu và cài đặt
+
+**Hazel duyệt ngày 31/12/2026, đang làm.** Thiết kế chi tiết ở [plan chơi online](https://claude.ai/artifact/Tyw6sUeTd9JLQcaz5qh8nA). Chế độ một máy và chơi khi tắt mạng giữ nguyên.
+
+Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker trong `server/`, mỗi phòng là một Durable Object, dùng chung luật ở `src/core/`.
+
+### Các phần
+
+- [ ] Phần 0, tài liệu: `design/11_online.md`, kịch bản online trong `design/10`, luật online cho đủ 57 vai.
+- [ ] Phần 0b, Hoàng Tử bản một máy: đã lộ vai thì không bị bỏ phiếu nữa. Ván đã lưu giữ luật cũ.
+- [ ] Phần 0c, menu: màn Luật chơi, Album thẻ, Cài đặt. Dùng được khi tắt mạng.
+- [ ] Phần 1, phòng chờ: tạo và vào phòng, tên, mật khẩu, avatar, chat chung, tự nối lại, công cụ người chơi thử.
+- [ ] Phần 2, bộ dẫn ván: giờ đêm, tính kết quả, đổi vai, bỏ phiếu, kênh Chung, Riêng và Sói, với 5 vai cơ bản.
+- [ ] Phần 3, các vai ban đêm còn lại.
+- [ ] Phần 4, vai ban ngày, chat người chết, Gọi Hồn, Hồn Ma.
+- [ ] Phần 5, trở lại phòng, chuyển chủ phòng, tạm dừng, vào xem giữa ván.
+- [ ] Phần 6, bố cục điện thoại và máy tính, thử trên máy thật.
+- [ ] Phần 7, chạy lại toàn bộ kịch bản và phát hành 0.2.1.
+
+Hình song song: Codex vẽ 12 avatar mẫu, app dùng hình tạm trong lúc chờ.
+
+### Quyết định đã chốt (không hỏi lại)
+
+- Server tự dẫn ván online, không cần quản trò. Chủ phòng cũng là người chơi, chỉnh giờ và luật.
+- Mọi người có cùng quỹ giờ ban đêm. Chỉ hết đêm khi server tính xong kết quả. Mọi người chốt sớm thì đêm kết thúc sớm, chủ phòng tắt được.
+- Xem thẻ buổi sáng đầu ván có 30 giây riêng. Chạm để xem thẻ, không phải giữ.
+- Tên đặt sau khi vào phòng, chỉ cần không trùng trong phòng. Mật khẩu đơn giản để người khác không xem được vai. Thông tin chỉ lưu trên máy người chơi, hết hạn sau 7 ngày không chơi.
+- Có khoảng mười avatar mẫu và thư viện tên ngẫu nhiên.
+- Nhật ký hiện trong chat: chat chung ghi việc cả làng thấy, kênh riêng ghi việc mình đã làm và kết quả.
+- Sói có chat riêng, chỉ viết được vào ban đêm. Cặp đôi, Song Sinh, Bà Ngoại và Khăn Đỏ không có chat riêng.
+- Người chết chat được với nhau, người sống không thấy. Gọi Hồn chat thoải mái với người chết và không lộ vai.
+- Bỏ phiếu có hiệu lực khi hơn 50% người còn sống bầu cho một người. Bỏ qua không tính là tham gia. Người nhiều phiếu nhất bị treo, bằng phiếu thì không ai bị treo.
+- Hết giờ thảo luận, chủ phòng chọn tự mở bỏ phiếu hoặc chờ bấm.
+- Đêm được cắn 2 người: mỗi Sói có 2 phiếu độc lập cho 2 người khác nhau.
+- Đổi vai có hiệu lực ngay đầu buổi sáng hoặc đầu buổi tối. Chủ phòng bật tắt việc báo cho cả làng.
+- Phù Thủy online không được báo nạn nhân.
+- Hồn Ma online chỉ biết như dân, mỗi ngày chat một câu không quá 10 ký tự.
+- Hoàng Tử lộ vai mới được sống, sau đó không bị bỏ phiếu nữa. Áp dụng cả bản một máy.
+- Vào phòng khi ván đã bắt đầu thì xem được chat như hồn ma, không viết được.
+- Máy tính: đồng hồ, danh sách vai và chat ở cột trái, thẻ úp của người chơi ở bên phải. Điện thoại: bàn chơi ở trên, chat ở dưới.
+- Kiểm tra bằng kịch bản và người chơi thử do máy điều khiển, chỉ có trên server thử.
+- Menu có Luật chơi, Album thẻ và Cài đặt. Cài đặt gồm giao diện, âm thanh, hiệu ứng và ngôn ngữ. Hiện chỉ có tiếng Việt.

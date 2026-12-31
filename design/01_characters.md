@@ -76,21 +76,3 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 | Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Vết cắn ở lại với người bị cắn, không đổi theo role. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. | <img src="../assets/roles/saboteur.svg" alt="Thẻ Kẻ Phá Rối" width="96"> | 30/12/2026 | Hiện tại |
 | Hoodlum | Du Côn | Đêm 1 chọn 2 người. Thắng một mình khi cả hai đã chết mà mình còn sống. | <img src="../assets/roles/hoodlum.svg" alt="Thẻ Du Côn" width="96"> | 31/12/2026 | Hiện tại |
 | Arsonist | Kẻ Phóng Hỏa | Mỗi đêm tẩm xăng 1 người hoặc đốt tất cả người đã tẩm. Thắng khi sống sót cuối. | <img src="../assets/roles/arsonist.svg" alt="Thẻ Kẻ Phóng Hỏa" width="96"> | 31/12/2026 | Hiện tại |
-
-## Trạng thái thẻ
-
-- **TODO**. Thẻ đã chốt mô tả, lời dẫn và các nội dung cần để triển khai. Kỹ năng chưa được lập trình.
-- **Đề xuất**. Thẻ đang được xem xét và còn có thể thay đổi, dù đã có một phần hay đầy đủ nội dung.
-- **In review**. Luật đã chốt và code đã xong, đang chờ chạy kịch bản trên app cho đạt và không lỗi. Quy trình ở [06_new_card.md](06_new_card.md).
-- **Vô hiệu hóa**. Thẻ tạm thời bị ẩn và không thể chọn trong app.
-- **Sửa đổi**. Thẻ đã phát hành chính thức, sau đó có thay đổi so với thiết kế tại mốc chuẩn.
-- **Hiện tại**. Thẻ đang được dùng và giữ thiết kế tại mốc chuẩn.
-
-Dùng v0.1.1 làm mốc cho các thẻ đã có trong bản này. Với thẻ phát hành về sau, lấy phiên bản chính thức đầu tiên có thẻ làm mốc. Cột **Ngày update** ghi ngày phát hành của lần gần nhất cập nhật vai đã phát hành, hoặc ngày cập nhật nội dung của thẻ đang chuẩn bị.
-
-## Mười ba vai đang chuẩn bị và thay đổi của Ngoại Cảm
-
-- Mười ba vai ghi ngày 31/12/2026 ở trên đã có trong app bản 0.1.3, trạng thái **In review**. Luật đầy đủ ở mục 20 của [Luật và engine](03_game_engine.md).
-- Sói Huấn Luyện nằm ở bảng Dân làng vì chưa chọn phe thì không phải Sói.
-- Ngoại Cảm sẽ đổi từ bản 0.1.3: so theo phe thật (Con Lai thành phe Dân), mỗi vai Trung lập là một phe riêng, có cài đặt riêng ba lựa chọn "Tính mọi phe" (mặc định), "Phe hiện tại", "Phe ban đầu".
-- Bản 0.1.3 phát hành ngày 31/12/2026. Các thẻ thêm hoặc sửa trong bản này chuyển sang **Hiện tại** và lấy 0.1.3 làm mốc chuẩn.

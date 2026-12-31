@@ -163,6 +163,8 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 * [x] Deployment to Cloudflare Pages
 * [x] First run of the Android test APK on a real phone
 * [ ] Full test scenario run on real phones
+* [ ] Rules guide, card album and settings in the main menu (planned for v0.2.1)
+* [ ] Optional online play with rooms, chat and games run by the server (planned for v0.2.1)
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 

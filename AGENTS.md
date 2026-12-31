@@ -45,9 +45,11 @@
 | Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |
 | Nền làng vùng núi | đã dùng SVG dọc và ngang ở Trang chủ, Tạo ván, quản trò, truyền máy, kết quả và Lịch sử |
 | Nút và thanh thao tác | đã chỉnh theo màu vàng đồng, xanh navy và viền xanh xám; V1–V5 đạt trên web, ảnh README đã cập nhật |
+| Kiểm tra lại web 0.1.3 | V3 có lỗi thanh trên cuộn khỏi màn hình; V2, V4, V5, W1–W2 và W17 đạt ở các lượt đã chạy; chi tiết ở ROADMAP phần 6.4 |
 | Bảy vai bổ sung | đã phát hành trong bản 0.1.3; chưa thử trên điện thoại |
 | Mười ba vai mới, Ngoại Cảm và luật kết thúc ván | đã phát hành trong bản 0.1.3 ngày 31/12/2026; chưa thử máy thật |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
+| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | in progress, Hazel duyệt kế hoạch ngày 31/12/2026; tiến độ từng phần ở cuối `ROADMAP.md` |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
