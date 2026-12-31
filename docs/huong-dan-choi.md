@@ -2,6 +2,8 @@
 
 Tên nút và tên màn hình trên app được in đậm.
 
+Có hai cách chơi: một máy chuyền tay có quản trò, hoặc [chơi online](#chơi-online) mỗi người một máy. Hai phần **Cho quản trò** và **Cho người chơi** nói về ván một máy.
+
 ## Cho quản trò
 
 Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người chơi cần xem thẻ hoặc đọc mô tả role. App nhắc việc, tính kết quả và ghi log, nhưng không tự chuyển bước, kể cả khi hết giờ.
@@ -26,12 +28,12 @@ Bạn không chơi. Bạn giữ máy suốt ván, trừ những lúc người ch
    - **Không bài:** tổng số role phải bằng số người chơi, kể cả Dân thường.
    - **Có bài:** nếu thiếu, app tự thêm Dân thường cho đủ.
    - Role có tùy chọn riêng thì có nút bánh răng trên dòng của role đó sau khi bạn thêm role.
-4. Chọn **Thời gian thảo luận** và **Luật chung** (có lộ role khi chết hay không). Bật lộ role và ván có Sói Con thì có thêm lựa chọn cho làng treo 2 người thay vì Sói được cắn 2 người. Sau đó bấm **Bắt đầu ván**.
+4. Chọn **Thời gian thảo luận** và **Luật chung** (có lộ role khi chết hay không). Ở chế độ không bài, bật **Mật khẩu người chơi** nếu muốn mỗi người đặt được pass, mặc định tắt. Bật lộ role và ván có Sói Con thì có thêm lựa chọn cho làng treo 2 người thay vì Sói được cắn 2 người. Sau đó bấm **Bắt đầu ván**.
 
 ### Phát vai trò (chế độ không bài)
 
 1. Bấm **Bắt đầu phát**. Màn hình hiện **Đưa máy cho** kèm tên.
-2. Người đó nhận máy, bấm **Tôi là** (tên mình), đặt pass nếu muốn, rồi xem thẻ.
+2. Người đó nhận máy, bấm **Tôi là** (tên mình), rồi xem thẻ. Ván có bật **Mật khẩu người chơi** thì có thể đặt pass trước khi xem.
 3. Xem xong họ bấm **Chuyển máy** và đưa cho người có tên hiện tiếp theo.
 4. Sau người cuối, màn hình hiện **Trả máy cho Quản trò**. Bạn nhấn giữ nút **Quản trò: giữ để mở** để về bảng quản trò.
 
@@ -153,7 +155,7 @@ Người chết theo sau khi treo được hiện là **Chờ công bố**. Ch�
 - Lỡ đóng app: mở lại và bấm **Tiếp tục**. Ván được lưu sau mỗi thao tác. Nếu lúc đóng máy đang ở tay người chơi, app hiện màn đưa máy hoặc trả máy chứ không mở thẳng bảng quản trò. Đồng hồ thảo luận không được lưu, bạn bật lại.
 - **Lịch sử** ở trang chủ có các ván đã kết thúc hoặc đã hủy. Mở một ván để xem vai trò và log, hoặc bấm **Xóa ván**. Ván đang chơi không hiện ở đây để giữ kín vai trò.
 
-Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Trong **Người chơi**, mọi thẻ đều úp, bạn bấm thẻ nào thì thẻ đó lật ra. Nút **Hiệu ứng chuyển động** bật hoặc tắt chuyển động. Bảng quản trò và log có thể lộ vai trò, đừng để người chơi nhìn thấy.
+Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Người chơi**, **Các role trong ván**, **Xem lại thẻ**, **Sửa chỗ ngồi** và **Về trang chủ**. Trong **Người chơi**, mọi thẻ đều úp, bạn bấm thẻ nào thì thẻ đó lật ra. Nút bánh răng ở góc phải mở **Cài đặt**: hiệu ứng chuyển động, cảnh nền, âm thanh và rung. Bảng quản trò và log có thể lộ vai trò, đừng để người chơi nhìn thấy.
 
 ### Cài app và chơi khi mất mạng
 
@@ -169,13 +171,13 @@ Nút **Log** xem diễn biến bất cứ lúc nào. Trong ☰ còn có **Ngư�
 1. Nhận máy, bấm **Tôi là** (tên bạn). Che màn hình khỏi người bên cạnh.
 2. Giữ ngón tay trên thẻ để xem vai trò, phe và mô tả ngắn.
 3. Thả tay là thẻ úp lại. Muốn xem lại thì giữ tiếp.
-4. Cần đọc kỹ hơn thì bấm **Xem chi tiết**, đọc xong bấm **Đóng**.
-5. Bấm **Chuyển máy** rồi đưa máy theo màn hình.
+4. Bấm **Chuyển máy** rồi đưa máy theo màn hình.
+5. Muốn đọc kỹ hơn thì chờ cả bàn xem thẻ xong, nhờ quản trò mở **Xem lại thẻ** rồi bấm **Xem chi tiết**.
 
 ### Giữ bí mật
 
 - Không cho ai xem thẻ, không đọc vai trò thành tiếng khi đang cầm máy.
-- Đặt pass nếu muốn chỉ mình bạn xem lại được thẻ. Đừng dùng pass của tài khoản thật.
+- Ván có bật mật khẩu thì đặt pass để chỉ mình bạn xem lại được thẻ. Đừng dùng pass của tài khoản thật.
 - Cầm máy xong thì đưa đúng người màn hình yêu cầu, không bấm gì thêm.
 
 ### Xem lại thẻ (chế độ không bài)
@@ -212,15 +214,40 @@ Phe và điều kiện thắng của bạn ghi trong **Xem chi tiết**.
 - Nhiều điều kiện đạt cùng lúc thì ưu tiên từ trên xuống.
 - Kẻ Phản Bội thắng khi phe Sói thắng, kể cả đã chết. Hồn Ma thắng cùng phe Dân.
 
+## Chơi online
+
+Mỗi người dùng máy của mình và cần có mạng. Không có quản trò: server chia vai, tính kết quả và chuyển bước theo giờ. Chủ phòng cũng là người chơi.
+
+### Vào phòng
+
+1. Ở trang chủ bấm **Chơi online**. Người lập phòng bấm **Tạo phòng**, rồi gửi mã hoặc link cho mọi người. Người khác nhập mã phòng hoặc mở link.
+2. Đặt tên không trùng ai trong phòng, đặt **Mật khẩu chỗ ngồi** từ 4 ký tự và chọn ảnh đại diện. Đừng dùng mật khẩu của tài khoản thật.
+3. Phòng cần từ 4 đến 24 người chơi. Chủ phòng chọn vai, luật và thời gian, xếp chỗ nếu cần, rồi bấm **Bắt đầu**.
+
+Lỡ thoát ra thì mở lại phòng trên cùng máy là về chỗ cũ. Đổi máy thì nhập đúng tên và mật khẩu. Quên mật khẩu thì không lấy lại được, bạn vào bằng tên khác. Vào khi ván đang chạy thì chỉ xem được, chờ ván sau.
+
+### Trong ván
+
+- **Thẻ của tôi:** bấm để xem vai, bấm **Úp thẻ** khi xem xong.
+- **Thẻ trong ván:** xem ván có những thẻ nào và mỗi thẻ làm được gì. Danh sách không cho biết ai giữ thẻ nào.
+- **Ban đêm:** chạm vào ô người chơi để chọn, rồi bấm **Chốt** hoặc **Bỏ qua**. Ai không có kỹ năng thì chọn người mình nghi, lựa chọn này không ảnh hưởng tới ván. Hầu hết lựa chọn đổi được tới khi hết giờ. Lượt có kết quả ngay, như Tiên Tri soi, thì chốt xong không đổi được.
+- **Ban ngày:** thảo luận ở kênh **Chung**, sau đó chạm vào người muốn treo, hoặc bấm **Không treo ai**. Chỉ có hiệu lực khi hơn một nửa số người được bỏ phiếu đã bầu cho một người nào đó. Người nhiều phiếu nhất bị treo, bằng phiếu thì không ai bị treo, trừ khi ván có Kẻ Thế Tội.
+- **Chat:** kênh **Riêng** ghi việc bạn đã làm và kết quả. Kênh **Sói** chỉ đàn Sói thấy, viết được vào ban đêm. Người đã chết nhắn với nhau ở kênh **Người chết**, người sống không thấy, trừ Gọi Hồn.
+- **Chủ phòng:** mở **Việc của chủ phòng** để tạm dừng, thêm giờ thảo luận, chuyển quyền hoặc hủy ván. Hủy ván thì mọi người thấy hết vai.
+
+Một số vai chơi hơi khác khi online, ví dụ Phù Thủy không được báo ai bị cắn. Xem [danh sách từng vai](../design/01_characters.md#xử-lý-đặc-biệt-khi-chơi-online).
+
 ## Tình huống thường gặp
 
 | Tình huống | Cách xử lý |
 |---|---|
 | Quản trò bấm nhầm | Bấm **Hoàn tác** |
-| Người chơi quên pass | Quản trò chọn **Đặt lại pass** trong ☰ |
+| Người chơi quên pass của ván một máy | Quản trò chọn **Đặt lại pass** trong ☰ |
 | Có người đổi chỗ ngồi | ☰, **Sửa chỗ ngồi**, xếp lại rồi **Xác nhận**. Không làm được khi đang giữa lượt đêm |
 | Nút **Xem lại thẻ** bị mờ | Phát xong vai trò và báo xong các vai trò mới rồi thử lại |
 | Không bấm được **Tiếp theo** khi tạo ván | Đọc dòng cảnh báo ngay phía trên nút |
 | App báo ván đã đổi ở tab khác | Bấm **Tải lại**, chỉ dùng một tab |
 | App báo không lưu được ván | Chơi tiếp được, nhưng đừng tải lại trang |
+| Chơi online bị mất kết nối | App tự nối lại, lựa chọn đã gửi vẫn giữ. Chưa được thì bấm **Thử kết nối lại** |
+| Không thấy nút **Chơi online** | Bản đang dùng chưa có phần này, mở bản web mới nhất |
 | Đưa máy nhầm người khi phát bài | Người nhầm không bấm gì, chuyển máy cho đúng tên trên màn hình |

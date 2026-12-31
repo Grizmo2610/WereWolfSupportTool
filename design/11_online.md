@@ -24,7 +24,7 @@ Phòng chờ → Xem thẻ → [Đêm → Tính kết quả → Công bố → T
 | Bỏ phiếu | `vote` | 45 giây | 20–180 giây | Người có quyền bầu theo mục 6. Vẫn chat chung | Đếm phiếu. Người chưa bầu tính là không tham gia |
 | Chờ Thị Trưởng | `mayor` | 10 giây | Không chỉnh | Thị Trưởng bấm cứu được. Ai thấy tên người sắp bị treo thì theo mục 6 | Xử lý lượt treo |
 | Kết quả bỏ phiếu | `vote_result` | 10 giây. Ván có Người Nhặt Di Vật thì kết quả cuối trong ngày là 15 giây (mặc định) | Không chỉnh | Xem kết quả. Người Nhặt Di Vật chọn di vật, chỉ ở kết quả cuối trong ngày | Sang đêm, hoặc sang lượt bỏ phiếu thứ hai của ngày treo 2 người |
-| Kết thúc | `end` | Không giới hạn | | Xem vai, nhật ký và mọi kênh. Chủ phòng bấm **Ván mới** | |
+| Kết thúc | `end` | Không giới hạn | | Xem vai, nhật ký và mọi kênh. Chủ phòng bấm **Về phòng chờ** | |
 | Tạm dừng | `paused` | Không giới hạn | | Xem được, không chọn và không chat được (mặc định). Lựa chọn đã gửi vẫn giữ | Chủ phòng cho chạy tiếp thì đồng hồ chạy tiếp từ số giây còn lại |
 
 **Mốc đóng nhận:** mỗi bước có đúng một mốc, là 2 giây sau giờ hết bước hiện trên máy.
@@ -34,7 +34,7 @@ Phòng chờ → Xem thẻ → [Đêm → Tính kết quả → Công bố → T
 - Bước Chờ Thị Trưởng dài đúng 10 giây tính tới mốc, đã gồm 2 giây này, nên máy hiện 8 giây.
 - Bước kết thúc sớm thì giờ hết bước dời về lúc đó và mốc tính lại theo.
 
-**Lưu kết quả bị lỗi:** server thử lại 5 lần, cách nhau 1, 2, 4, 8 và 16 giây (mặc định). Vẫn lỗi thì phòng chuyển sang trạng thái `error`: mọi máy hiện "Chưa lưu được kết quả", không máy nào nhận kết quả, lựa chọn đã khóa giữ nguyên. Chủ phòng bấm **Thử lại**, hoặc server khởi động lại thì tự tính lại từ lựa chọn đã lưu và ra cùng kết quả.
+**Lưu kết quả bị lỗi:** server thử lại 5 lần, cách nhau 1, 2, 4, 8 và 16 giây (mặc định). Vẫn lỗi thì phòng chuyển sang trạng thái `error`: mọi máy hiện "Chưa lưu được kết quả", không máy nào nhận kết quả, lựa chọn đã khóa giữ nguyên. Chủ phòng bấm **Thử lưu lại**, hoặc server khởi động lại thì tự tính lại từ lựa chọn đã lưu và ra cùng kết quả.
 
 **Không ai chơi:** ba vòng liên tiếp, mỗi vòng là một đêm và ngày sau đó, mà không người chơi nào gửi gì thì server tự tạm dừng trước khi mở đêm kế tiếp (mặc định). Chốt, bấm Bỏ qua, bầu và nhắn tin đều tính là có gửi. Lựa chọn do server chọn giúp thì không tính. Chạy tiếp thì đếm lại từ đầu.
 
@@ -58,7 +58,7 @@ Chủ phòng đã chết vẫn giữ quyền chủ phòng (mặc định). Chủ
 - Điều kiện này không xét tới vai, nên vai đã chết, vai hết kỹ năng và vai không có lượt đều như nhau. Server không chờ thêm cho vai đã chết và cũng không báo vai nào không còn ai giữ.
 - Người chờ công bố cũng phải chốt như mọi người. Người mất kết nối mà chưa chốt thì chờ hết giờ.
 - Không máy nào nhận số người đã chốt hay tên người chưa chốt, kể cả máy chủ phòng.
-- Bỏ phiếu cũng đóng sớm, 3 giây sau khi mọi người có quyền bầu đã bầu hoặc chọn **Bỏ qua** (mặc định).
+- Bỏ phiếu cũng đóng sớm, 3 giây sau khi mọi người có quyền bầu đã bầu hoặc chọn bỏ qua (nút **Không treo ai**) (mặc định).
 
 ## 2. Kênh chat
 
@@ -266,7 +266,7 @@ Thứ tự lấy từ `startNight()` và `resolveNight()`, chia làm hai lần. 
 - **P:** số người có quyền bầu đã bầu cho một người hợp lệ.
 - Cuộc bỏ phiếu có hiệu lực khi **2 × P > V**. Số phiếu cần là `floor(V / 2) + 1`.
 
-**Bỏ qua** và không bầu đều không tính vào P. Cả hai khác nhau ở chỗ **Bỏ qua** được tính là đã làm xong, nên giúp đóng phiếu sớm.
+**Bỏ qua** (nút **Không treo ai**) và không bầu đều không tính vào P. Cả hai khác nhau ở chỗ **Bỏ qua** được tính là đã làm xong, nên giúp đóng phiếu sớm.
 
 ### Kết quả
 
@@ -378,7 +378,7 @@ Không gửi cho ai trước khi hết ván: trạng thái chờ công bố, s�
 | Tình huống | Xử lý |
 |---|---|
 | Có khóa đúng | Vào thẳng ghế cũ, nhận gói dữ liệu mới nhất và tin bị lỡ |
-| Không có khóa, đúng tên và mật khẩu | Cấp khóa mới, hủy khóa cũ, máy cũ bị đưa ra ngoài |
+| Không có khóa, đúng tên và mật khẩu | Nhận khóa mới do máy tạo, hủy khóa cũ, máy cũ bị đưa ra ngoài |
 | Sai mật khẩu | Không cho biết gì về ghế. Sai 5 lần trong 10 phút thì khóa ghế đó 10 phút với địa chỉ mạng đang thử (mặc định) |
 | Cùng một khóa mở ở hai nơi | Kết nối sau được dùng, kết nối trước nhận tin đã mở ở nơi khác |
 | Quên mật khẩu | Không đặt lại được, chủ phòng cũng không mở được ghế của người khác. Người chơi vào lại bằng tên khác. Ván đang chạy thì vào làm người xem |
@@ -391,7 +391,7 @@ Không gửi cho ai trước khi hết ván: trạng thái chờ công bố, s�
 - **Tạm dừng tay:** chủ phòng bấm lúc nào cũng được, trừ các bước đã ghi ở mục 1.
 - **Tự tạm dừng:** khi số người còn sống theo làng đang mất kết nối nhiều hơn một nửa, kéo dài liên tục 10 giây (mặc định). Bấm chạy tiếp được khi không còn quá nửa mất kết nối. Quy tắc này được ưu tiên hơn việc ván tự chạy theo giờ. Đến hạn trong lúc Tính kết quả thì tính và lưu xong trước, rồi tạm dừng ở bước Công bố nếu vẫn còn quá nửa mất kết nối.
 - **Hủy ván:** chủ phòng hủy thì sang Kết thúc, không phe nào thắng, vai và các kênh mở như hết ván (mặc định).
-- **Ván mới:** giữ danh sách người, tên, mật khẩu, avatar và cài đặt. Người xem được xếp ghế theo thứ tự vào. Xóa trạng thái ván, lựa chọn, tin nhắn và quyền kênh của ván cũ.
+- **Về phòng chờ để chơi ván mới:** giữ danh sách người, tên, mật khẩu, avatar và cài đặt. Người xem được xếp ghế theo thứ tự vào. Xóa trạng thái ván, lựa chọn, tin nhắn và quyền kênh của ván cũ.
 - **Hết hạn:** phòng tự xóa 7 ngày sau thao tác cuối cùng của người trong phòng.
 - **Chỗ ngồi:** chỉ đổi ở Phòng chờ, không đổi giữa ván (mặc định).
 
@@ -492,21 +492,23 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 | Máy gửi | Nội dung |
 |---|---|
 | `hello` | Phiên bản giao thức, khóa ghế nếu có, con trỏ tin nhắn của riêng người đó |
-| `join`, `claim_seat` | Tên, mật khẩu, avatar. `claim_seat` để vào lại ghế cũ |
+| `join`, `claim_seat` | Tên, mật khẩu và khóa ghế do máy tạo. `join` kèm avatar và vào làm người chơi hay người xem. `claim_seat` để vào lại ghế cũ |
 | `set_profile` | Đổi tên hoặc avatar ở Phòng chờ |
 | `host` | Một lệnh của chủ phòng: cài đặt, xếp chỗ, bắt đầu, thêm giờ, mở bỏ phiếu, tạm dừng, chạy tiếp, thử lưu lại (`retry_save`, chỉ ở `error`), hủy, ván mới, chuyển quyền, mời ra |
-| `submit` | `task`, lựa chọn hoặc bỏ qua, chốt hay chưa |
-| `vote` | Người được bầu hoặc Bỏ qua |
-| `shoot`, `pardon`, `relic` | Kỹ năng ban ngày |
+| `play` | Một thao tác trong ván: `submit` (`task`, lựa chọn hoặc bỏ qua, chốt hay chưa), `vote` (người được bầu hoặc bỏ qua), và kỹ năng ban ngày `shoot`, `pardon`, `relic` |
 | `chat` | Kênh, nội dung |
+| `leave` | Rời phòng |
+| `history` | Xin tin cũ theo từng trang, từ con trỏ đang có |
 
 | Server gửi | Nội dung |
 |---|---|
-| `welcome` | Khóa ghế mới nếu có, toàn bộ `ClientView` gồm `gameId` và `stepId`, tin bị lỡ |
+| `entrance` | Cho người chưa có ghế: mã phòng, bước, tên chủ phòng, số người và các tên đã dùng |
+| `welcome` | Toàn bộ `ClientView` gồm `gameId` và `stepId`, tin bị lỡ |
 | `view` | `ClientView` mới gồm `gameId` và `stepId`, kèm số phiên bản đếm riêng cho người nhận. Máy bỏ gói cũ hơn. Chỉ gửi khi phần người đó được thấy có thay đổi |
+| `history` | Một trang tin cũ, kèm mã trang kế nếu còn |
 | `lines` | Tin chat và nhật ký thuộc kênh người đó được đọc |
 | `ack` | `id` đã lưu, kèm kết quả nếu là loại có kết quả ngay |
-| `reject` | `id` và lý do chung: hết giờ, không có quyền, không hợp lệ, gửi quá nhanh |
+| `reject` | `id` và mã lý do, danh sách ở `RejectCode` trong `src/online/protocol.ts` |
 | `presence` | Ai đang kết nối |
 | `replaced` | Ghế đã mở ở nơi khác |
 

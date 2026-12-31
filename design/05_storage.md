@@ -55,3 +55,12 @@ Bổ sung 29/12/2026.
 - Ván cũ thiếu `roleChangesAtNight` phát lại theo luật đổi vai tại thời điểm được ghi. Khi tiếp tục ván cũ, app chỉ hiện thông báo riêng vào ban đêm.
 - Ván mới lưu thêm `delayedBites: true`. Trường này bật luật vết cắn và thứ tự đổi vai đầu đêm ở `03` mục 15 và 16. Vết cắn và người chờ hóa Sói cũng được suy ra khi phát lại, không lưu riêng.
 - Ván thiếu `delayedBites` phát lại và chơi tiếp theo luật vết cắn và thứ tự đổi vai cũ, kể cả ván đã có `roleChangesAtNight`.
+
+## Cài đặt và chơi online
+
+Bổ sung từ bản 0.2.1. Các mục trên nói về ván trên một máy.
+
+- Cài đặt (cảnh nền, âm thanh, âm lượng, rung) và lựa chọn hiệu ứng chuyển động nằm trong `localStorage`, không nằm trong IndexedDB.
+- Chơi online: máy giữ mã phòng, khóa ghế, tên và ảnh đại diện trong `localStorage` (`werewolf-online-seats`), tối đa 7 ngày kể từ lần chơi cuối. Mật khẩu không lưu trên máy.
+- Ván, tin nhắn và cài đặt phòng nằm trên server, theo `11_online` mục 9 và 10. Phòng tự xóa 7 ngày sau thao tác cuối cùng.
+- Ván online không ghi vào IndexedDB nên không có trong Lịch sử.

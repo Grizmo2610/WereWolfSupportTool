@@ -132,6 +132,7 @@ Bổ sung 29/12/2026, chỉ áp dụng cho bản app.
 | Bảng quản trò | Về Trang chủ, ván giữ nguyên |
 | Lịch sử | Từ chi tiết về danh sách, từ danh sách về Trang chủ |
 | Trang chủ | Đưa app xuống nền |
+| Màn chơi online (từ bản 0.2.1) | Đóng hộp đang mở. Không có hộp nào thì rời màn phòng, chỗ ngồi vẫn giữ |
 
 ## 9. Tạo ván và phát thẻ sau góp ý bản demo
 
@@ -151,3 +152,20 @@ Phần này cập nhật thao tác tạo ván và thời điểm mở chi tiết
 
 - Chân Trang chủ có ba link: **GitHub** mở kho mã, **Báo lỗi** và **Đề xuất tính năng** mở trang tạo issue với nhãn `bug` hoặc `enhancement`. Bản APK có thêm **Mở bản web**.
 - Link mở ở tab mới trên web và ở trình duyệt của máy trên APK. Cần có mạng. Người gửi issue cần đăng nhập GitHub.
+
+## 12. Menu, Cài đặt và chơi online
+
+Bổ sung cho mục 1, từ bản 0.2.1.
+
+| Màn | Mở từ đâu | Nội dung |
+|---|---|---|
+| Luật chơi | Trang chủ | Cách chơi trên một máy, một đêm, một ngày, điều kiện thắng |
+| Album thẻ | Trang chủ | Mọi thẻ đang dùng, bấm để đọc chi tiết |
+| Cài đặt | Trang chủ và nút bánh răng ở góc phải phía trên của mọi màn | Hiệu ứng chuyển động, cảnh nền động, âm thanh, âm lượng, rung, ngôn ngữ |
+| Chơi online | Trang chủ, nút **Chơi online**. Đang giữ chỗ trong một phòng thì nút ghi **Trở lại phòng** | Tạo phòng, nhập mã phòng, danh sách phòng đã lưu |
+| Chọn chỗ trong phòng | Mã phòng hoặc link mời | Tên, mật khẩu chỗ ngồi, ảnh đại diện. Tên đã có trong phòng thì nhập mật khẩu để vào lại chỗ đó. Ván đang chạy thì vào xem |
+| Phòng chờ | Sau khi vào phòng | Người chơi, chat chung, **Các thẻ trong ván**. Chủ phòng chọn vai, luật, thời gian, xếp chỗ và bắt đầu |
+| Màn chơi online | Khi chủ phòng bấm **Bắt đầu** | Theo `11_online` mục 1 và `07_ui` mục 13 |
+
+- Luật chơi, Album thẻ và Cài đặt dùng được khi tắt mạng. Chơi online cần mạng.
+- Các mục 1–11 ở trên nói về ván trên một máy. Ván online không có quản trò, không có Hoàn tác và không lưu vào Lịch sử.

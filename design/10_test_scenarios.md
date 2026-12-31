@@ -46,7 +46,7 @@ Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu
 | B14 | Có Bảo Vệ. Một ván bật, một ván tắt "Bảo Vệ tự bảo vệ" | Mở chi tiết Bảo Vệ ở mỗi ván | Mô tả ghi đúng theo luật của ván đó |
 | B15 | Lượt của An | Xoay ngang điện thoại rồi giữ thẻ. Trên máy tính thì giữ phím cách. Bật giảm chuyển động rồi giữ thẻ | Thẻ co theo chiều cao, mô tả vẫn chỉ hiện khi giữ. Phím cách mở thẻ, thả ra thì úp. Khi giảm chuyển động, thẻ đổi mặt ngay |
 | B16 | Đang trong đêm 1, Dũng đã gán Sói | Trên máy tính, xem cột trái, bấm **Người chơi**, bấm thẻ Dũng, bấm **Người chơi** hai lần | Lúc đầu không thấy ai. Mở ra toàn thẻ úp. Chỉ thẻ Dũng lật ra Sói. Đóng rồi mở lại thì mọi thẻ đều úp |
-| B17 | Máy đang tắt hiệu ứng động | Ở Trang chủ bật **Hiệu ứng chuyển động**, tải lại, mở bảng điều khiển, một thẻ và cài đặt sau bánh răng. Sau đó tắt nút | Khi bật: ngăn kéo trượt, thẻ lật, cài đặt mở dần, lựa chọn còn nguyên sau khi tải lại. Khi tắt: mọi thứ đổi ngay |
+| B17 | Máy đang tắt hiệu ứng động | Mở **Cài đặt**, bật **Hiệu ứng chuyển động**, tải lại, mở bảng điều khiển, một thẻ và cài đặt sau bánh răng. Sau đó tắt nút | Khi bật: ngăn kéo trượt, thẻ lật, cài đặt mở dần, lựa chọn còn nguyên sau khi tải lại. Khi tắt: mọi thứ đổi ngay |
 
 ## 4. Ban đêm
 Dùng ván mẫu.
@@ -765,7 +765,7 @@ Theo [11 - Chơi online](11_online.md) và mục "Xử lý đặc biệt khi ch�
 | ON79 | An là Tiên Tri | Đêm 1 An chốt soi Dũng, ngắt mạng trước khi có dấu đã nhận, rồi nối lại | Lựa chọn được tính một lần, kết quả hiện lại đúng |
 | ON80 | Dũng là Sói | Đêm 1 Dũng mở ghế trên trình duyệt thứ hai bằng tên và mật khẩu | Máy mới thấy đủ tin của kênh Sói và lựa chọn đã gửi. Máy cũ không nhận thêm gì |
 | ON81 | An quên mật khẩu, máy đã mất khóa ghế | An nhập sai mật khẩu, rồi vào bằng tên khác ở Phòng chờ. Làm lại khi ván đang chạy | App gợi ý vào bằng tên khác. Ở Phòng chờ, An có ghế mới. Khi ván đang chạy, An chỉ được xem. Không ai mở được ghế cũ của An, kể cả chủ phòng |
-| ON82 | Ván đã kết thúc | Chủ phòng bấm **Ván mới** | Giữ danh sách người, người xem được xếp ghế. Không còn vai và tin nhắn của ván cũ |
+| ON82 | Ván đã kết thúc | Chủ phòng bấm **Về phòng chờ** | Giữ danh sách người, người xem được xếp ghế. Không còn vai và tin nhắn của ván cũ |
 | ON83 | Phòng không có thao tác nào | Trên server thử, đẩy giờ tới 7 ngày sau thao tác cuối | Phòng bị xóa, link cũ báo phòng không còn |
 
 ### Vai và tình huống khác
@@ -780,8 +780,8 @@ Theo [11 - Chơi online](11_online.md) và mục "Xử lý đặc biệt khi ch�
 | ON89 | Như ON87 nhưng Bình là Xạ Thủ Lĩnh Thưởng, Khoa là Sói | Ngày 2 An bắn Dũng, Hà thử bắn Chi. Ngày 3 Hà bắn Chi | Ngày 2 chỉ Dũng chết. Ngày 3 Chi chết, Hà thành Dân thường, An còn đạn |
 | ON90 | An là Kẻ Phá Rối, Bình là Cupid | Đêm 1 Bình ghép Chi với Lan, An tráo Bình với Hà. Đêm 2 Hà chọn Chi và Khoa | Ô của Chi không khóa, không có nhãn. Lựa chọn được nhận như thường. Khoa không được báo gì, Chi và Lan vẫn là một cặp |
 | ON91 | Ván mẫu | Khác quy ước chung: trong ba vòng không máy nào bấm gì, kể cả **Bỏ qua**, không bầu và không nhắn. Sau đó chủ phòng cho chạy tiếp | Server tạm dừng trước khi mở đêm 4 và báo ở kênh Chung. Chạy tiếp thì vào đêm 4 |
-| ON92 | Server thử, cho thao tác lưu bị lỗi | Hết đêm 1. Để lỗi quá 5 lần thử, sửa lỗi rồi chủ phòng bấm **Thử lại** | Mọi máy hiện "Chưa lưu được kết quả", không máy nào thấy kết quả. Thử lại thì ra đúng kết quả của lựa chọn đã khóa |
-| ON93 | An là Thị Trưởng, ngày treo 2 người | Giữ lại lệnh cứu của lượt đầu, gửi tới server ở lượt hai. Bấm **Ván mới** rồi gửi lại lệnh của ván cũ | Cả hai lần bị từ chối, kỹ năng của An còn nguyên |
+| ON92 | Server thử, cho thao tác lưu bị lỗi | Hết đêm 1. Để lỗi quá 5 lần thử, sửa lỗi rồi chủ phòng bấm **Thử lưu lại** | Mọi máy hiện "Chưa lưu được kết quả", không máy nào thấy kết quả. Thử lại thì ra đúng kết quả của lựa chọn đã khóa |
+| ON93 | An là Thị Trưởng, ngày treo 2 người | Giữ lại lệnh cứu của lượt đầu, gửi tới server ở lượt hai. Bấm **Về phòng chờ**, bắt đầu ván mới rồi gửi lại lệnh của ván cũ | Cả hai lần bị từ chối, kỹ năng của An còn nguyên |
 | ON94 | Dũng và Khoa là Sói, An là Dân thường | Đêm 1 hai Sói nhắn 20 tin. An ngắt mạng rồi nối lại. So gói tin của An với ván Sói không nhắn | Con trỏ và số phiên bản của An không cho thấy có tin ở kênh khác |
 | ON95 | An là Tiên Tri | Đêm 1 An chốt soi Dũng. Khởi động lại server trước khi máy nhận trả lời, máy gửi lại lệnh cũ | Nhận đúng kết quả đã lưu, không bị báo là đã khóa |
 | ON96 | Ván mẫu | Hơn nửa người sống mất mạng, đủ 10 giây đúng lúc Tính kết quả | Server tính và lưu xong rồi tạm dừng ở bước Công bố |

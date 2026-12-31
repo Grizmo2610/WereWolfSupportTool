@@ -213,3 +213,22 @@ Kịch bản gốc: [10_test_scenarios.md](../design/10_test_scenarios.md). Lầ
 - Điện thoại thật: cài lên màn hình chính, rung, giữ thẻ bằng ngón tay, chơi khi tắt mạng.
 - Safari trên iPhone và Firefox.
 - Trình đọc màn hình.
+
+## Bản online, ngày 31/12/2026
+
+Kịch bản ON1–ON109 ở [mục 25](../design/10_test_scenarios.md#25-bản-online). Phần lớn mã được kiểm tra ở mức luật và server, chưa thao tác từng mã trên màn hình.
+
+| Mã | Kết quả |
+|---|---|
+| ON1–ON102, trừ các mã ở ba dòng dưới | Đạt, phần lớn ở mức luật hoặc qua kết nối tới server chạy tại máy |
+| ON4, ON21, ON25, ON77, ON93, ON102 | Đạt một phần |
+| ON27 | Đạt trên bản build khi tắt mạng |
+| ON24, ON75, ON94 | Chưa chạy |
+| ON103–ON107, ON109 | Đạt trên trình duyệt |
+| ON108 | Đạt trên trình duyệt, bàn phím điện thoại chỉ giả lập |
+
+- ON102: khởi động lại lúc tạm dừng thì đạt. Khởi động lại lúc đang lỗi lưu thì phòng vẫn chờ chủ phòng bấm **Thử lưu lại**, chưa tự tính lại.
+- Đã chơi trọn ván 6 người trên trình duyệt với server tại máy, trên trang thử và trên trang chính. Ván 24 người mới chơi tới đêm 2.
+- Trang chính với giao diện mới (commit `a2feaf5`): tạo phòng, 4 người vào, xem thẻ, mở Thẻ trong ván và Cài đặt, sang đêm 1, tải lại trang rồi hủy ván đều đạt. Ván một máy lưu từ bản trước mở lại đúng màn.
+- Màn riêng của Thị Trưởng, Người Nhặt Di Vật, đêm được cắn 2 người và hai người cùng vai chưa thử trên giao diện mới.
+- Chưa thử điện thoại thật, 4G và APK.

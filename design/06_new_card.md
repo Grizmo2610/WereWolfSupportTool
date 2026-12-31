@@ -48,4 +48,10 @@ Thay đổi của từng bản ghi trong [CHANGELOG.md](../CHANGELOG.md), không
 | Giao diện | `src/screens/`, `src/components/` |
 | Nội dung | `content/roles.yaml`, `content/ui.yaml`, `content/log.yaml`; khóa chữ khai báo ở `src/content/schema.ts` |
 
+Vai mới cũng phải chơi được online:
+- Ghi phần khác khi chơi online vào mục "Xử lý đặc biệt khi chơi online" của `01_characters.md`, bảng ở `11_online.md` mục 3 và kịch bản ở `10_test_scenarios.md` mục 25.
+- Bỏ id khỏi `HIDDEN_ROLE_IDS` thì vai hiện ở cả bản một máy lẫn bản online (`src/core/online/readyRoles.ts`).
+- Phần chọn ban đêm khi chơi online nằm ở `src/core/online/` và `src/screens/online/`.
+- Sửa `src/core/` thì phải đưa server phòng lên lại, theo `08_infrastructure.md`.
+
 Luật giữ trong `src/core/` dưới dạng TypeScript thuần. Mỗi thao tác của quản trò là một event, phát lại event phải cho cùng kết quả. Quy ước mã nguồn theo `09_code_style.md`.

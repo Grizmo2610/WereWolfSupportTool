@@ -9,6 +9,8 @@ Hai chế độ:
 
 Phạm vi bản đầu: đủ role trong `01` (Ma Cà Rồng viết code nhưng tạm ẩn, xem `03` mục 11), log, hoàn tác, lịch sử ván. Chưa làm: kịch bản (`02`), nhiều thiết bị, tài khoản.
 
+Từ bản 0.2.1 có thêm cách chơi thứ hai là **chơi online** (`11`): mỗi người một máy, vào chung phòng bằng mã hoặc link, server chia vai và chạy ván theo giờ, không có quản trò. Vẫn không có tài khoản, mỗi người chỉ đặt tên và mật khẩu cho chỗ ngồi trong phòng.
+
 ## 2. Bộ tài liệu
 | File | Nội dung |
 |---|---|
@@ -23,6 +25,7 @@ Phạm vi bản đầu: đủ role trong `01` (Ma Cà Rồng viết code nhưng 
 | `08` | Triển khai |
 | `09` | Code style |
 | `10` | Kịch bản test theo cách sử dụng |
+| [`11`](11_online.md) | Chơi online: luật chung, kênh chat, phòng, server |
 
 Khi `01` hoặc `02` khác `03`, làm theo `03`.
 
@@ -30,6 +33,8 @@ Khi `01` hoặc `02` khác `03`, làm theo `03`.
 React + Vite + TypeScript, Zustand, TailwindCSS, Framer Motion, PWA chạy offline. File component là `.tsx`, hook/util là `.ts`; còn lại theo `09`.
 
 App chỉ có frontend.
+
+Từ bản 0.2.1 có thêm chơi online: phần này cần server phòng trong `server/`, chạy trên Cloudflare Workers và dùng chung luật ở `src/core/`. Ván trên một thiết bị vẫn chỉ cần frontend và chơi được khi tắt mạng. Chi tiết ở [`11`](11_online.md).
 
 ## 4. Kiến trúc
 ```
@@ -45,6 +50,18 @@ src/
 ├── screens/     # theo 04_flow
 ├── components/
 └── styles/      # token màu theo 07
+```
+
+Phần thêm từ bản 0.2.1:
+```
+src/
+├── core/online/     # bộ dẫn ván online, TypeScript thuần
+├── online/          # tin nhắn dùng chung với server, kết nối phía trình duyệt
+├── audio/           # âm báo
+├── screens/menu/    # Luật chơi, Album thẻ, Cài đặt
+└── screens/online/  # phòng chờ và màn chơi online
+server/              # Worker và Durable Object của phòng, xem 08 và 11
+└── dev/             # server thử và người chơi thử, không đưa lên mạng
 ```
 - Mọi thao tác của quản trò là một **event**. State = chạy lại danh sách event.
 - Hoàn tác = bỏ event cuối. Log sinh ra từ cùng danh sách đó.
