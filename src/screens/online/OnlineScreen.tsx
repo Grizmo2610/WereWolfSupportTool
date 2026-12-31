@@ -8,6 +8,7 @@ import { uiText } from '../../content/ui.ts'
 import { normalizeRoomCode } from '../../online/protocol.ts'
 import { useRoomStore } from '../../online/roomStore.ts'
 import { useBackButton } from '../../platform/backButton.ts'
+import { SettingsButton } from '../menu/SettingsButton.tsx'
 import { OnlineError } from './OnlineError.tsx'
 import { RoomEntry } from './RoomEntry.tsx'
 import { SeatForm } from './SeatForm.tsx'
@@ -33,7 +34,8 @@ export default function OnlineScreen() {
   const currentRoom = code !== null && route !== null && code === normalizeRoomCode(route)
   const lobby = currentRoom && room && status !== 'closed'
   const hasEntrance = currentRoom && entrance && status !== 'closed'
-  const title = lobby ? (room.game ? 'Ván online' : online.lobby) : hasEntrance ? online.seat_title : online.title
+  const gameId = lobby ? room.gameId : null
+  const title = lobby ? online.lobby : hasEntrance ? online.seat_title : online.title
 
   function back() {
     goBackFromOnline(route !== null)
@@ -66,7 +68,7 @@ export default function OnlineScreen() {
   useEffect(() => {
     window.scrollTo(0, 0)
     heading.current?.focus({ preventScroll: true })
-  }, [route, title])
+  }, [route, title, gameId])
 
   useEffect(() => {
     if (status !== 'connecting') return
@@ -99,18 +101,23 @@ export default function OnlineScreen() {
     else store.openRoom(route)
   }
 
+  if (available && lobby && room.game) {
+    return <GameRoom key={room.gameId} room={room} game={room.game} connected={status === 'open'} heading={heading} onBack={back} />
+  }
   return (
     <Page backdrop={<VillageScene />}>
       <div className="online-page mx-auto max-w-6xl">
         <UpdateNotice postponed />
         <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h1 ref={heading} tabIndex={-1} className="font-display text-3xl font-extrabold">{title}</h1>
-          <Button tone="secondary" onClick={back}>{route === null ? online.home : common.back}</Button>
+          <div className="flex gap-2">
+            <Button tone="secondary" onClick={back}>{route === null ? online.home : common.back}</Button>
+            <SettingsButton />
+          </div>
         </header>
         {available ? (
           route === null ? <RoomEntry creating={creating} onCreate={() => void createRoom()} /> :
-            lobby ? (room.game ? <GameRoom key={room.gameId} room={room} game={room.game} connected={status === 'open'} />
-              : <WaitingRoom key={code} room={room} connected={status === 'open'} />) :
+            lobby ? <WaitingRoom key={code} room={room} connected={status === 'open'} /> :
             hasEntrance ? <SeatForm key={code} entrance={entrance} connected={status === 'open'} /> :
             <div className="online-panel mx-auto grid max-w-lg gap-3">
               {status === 'connecting' && <p role="status">{online.connecting}</p>}

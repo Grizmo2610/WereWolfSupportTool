@@ -15,8 +15,10 @@ const BOTTOM_TOLERANCE_PX = 16
 const VISIBLE_PAGE = 100
 const timeFormat = new Intl.DateTimeFormat('vi', { hour: '2-digit', minute: '2-digit' })
 
-export function RoomChat({ youId, connected, channel = 'public', writable = true, title }: {
+export function RoomChat({ youId, connected, channel = 'public', writable = true, title, compact = false }: {
   youId: string; connected: boolean; channel?: ChannelId; writable?: boolean; title?: string
+  // inside the game screen: no frame, heading or label of its own
+  compact?: boolean
 }) {
   const { online } = uiText
   const allLines = useRoomStore((store) => store.lines)
@@ -44,6 +46,17 @@ export function RoomChat({ youId, connected, channel = 'public', writable = true
       anchor.current = null
     } else if (atBottom.current) log.scrollTop = log.scrollHeight
   }, [lines, visible])
+
+  // the log changes size with the step, the keyboard and the fold button
+  useEffect(() => {
+    const log = history.current
+    if (!log) return
+    const observer = new ResizeObserver(() => {
+      if (atBottom.current) log.scrollTop = log.scrollHeight
+    })
+    observer.observe(log)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => useRoomStore.subscribe((current, previous) => {
     const newMessages = current.lines.slice(previous.lines.length)
@@ -87,13 +100,13 @@ export function RoomChat({ youId, connected, channel = 'public', writable = true
   }
 
   return (
-    <section className="online-panel online-chat" aria-labelledby="online-chat">
-      <header className="flex flex-wrap items-center justify-between gap-x-3">
+    <section className={compact ? 'online-chat' : 'online-panel online-chat'} aria-labelledby="online-chat">
+      <header className={compact ? 'sr-only' : 'flex flex-wrap items-center justify-between gap-x-3'}>
         <h2 id="online-chat" tabIndex={-1} className="font-display text-xl font-bold">{title ?? online.chat}</h2>
-        <Button tone="secondary" className="lg:hidden" onClick={() => focusSection('online-players')}>{online.go_to_players}</Button>
+        {!compact && <Button tone="secondary" className="lg:hidden" onClick={() => focusSection('online-players')}>{online.go_to_players}</Button>}
       </header>
       {lines.length > visible && <Button tone="secondary" onClick={showOlder}>Xem thêm tin cũ</Button>}
-      <div className="relative">
+      <div className="online-chat-view">
         <ol ref={history} onScroll={updateScroll} tabIndex={0} role="log" aria-label={title ?? online.chat}
           className="online-chat-log grid content-start gap-2 overflow-y-auto rounded-xl border border-line bg-night/60 p-3">
           {lines.slice(-visible).map((line) => {
@@ -120,14 +133,14 @@ export function RoomChat({ youId, connected, channel = 'public', writable = true
         )}
       </div>
       {writable && <form ref={composer} className="grid gap-2" onSubmit={(event) => void send(event)}>
-        <label htmlFor={inputId} className="text-sm font-semibold">{online.chat_message}</label>
+        <label htmlFor={inputId} className={compact ? 'sr-only' : 'text-sm font-semibold'}>{online.chat_message}</label>
         <div className="flex items-start gap-2">
           <input id={inputId} name="chat-message" autoComplete="off" enterKeyHint="send"
-            className="online-input flex-1" value={draft} onChange={(event) => setDraft([...event.target.value].slice(0, CHAT_MAX_LENGTH).join(''))} />
+            placeholder={compact ? online.chat_message + '…' : undefined} className="online-input flex-1" value={draft} onChange={(event) => setDraft([...event.target.value].slice(0, CHAT_MAX_LENGTH).join(''))} />
           <Button type="submit" className="px-3!" disabled={!connected || sending || !draft.trim()}>{online.send}</Button>
         </div>
-        <p className="text-right text-sm tabular-nums text-text-2">{draftLength}/{CHAT_MAX_LENGTH}</p>
-        <OnlineError />
+        {(!compact || draftLength >= CHAT_MAX_LENGTH * 0.9) && <p className="text-right text-sm tabular-nums text-text-2">{draftLength}/{CHAT_MAX_LENGTH}</p>}
+        {!compact && <OnlineError />}
       </form>}
     </section>
   )

@@ -4,6 +4,7 @@ import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
 import { useRoomStore, type OnlineRoom } from '../../online/roomStore.ts'
+import { LobbyRoles } from './LobbyRoles.tsx'
 import { OnlineDialog } from './OnlineDialog.tsx'
 import { OnlineError } from './OnlineError.tsx'
 import { PlayerRoster } from './PlayerRoster.tsx'
@@ -13,7 +14,7 @@ import { RoomChat } from './RoomChat.tsx'
 import { RoomInvite } from './RoomInvite.tsx'
 import { RoomSettingsForm } from './RoomSettingsForm.tsx'
 
-type RoomPanel = { kind: 'profile' | 'order' | 'leave' | 'settings' } | { kind: 'member'; id: string }
+type RoomPanel = { kind: 'profile' | 'order' | 'leave' | 'settings' | 'roles' } | { kind: 'member'; id: string }
 
 export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: boolean }) {
   const { online } = uiText
@@ -50,6 +51,7 @@ export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: 
         <section className="online-panel online-actions-column grid content-start gap-3" aria-label={online.settings}>
           <div className="flex flex-wrap gap-2">
             {me && <Button tone="secondary" disabled={!canChangeLobby} onClick={() => show({ kind: 'profile' })}>{online.edit_profile}</Button>}
+            <Button tone="secondary" aria-haspopup="dialog" onClick={() => show({ kind: 'roles' })}>{uiText.online_game.roles}</Button>
             {isHost && (
               <Button tone="secondary" disabled={!canChangeLobby || playerCount < 2} onClick={() => show({ kind: 'order' })}>{online.sort_seats}</Button>
             )}
@@ -80,6 +82,11 @@ export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: 
       {panel?.kind === 'settings' && (
         <OnlineDialog title={online.settings} onClose={() => setPanel(undefined)}>
           {(close) => <RoomSettingsForm room={room} playerCount={playerCount} connected={canChangeLobby} onDone={close} />}
+        </OnlineDialog>
+      )}
+      {panel?.kind === 'roles' && (
+        <OnlineDialog title={uiText.online_game.roles} onClose={() => setPanel(undefined)}>
+          {() => <LobbyRoles settings={room.settings} playerCount={playerCount} />}
         </OnlineDialog>
       )}
       {panel?.kind === 'member' && (

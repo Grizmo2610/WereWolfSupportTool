@@ -2,11 +2,11 @@
   padding-bottom: var(--online-keyboard, 0px);
 }
 
-.online-page :is(button, input) {
+:is(.online-page, .online-game) :is(button, input) {
   touch-action: manipulation;
 }
 
-.online-page .app-button {
+:is(.online-page, .online-game) .app-button {
   padding-inline: 0.875rem;
 }
 
@@ -16,15 +16,6 @@
   border-radius: 1rem;
   background: var(--color-surface);
   padding: clamp(0.75rem, 2vw, 1rem);
-}
-
-.online-board-seat {
-  background: linear-gradient(160deg, var(--color-surface-2), var(--color-night));
-}
-
-.online-board-seat[data-dead="true"] {
-  background: var(--color-night);
-  border-style: dashed;
 }
 
 .online-input {
@@ -72,6 +63,10 @@
 .online-chat {
   display: grid;
   gap: 0.75rem;
+}
+
+.online-chat-view {
+  position: relative;
 }
 
 .online-chat-log {

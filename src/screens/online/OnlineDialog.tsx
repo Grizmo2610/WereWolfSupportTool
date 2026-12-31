@@ -5,8 +5,9 @@ import { useDialog } from '../../components/useDialog.ts'
 import { uiText } from '../../content/ui.ts'
 import { useMenuHistory } from '../menu/useMenuHistory.ts'
 
-export function OnlineDialog({ title, onClose, children }: {
+export function OnlineDialog({ title, closeLabel = uiText.common.close, onClose, children }: {
   title: string
+  closeLabel?: string
   onClose: () => void
   children: (close: () => void) => ReactNode
 }) {
@@ -21,9 +22,9 @@ export function OnlineDialog({ title, onClose, children }: {
         event.preventDefault()
         close()
       }}>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <header className="control-panel sticky -top-4 z-10 -mx-4 -mt-4 mb-2 flex px-4 py-3 sm:-top-5 sm:-mx-5 sm:-mt-5 sm:px-5 items-center justify-between gap-2">
         <h2 id={titleId} className="min-w-0 font-display text-xl font-bold wrap-anywhere">{title}</h2>
-        <Button tone="secondary" onClick={close}>{uiText.common.close}</Button>
+        <Button tone="secondary" onClick={close}>{closeLabel}</Button>
       </header>
       {children(close)}
     </dialog>

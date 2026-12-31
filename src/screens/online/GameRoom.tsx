@@ -1,244 +1,248 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState, type RefObject } from 'react'
 
-import { AvatarImage } from '../../components/AvatarPicker.tsx'
 import { Button } from '../../components/Button.tsx'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
+import { GameRoles } from '../../components/GameRoles.tsx'
 import { LogView } from '../../components/LogView.tsx'
-import { RoleCardFace } from '../../components/RoleCardFace.tsx'
+import { RoleDetail } from '../../components/RoleDetail.tsx'
+import { UpdateNotice } from '../../components/UpdateNotice.tsx'
+import { format } from '../../content/format.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import type { ClientView, OnlinePhase } from '../../core/online/types.ts'
-import { ROLE_IDS } from '../../core/roles/roleIds.ts'
-import type { ChannelId } from '../../online/protocol.ts'
+import type { Choice, ClientView, TaskView } from '../../core/online/types.ts'
+import { ROLE_IDS, type RoleId } from '../../core/roles/roleIds.ts'
 import { useRoomStore, type OnlineRoom } from '../../online/roomStore.ts'
+import { PhaseBackdrop } from '../game/PhaseBackdrop.tsx'
+import { GameActions } from './GameActions.tsx'
+import { GameBar } from './GameBar.tsx'
+import { GameBoard, type TileMark } from './GameBoard.tsx'
+import { GameChat } from './GameChat.tsx'
 import { choiceText } from './gameLineText.ts'
-import { NightTask, TargetButtons } from './NightTask.tsx'
-import { OnlineError } from './OnlineError.tsx'
+import { GameNews } from './GameNews.tsx'
+import { HostMenu } from './HostMenu.tsx'
 import { OnlineDialog } from './OnlineDialog.tsx'
-import { RoomAdmin } from './RoomAdmin.tsx'
-import { RoomChat } from './RoomChat.tsx'
+import { OwnCardDialog } from './OwnCardDialog.tsx'
 import { RoomInvite } from './RoomInvite.tsx'
-import { focusSection } from './roomLocation.ts'
+import { describeShot, describeVote, listNightTurns, type Turn } from './turns.ts'
+import { useGameViewport } from './useGameViewport.ts'
+import './GameRoom.css'
 
-const phaseNames: Record<OnlinePhase, string> = {
-  reveal: 'Xem thẻ', night: 'Ban đêm', resolving: 'Đang tính kết quả', dawn: 'Trời sáng',
-  discussion: 'Thảo luận', vote: 'Bỏ phiếu', mayor: 'Chờ Thị Trưởng',
-  vote_result: 'Kết quả bỏ phiếu', end: 'Kết thúc ván', paused: 'Đang tạm dừng', error: 'Chưa lưu được kết quả',
-}
+type Panel = 'roles' | 'card' | 'host' | 'log' | 'invite'
+type Confirmation = ({ type: 'cancel' } | { type: 'shoot'; id: string }) & { stepId: string }
 
-export function GameRoom({ room, game, connected }: { room: OnlineRoom; game: ClientView; connected: boolean }) {
-  const [selectedChannel, selectChannel] = useState<ChannelId>('public')
-  const [manage, setManage] = useState<string>()
-  const [pendingConfirm, setConfirmation] = useState<({ type: 'cancel' } | { type: 'shoot'; id: string }) & { stepId: string }>()
-  const [showLog, setShowLog] = useState(false)
-  const [showInvite, setShowInvite] = useState(false)
-  const channel = game.readable.includes(selectedChannel) ? selectedChannel : 'public'
+export function GameRoom({ room, game, connected, heading, onBack }: {
+  room: OnlineRoom; game: ClientView; connected: boolean; heading: RefObject<HTMLHeadingElement | null>; onBack: () => void
+}) {
+  const { online, online_game: text } = uiText
+  const shell = useRef<HTMLDivElement>(null)
+  const [panel, setPanel] = useState<Panel>()
+  const [chatOpen, setChatOpen] = useState(true)
+  const [openTurn, setOpenTurn] = useState<{ stepId: string; key: string }>()
+  const [shootingStep, setShootingStep] = useState<string>()
+  const [pending, setPending] = useState(false)
+  const [asked, setAsked] = useState<Confirmation>()
+  useGameViewport(shell)
+
   const store = useRoomStore.getState()
   const isHost = room.hostId === room.youId
   const name = (id: string) => room.members.find((member) => member.id === id)?.name ??
-    game.end?.game.players.find((player) => player.id === id)?.name ?? 'Người chơi'
-  const channelName = (id: ChannelId) => {
-    if (id === 'public') return 'Chung'
-    if (id === 'pack') return 'Sói'
-    if (id === 'dead') return 'Người chết'
-    if (id.startsWith('role:')) return getRoleText(ROLE_IDS.find((role) => role === id.slice(5)) ?? 'villager').name
-    return id === 'private:' + room.youId ? 'Riêng' : name(id.slice(8))
+    game.end?.game.players.find((player) => player.id === id)?.name ?? text.unknown_player
+  const isShooting = shootingStep === game.stepId && game.shot?.canShoot === true
+  const turns = listTurns(game, isShooting)
+  const turn = turns.find(({ key }) => openTurn?.stepId === game.stepId && key === openTurn.key) ??
+    turns.find(({ task }) => !task?.submission?.locked) ?? turns[0]
+  const confirmation = asked?.stepId === game.stepId ? asked : undefined
+  const isNight = game.phase === 'night' || game.phase === 'reveal' || game.pausedFrom?.phase === 'night'
+  const hasTalk = game.phase === 'discussion' || game.phase === 'dawn'
+  const closePanel = () => setPanel(undefined)
+
+  async function run(action: () => Promise<unknown>) {
+    setPending(true)
+    try {
+      await action()
+    } finally {
+      setPending(false)
+    }
   }
-  const targetMember = room.members.find(({ id }) => id === manage)
-  const confirmation = pendingConfirm?.stepId === game.stepId ? pendingConfirm : undefined
-  const finalGame = game.end?.game
-  const spectators = room.members.filter(({ kind }) => kind === 'spectator')
-  const publicCandidate = game.mayor?.candidateId
-  const title = phaseNames[game.phase] + (game.round > 0 ? ' · ' + game.round : '')
+
+  const submit = (task: TaskView, choice: Choice | null, isLocked: boolean) =>
+    void run(() => store.play({ type: 'submit', task: task.id, choice, locked: isLocked }))
+
+  function pick(id: string) {
+    if (!turn) return
+    if (turn.key === 'shot') return setAsked({ type: 'shoot', id, stepId: game.stepId })
+    if (turn.key === 'vote') return void run(() => store.play({ type: 'vote', ballot: { kind: 'player', targetId: id } }))
+    const choice = turn.choose?.(id)
+    if (turn.task && choice !== undefined) submit(turn.task, choice, false)
+  }
+
+  function confirm({ type, ...rest }: Confirmation) {
+    if (type === 'cancel') void store.gameHost('cancel')
+    else if ('id' in rest) void store.play({ type: 'shoot', targetId: rest.id })
+    setAsked(undefined)
+    setShootingStep(undefined)
+  }
+
+  return (
+    <div className="relative isolate">
+      <PhaseBackdrop phase={isNight ? 'night' : 'day'} showWisps={false} />
+      <UpdateNotice postponed />
+      <div ref={shell} className="online-game" data-chat={chatOpen ? 'open' : 'closed'} data-talk={hasTalk}>
+        <GameBar game={game} serverOffsetMs={room.serverOffsetMs} heading={heading} onBack={onBack} onShowRoles={() => setPanel('roles')} />
+        <RoleChips game={game} />
+        <main className="game-table online-panel">
+          {!connected && <p role="status" className="text-sm text-warning">{online.reconnecting}</p>}
+          <p className="font-semibold text-pretty">{turn?.prompt ?? getPhasePrompt(game, name)}</p>
+          {!game.you && <p className="text-sm text-text-2">{text.watching}</p>}
+          {game.you && game.phase !== 'end' && game.players.find(({ id }) => id === room.youId)?.dead && <p className="text-sm text-text-2">{text.you_are_dead}</p>}
+          <GameNews phase={game.phase} name={name} />
+          {game.end && game.end.alsoWinnerIds.length > 0 && <p>{format(text.also_winners, { names: game.end.alsoWinnerIds.map(name).join(', ') })}</p>}
+          {turns.length > 1 && (
+            <div role="group" aria-label={text.turns} className="flex flex-wrap gap-2">
+              {turns.map(({ key, label }) => (
+                <Button key={key} tone={key === turn?.key ? 'primary' : 'secondary'} className="grow px-3! py-2!" aria-pressed={key === turn?.key}
+                  onClick={() => setOpenTurn({ stepId: game.stepId, key })}>{label}</Button>
+              ))}
+            </div>
+          )}
+          {game.phase === 'night' && game.sharedRole && (
+            <ul className="text-sm text-text-2" aria-label={text.shared_choices}>
+              {game.sharedRole.choices.map(({ playerId, chosen, choice }) => (
+                <li key={playerId}>{name(playerId)}: {chosen ? choiceText(choice, name) : text.not_chosen_yet}</li>
+              ))}
+            </ul>
+          )}
+          {game.relic && game.phase === 'vote_result' && <RelicOffer relic={game.relic} connected={connected} name={name} />}
+          <GameBoard room={room} game={game} turn={turn} marks={collectMarks(game, turns, name)} name={name} onPick={pick}
+            disabled={!connected || pending || (turn?.task?.submission?.locked === true && turn.task.lockIsFinal)} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="min-w-0 text-sm text-text-2 wrap-anywhere">{listSpectators(room)}</p>
+            <Button tone="secondary" className="px-3! py-2! text-sm!" onClick={() => setPanel('invite')}>{online.room_code} <span translate="no">{room.code}</span></Button>
+          </div>
+        </main>
+        <GameActions game={game} turn={turn} isHost={isHost} connected={connected} pending={pending} isShooting={isShooting} name={name}
+          onSubmit={submit} onShowCard={() => setPanel('card')} onShowLog={() => setPanel('log')} onManage={() => setPanel('host')}
+          onToggleShot={() => {
+            setShootingStep(isShooting ? undefined : game.stepId)
+            setOpenTurn(isShooting ? undefined : { stepId: game.stepId, key: 'shot' })
+          }} />
+        <GameChat youId={room.youId} game={game} connected={connected} name={name} isOpen={chatOpen} onToggle={() => setChatOpen(!chatOpen)} />
+      </div>
+
+      {panel === 'roles' && <OnlineDialog title={text.roles} onClose={closePanel}>
+        {() => <GameRoles roleIds={listRoles(game)} counts={game.roleCounts} options={game.options} />}
+      </OnlineDialog>}
+      {panel === 'card' && game.you && <OwnCardDialog own={game.you} connected={connected} options={game.options} name={name} onClose={closePanel} />}
+      {panel === 'host' && isHost && <HostMenu room={room} game={game} connected={connected} onClose={closePanel}
+        onCancelGame={() => setAsked({ type: 'cancel', stepId: game.stepId })} />}
+      {panel === 'log' && game.end && <OnlineDialog title={text.show_log} onClose={closePanel}>
+        {() => game.end && <LogView game={game.end.game} />}
+      </OnlineDialog>}
+      {panel === 'invite' && <OnlineDialog title={text.invite} onClose={closePanel}>{() => <RoomInvite code={room.code} />}</OnlineDialog>}
+      {confirmation && (
+        <ConfirmDialog danger title={confirmation.type === 'cancel' ? text.cancel_title : text.shoot_title}
+          message={confirmation.type === 'cancel' ? text.cancel_message : format(text.shoot_message, { name: name(confirmation.id) })}
+          confirmLabel={confirmation.type === 'cancel' ? text.cancel_game : text.shoot}
+          onCancel={() => setAsked(undefined)} onConfirm={() => confirm(confirmation)} />
+      )}
+    </div>
+  )
+}
+
+function RoleChips({ game }: { game: ClientView }) {
+  const [opened, setOpened] = useState<RoleId>()
   return (
     <>
-      {!connected && <p role="status">Đang kết nối lại…</p>}
-      <header className="online-panel mb-3 flex flex-wrap items-center gap-2">
-        <h2 id="online-players" tabIndex={-1} className="font-display text-xl font-bold">{title}</h2>
-        <GameClock deadline={game.deadline} remainingMs={game.pausedFrom?.remainingMs ?? null} serverOffsetMs={room.serverOffsetMs} />
-        <Button className="ml-auto" tone="secondary" onClick={() => setShowInvite(true)}>Mã phòng {room.code}</Button>
-        <Button className="lg:hidden" tone="secondary" onClick={() => focusSection('online-chat')}>Tới chat</Button>
-      </header>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="grid min-w-0 gap-3 lg:col-start-2 lg:row-start-1">
-          <section className="online-panel grid gap-3" aria-label="Bàn chơi">
-            {game.you && connected && <OwnCard key={game.you.roleId} own={game.you} name={name} />}
-            {!game.you && <p className="text-sm text-text-2">Bạn đang xem ván.</p>}
-            <ul className="online-board grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-              {game.players.map((player) => {
-                const finalRole = game.end?.roles.find(({ playerId }) => playerId === player.id)
-                const revealedRole = finalRole?.roleId ?? player.card?.roleId
-                const member = room.members.find(({ id }) => id === player.id)
-                const isPack = game.pack?.memberIds.includes(player.id)
-                return (
-                  <li key={player.id} data-dead={player.dead} className="online-board-seat min-w-0 rounded-xl border border-line p-2">
-                    {member && <AvatarImage avatar={member.avatar} size={28} />}
-                    <strong className="block wrap-anywhere">{player.seat + 1}. {name(player.id)}</strong>
-                    <span className="text-xs text-text-2">{player.dead ? 'Đã chết' : member?.isOnline ? 'Còn sống' : 'Mất kết nối'}</span>
-                    {member?.isHost && <span className="block text-xs text-primary">Chủ phòng</span>}
-                    {isPack && !revealedRole && <span className="block text-xs text-wolf">Cùng đàn</span>}
-                    {player.muted && <span className="block text-xs text-warning">Cấm nói</span>}
-                    {player.voteless && <span className="block text-xs text-warning">Cấm bầu</span>}
-                    {revealedRole && <span className="block text-sm">{getRoleText(revealedRole).name}</span>}
-                    {finalRole?.previousRoles.length ? <span className="block text-xs text-text-2">
-                      Trước đó: {finalRole.previousRoles.map((roleId) => getRoleText(roleId).name).join(' → ')}
-                    </span> : null}
-                  </li>
-                )
-              })}
-            </ul>
-            {spectators.length > 0 && <p className="text-sm text-text-2 wrap-anywhere">Người xem: {spectators.map((member) => member.name).join(', ')}</p>}
-            {game.end && <>
-              <p className="font-display text-2xl font-bold">{game.end.winner ? uiText.end[game.end.winner] : 'Ván đã hủy'}</p>
-              {game.end.alsoWinnerIds.length > 0 && <p>Cùng thắng: {game.end.alsoWinnerIds.map(name).join(', ')}</p>}
-              <Button tone="secondary" onClick={() => setShowLog(true)}>Xem nhật ký ván</Button>
-            </>}
-          </section>
-          {publicCandidate && game.phase === 'mayor' && <p role="status" className="online-panel">Người đang chờ kết quả: {name(publicCandidate)}</p>}
-          {game.pack?.votes.length ? <section className="online-panel" aria-label="Phiếu của đàn Sói">
-            <h3 className="font-bold">Phiếu của đàn Sói</h3>
-            <ul>{game.pack.votes.map(({ playerId, targetIds }) =>
-              <li key={playerId}>{name(playerId)} chọn {targetIds.map(name).join(', ')}</li>)}</ul>
-          </section> : null}
-          {game.phase === 'night' && game.sharedRole && <section className="online-panel">
-            <h3 className="font-bold">Lựa chọn của người cùng vai</h3>
-            <ul>{game.sharedRole.choices.map(({ playerId, chosen, choice }) =>
-              <li key={playerId}>{name(playerId)} · {chosen ? choiceText(choice, name) : 'chưa chọn'}</li>)}</ul>
-          </section>}
-          {game.phase === 'night' && game.tasks.map((task) => (
-            <NightTask key={game.stepId + ':' + task.id} task={task} disabled={!connected} name={name} />
+      <section className="game-roles online-panel" aria-label={uiText.online_game.roles}>
+        <h2 className="mb-2 font-display font-bold">{uiText.online_game.roles}</h2>
+        <ul className="flex flex-wrap gap-1.5">
+          {listRoles(game).map((id) => (
+            <li key={id}>
+              <button type="button" className="control-surface min-h-10 rounded-lg border px-2.5 text-sm" aria-haspopup="dialog" onClick={() => setOpened(id)}>
+                {getRoleText(id).name} <span className="text-text-2">×{game.roleCounts[id]}</span>
+              </button>
+            </li>
           ))}
-          {game.phase === 'vote' && game.vote?.canVote && (
-            <section className="online-panel grid gap-2" aria-label="Chọn người bị treo">
-              <TargetButtons slots={game.vote.slots} name={name} disabled={!connected}
-                selected={game.vote.ballot?.kind === 'player' ? [game.vote.ballot.targetId] : []}
-                pick={(id) => void store.play({ type: 'vote', ballot: { kind: 'player', targetId: id } })} />
-              <Button tone="secondary" aria-pressed={game.vote.ballot?.kind === 'skip'} disabled={!connected}
-                onClick={() => void store.play({ type: 'vote', ballot: { kind: 'skip' } })}>Bỏ qua lượt bỏ phiếu</Button>
-            </section>
-          )}
-          {game.mayor?.canPardon && game.phase === 'mayor' && (
-            <Button disabled={!connected || game.mayor.pardoned || !publicCandidate} onClick={() => void store.play({ type: 'pardon' })}>
-              {game.mayor.pardoned ? 'Đã gửi lựa chọn cứu' : 'Cứu' + (publicCandidate ? ' ' + name(publicCandidate) : '')}
-            </Button>
-          )}
-          {game.shot?.canShoot && (game.phase === 'discussion' || game.phase === 'vote') && (
-            <section className="online-panel grid gap-2">
-              <h3 className="font-bold">Bắn</h3>
-              <TargetButtons slots={game.shot.slots} name={name} disabled={!connected} selected={[]}
-                pick={(id) => setConfirmation({ type: 'shoot', id, stepId: game.stepId })} />
-            </section>
-          )}
-          {game.relic && game.phase === 'vote_result' && (
-            <section className="online-panel grid gap-2">
-              <h3 className="font-bold">Nhận vai</h3>
-              {game.relic.candidates.map(({ fromId, roleId }) => (
-                <Button key={fromId} tone="secondary" disabled={!connected} aria-pressed={game.relic?.choice === fromId}
-                  onClick={() => void store.play({ type: 'relic', fromId })}>{name(fromId)} · {getRoleText(roleId).name}</Button>
-              ))}
-              <Button tone="secondary" disabled={!connected} onClick={() => void store.play({ type: 'relic', fromId: null })}>Bỏ qua</Button>
-            </section>
-          )}
-          {isHost && <div className="flex flex-wrap gap-2">
-            {game.phase === 'discussion' && <>
-              <Button disabled={!connected} onClick={() => void store.gameHost('open_vote')}>Mở bỏ phiếu</Button>
-              <Button tone="secondary" disabled={!connected} onClick={() => void store.gameHost('add_time')}>Thêm 1 phút</Button>
-            </>}
-            {game.phase === 'paused' && <Button disabled={!connected} onClick={() => void store.gameHost('resume')}>Chơi tiếp</Button>}
-            {game.phase === 'error' && <Button disabled={!connected} onClick={() => void store.gameHost('retry_save')}>Thử lưu lại</Button>}
-            {game.phase === 'end' && <Button disabled={!connected} onClick={() => void store.gameHost('return_to_lobby')}>Về phòng chờ</Button>}
-            {!['paused', 'resolving', 'end', 'error'].includes(game.phase) && <Button tone="secondary" disabled={!connected}
-              onClick={() => void store.gameHost('pause')}>Tạm dừng</Button>}
-            {game.phase !== 'end' && <Button tone="danger" disabled={!connected} onClick={() => setConfirmation({ type: 'cancel', stepId: game.stepId })}>Hủy ván</Button>}
-            <Button tone="secondary" disabled={!connected} onClick={() => setManage('members')}>Quản lý người chơi</Button>
-          </div>}
-          <OnlineError />
-        </div>
-        <div className="grid min-w-0 gap-2 lg:col-start-1 lg:row-start-1">
-          <details className="online-panel">
-            <summary className="cursor-pointer font-semibold">Vai trong ván</summary>
-            <ul className="mt-2 grid grid-cols-2 gap-1 text-sm">
-              {ROLE_IDS.filter((role) => game.roleCounts[role]).map((role) => (
-                <li key={role}>{getRoleText(role).name} · {game.roleCounts[role]}</li>
-              ))}
-            </ul>
-          </details>
-          <nav className="flex flex-wrap gap-2" aria-label="Kênh chat">
-            {game.readable.map((id) => (
-              <Button key={id} tone={channel === id ? 'primary' : 'secondary'} aria-pressed={channel === id} onClick={() => selectChannel(id)}>
-                {channelName(id)}
-              </Button>
-            ))}
-          </nav>
-          <RoomChat key={channel} youId={room.youId} connected={connected} channel={channel} title={'Kênh ' + channelName(channel)}
-            writable={game.writable.includes(channel)} />
-        </div>
-      </div>
-      {confirmation && <ConfirmDialog title={confirmation.type === 'cancel' ? 'Hủy ván?' : 'Dùng kỹ năng bắn?'}
-        message={confirmation.type === 'cancel' ? 'Ván sẽ kết thúc và mọi người được xem vai.' : 'Bạn sẽ bắn ' + name(confirmation.id) + '.'}
-        confirmLabel={confirmation.type === 'cancel' ? 'Hủy ván' : 'Bắn'} danger
-        onCancel={() => setConfirmation(undefined)} onConfirm={() => {
-          if (confirmation.type === 'cancel') void store.gameHost('cancel')
-          else void store.play({ type: 'shoot', targetId: confirmation.id })
-          setConfirmation(undefined)
-        }} />}
-      {isHost && manage && <OnlineDialog title={targetMember?.name ?? 'Quản lý người chơi'} onClose={() => setManage(undefined)}>
-        {(close) => targetMember ? <RoomAdmin member={targetMember} onDone={close} canRemove={game.phase === 'end'} /> : (
-          <div className="grid gap-2">
-            {room.members.filter(({ isYou }) => !isYou).map((member) => (
-              <Button key={member.id} tone="secondary" onClick={() => setManage(member.id)}>{member.name}</Button>
-            ))}
-          </div>
-        )}
-      </OnlineDialog>}
-      {showLog && finalGame && <OnlineDialog title="Nhật ký ván" onClose={() => setShowLog(false)}>
-        {() => <LogView game={finalGame} />}
-      </OnlineDialog>}
-      {showInvite && <OnlineDialog title="Mời vào phòng" onClose={() => setShowInvite(false)}>
-        {() => <RoomInvite code={room.code} />}
-      </OnlineDialog>}
+        </ul>
+      </section>
+      {/* outside the section, which a narrow window does not show */}
+      {opened && <RoleDetail roleIds={[opened]} options={game.options} onClose={() => setOpened(undefined)} />}
     </>
   )
 }
 
-function OwnCard({ own, name }: { own: NonNullable<ClientView['you']>; name: (id: string) => string }) {
-  const [open, setOpen] = useState(false)
-  useEffect(() => {
-    const close = () => setOpen(false)
-    const closeIfHidden = () => {
-      if (document.hidden) close()
-    }
-    window.addEventListener('blur', close)
-    document.addEventListener('visibilitychange', closeIfHidden)
-    return () => {
-      window.removeEventListener('blur', close)
-      document.removeEventListener('visibilitychange', closeIfHidden)
-    }
-  }, [])
-  return <>
-    <Button tone="secondary" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Úp thẻ' : 'Xem thẻ của tôi'}</Button>
-    {open && <div className="grid gap-2">
-      <div className="mx-auto w-48 max-w-full"><RoleCardFace roleId={own.roleId} /></div>
-      {own.bonds.length > 0 && <ul className="grid gap-1 text-sm">
-        {own.bonds.map(({ kind, ids }) => <li key={kind + ':' + ids.join(',')}>
-          {kind === 'couple' ? 'Cặp đôi' : kind === 'twin' ? 'Song Sinh' : 'Bà Ngoại và Khăn Đỏ'}: {ids.filter((id) => id !== own.playerId).map(name).join(', ')}
-        </li>)}
-      </ul>}
-      {own.markedIds?.length ? <p className="text-sm">Đã đánh dấu: {own.markedIds.map(name).join(', ')}</p> : null}
-      {own.recruitedIds?.length ? <p className="text-sm">Đã chiêu mộ: {own.recruitedIds.map(name).join(', ')}</p> : null}
-      {own.dousedIds?.length ? <p className="text-sm">Đã tẩm xăng: {own.dousedIds.map(name).join(', ')}</p> : null}
-    </div>}
-  </>
+function RelicOffer({ relic, connected, name }: { relic: NonNullable<ClientView['relic']>; connected: boolean; name: (id: string) => string }) {
+  const { online_game: text } = uiText
+  const store = useRoomStore.getState()
+  return (
+    <section className="grid gap-2">
+      <h2 className="font-bold">{text.take_role}</h2>
+      {relic.candidates.map(({ fromId, roleId }) => (
+        <Button key={fromId} tone={relic.choice === fromId ? 'primary' : 'secondary'} disabled={!connected} aria-pressed={relic.choice === fromId}
+          onClick={() => void store.play({ type: 'relic', fromId })}>{name(fromId)} · {getRoleText(roleId).name}</Button>
+      ))}
+      <Button tone="secondary" aria-pressed={relic.choice === null} disabled={!connected} onClick={() => void store.play({ type: 'relic', fromId: null })}>{text.skip}</Button>
+    </section>
+  )
 }
 
-function GameClock({ deadline, remainingMs, serverOffsetMs }: { deadline: number | null; remainingMs: number | null; serverOffsetMs: number }) {
-  const [now, setNow] = useState(Date.now)
-  useEffect(() => {
-    if (deadline === null) return
-    const timer = window.setInterval(() => setNow(Date.now()), 250)
-    return () => window.clearInterval(timer)
-  }, [deadline])
-  if (deadline === null && remainingMs === null) return null
-  const seconds = Math.max(0, Math.ceil((deadline === null ? remainingMs ?? 0 : deadline - now - serverOffsetMs) / 1000))
-  return <p role="timer" className="font-display text-2xl tabular-nums">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</p>
+function listRoles(game: ClientView): RoleId[] {
+  return ROLE_IDS.filter((id) => (game.roleCounts[id] ?? 0) > 0)
+}
+
+function listTurns(game: ClientView, isShooting: boolean): Turn[] {
+  const shot = isShooting && game.shot && (game.phase === 'discussion' || game.phase === 'vote') ? [describeShot(game.shot)] : []
+  if (game.phase === 'night') return listNightTurns(game.tasks)
+  if (game.phase === 'vote' && game.vote?.canVote) return [describeVote(game.vote), ...shot]
+  return shot
+}
+
+function listSpectators(room: OnlineRoom): string {
+  const names = room.members.filter(({ kind }) => kind === 'spectator').map((member) => member.name)
+  return names.length > 0 ? format(uiText.online_game.spectators, { names: names.join(', ') }) : ''
+}
+
+// what this device chose, then what the other wolves of the pack chose
+function collectMarks(game: ClientView, turns: readonly Turn[], name: (id: string) => string): Map<string, TileMark[]> {
+  const marks = new Map<string, TileMark[]>()
+  const add = (id: string, mark: TileMark) => marks.set(id, [...(marks.get(id) ?? []), mark])
+  const { online_game: text } = uiText
+  for (const { key, label, selected } of turns) {
+    selected.forEach((id) => add(id, { label: key === 'vote' ? text.your_vote : turns.length > 1 ? label : text.your_pick, isOwn: true }))
+  }
+  if (game.phase !== 'night') return marks
+  const packVotes = (game.pack?.votes ?? []).filter(({ playerId }) => playerId !== game.you?.playerId)
+  for (const id of new Set(packVotes.flatMap(({ targetIds }) => targetIds))) {
+    const names = packVotes.filter(({ targetIds }) => targetIds.includes(id)).map(({ playerId }) => name(playerId))
+    add(id, { label: format(text.pack_vote, { name: names.join(', ') }), isOwn: false })
+  }
+  return marks
+}
+
+function getPhasePrompt(game: ClientView, name: (id: string) => string): string {
+  const { end, online_game: text } = uiText
+  switch (game.phase) {
+    case 'reveal':
+      return game.you ? text.prompt_reveal : text.prompt_reveal_watch
+    case 'night':
+      return text.prompt_night
+    case 'resolving':
+      return text.prompt_resolving
+    case 'dawn':
+      return text.prompt_dawn
+    case 'discussion':
+      return game.settings.openVoteAutomatically ? text.prompt_discussion : text.prompt_discussion_host
+    case 'vote':
+      return text.prompt_no_vote
+    case 'mayor':
+      return game.mayor?.candidateId ? format(text.prompt_mayor_candidate, { name: name(game.mayor.candidateId) }) : text.prompt_mayor
+    case 'vote_result':
+      return text.prompt_vote_result
+    case 'end':
+      return game.end?.winner ? end[game.end.winner] : text.cancelled
+    case 'paused':
+      return text.prompt_paused
+    case 'error':
+      return text.prompt_error
+  }
 }
