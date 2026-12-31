@@ -6,11 +6,18 @@
 
 - Trang chủ có thêm **Luật chơi**, **Album thẻ** đủ 57 vai và **Cài đặt**. Cả ba dùng được khi tắt mạng, Cài đặt mở được khi đang trong ván.
 - Âm báo khi sang đêm, sang ngày và sắp hết giờ thảo luận. Chỉnh âm lượng, tắt âm thanh, rung và cảnh nền động trong Cài đặt.
+- Chơi Ma Sói online qua phòng riêng với 4–24 người. Chủ phòng chọn bộ vai, luật và thời gian. Server chia vai, dẫn ván theo giờ, xử lý kỹ năng và bỏ phiếu.
+- Kênh chat Chung, Riêng, Sói, Người chết và Cùng vai. Có thể vào xem ván, trở lại ghế cũ, chuyển chủ phòng, tạm dừng và chơi ván mới cùng nhóm.
 
 ### Thay đổi
 
 - Nút **Hiệu ứng chuyển động** chuyển từ Trang chủ và bảng điều khiển vào Cài đặt.
 - Hoàng Tử đã lộ bài thì làng không bỏ phiếu treo được nữa. Ván đã lưu giữ luật cũ.
+
+### Sửa lỗi
+
+- Khi lưu kết quả online thất bại, app giữ lựa chọn đã nhận để thử lại cùng bước. Kết quả chỉ hiện sau khi lưu thành công.
+- Vào lại phòng online tải lịch sử chat theo từng trang và giữ đúng khóa ghế khi phản hồi về chậm.
 
 ### Tài liệu
 
@@ -18,7 +25,7 @@
 - Thêm `design/11_online.md`, mục "Xử lý đặc biệt khi chơi online" trong tài liệu Nhân vật và kịch bản ON1–ON102.
 - Ghi kế hoạch bản 0.2.1 vào `ROADMAP.md`: chơi online, màn Luật chơi, Album thẻ và Cài đặt.
 
-## [0.1.3] — 2026-12-31
+## [0.1.2] — 2026-12-31
 
 ### Thêm mới
 

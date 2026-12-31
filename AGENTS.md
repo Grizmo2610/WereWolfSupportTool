@@ -50,7 +50,7 @@
 | Bảy vai bổ sung | đã phát hành trong bản 0.1.3; chưa thử trên điện thoại |
 | Mười ba vai mới, Ngoại Cảm và luật kết thúc ván | đã phát hành trong bản 0.1.3 ngày 31/12/2026; chưa thử máy thật |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
-| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | in progress, Hazel duyệt kế hoạch ngày 31/12/2026; tiến độ từng phần ở cuối `ROADMAP.md` |
+| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | đã chơi trọn ván trên server cục bộ và chạy 50 ván mô phỏng đủ 57 vai; còn kiểm tra toàn bộ kịch bản, máy thật và phát hành, xem cuối `ROADMAP.md` |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.

@@ -406,16 +406,16 @@ Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker tr
 - [x] Phần 0b, Hoàng Tử bản một máy: đã lộ vai thì không bị bỏ phiếu nữa. Ván đã lưu giữ luật cũ.
 - [x] Phần 0c, menu: màn Luật chơi, Album thẻ, Cài đặt. Dùng được khi tắt mạng.
 - [x] Phần 1, phòng chờ (đã thử trên trình duyệt với server chạy tại máy, chưa thử điện thoại thật và 4G): tạo và vào phòng, tên, mật khẩu, avatar, chat chung, tự nối lại, công cụ người chơi thử.
-- [ ] Phần 2, bộ dẫn ván: giờ đêm, tính kết quả, đổi vai, bỏ phiếu, kênh Chung, Riêng và Sói, với 5 vai cơ bản.
-- [ ] Phần 3, các vai ban đêm còn lại.
-- [ ] Phần 4, vai ban ngày, chat người chết, Gọi Hồn, Hồn Ma.
-- [ ] Phần 5, trở lại phòng, chuyển chủ phòng, tạm dừng, vào xem giữa ván.
-- [ ] Phần 6, bố cục điện thoại và máy tính, thử trên máy thật.
+- [x] Phần 2, bộ dẫn ván: đã chơi trọn một ván 6 người với 5 vai cơ bản trên trình duyệt và Worker cục bộ.
+- [x] Phần 3, các vai ban đêm còn lại: đã nối bộ luật vào server và bảng chọn; kiểm tra riêng từng vai tiếp tục ở Phần 7.
+- [x] Phần 4, vai ban ngày, chat người chết, Gọi Hồn, Hồn Ma: đã nối vào màn chơi và các kênh; kiểm tra riêng từng vai tiếp tục ở Phần 7.
+- [x] Phần 5, trở lại phòng, chuyển chủ phòng, tạm dừng, vào xem giữa ván: đã thử qua WebSocket với Worker cục bộ.
+- [ ] Phần 6, bố cục điện thoại và máy tính: đã thử khung 320–1440 px với 4 và 24 người; còn điện thoại thật, APK và 4G.
 - [ ] Phần 7, chạy lại toàn bộ kịch bản và phát hành 0.2.1.
 
-Hình song song: Codex vẽ 12 avatar mẫu, app dùng hình tạm trong lúc chờ.
+Hình: 12 avatar mẫu đã có trong app.
 
-### Tạm dừng ngày 31/12/2026, làm tiếp từ đây
+### Tiến độ lúc tạm dừng ngày 31/12/2026
 
 - **Phần 0, 0b, 0c, 1:** xong, đã commit và đẩy lên nhánh `online-v0.2.1`. Phần 1 chưa thử điện thoại thật, 4G và APK.
 - **Phần 2, 3, 4, phần luật:** `src/core/online/` đã commit, có luật cho đủ 57 vai. Lượt soát tìm ra 10 lỗi. Bản sửa đang nằm trong thư mục làm việc, chưa commit, chưa thử xong và chưa soát lại.
@@ -431,6 +431,19 @@ Bước tiếp theo, theo thứ tự:
 4. Làm cài đặt phòng, màn chơi và chat trong ván cho điện thoại và máy tính.
 
 Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, không đưa lên GitHub.
+
+### Tiếp tục sau khi hạn mức làm mới ngày 31/12/2026
+
+- So sánh 800 ván một máy trước và sau khi sửa core. 45.138 bước tạo cùng trạng thái và chuỗi event trên hai bản.
+- Ván online đầu tiên chơi trọn trên sáu trình duyệt, gồm Dân thường, Sói, Tiên Tri, Bảo Vệ và Phù Thủy. Tin kênh Sói chỉ tới đàn. Bỏ phiếu treo Sói và cả phòng thấy Dân làng thắng.
+- Kiểm tra thêm với Worker cục bộ: ON2 lấy lại ghế và đổi khóa; ON4, ON18, ON20 kiểm tra dữ liệu theo từng kênh và người xem; ON19 giới hạn gợi ý Hồn Ma; ON21 mở lại đúng ghế; ON26 khóa chat theo buổi; ON92 ép hỏng lần lưu và năm lần thử, sau đó bấm thử lại và chỉ nhận một kết quả. Chuyển chủ phòng tay và xếp người xem vào ván mới đã chạy được. Lịch sử 240 tin được tải đủ sau khi nối lại.
+- ON22 đạt qua WebSocket: mất kết nối quá nửa bàn thì tạm dừng sau khoảng 10 giây. Quyền chủ phòng chuyển sau khoảng 120 giây. Chủ cũ quay lại giữ ghế của mình, và chủ mới cho chạy tiếp khi đủ người.
+- ON23 chạy biến thể đêm 1: đã khóa một lựa chọn, tạm dừng và khởi động lại Worker. Cùng ván, cùng bước, thời gian còn lại và lựa chọn đều khôi phục. Chủ phòng cho chạy tiếp được.
+- ON27 đã thử bản build với mạng tắt: mở Luật chơi, Album thẻ và Cài đặt; Album có 57 vai, Ma Cà Rồng vẫn ẩn, lựa chọn hiệu ứng giữ sau khi tải lại.
+- Kiểm tra thêm trên core: ON3, ON7, ON10–ON17 và 10 lỗi đã ghi trong lượt soát luật, gồm lỗi đang tính đêm, kết quả nhắm nhầm Người Thế Thân và phản hồi của Xạ Thủ đang chờ công bố chết.
+- ON25 chạy bằng `npm run players:batch`. Cả 50 ván kết thúc trong giới hạn 40 vòng, bao phủ 57 vai và không có event luật bị từ chối. Bộ chạy này kiểm tra core theo đồng hồ mô phỏng. Các ván thử trên trình duyệt và WebSocket dùng Worker cục bộ.
+- Kiểm tra nâng cấp với schema SQLite của phòng cũ: giữ phòng, ghế, khóa và tin nhắn. Chạy lại bước nâng cấp lần hai vẫn đọc được dữ liệu.
+- Phần 7 còn chạy các kịch bản chưa thử, kiểm tra thiết bị thật và phát hành. Nhánh thử có thể đẩy lên GitHub theo quyền đã cấp. Bản phát hành, `main`, tag và Worker production chờ Hazel duyệt.
 
 ### Quyết định đã chốt (không hỏi lại)
 

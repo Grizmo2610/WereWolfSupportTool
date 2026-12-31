@@ -52,6 +52,7 @@ The project is a frontend-only app with four main parts:
 * **Day & Night Cycles**: Night calls with narration, death announcements, a discussion timer and voting.
 * **Log, Undo & History**: Go back one step at a time, read the log by night and day, and reopen finished games.
 * **Offline Support**: Every step is saved, and the app can be installed on the home screen.
+* **Online Play (v0.2.1 development branch)**: Play in a private room on separate devices. The server deals roles, runs the game clock, resolves actions and votes, and sends each player the chat channels they can read.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -70,6 +71,7 @@ Explore the system design and architecture documents:
 * ☁️ [Infrastructure](design/08_infrastructure.md)
 * 📝 [Code Style](design/09_code_style.md)
 * 🧪 [Test Scenarios](design/10_test_scenarios.md)
+* 🌐 [Online Play](design/11_online.md)
 * 📖 [How to Play (Vietnamese)](docs/huong-dan-choi.md)
 * 📋 [Changelog](CHANGELOG.md)
 
@@ -119,6 +121,8 @@ npm install
 npm run dev
 ```
 
+For a local online room on the v0.2.1 development branch, start `npm run dev:room` in another terminal and open **Chơi online**. Use Node.js 24 for the room simulator. `npm run players -- ROOM_CODE --count 5` fills seats with simulated players, and `npm run players:batch` runs 50 games against the shared rules.
+
 ### 3. Build and Try It Offline
 
 ```bash
@@ -163,8 +167,8 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 * [x] Deployment to Cloudflare Pages
 * [x] First run of the Android test APK on a real phone
 * [ ] Full test scenario run on real phones
-* [ ] Rules guide, card album and settings in the main menu (planned for v0.2.1)
-* [ ] Optional online play with rooms, chat and games run by the server (planned for v0.2.1)
+* [x] Rules guide, card album and settings in the main menu
+* [ ] Release online play after the full scenario run and real-device checks
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 
