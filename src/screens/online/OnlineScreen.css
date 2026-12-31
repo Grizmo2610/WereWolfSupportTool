@@ -1,0 +1,119 @@
+.online-page {
+  padding-bottom: var(--online-keyboard, 0px);
+}
+
+.online-page :is(button, input) {
+  touch-action: manipulation;
+}
+
+.online-page .app-button {
+  padding-inline: 0.875rem;
+}
+
+.online-panel {
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+.online-input {
+  min-width: 0;
+  min-height: 3rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.75rem;
+  background: var(--color-surface-2);
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+}
+
+.online-lobby {
+  display: grid;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.online-roster {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: min(22rem, 52dvh);
+  padding: 0.25rem;
+  scroll-padding: 0.25rem;
+}
+
+.online-player {
+  display: flex;
+  min-height: 4.25rem;
+  height: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface-2);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.online-avatar {
+  flex: none;
+  border-radius: 50%;
+  outline: 1px solid currentColor;
+}
+
+.online-chat {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.online-chat-log {
+  height: clamp(10rem, 38dvh, 27rem);
+  scroll-padding: 0.75rem;
+}
+
+.online-dialog {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 359px) {
+  .online-roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .online-lobby {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    grid-template-areas: 'chat roster' 'chat actions';
+    grid-template-rows: auto 1fr;
+  }
+
+  .online-chat-column { grid-area: chat; }
+  .online-roster-column { grid-area: roster; }
+  .online-actions-column { grid-area: actions; }
+
+  .online-roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: min(31rem, 53dvh);
+  }
+
+  .online-chat-log {
+    height: clamp(16rem, 50dvh, 34rem);
+  }
+}
+
+.online-dialog .text-xs {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 1280px) {
+  .online-roster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: min(33rem, 58dvh);
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 760px) {
+  .online-roster {
+    max-height: none;
+  }
+}

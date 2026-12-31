@@ -59,10 +59,19 @@
     gap: 0.375rem;
   }
 
+  .home-menu > .app-button {
+    padding-block: 0.625rem;
+  }
+
+  .home-links :is(a, li) {
+    padding-inline: 0.375rem;
+  }
+
   .home-menu > aside {
     padding: 0.375rem;
   }
 
+  .home-menu:has(> aside) > p,
   .home-menu > aside > p {
     display: none;
   }

@@ -1,0 +1,116 @@
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+
+import { playNewMessage } from '../../audio/cues.ts'
+import { Button } from '../../components/Button.tsx'
+import { format } from '../../content/format.ts'
+import { uiText } from '../../content/ui.ts'
+import { CHAT_MAX_LENGTH, type RoomEvent } from '../../online/protocol.ts'
+import { useRoomStore } from '../../online/roomStore.ts'
+import { OnlineError } from './OnlineError.tsx'
+import { focusSection } from './roomLocation.ts'
+import { useChatKeyboard } from './useChatKeyboard.ts'
+
+const BOTTOM_TOLERANCE_PX = 16
+const timeFormat = new Intl.DateTimeFormat('vi', { hour: '2-digit', minute: '2-digit' })
+
+export function RoomChat({ youId, connected }: { youId: string; connected: boolean }) {
+  const { online } = uiText
+  const lines = useRoomStore((store) => store.lines)
+  const history = useRef<HTMLOListElement>(null)
+  const composer = useRef<HTMLFormElement>(null)
+  const atBottom = useRef(true)
+  const [seenCount, setSeenCount] = useState(lines.length)
+  const [readingLatest, setReadingLatest] = useState(true)
+  const [draft, setDraft] = useState('')
+  const [sending, setSending] = useState(false)
+  const inputId = useId()
+  const draftLength = [...draft].length
+  useChatKeyboard(composer)
+
+  useLayoutEffect(() => {
+    const log = history.current
+    if (log && atBottom.current) log.scrollTop = log.scrollHeight
+  }, [lines])
+
+  useEffect(() => useRoomStore.subscribe((current, previous) => {
+    const newMessages = current.lines.slice(previous.lines.length)
+    if (newMessages.some((line) => line.kind === 'chat' && line.author.memberId !== youId)) void playNewMessage()
+  }), [youId])
+
+  function updateScroll() {
+    const log = history.current
+    if (!log) return
+    const isAtBottom = log.scrollHeight - log.clientHeight - log.scrollTop <= BOTTOM_TOLERANCE_PX
+    atBottom.current = isAtBottom
+    setReadingLatest(isAtBottom)
+    // Everything present at the moment the reader scrolls away has already been shown.
+    setSeenCount((count) => isAtBottom || readingLatest ? lines.length : count)
+  }
+
+  function showLatest() {
+    const log = history.current
+    if (log) log.scrollTop = log.scrollHeight
+    atBottom.current = true
+    setReadingLatest(true)
+    setSeenCount(lines.length)
+    log?.focus({ preventScroll: true })
+  }
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const message = draft.trim()
+    if (!message || !connected || sending) return
+    setSending(true)
+    const result = await useRoomStore.getState().sendChat(message)
+    setSending(false)
+    if (result.ok) setDraft((current) => current === draft ? '' : current)
+  }
+
+  return (
+    <section className="online-panel online-chat" aria-labelledby="online-chat">
+      <header className="flex flex-wrap items-center justify-between gap-x-3">
+        <h2 id="online-chat" tabIndex={-1} className="font-display text-xl font-bold">{online.chat}</h2>
+        <Button tone="secondary" className="lg:hidden" onClick={() => focusSection('online-players')}>{online.go_to_players}</Button>
+      </header>
+      <div className="relative">
+        <ol ref={history} onScroll={updateScroll} tabIndex={0} role="log" aria-label={online.chat}
+          className="online-chat-log grid content-start gap-2 overflow-y-auto rounded-xl border border-line bg-night/60 p-3">
+          {lines.filter((line) => line.channel === 'public').map((line) => {
+            if (line.kind === 'event') return <li key={line.id} className="text-sm text-text-2 wrap-anywhere">{eventText(line.event)}</li>
+            const own = line.author.memberId === youId
+            return (
+              <li key={line.id} className={`min-w-0 rounded-lg border px-3 py-2 ${own ? 'ml-4 border-primary/35 bg-primary/10' : 'mr-4 border-line bg-surface-2'}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
+                  <strong className="min-w-0 text-primary wrap-anywhere">{line.author.name}{own && <span className="ml-2 font-normal text-text-2">{online.you}</span>}</strong>
+                  <time className="text-text-2" dateTime={new Date(line.at).toISOString()}>{timeFormat.format(line.at)}</time>
+                </div>
+                <p className="whitespace-pre-wrap wrap-anywhere">{line.text}</p>
+              </li>
+            )
+          })}
+        </ol>
+        {lines.length === 0 && <p className="pointer-events-none absolute inset-x-3 top-3 text-sm text-text-2">{online.chat_empty}</p>}
+        {!readingLatest && lines.length > seenCount && (
+          <Button tone="secondary" className="absolute right-2 bottom-2 bg-surface-2!" onClick={showLatest}>{online.unread}</Button>
+        )}
+      </div>
+      <form ref={composer} className="grid gap-2" onSubmit={(event) => void send(event)}>
+        <label htmlFor={inputId} className="text-sm font-semibold">{online.chat_message}</label>
+        <div className="flex items-start gap-2">
+          <input id={inputId} name="chat-message" autoComplete="off" enterKeyHint="send"
+            className="online-input flex-1" value={draft} onChange={(event) => setDraft([...event.target.value].slice(0, CHAT_MAX_LENGTH).join(''))} />
+          <Button type="submit" className="px-3!" disabled={!connected || sending || !draft.trim()}>{online.send}</Button>
+        </div>
+        <p className="text-right text-sm tabular-nums text-text-2">{draftLength}/{CHAT_MAX_LENGTH}</p>
+        <OnlineError />
+      </form>
+    </section>
+  )
+}
+
+function eventText(event: RoomEvent) {
+  return format(uiText.online_events[event.code], {
+    name: 'name' in event ? event.name : '',
+    newName: event.code === 'member_renamed' ? event.newName : '',
+  })
+}

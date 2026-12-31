@@ -9,10 +9,13 @@ import { UpdateNotice } from '../components/UpdateNotice.tsx'
 import { VillageScene } from '../components/VillageScene.tsx'
 import { Wisps } from '../components/Wisps.tsx'
 import { uiText } from '../content/ui.ts'
+import { loadSavedSeats } from '../online/seatStorage.ts'
 import { useGameStore } from '../store/gameStore.ts'
 import './HomeScreen.css'
 
 const SECONDARY_SCREENS = ['guide', 'album', 'settings'] as const
+const ROOM_SERVER: unknown = import.meta.env.VITE_ROOM_SERVER
+const ONLINE_AVAILABLE = import.meta.env.DEV || (typeof ROOM_SERVER === 'string' && ROOM_SERVER !== '')
 let lastMenuEntry: (typeof SECONDARY_SCREENS)[number] | undefined
 
 export function HomeScreen() {
@@ -22,6 +25,13 @@ export function HomeScreen() {
   const hasActiveGame = useGameStore((store) => store.game?.status === 'active')
   const [replacing, setReplacing] = useState(false)
   const nav = useRef<HTMLElement>(null)
+  const savedRoom = ONLINE_AVAILABLE ? loadSavedSeats()[0] : undefined
+
+  function openOnline() {
+    const hash = savedRoom ? `#/phong/${savedRoom.code}` : '#/phong'
+    window.history.pushState({ onlineFrom: 'home' }, '', hash)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  }
 
   useEffect(() => {
     if (lastMenuEntry) {
@@ -47,6 +57,9 @@ export function HomeScreen() {
         <div className="home-actions">
           <nav ref={nav} aria-label={menu.label} className="home-menu flex w-full flex-col gap-2">
             <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
+            {ONLINE_AVAILABLE && (
+              <Button onClick={openOnline}>{savedRoom ? uiText.online.return_room : uiText.online.title}</Button>
+            )}
             <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
             <Button tone="secondary" disabled={!loaded} onClick={() => open('history')}>{home.history}</Button>
             <div className="grid grid-cols-3 gap-1.5">
