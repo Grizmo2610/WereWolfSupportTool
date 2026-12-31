@@ -106,3 +106,4 @@ Trước mỗi phần và trước khi giao việc cho Codex, kiểm tra hạn m
   1. Thêm hình nền, hoàn thiện logo, sắp xếp lại mã nguồn, chia `assets/` thành thư mục theo loại như role, logo, hình nền.
   2. Làm xong mà Codex vẫn chưa có hạn mức thì viết lại tài liệu cho rõ và dễ theo dõi hơn.
 - Commit nhỏ, mỗi commit một việc, tiêu đề nói rõ thay đổi gì. Không sửa lại các commit đã push.
+- Commit chỉ đứng tên người dùng: không có dòng `Co-Authored-By`, link phiên làm việc hay chỗ nào ghi Claude hoặc Codex là tác giả.
