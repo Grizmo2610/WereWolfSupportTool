@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "werewolf-room",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "vars": {
+    // the site, then the Android and iOS shells of Capacitor
+    "ALLOWED_ORIGINS": "https://werewolfsupporttool.pages.dev,https://localhost,capacitor://localhost"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "RoomObject" },
+      { "name": "LIMITERS", "class_name": "AddressLimiter" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject", "AddressLimiter"] }]
+}

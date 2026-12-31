@@ -9,6 +9,8 @@ node_modules/
 dist/
 dist-ssr/
 dist-app/
+dist-server/
+.wrangler/
 *.apk
 android/keystore.properties
 *.jks
@@ -20,6 +22,7 @@ test-results/
 images/role-previews/
 
 # Biến môi trường cục bộ
+.dev.vars
 .env
 .env.*
 !.env.example

@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
+    "dev:room": "wrangler dev --config server/dev/wrangler.jsonc",
+    "players": "node server/dev/cli.ts",
+    "typecheck": "tsc --noEmit && npm run typecheck:room",
+    "typecheck:room": "tsc --noEmit -p server && tsc --noEmit -p server/dev",
     "lint": "eslint .",
     "build": "tsc --noEmit && vite build",
+    "build:room": "wrangler deploy --cwd server --dry-run --outdir ../dist-server",
     "build:app": "tsc --noEmit && vite build --mode app && cap sync android",
     "preview": "vite preview"
   },

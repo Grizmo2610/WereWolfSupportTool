@@ -42,7 +42,7 @@ export function listDuplicateNames(names: readonly string[]): string[] {
   return names.filter((_, index) => keys[index] !== '' && keys.indexOf(keys[index] ?? '') !== index)
 }
 
-function toNameKey(name: string): string {
+export function toNameKey(name: string): string {
   return name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi')
 }
 

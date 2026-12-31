@@ -373,7 +373,7 @@ Không gửi cho ai trước khi hết ván: trạng thái chờ công bố, s�
 - **Số người:** 4 đến 24 người chơi, tính cả chủ phòng. Thêm tối đa 10 người xem (mặc định).
 - **Tên:** từ 1 đến 20 ký tự (mặc định), so trùng bằng `toNameKey` của core: NFC, bỏ khoảng trắng thừa, không phân biệt hoa thường. Người xem cũng phải đặt tên không trùng.
 - **Mật khẩu:** từ 4 đến 32 ký tự. Server lưu dạng băm có muối, không ghi vào nhật ký.
-- **Khóa ghế:** vào ghế thành công thì server cấp một khóa ngẫu nhiên. Máy giữ khóa 7 ngày kể từ lần chơi cuối, server chỉ giữ dạng băm.
+- **Khóa ghế:** máy tự tạo một khóa ngẫu nhiên và gửi kèm lúc vào ghế. Máy giữ khóa 7 ngày kể từ lần chơi cuối, server chỉ giữ dạng băm.
 
 | Tình huống | Xử lý |
 |---|---|
@@ -487,7 +487,7 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 - Sai `gameId` thì từ chối. Sai `stepId` thì cũng từ chối, nên lệnh cứu tới muộn không rơi vào lượt treo sau. Mã của bước vừa hết giờ còn dùng được tới mốc đóng nhận.
 - Riêng `chat` gửi từ bước trước vẫn nhận nếu cùng vòng và lúc nhận người đó còn quyền viết ở kênh ấy.
 - `id` của lệnh, lựa chọn và phản hồi riêng được lưu trong cùng một giao dịch, theo khóa `(gameId, ghế, id)`.
-- Thứ tự kiểm tra: xác thực ghế của kết nối, kiểm tra `gameId`, tìm phản hồi đã lưu theo khóa trên, rồi mới kiểm tra `stepId` và mốc đóng nhận. Có phản hồi đã lưu thì gửi lại đúng phản hồi đó và không xử lý lần nữa, kể cả khi bước đã đóng hoặc server vừa khởi động lại. Ghế khác gửi cùng `id` thì không nhận được phản hồi này.
+- Thứ tự kiểm tra: xác thực ghế của kết nối, tìm phản hồi đã lưu theo khóa trên, rồi mới kiểm tra `gameId`, `stepId` và mốc đóng nhận. Có phản hồi đã lưu thì gửi lại đúng phản hồi đó và không xử lý lần nữa, kể cả khi bước đã đóng hoặc server vừa khởi động lại. Ghế khác gửi cùng `id` thì không nhận được phản hồi này.
 
 | Máy gửi | Nội dung |
 |---|---|
