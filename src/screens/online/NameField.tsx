@@ -19,7 +19,7 @@ export function NameField({ name, onChange, takenNames }: {
       <div className="flex gap-2">
         <input id={id} name="player-name" className="online-input w-full" autoComplete="off" spellCheck={false}
           value={name} required maxLength={NAME_MAX_LENGTH} onChange={(event) => onChange(event.target.value)} />
-        <Button tone="secondary" className="min-w-12 px-0!" aria-label={online.random_name} title={online.random_name}
+        <Button tone="secondary" className="grid min-w-12 place-items-center px-0!" aria-label={online.random_name} title={online.random_name}
           onClick={() => {
             const randomName = pickRandomName([...takenNames, name]) ?? pickRandomName(takenNames)
             if (randomName) onChange(randomName)
