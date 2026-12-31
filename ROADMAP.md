@@ -446,6 +446,7 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Phần 7 còn chạy các kịch bản chưa thử, kiểm tra thiết bị thật và phát hành. Nhánh thử có thể đẩy lên GitHub theo quyền đã cấp. Bản phát hành và tag chờ Hazel duyệt.
 - 31/12/2026: Hazel cho đưa bản online lên trang chính và dùng địa chỉ `werewolf-room.hoangtuantu893.workers.dev`. Server chạy trên Cloudflare Workers, cách đưa lên và nơi đặt địa chỉ ghi trong `design/08_infrastructure.md`, mục "Server phòng online".
 - Đã chơi trọn hai ván 6 người trên trang thử với server thật, mỗi người một trình duyệt: chat, ban đêm, bầu treo Sói, tải lại trang giữa đêm, vào lại ghế trên máy khác bằng mật khẩu. Còn điện thoại thật, 4G và APK.
+- Trang chính đã có Chơi online: chơi trọn một ván 6 người, ván một máy đã lưu từ bản trước vẫn mở được, tạo được ván một máy mới. Khi thử từ một máy, kết nối bị khựng khoảng 8 giây vài lần; lúc đó tải trang web thường cũng khựng. Cần thử lại ở mạng khác và 4G.
 
 ### Quyết định đã chốt (không hỏi lại)
 
