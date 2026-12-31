@@ -11,6 +11,7 @@ import {
   type CommandValue,
   type Entrance,
   type Hello,
+  type HistoryRequest,
   type LineCursor,
   type MemberId,
   type RejectCode,
@@ -36,9 +37,10 @@ export interface RoomClientEvents {
   onEntrance?: (entrance: Entrance) => void
   onSeat?: (seatKey: string, view: RoomView) => void
   onSeatLost?: () => void
-  onView?: (view: RoomView) => void
+  onView?: (view: RoomView, serverOffsetMs: number) => void
   onLines?: (lines: ChannelLine[]) => void
   onPresence?: (online: MemberId[]) => void
+  onActivity?: () => void
   onClosed?: (reason: ClosedReason) => void
 }
 
@@ -61,13 +63,20 @@ export class RoomClient {
   private readonly pending = new Map<string, PendingCommand>()
   private readonly seenLineIds = new Set<string>()
   private cursor: LineCursor = {}
+  private readonly lastLineAt = new Map<keyof LineCursor, number>()
   private socket: DroppableSocket | null = null
   private retryTimer: ReturnType<typeof setTimeout> | undefined
   private failedAttempts = 0
   private isGreeted = false
   private isClosed = false
   private seatKey: string | null
-  private requestedSeatKey: string | null = null
+  private requestedSeat: { id: string; key: string } | null = null
+  private helloSeatKey: string | null = null
+  private helloCursor: LineCursor = {}
+  private historyRequest: HistoryRequest | null = null
+  private historyTimer: ReturnType<typeof setTimeout> | undefined
+  private needFullHistory = false
+  private gameView: RoomView['game'] = null
   private step: StepRef | null = null
   private viewVersion = 0
 
@@ -83,6 +92,9 @@ export class RoomClient {
     this.options.events.onStatus?.(this.step ? 'reconnecting' : 'connecting')
     this.socket = new DroppableSocket(this.options.socketUrl, this.options.openSocket, {
       onOpen: () => this.sendHello(),
+      onPong: () => {
+        if (this.seatKey) this.options.events.onActivity?.()
+      },
       onMessage: (data) => this.receive(JSON.parse(data) as ServerMessage),
       onDrop: (closeCode) => this.handleDrop(closeCode),
     })
@@ -97,6 +109,8 @@ export class RoomClient {
 
   // loses the connection on purpose and stays away until wake() or the end of the pause
   drop(pauseMs: number) {
+    this.needFullHistory ||= this.historyRequest !== null
+    this.cancelHistory()
     this.socket?.abandon()
     this.socket = null
     clearTimeout(this.retryTimer)
@@ -110,10 +124,10 @@ export class RoomClient {
     const data = JSON.stringify(command)
     if (!parseClientMessage(data).message) return Promise.resolve({ ok: false, error: 'invalid' })
     if (isSeatRequest(command)) {
-      if ([...this.pending.values()].some((pending) => isSeatRequest(pending.command))) {
+      if (this.requestedSeat !== null) {
         return Promise.resolve({ ok: false, error: 'busy' })
       }
-      this.requestedSeatKey = command.seatKey
+      this.requestedSeat = { id: command.id, key: command.seatKey }
     }
     return new Promise((resolve) => {
       const timer = setTimeout(() => this.answer(command.id, { ok: false, error: 'timeout' }), COMMAND_LIFETIME_MS)
@@ -127,8 +141,10 @@ export class RoomClient {
   }
 
   private sendHello() {
-    const seatKey = this.seatKey ?? this.requestedSeatKey
-    const hello: Hello = { type: 'hello', protocol: PROTOCOL_VERSION, cursor: this.cursor, ...(seatKey && { seatKey }) }
+    const seatKey = this.seatKey ?? this.requestedSeat?.key ?? null
+    this.helloSeatKey = seatKey
+    this.helloCursor = this.needFullHistory ? {} : { ...this.cursor }
+    const hello: Hello = { type: 'hello', protocol: PROTOCOL_VERSION, cursor: this.helloCursor, ...(seatKey && { seatKey }) }
     this.socket?.send(JSON.stringify(hello))
   }
 
@@ -138,18 +154,13 @@ export class RoomClient {
       case 'entrance':
         return this.receiveEntrance(message.entrance)
       case 'welcome':
-        this.viewVersion = 0
-        this.seatKey ??= this.requestedSeatKey
-        this.requestedSeatKey = null
-        if (this.seatKey) events.onSeat?.(this.seatKey, message.view)
-        this.receiveView(message.version, message.view)
-        events.onPresence?.(message.online)
-        this.receiveLines(message.lines)
-        return this.finishGreeting()
+        return this.receiveWelcome(message)
       case 'view':
-        return this.receiveView(message.version, message.view)
+        return this.receiveView(message.version, message.view, message.serverTime)
       case 'lines':
         return this.receiveLines(message.lines)
+      case 'history':
+        return this.receiveHistory(message)
       case 'presence':
         return events.onPresence?.(message.online)
       case 'ack':
@@ -162,33 +173,104 @@ export class RoomClient {
     }
   }
 
+  private receiveWelcome({ requestId, version, serverTime, view, online, lines, more }: Extract<ServerMessage, { type: 'welcome' }>) {
+    const seatKey = requestId === undefined ? this.helloSeatKey
+      : requestId === this.requestedSeat?.id ? this.requestedSeat.key : null
+    if (!seatKey) return this.drop(0)
+    this.viewVersion = 0
+    this.seatKey = seatKey
+    this.requestedSeat = null
+    this.options.events.onSeat?.(seatKey, view)
+    const needsHistory = this.receiveView(version, view, serverTime, false)
+    this.options.events.onPresence?.(online)
+    this.receiveLines(lines, true)
+    this.finishGreeting()
+    if (needsHistory) this.requestHistory({})
+    else if (more) this.requestHistory(requestId === undefined ? this.helloCursor : {}, more)
+    else this.needFullHistory = false
+  }
+
   private receiveEntrance(entrance: Entrance) {
     this.step = { gameId: entrance.gameId, stepId: entrance.stepId }
     if (this.seatKey) {
       this.seatKey = null
       this.options.events.onSeatLost?.()
     }
+    if (this.requestedSeat && !this.pending.has(this.requestedSeat.id)) this.requestedSeat = null
     // the seat claimed next may read other channels, so its lines are asked for from the start
     this.seenLineIds.clear()
+    this.lastLineAt.clear()
     this.cursor = {}
+    this.gameView = null
     this.options.events.onEntrance?.(entrance)
     if (!this.isGreeted) this.finishGreeting()
   }
 
-  private receiveView(version: number, view: RoomView) {
-    if (version <= this.viewVersion) return
+  private receiveView(version: number, view: RoomView, serverTime: number, live = true): boolean {
+    if (version <= this.viewVersion) return false
+    const old = this.gameView
+    const reset = old !== null && view.gameId !== old.gameId
+    if (reset) {
+      this.cancelHistory()
+      this.seenLineIds.clear()
+      this.lastLineAt.clear()
+      this.cursor = {}
+    }
     this.viewVersion = version
     this.step = { gameId: view.gameId, stepId: view.stepId }
-    this.options.events.onView?.(view)
+    this.gameView = view.game
+    this.options.events.onView?.(view, Number.isFinite(serverTime) ? serverTime - Date.now() : 0)
+    const fullHistory = !!old && !!view.game && view.game.phase === 'end' && old.phase !== 'end'
+    const wasDead = old?.players.find(({ id }) => id === view.youId)?.dead === true
+    const isDead = view.game?.players.find(({ id }) => id === view.youId)?.dead === true
+    const gainedDeadHistory = view.game?.readable.includes('dead') === true &&
+      (!old?.readable.includes('dead') || (isDead && !wasDead))
+    const needsHistory = fullHistory || gainedDeadHistory
+    if (live && needsHistory) {
+      const cursor = fullHistory ? {} : { ...this.cursor, dead: undefined }
+      this.requestHistory(cursor)
+    }
+    return needsHistory
   }
 
-  private receiveLines(lines: ChannelLine[]) {
+  private receiveLines(lines: ChannelLine[], historical = false) {
     const newLines = lines.filter((line) => !this.seenLineIds.has(line.id))
-    for (const line of lines) {
+    const unmasked = historical && this.gameView?.phase === 'end' ? lines.filter((line) =>
+      this.seenLineIds.has(line.id) && line.channel === 'dead' && line.kind === 'chat' && line.author.memberId !== null) : []
+    for (const line of newLines) {
       this.seenLineIds.add(line.id)
-      this.cursor[line.channel] = line.id
+      const lastAt = this.lastLineAt.get(line.channel) ?? -1
+      if (line.at > lastAt || (line.at === lastAt && (!historical || this.cursor[line.channel] === undefined))) {
+        this.lastLineAt.set(line.channel, line.at)
+        this.cursor[line.channel] = line.id
+      }
     }
-    if (newLines.length > 0) this.options.events.onLines?.(newLines)
+    if (newLines.length > 0 || unmasked.length > 0) this.options.events.onLines?.([...newLines, ...unmasked])
+  }
+
+  private requestHistory(cursor: LineCursor, after?: string) {
+    if (!this.step || !this.isGreeted) return
+    this.cancelHistory()
+    this.historyRequest = { type: 'history', id: createRandomHex(16), gameId: this.step.gameId, cursor: { ...cursor }, after }
+    this.socket?.send(JSON.stringify(this.historyRequest))
+  }
+
+  private receiveHistory({ id, gameId, lines, more, retryAfterMs }: Extract<ServerMessage, { type: 'history' }>) {
+    const request = this.historyRequest
+    if (!request || request.id !== id || gameId !== this.step?.gameId) return
+    this.receiveLines(lines, true)
+    if (!more && retryAfterMs === undefined) {
+      this.needFullHistory = false
+      return this.cancelHistory()
+    }
+    this.historyTimer = setTimeout(() => {
+      if (this.historyRequest === request) this.requestHistory(request.cursor ?? {}, more ?? request.after)
+    }, Math.max(150, retryAfterMs ?? 0))
+  }
+
+  private cancelHistory() {
+    clearTimeout(this.historyTimer)
+    this.historyRequest = null
   }
 
   // the answers of commands sent before a lost connection may be lost too, so they are asked for again
@@ -212,11 +294,16 @@ export class RoomClient {
     if (!pending) return
     clearTimeout(pending.timer)
     this.pending.delete(id)
-    if (isSeatRequest(pending.command) && !result.ok && result.error !== 'timeout') this.requestedSeatKey = null
+    if (this.requestedSeat?.id === id && !result.ok) {
+      if (result.error === 'timeout') this.drop(0)
+      else this.requestedSeat = null
+    }
     pending.resolve(hasLeft ? { ok: true } : result)
   }
 
   private handleDrop(closeCode: number) {
+    this.needFullHistory ||= this.historyRequest !== null
+    this.cancelHistory()
     this.socket = null
     this.isGreeted = false
     const reason = getCloseReason(closeCode)

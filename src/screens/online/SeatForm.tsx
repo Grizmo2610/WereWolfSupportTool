@@ -35,7 +35,9 @@ export function SeatForm({ entrance, connected }: { entrance: Entrance; connecte
     setBusy(true)
     const store = useRoomStore.getState()
     const credentials = { name, password, ...(taken && resetting && { resetCode }) }
-    const result = await (taken ? store.claimSeat(credentials) : store.join({ ...credentials, avatar }))
+    const result = await (taken ? store.claimSeat(credentials) : store.join({
+      ...credentials, avatar, as: entrance.phase === 'lobby' ? 'player' : 'spectator',
+    }))
     setBusy(false)
     if (!result.ok && result.error === 'name_taken') setRejectedName(nameKey)
   }
@@ -43,6 +45,7 @@ export function SeatForm({ entrance, connected }: { entrance: Entrance; connecte
   return (
     <form className="online-panel mx-auto grid max-w-lg gap-4" onSubmit={(event) => void submit(event)}>
       <p className="text-sm text-text-2">{online.room_code} <strong className="ml-1 text-base text-primary" translate="no">{entrance.code}</strong></p>
+      {!taken && entrance.phase !== 'lobby' && <p className="text-sm text-text-2">Ván đang diễn ra. Bạn có thể vào xem và tham gia ván sau.</p>}
       <NameField name={name} onChange={changeName} takenNames={entrance.takenNames} />
       {taken && (
         <div className="rounded-xl border border-warning/40 bg-surface-2 p-3 text-sm">
@@ -82,7 +85,7 @@ export function SeatForm({ entrance, connected }: { entrance: Entrance; connecte
       {!connected && <p role="status" className="text-sm text-warning">{online.reconnecting}</p>}
       <OnlineError />
       <Button type="submit" disabled={busy || !connected || !nameKey || password.length < PASSWORD_MIN_LENGTH || (taken && resetting && resetCode.length !== 6)}>
-        {taken ? (resetting ? online.reset_and_claim : online.claim_seat) : online.join_room}
+        {taken ? (resetting ? online.reset_and_claim : online.claim_seat) : entrance.phase === 'lobby' ? online.join_room : 'Vào xem'}
       </Button>
     </form>
   )

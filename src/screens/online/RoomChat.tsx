@@ -1,24 +1,33 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
 import { playNewMessage } from '../../audio/cues.ts'
 import { Button } from '../../components/Button.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { CHAT_MAX_LENGTH, type RoomEvent } from '../../online/protocol.ts'
+import { CHAT_MAX_LENGTH, type ChannelId, type RoomEvent } from '../../online/protocol.ts'
 import { useRoomStore } from '../../online/roomStore.ts'
 import { OnlineError } from './OnlineError.tsx'
+import { gameLineText } from './gameLineText.ts'
 import { focusSection } from './roomLocation.ts'
 import { useChatKeyboard } from './useChatKeyboard.ts'
 
 const BOTTOM_TOLERANCE_PX = 16
+const VISIBLE_PAGE = 100
 const timeFormat = new Intl.DateTimeFormat('vi', { hour: '2-digit', minute: '2-digit' })
 
-export function RoomChat({ youId, connected }: { youId: string; connected: boolean }) {
+export function RoomChat({ youId, connected, channel = 'public', writable = true, title }: {
+  youId: string; connected: boolean; channel?: ChannelId; writable?: boolean; title?: string
+}) {
   const { online } = uiText
-  const lines = useRoomStore((store) => store.lines)
+  const allLines = useRoomStore((store) => store.lines)
+  const members = useRoomStore((store) => store.room?.members)
+  const lines = useMemo(() => allLines.filter((line) => line.channel === channel), [allLines, channel])
+  const name = (id: string) => members?.find((member) => member.id === id)?.name ?? 'Người chơi'
   const history = useRef<HTMLOListElement>(null)
   const composer = useRef<HTMLFormElement>(null)
   const atBottom = useRef(true)
+  const anchor = useRef<{ top: number; height: number } | null>(null)
+  const [visible, setVisible] = useState(VISIBLE_PAGE)
   const [seenCount, setSeenCount] = useState(lines.length)
   const [readingLatest, setReadingLatest] = useState(true)
   const [draft, setDraft] = useState('')
@@ -29,13 +38,17 @@ export function RoomChat({ youId, connected }: { youId: string; connected: boole
 
   useLayoutEffect(() => {
     const log = history.current
-    if (log && atBottom.current) log.scrollTop = log.scrollHeight
-  }, [lines])
+    if (!log) return
+    if (anchor.current) {
+      log.scrollTop = log.scrollHeight - anchor.current.height + anchor.current.top
+      anchor.current = null
+    } else if (atBottom.current) log.scrollTop = log.scrollHeight
+  }, [lines, visible])
 
   useEffect(() => useRoomStore.subscribe((current, previous) => {
     const newMessages = current.lines.slice(previous.lines.length)
-    if (newMessages.some((line) => line.kind === 'chat' && line.author.memberId !== youId)) void playNewMessage()
-  }), [youId])
+    if (newMessages.some((line) => line.channel === channel && line.kind === 'chat' && line.author.memberId !== youId)) void playNewMessage()
+  }), [channel, youId])
 
   function updateScroll() {
     const log = history.current
@@ -56,12 +69,19 @@ export function RoomChat({ youId, connected }: { youId: string; connected: boole
     log?.focus({ preventScroll: true })
   }
 
+  function showOlder() {
+    const log = history.current
+    if (log) anchor.current = { top: log.scrollTop, height: log.scrollHeight }
+    atBottom.current = false
+    setVisible((count) => count + VISIBLE_PAGE)
+  }
+
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const message = draft.trim()
-    if (!message || !connected || sending) return
+    if (!message || !connected || !writable || sending) return
     setSending(true)
-    const result = await useRoomStore.getState().sendChat(message)
+    const result = await useRoomStore.getState().sendChat(message, channel)
     setSending(false)
     if (result.ok) setDraft((current) => current === draft ? '' : current)
   }
@@ -69,14 +89,19 @@ export function RoomChat({ youId, connected }: { youId: string; connected: boole
   return (
     <section className="online-panel online-chat" aria-labelledby="online-chat">
       <header className="flex flex-wrap items-center justify-between gap-x-3">
-        <h2 id="online-chat" tabIndex={-1} className="font-display text-xl font-bold">{online.chat}</h2>
+        <h2 id="online-chat" tabIndex={-1} className="font-display text-xl font-bold">{title ?? online.chat}</h2>
         <Button tone="secondary" className="lg:hidden" onClick={() => focusSection('online-players')}>{online.go_to_players}</Button>
       </header>
+      {lines.length > visible && <Button tone="secondary" onClick={showOlder}>Xem thêm tin cũ</Button>}
       <div className="relative">
-        <ol ref={history} onScroll={updateScroll} tabIndex={0} role="log" aria-label={online.chat}
+        <ol ref={history} onScroll={updateScroll} tabIndex={0} role="log" aria-label={title ?? online.chat}
           className="online-chat-log grid content-start gap-2 overflow-y-auto rounded-xl border border-line bg-night/60 p-3">
-          {lines.filter((line) => line.channel === 'public').map((line) => {
+          {lines.slice(-visible).map((line) => {
             if (line.kind === 'event') return <li key={line.id} className="text-sm text-text-2 wrap-anywhere">{eventText(line.event)}</li>
+            if (line.kind === 'game') {
+              const text = gameLineText(line.event, name)
+              return text && <li key={line.id} className="text-sm text-text-2 wrap-anywhere">{text}</li>
+            }
             const own = line.author.memberId === youId
             return (
               <li key={line.id} className={`min-w-0 rounded-lg border px-3 py-2 ${own ? 'ml-4 border-primary/35 bg-primary/10' : 'mr-4 border-line bg-surface-2'}`}>
@@ -94,7 +119,7 @@ export function RoomChat({ youId, connected }: { youId: string; connected: boole
           <Button tone="secondary" className="absolute right-2 bottom-2 bg-surface-2!" onClick={showLatest}>{online.unread}</Button>
         )}
       </div>
-      <form ref={composer} className="grid gap-2" onSubmit={(event) => void send(event)}>
+      {writable && <form ref={composer} className="grid gap-2" onSubmit={(event) => void send(event)}>
         <label htmlFor={inputId} className="text-sm font-semibold">{online.chat_message}</label>
         <div className="flex items-start gap-2">
           <input id={inputId} name="chat-message" autoComplete="off" enterKeyHint="send"
@@ -103,7 +128,7 @@ export function RoomChat({ youId, connected }: { youId: string; connected: boole
         </div>
         <p className="text-right text-sm tabular-nums text-text-2">{draftLength}/{CHAT_MAX_LENGTH}</p>
         <OnlineError />
-      </form>
+      </form>}
     </section>
   )
 }

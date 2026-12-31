@@ -11,8 +11,9 @@ import { ProfileForm } from './ProfileForm.tsx'
 import { RoomAdmin, RoomSeatOrder } from './RoomAdmin.tsx'
 import { RoomChat } from './RoomChat.tsx'
 import { RoomInvite } from './RoomInvite.tsx'
+import { RoomSettingsForm } from './RoomSettingsForm.tsx'
 
-type RoomPanel = { kind: 'profile' | 'order' | 'leave' } | { kind: 'member'; id: string }
+type RoomPanel = { kind: 'profile' | 'order' | 'leave' | 'settings' } | { kind: 'member'; id: string }
 
 export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: boolean }) {
   const { online } = uiText
@@ -57,9 +58,10 @@ export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: 
           {isHost && (
             <div className="grid gap-2 border-t border-line pt-3">
               <h2 className="font-display text-lg font-bold">{online.settings}</h2>
-              <p className="text-sm text-text-2">{online.settings_pending}</p>
-              <Button disabled aria-describedby="online-start-note">{online.start}</Button>
-              <p id="online-start-note" className="text-sm text-text-2">{online.start_unavailable}</p>
+              <Button tone="secondary" disabled={!canChangeLobby} onClick={() => show({ kind: 'settings' })}>Chọn vai, luật và thời gian</Button>
+              <Button disabled={!connected || playerCount < 4} onClick={() => void useRoomStore.getState().startGame()}>{online.start}</Button>
+              {playerCount < 4 && <p className="text-sm text-text-2">Cần ít nhất 4 người chơi.</p>}
+              <OnlineError />
             </div>
           )}
         </section>
@@ -73,6 +75,11 @@ export function WaitingRoom({ room, connected }: { room: OnlineRoom; connected: 
       {panel?.kind === 'order' && (
         <OnlineDialog title={online.sort_seats} onClose={() => setPanel(undefined)}>
           {(close) => <RoomSeatOrder members={sorted} onDone={close} />}
+        </OnlineDialog>
+      )}
+      {panel?.kind === 'settings' && (
+        <OnlineDialog title={online.settings} onClose={() => setPanel(undefined)}>
+          {(close) => <RoomSettingsForm room={room} playerCount={playerCount} connected={canChangeLobby} onDone={close} />}
         </OnlineDialog>
       )}
       {panel?.kind === 'member' && (

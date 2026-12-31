@@ -1,4 +1,6 @@
-export const PROTOCOL_VERSION = 1
+import type { ClientView, GameHostCommand, LineBody as GameLineBody, OnlinePhase, PlayerAction } from '../core/online/types.ts'
+
+export const PROTOCOL_VERSION = 2
 
 export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 export const ROOM_CODE_LENGTH = 6
@@ -27,8 +29,7 @@ export type RoomSettings = { [key: string]: JsonValue }
 export type MemberId = string
 export type MemberKind = 'player' | 'spectator'
 
-// part 2 adds the phases of a running game; `error` waits for the host to retry a step that could not be saved
-export type RoomPhase = 'lobby' | 'error'
+export type RoomPhase = 'lobby' | OnlinePhase
 
 export type ChannelId = 'public' | 'pack' | 'dead' | `private:${string}` | `role:${string}`
 
@@ -60,6 +61,7 @@ export interface RoomView extends StepRef {
   youId: MemberId
   members: RoomMember[]
   settings: RoomSettings
+  game: ClientView | null
 }
 
 // what someone who has the code but no seat may know
@@ -89,6 +91,7 @@ export type RoomEvent =
 export type LineBody =
   | { kind: 'chat'; author: LineAuthor; text: string }
   | { kind: 'event'; event: RoomEvent }
+  | { kind: 'game'; event: Exclude<GameLineBody, { kind: 'chat' }> }
 
 export type ChannelLine = { id: string; channel: ChannelId; at: number } & LineBody
 
@@ -99,15 +102,15 @@ export type HostCommand =
   | { name: 'set_settings'; settings: RoomSettings }
   | { name: 'set_seat_order'; order: MemberId[] }
   | { name: 'transfer_host' | 'allow_password_reset' | 'remove_member'; memberId: MemberId }
-  | { name: 'start' | 'retry_save' }
+  | { name: 'start' | 'return_to_lobby' | GameHostCommand }
 
-// parts 2 to 5 add submit, vote, shoot, pardon and relic here, and their rules in parseMessage.ts
 export type CommandBody =
   | { type: 'join'; as: MemberKind; name: string; password: string; avatar: number; seatKey: string }
   | { type: 'claim_seat'; name: string; password: string; seatKey: string; resetCode?: string }
   | { type: 'set_profile'; name: string; avatar: number }
   | { type: 'host'; command: HostCommand }
   | { type: 'chat'; channel: ChannelId; text: string }
+  | { type: 'play'; action: Exclude<PlayerAction, { type: 'chat' }> }
   | { type: 'leave' }
 
 export type SeatCommandBody = Exclude<CommandBody, { type: 'join' | 'claim_seat' }>
@@ -121,7 +124,15 @@ export interface Hello {
   cursor?: LineCursor
 }
 
-export type ClientMessage = Hello | ClientCommand
+export interface HistoryRequest {
+  type: 'history'
+  id: string
+  gameId: string
+  after?: string
+  cursor?: LineCursor
+}
+
+export type ClientMessage = Hello | HistoryRequest | ClientCommand
 
 export type RejectCode =
   | 'invalid'
@@ -143,11 +154,14 @@ export type RejectCode =
   | 'seat_order_outdated'
   | 'unknown_member'
   | 'too_few_players'
+  | 'too_late'
+  | 'locked'
 
 // private to the sender of the command
 export interface CommandValue {
   // lets the owner of a seat set a new password; the host passes it on
   resetCode?: string
+  answer?: Exclude<GameLineBody, { kind: 'chat' }>
 }
 
 export type CommandReply =
@@ -158,8 +172,9 @@ export type ServerMessage =
   | CommandReply
   | { type: 'entrance'; entrance: Entrance }
   // version counts the views of this connection only, so it says nothing about other people
-  | { type: 'welcome'; version: number; view: RoomView; online: MemberId[]; lines: ChannelLine[] }
-  | { type: 'view'; version: number; view: RoomView }
+  | { type: 'welcome'; requestId?: string; version: number; serverTime: number; view: RoomView; online: MemberId[]; lines: ChannelLine[]; more?: string }
+  | { type: 'history'; id: string; gameId: string; lines: ChannelLine[]; more?: string; retryAfterMs?: number }
+  | { type: 'view'; version: number; serverTime: number; view: RoomView }
   | { type: 'lines'; lines: ChannelLine[] }
   | { type: 'presence'; online: MemberId[] }
   | { type: 'replaced' }

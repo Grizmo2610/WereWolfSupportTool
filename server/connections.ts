@@ -1,4 +1,5 @@
-import { CLOSE_CODES, PING, PONG, type CloseReason, type MemberId, type ServerMessage } from '../src/online/protocol.ts'
+import { CLOSE_CODES, PING, PONG, type CloseReason, type Entrance, type MemberId, type RoomView, type ServerMessage } from '../src/online/protocol.ts'
+import { fingerprintView } from './secrets.ts'
 
 const GREETING_MS = 30_000
 
@@ -11,6 +12,8 @@ export interface Connection {
   label: string | null
   openedAt: number
   viewVersion: number
+  lastView?: string
+  lastEntrance?: string
   badMessages: number
 }
 
@@ -42,10 +45,14 @@ export class Connections {
     socket.serializeAttachment(connection)
   }
 
-  nextViewVersion(socket: WebSocket): number {
+  nextViewVersion(socket: WebSocket, view: RoomView, force: true): number
+  nextViewVersion(socket: WebSocket, view: RoomView): number | null
+  nextViewVersion(socket: WebSocket, view: RoomView, force = false): number | null {
     const connection = this.get(socket)
+    const lastView = fingerprintView(JSON.stringify(view))
+    if (!force && lastView === connection.lastView) return null
     const viewVersion = connection.viewVersion + 1
-    this.update(socket, { ...connection, viewVersion })
+    this.update(socket, { ...connection, viewVersion, lastView })
     return viewVersion
   }
 
@@ -65,6 +72,14 @@ export class Connections {
     }
   }
 
+  sendEntrance(socket: WebSocket, entrance: Entrance) {
+    const connection = this.get(socket)
+    const lastEntrance = fingerprintView(JSON.stringify(entrance))
+    if (connection.lastEntrance === lastEntrance) return
+    this.update(socket, { ...connection, lastEntrance })
+    this.send(socket, { type: 'entrance', entrance })
+  }
+
   close(socket: WebSocket, reason: CloseReason) {
     this.forget(socket)
     try {
@@ -81,12 +96,19 @@ export class Connections {
 
   // people without a seat never keep out someone who returns to one: the most crowded address gives way first
   makeRoomForGuest(maxGuests: number) {
-    const guests = this.list().filter((socket) => this.get(socket).memberId === null)
+    const guests = this.list().filter((socket) => {
+      const connection = this.get(socket)
+      return connection.isGreeted && connection.memberId === null
+    })
     if (guests.length < maxGuests) return
     const byAddress = Map.groupBy(guests, (socket) => this.get(socket).address)
     const crowd = [...byAddress.values()].reduce((largest, group) => (group.length > largest.length ? group : largest), [])
     const oldest = crowd.reduce((first, socket) => (this.get(socket).openedAt < this.get(first).openedAt ? socket : first))
     this.close(oldest, 'room_busy')
+  }
+
+  countPendingGreetings(): number {
+    return this.list().filter((socket) => !this.get(socket).isGreeted).length
   }
 
   // a phone that lost its network never says goodbye, only its pings stop

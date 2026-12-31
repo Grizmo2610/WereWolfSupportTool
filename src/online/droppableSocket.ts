@@ -20,6 +20,7 @@ export type OpenSocket = (url: string) => Promise<RoomSocket>
 
 interface SocketEvents {
   onOpen: () => void
+  onPong: () => void
   onMessage: (data: string) => void
   onDrop: (closeCode: number) => void
 }
@@ -63,7 +64,8 @@ export class DroppableSocket {
     socket.addEventListener('message', ({ data }) => {
       if (this.isGone || typeof data !== 'string') return
       this.waitForNextPing()
-      if (data !== PONG) this.events.onMessage(data)
+      if (data === PONG) this.events.onPong()
+      else this.events.onMessage(data)
     })
     socket.addEventListener('close', ({ code }) => this.drop(code))
     this.waitForNextPing()

@@ -1,4 +1,7 @@
-import type { ChannelId, MemberId, MemberKind, RoomPhase } from '../src/online/protocol.ts'
+import { listReadableChannels, listReadRanges } from '../src/core/online/index.ts'
+import type { OnlineGame } from '../src/core/online/types.ts'
+import type { ChannelId, MemberId, MemberKind } from '../src/online/protocol.ts'
+import { gameViewer } from './gameHook.ts'
 
 export interface Viewer {
   id: MemberId
@@ -15,22 +18,22 @@ export interface ReadRange {
 
 export interface ChannelAccess {
   readable: ReadRange[]
-  canWrite: boolean
 }
 
-const NO_ACCESS: ChannelAccess = { readable: [], canWrite: false }
+const NO_ACCESS: ChannelAccess = { readable: [] }
 const WHOLE_CHANNEL: ReadRange = { from: 0, to: Number.MAX_SAFE_INTEGER, grantedAt: 0 }
 
-// the only place that decides who reads or writes a channel: used for chat, for log lines and for resuming.
-// Part 2 answers for a running game here from the memberships kept by src/core/online/.
-export function getChannelAccess(phase: RoomPhase, _viewer: Viewer, channel: ChannelId): ChannelAccess {
+export function getChannelAccess(game: OnlineGame | null, viewer: Viewer, channel: ChannelId): ChannelAccess {
+  if (game) return {
+    readable: listReadRanges(game, gameViewer(viewer), channel).map(({ from, to, grantedAt }) =>
+      ({ from, to: to === null ? Number.MAX_SAFE_INTEGER : to - 1, grantedAt })),
+  }
   if (channel !== 'public') return NO_ACCESS
-  return { readable: [WHOLE_CHANNEL], canWrite: phase === 'lobby' }
+  return { readable: [WHOLE_CHANNEL] }
 }
 
-// every channel this person has read or may read, so resuming looks at no other line
-export function listChannels(_phase: RoomPhase, _viewer: Viewer): ChannelId[] {
-  return ['public']
+export function listChannels(game: OnlineGame | null, viewer: Viewer): ChannelId[] {
+  return game ? listReadableChannels(game, gameViewer(viewer)) : ['public']
 }
 
 export function canReadLine(access: ChannelAccess, position: number): boolean {

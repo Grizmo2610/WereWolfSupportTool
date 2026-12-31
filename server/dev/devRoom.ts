@@ -4,9 +4,25 @@ import { SIMULATED_HEADER } from './devHeaders.ts'
 import type { DevEnv } from './index.ts'
 
 const SIMULATED_LABEL = 'Thử'
+const SAVE_FAILURES_KEY = 'dev-game-save-failures'
 const LOOPBACK_ADDRESSES: ReadonlySet<string> = new Set(['127.0.0.1', '0:0:0:0', 'unknown'])
 
 export class DevRoom extends RoomObject {
+  failNextGameSaves(count: number) {
+    this.ctx.storage.kv.put(SAVE_FAILURES_KEY, count)
+  }
+
+  protected override beforeGameSave() {
+    if ((this.ctx.storage.kv.get<number>(SAVE_FAILURES_KEY) ?? 0) > 0) {
+      throw new Error('Forced failure of a game transition')
+    }
+  }
+
+  protected override afterFailedGameSave() {
+    const remaining = this.ctx.storage.kv.get<number>(SAVE_FAILURES_KEY) ?? 0
+    if (remaining > 0) this.ctx.storage.kv.put(SAVE_FAILURES_KEY, remaining - 1)
+  }
+
   protected override getLimits(): RoomLimits {
     const { DEV_HANDOVER_MS, DEV_ROOM_LIFETIME_MS, DEV_SILENCE_MS, DEV_MAX_LINES } = this.env as DevEnv
     const normal = super.getLimits()
@@ -30,11 +46,7 @@ export class DevAddressLimiter extends AddressLimiter {
   }
 
   override async startCodeTry(): Promise<CodeTry> {
-    return this.isThisComputer() ? 'open' : super.startCodeTry()
-  }
-
-  override async finishCodeTry(isRoomFound: boolean) {
-    if (!this.isThisComputer()) await super.finishCodeTry(isRoomFound)
+    return this.isThisComputer() ? { kind: 'open', reservation: null } : super.startCodeTry()
   }
 
   private isThisComputer(): boolean {

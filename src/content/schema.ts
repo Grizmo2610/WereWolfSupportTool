@@ -22,7 +22,7 @@ export const UI_SCHEMA = {
     'retry_after', 'home', 'retake_seat', 'reset_code', 'reset_code_share', 'use_reset_code', 'new_password', 'reset_and_claim',
   ],
   online_errors: [
-    'invalid', 'too_fast', 'stale_game', 'stale_step', 'not_member', 'not_host',
+    'invalid', 'too_fast', 'stale_game', 'stale_step', 'too_late', 'locked', 'not_member', 'not_host',
     'not_allowed', 'not_available', 'already_seated', 'name_taken', 'room_full', 'spectators_full',
     'game_running', 'wrong_password', 'seat_locked', 'seat_order_outdated', 'unknown_member', 'too_few_players',
     'bad_message', 'room_not_found', 'silent', 'replaced', 'removed', 'left',

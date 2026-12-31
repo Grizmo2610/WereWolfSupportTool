@@ -535,6 +535,8 @@ online_errors:
   too_fast: "Bạn thao tác quá nhanh."
   stale_game: "Ván đã thay đổi. Hãy thử lại."
   stale_step: "Phòng đã sang bước khác. Hãy thử lại."
+  too_late: "Đã hết giờ thao tác."
+  locked: "Lựa chọn này đã được chốt."
   not_member: "Bạn chưa có chỗ trong phòng."
   not_host: "Chỉ chủ phòng mới làm được việc này."
   not_allowed: "Bạn chưa thể làm việc này."

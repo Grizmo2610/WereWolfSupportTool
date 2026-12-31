@@ -9,6 +9,7 @@ import {
   type RoomPhase,
   type RoomSettings,
 } from '../src/online/protocol.ts'
+import type { OnlineGame } from '../src/core/online/types.ts'
 import { createId, createSecret } from './secrets.ts'
 
 // deleting many lines at once keeps the next deletion far away
@@ -58,13 +59,24 @@ const SCHEMA = `
     at INTEGER NOT NULL,
     PRIMARY KEY (game_id, member_id, command_id)
   );
-  CREATE TABLE failed_tries (
+`
+
+const ADDED_TABLES = `
+  CREATE TABLE IF NOT EXISTS failed_tries (
     member_id TEXT NOT NULL,
     address TEXT NOT NULL,
     secret_kind TEXT NOT NULL,
     failed_at TEXT NOT NULL,
     locked_until INTEGER,
     PRIMARY KEY (member_id, address, secret_kind)
+  );
+  CREATE TABLE IF NOT EXISTS online_game (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    state TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS transition_receipt (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    receipt TEXT NOT NULL
   );
 `
 
@@ -106,6 +118,11 @@ export interface ReplyKey {
   commandId: string
 }
 
+export interface DeferredReceipt {
+  key: ReplyKey
+  reply: CommandReply
+}
+
 type LineRow = { position: number; id: string; channel: ChannelId; at: number; body: string }
 
 // a forgotten password must not lock out the reset code, so the two are counted apart
@@ -132,11 +149,59 @@ export class RoomDatabase {
   }
 
   exists(): boolean {
-    return this.sql.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'failed_tries'").toArray().length > 0
+    return this.sql.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'room'").toArray().length > 0
+  }
+
+  migrate() {
+    this.sql.exec(ADDED_TABLES)
+    this.sql.exec('CREATE INDEX IF NOT EXISTS lines_by_channel ON lines (channel); CREATE INDEX IF NOT EXISTS lines_by_id ON lines (id)')
+    const columns = this.sql.exec<{ name: string }>('PRAGMA table_info(members)').toArray().map(({ name }) => name)
+    if (!columns.includes('reset_code')) {
+      this.sql.exec('ALTER TABLE members ADD COLUMN reset_code TEXT')
+      this.sql.exec('UPDATE members SET reset_until = NULL')
+    }
+  }
+
+  getGame(): OnlineGame | null {
+    const row = this.sql.exec<{ state: string }>('SELECT state FROM online_game WHERE singleton = 1').toArray()[0]
+    return row ? JSON.parse(row.state) as OnlineGame : null
+  }
+
+  saveGame(game: OnlineGame) {
+    this.sql.exec('INSERT OR REPLACE INTO online_game (singleton, state) VALUES (1, ?)', JSON.stringify(game))
+    this.sql.exec('UPDATE room SET phase = ?, game_id = ?, step_id = ?', game.phase, game.gameId, game.stepId)
+  }
+
+  returnToLobby() {
+    this.sql.exec('DELETE FROM online_game; DELETE FROM transition_receipt; DELETE FROM lines')
+    this.sql.exec('UPDATE room SET phase = ?, game_id = ?, step_id = ?', 'lobby', NO_GAME_ID, createId())
+  }
+
+  getDeferredReceipt(): DeferredReceipt | undefined {
+    const row = this.sql.exec<{ receipt: string }>('SELECT receipt FROM transition_receipt WHERE singleton = 1').toArray()[0]
+    return row ? JSON.parse(row.receipt) as DeferredReceipt : undefined
+  }
+
+  deferReceipt(receipt: DeferredReceipt) {
+    this.sql.exec('INSERT OR IGNORE INTO transition_receipt (singleton, receipt) VALUES (1, ?)', JSON.stringify(receipt))
+  }
+
+  settleReceipt(now: number): { memberId: MemberId; reply: CommandReply } | undefined {
+    const receipt = this.getDeferredReceipt()
+    if (!receipt) return undefined
+    this.saveReply(receipt.key, receipt.reply, now)
+    this.sql.exec('DELETE FROM transition_receipt')
+    return { memberId: receipt.key.memberId, reply: receipt.reply }
+  }
+
+  nextLinePosition(): number {
+    const row = this.sql.exec<{ seq: number }>("SELECT seq FROM sqlite_sequence WHERE name = 'lines'").toArray()[0]
+    return (row?.seq ?? 0) + 1
   }
 
   create(code: string, now: number) {
     this.sql.exec(SCHEMA)
+    this.sql.exec(ADDED_TABLES)
     this.sql.exec(
       'INSERT INTO room (code, secret, phase, game_id, step_id, settings, last_action_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
       code, createSecret(), 'lobby', NO_GAME_ID, createId(), '{}', now,
@@ -195,8 +260,19 @@ export class RoomDatabase {
     this.sql.exec("DELETE FROM failed_tries WHERE member_id = ? AND secret_kind = 'reset_code'", memberId)
   }
 
+  clearPasswordReset(memberId: MemberId) {
+    this.sql.exec('UPDATE members SET reset_code = NULL, reset_until = NULL WHERE id = ?', memberId)
+  }
+
   setSeats(order: readonly MemberId[]) {
     order.forEach((id, seat) => this.sql.exec('UPDATE members SET seat = ? WHERE id = ? AND seat IS NOT ?', seat, id, seat))
+  }
+
+  promoteSpectators(capacity: number) {
+    const members = this.getMembers()
+    const count = members.filter(({ kind }) => kind === 'player').length
+    const spectators = members.filter(({ kind }) => kind === 'spectator').slice(0, capacity - count)
+    spectators.forEach(({ id }, index) => this.sql.exec("UPDATE members SET kind = 'player', seat = ? WHERE id = ?", count + index, id))
   }
 
   removeMember(memberId: MemberId) {
@@ -216,10 +292,10 @@ export class RoomDatabase {
     return { position, line: { id, channel, at, ...body } }
   }
 
-  getLines(channel: ChannelId, from: number, to: number): StoredLine[] {
+  getLines(channel: ChannelId, from: number, to: number, limit: number): StoredLine[] {
     return this.sql
       .exec<LineRow>(
-        'SELECT * FROM lines WHERE channel = ? AND position BETWEEN ? AND ? ORDER BY position', channel, from, to,
+        'SELECT * FROM lines WHERE channel = ? AND position BETWEEN ? AND ? ORDER BY position LIMIT ?', channel, from, to, limit,
       )
       .toArray()
       .map(({ position, id, at, body }) => ({
@@ -233,6 +309,10 @@ export class RoomDatabase {
       .exec<{ position: number }>('SELECT position FROM lines WHERE id = ? AND channel = ?', id, channel)
       .toArray()[0]
     return row?.position ?? null
+  }
+
+  findLineReference(id: string): Pick<LineRow, 'channel' | 'position'> | undefined {
+    return this.sql.exec<Pick<LineRow, 'channel' | 'position'>>('SELECT channel, position FROM lines WHERE id = ?', id).toArray()[0]
   }
 
   getReply({ gameId, memberId, commandId }: ReplyKey): CommandReply | null {

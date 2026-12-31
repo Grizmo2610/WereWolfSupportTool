@@ -1,14 +1,14 @@
 import {
-  MIN_ROOM_PLAYERS,
+  MAX_ROOM_PLAYERS,
   type HostCommand,
   type MemberId,
   type RoomSettings,
   type SeatCommandBody,
   type StepRef,
 } from '../src/online/protocol.ts'
-import { getChannelAccess } from './channels.ts'
+import { cleanChatText } from '../src/online/parseMessage.ts'
 import { getNameKey } from './doorCommands.ts'
-import { retryFailedSave, startGame } from './gameHook.ts'
+import { runGameInput, startGame } from './gameHook.ts'
 import { findNextHost, giveHostTo } from './host.ts'
 import { logPublic, rejectWith, type Outcome, type RoomContext } from './outcome.ts'
 import type { MemberRow } from './roomDatabase.ts'
@@ -20,11 +20,17 @@ export function runSeatCommand(context: RoomContext, member: MemberRow, command:
   const { room } = context
   if (command.type === 'leave') return leaveRoom(context, member)
   if (command.gameId !== room.game_id) return rejectWith('stale_game')
-  // a chat line typed just before a new step still counts when its channel is open
-  if (command.type === 'chat') return sendChat(context, member, command)
+  if (command.type === 'chat' || command.type === 'play') {
+    if (context.game && member.kind === 'player') {
+      const action = command.type === 'play' ? command.action : { type: 'chat', channel: command.channel, text: command.text } as const
+      return runGameInput(context, { type: 'player', gameId: command.gameId, stepId: command.stepId, playerId: member.id, action })
+    }
+    if (command.type === 'chat') return sendChat(context, member, command)
+    return rejectWith('not_allowed')
+  }
   if (command.stepId !== room.step_id) return rejectWith('stale_step')
   if (command.type === 'set_profile') return setProfile(context, member, command)
-  return room.host_id === member.id ? runHostCommand(context, member, command.command) : rejectWith('not_host')
+  return room.host_id === member.id ? runHostCommand(context, member, command.command, command) : rejectWith('not_host')
 }
 
 function sendChat(
@@ -32,9 +38,11 @@ function sendChat(
   member: MemberRow,
   { channel, text }: Extract<SeatCommandBody, { type: 'chat' }>,
 ): Outcome {
-  if (!getChannelAccess(room.phase, member, channel).canWrite) return rejectWith('not_allowed')
+  if (channel !== 'public' || (room.phase !== 'lobby' && room.phase !== 'end')) return rejectWith('not_allowed')
+  const clean = cleanChatText(text)
+  if (clean === null) return rejectWith('invalid')
   const author = { memberId: member.id, name: member.name, avatar: member.avatar }
-  return { lines: [db.addLine(channel, { kind: 'chat', author, text }, now)], changesView: false }
+  return { lines: [db.addLine(channel, { kind: 'chat', author, text: clean }, now)], changesView: false }
 }
 
 function setProfile(
@@ -56,7 +64,7 @@ function leaveRoom(context: RoomContext, member: MemberRow): Outcome {
   const { db, room, members, online } = context
   const removed = { memberId: member.id, reason: 'left' } as const
   // during a game the seat stays and counts as a lost connection
-  if (room.phase !== 'lobby') return { removed, lines: [], changesView: false }
+  if (room.phase !== 'lobby' && room.phase !== 'end') return { removed, lines: [], changesView: false }
 
   freeSeat(context, member)
   const lines = [logPublic(context, { code: 'member_left', name: member.name, kind: member.kind })]
@@ -68,16 +76,26 @@ function leaveRoom(context: RoomContext, member: MemberRow): Outcome {
   return { removed, lines, changesView: true }
 }
 
-function runHostCommand(context: RoomContext, host: MemberRow, command: HostCommand): Outcome {
+function runHostCommand(context: RoomContext, host: MemberRow, command: HostCommand, { gameId, stepId }: StepRef): Outcome {
   switch (command.name) {
     case 'set_settings':
       return setSettings(context, command.settings)
     case 'set_seat_order':
       return setSeatOrder(context, command.order)
     case 'start':
-      return start(context)
+      return startGame(context)
+    case 'return_to_lobby':
+      if (context.room.phase !== 'end') return rejectWith('not_allowed')
+      context.db.promoteSpectators(MAX_ROOM_PLAYERS)
+      context.db.returnToLobby()
+      return { lines: [], changesView: true }
+    case 'add_time':
+    case 'open_vote':
+    case 'pause':
+    case 'resume':
+    case 'cancel':
     case 'retry_save':
-      return retrySave(context)
+      return runGameInput(context, { type: 'host', gameId, stepId, command: command.name })
     default:
       return runMemberCommand(context, host, command.name, command.memberId)
   }
@@ -102,7 +120,7 @@ function runMemberCommand(
     if (target.kind !== 'player') return rejectWith('not_allowed')
     return { lines: [giveHostTo(context, target)], changesView: true }
   }
-  if (context.room.phase !== 'lobby') return rejectWith('game_running')
+  if (context.room.phase !== 'lobby' && context.room.phase !== 'end') return rejectWith('game_running')
   freeSeat(context, target)
   return {
     removed: { memberId: target.id, reason: 'removed' },
@@ -124,20 +142,6 @@ function setSeatOrder({ db, room, members }: RoomContext, order: MemberId[]): Ou
   if (!isComplete) return rejectWith('seat_order_outdated')
   db.setSeats(order)
   return { lines: [], changesView: true }
-}
-
-function start({ room, members, now }: RoomContext): Outcome {
-  if (room.phase !== 'lobby') return rejectWith('game_running')
-  const players = members.filter((member) => member.kind === 'player')
-  if (players.length < MIN_ROOM_PLAYERS) return rejectWith('too_few_players')
-  const reject = startGame({ players, settings: JSON.parse(room.settings) as RoomSettings, now })
-  return reject ? rejectWith(reject) : { lines: [], changesView: true }
-}
-
-function retrySave({ room }: RoomContext): Outcome {
-  if (room.phase !== 'error') return rejectWith('not_allowed')
-  const reject = retryFailedSave()
-  return reject ? rejectWith(reject) : { lines: [], changesView: true }
 }
 
 function freeSeat({ db, members }: RoomContext, leaving: MemberRow) {

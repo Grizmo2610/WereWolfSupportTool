@@ -12,6 +12,7 @@ import { OnlineError } from './OnlineError.tsx'
 import { RoomEntry } from './RoomEntry.tsx'
 import { SeatForm } from './SeatForm.tsx'
 import { WaitingRoom } from './WaitingRoom.tsx'
+import { GameRoom } from './GameRoom.tsx'
 import { getRoomRoute, goBackFromOnline, goToRoom } from './roomLocation.ts'
 import './OnlineScreen.css'
 
@@ -32,7 +33,7 @@ export default function OnlineScreen() {
   const currentRoom = code !== null && route !== null && code === normalizeRoomCode(route)
   const lobby = currentRoom && room && status !== 'closed'
   const hasEntrance = currentRoom && entrance && status !== 'closed'
-  const title = lobby ? online.lobby : hasEntrance ? online.seat_title : online.title
+  const title = lobby ? (room.game ? 'Ván online' : online.lobby) : hasEntrance ? online.seat_title : online.title
 
   function back() {
     goBackFromOnline(route !== null)
@@ -108,7 +109,8 @@ export default function OnlineScreen() {
         </header>
         {available ? (
           route === null ? <RoomEntry creating={creating} onCreate={() => void createRoom()} /> :
-            lobby ? <WaitingRoom key={code} room={room} connected={status === 'open'} /> :
+            lobby ? (room.game ? <GameRoom key={room.gameId} room={room} game={room.game} connected={status === 'open'} />
+              : <WaitingRoom key={code} room={room} connected={status === 'open'} />) :
             hasEntrance ? <SeatForm key={code} entrance={entrance} connected={status === 'open'} /> :
             <div className="online-panel mx-auto grid max-w-lg gap-3">
               {status === 'connecting' && <p role="status">{online.connecting}</p>}

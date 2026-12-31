@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import type { GameHostCommand, PlayerAction } from '../core/online/types.ts'
 import { getRoomServer, openBrowserSocket, watchWake } from './browser.ts'
 import {
   normalizeRoomCode,
@@ -38,6 +39,7 @@ export interface OnlineMember extends RoomMember {
 
 export interface OnlineRoom extends Omit<RoomView, 'members'> {
   members: OnlineMember[]
+  serverOffsetMs: number
 }
 
 interface RoomState {
@@ -69,6 +71,8 @@ interface RoomActions {
   removeMember: (memberId: MemberId) => Promise<ActionResult>
   startGame: () => Promise<ActionResult>
   retrySave: () => Promise<ActionResult>
+  play: (action: Exclude<PlayerAction, { type: 'chat' }>) => Promise<ActionResult>
+  gameHost: (name: GameHostCommand | 'return_to_lobby') => Promise<ActionResult>
   // gives the seat back
   leaveRoom: () => Promise<ActionResult>
   // goes away but keeps the seat for later
@@ -144,9 +148,24 @@ export const useRoomStore = create<RoomState & RoomActions>((set, get) => {
           forgetSeat(code)
           update(() => ({ savedSeats: loadSavedSeats() }))
         },
-        onView: (view) => update(({ room }) => ({ room: toOnlineRoom(view, getOnlineIds(room)) })),
-        onPresence: (online) => update(({ room }) => ({ room: room && toOnlineRoom(room, online) })),
-        onLines: (lines) => update((state) => ({ lines: [...state.lines, ...lines] })),
+        onView: (view, serverOffsetMs) => update(({ room }) => ({
+          room: toOnlineRoom(view, getOnlineIds(room), serverOffsetMs),
+          ...(room?.gameId && !view.gameId && { lines: [] }),
+        })),
+        onPresence: (online) => {
+          update(({ room }) => ({ room: room && toOnlineRoom(room, online, room.serverOffsetMs) }))
+        },
+        onActivity: () => {
+          if (client === newClient) touchSeat(code)
+        },
+        onLines: (lines) => {
+          if (client === newClient) touchSeat(code)
+          update((state) => {
+            const combined = new Map(state.lines.map((line) => [line.id, line]))
+            lines.forEach((line) => combined.set(line.id, line))
+            return { lines: [...combined.values()].sort((a, b) => a.at - b.at) }
+          })
+        },
         onClosed: (reason) => {
           if (reason === 'left' || reason === 'removed' || reason === 'room_not_found') forgetSeat(code)
           // a network that comes back is still worth listening for
@@ -194,6 +213,8 @@ export const useRoomStore = create<RoomState & RoomActions>((set, get) => {
     removeMember: (memberId) => sendHost({ name: 'remove_member', memberId }),
     startGame: () => sendHost({ name: 'start' }),
     retrySave: () => sendHost({ name: 'retry_save' }),
+    play: (action) => send({ type: 'play', action }),
+    gameHost: (name) => sendHost({ name }),
     leaveRoom: () => send({ type: 'leave' }),
     disconnect: () => {
       stopClient()
@@ -221,9 +242,10 @@ async function requestRoom(server: string): Promise<{ code: string } | { error: 
   }
 }
 
-function toOnlineRoom(view: Omit<RoomView, 'members'> & { members: readonly RoomMember[] }, online: readonly MemberId[]): OnlineRoom {
+function toOnlineRoom(view: Omit<RoomView, 'members'> & { members: readonly RoomMember[] }, online: readonly MemberId[], serverOffsetMs: number): OnlineRoom {
   return {
     ...view,
+    serverOffsetMs,
     members: view.members.map((member) => ({
       ...member,
       isOnline: online.includes(member.id),

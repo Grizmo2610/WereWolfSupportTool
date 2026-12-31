@@ -13,7 +13,7 @@ const MEMBER_ACTIONS = [
   { action: 'removeMember', label: 'remove_member', confirm: 'remove_confirm' },
 ] as const
 
-export function RoomAdmin({ member, onDone }: { member: OnlineMember; onDone: () => void }) {
+export function RoomAdmin({ member, onDone, canRemove = true }: { member: OnlineMember; onDone: () => void; canRemove?: boolean }) {
   const { online, common } = uiText
   const [resetCode, setResetCode] = useState<string>()
   const [selected, setSelected] = useState<(typeof MEMBER_ACTIONS)[number]>()
@@ -45,7 +45,8 @@ export function RoomAdmin({ member, onDone }: { member: OnlineMember; onDone: ()
             disabled={!canManage || busy} onClick={() => void confirm()}>{online[selected.label]}</Button>
           <Button tone="secondary" disabled={busy} onClick={() => setSelected(undefined)}>{common.cancel}</Button>
         </>
-      ) : MEMBER_ACTIONS.filter((item) => item.action !== 'transferHost' || member.kind === 'player').map((item) => {
+      ) : MEMBER_ACTIONS.filter(({ action }) =>
+        (action !== 'transferHost' || member.kind === 'player') && (action !== 'removeMember' || canRemove)).map((item) => {
         const resetPending = item.action === 'allowPasswordReset' && member.canResetPassword
         return (
           <Button key={item.action} tone="secondary" disabled={!canManage} onClick={() => setSelected(item)}>

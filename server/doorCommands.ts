@@ -5,6 +5,7 @@ import type { SecretKind, TryKey } from './roomDatabase.ts'
 import { createId, hashPassword, hashSeatKey, isRightPassword } from './secrets.ts'
 
 const MAX_FAILED_TRIES = 5
+const MAX_RESET_FAILURES = 5
 const TRY_WINDOW_MS = 10 * 60 * 1000
 const LOCK_MS = 10 * 60 * 1000
 // these characters change how a name is drawn little or not at all, so they do not make it a different name
@@ -56,10 +57,13 @@ export function claimSeat(context: RoomContext, command: ClaimCommand, visitor: 
 
   const { resetCode } = command
   const kind: SecretKind = resetCode === undefined ? 'password' : 'reset_code'
-  const isRight = () =>
-    resetCode === undefined
-      ? isRightPassword(command.password, member.password)
-      : resetCode === member.reset_code && now < (member.reset_until ?? 0)
+  if (kind === 'reset_code' && (member.reset_code === null || now >= (member.reset_until ?? 0))) return rejectWith('wrong_reset_code')
+  const isRight = () => {
+    if (resetCode === undefined) return isRightPassword(command.password, member.password)
+    if (resetCode === member.reset_code) return true
+    recordResetFailure(context, member.id)
+    return false
+  }
   const rejected = trySecret(context, { memberId: member.id, address: visitor.address, kind }, isRight)
   if (rejected) return rejected
 
@@ -71,6 +75,13 @@ export function claimSeat(context: RoomContext, command: ClaimCommand, visitor: 
     lines: [logPublic(context, { code: 'password_reset_done', name: member.name })],
     changesView: true,
   }
+}
+
+function recordResetFailure({ db, now }: RoomContext, memberId: string) {
+  const key = { memberId, address: '', kind: 'reset_code' } as const
+  const failedAt = [...db.getFailedTries(key).failedAt, now]
+  if (failedAt.length >= MAX_RESET_FAILURES) db.clearPasswordReset(memberId)
+  else db.setFailedTries(key, { failedAt, lockedUntil: null })
 }
 
 function trySecret({ db, now }: RoomContext, key: TryKey, isRight: () => boolean): Outcome | null {

@@ -20,6 +20,8 @@ type Fields = Record<string, unknown>
 type Parser<T> = (fields: Fields) => T | null
 
 const ID_PATTERN = /^[\w-]{8,64}$/
+const STEP_PATTERN = /^(?:[\w-]{8,64}|\d{1,9}\.\d{1,9})$/
+const TASK_PATTERN = /^(?:bonus:)?[a-z_]{1,40}$/
 const SEAT_KEY_PATTERN = /^[0-9a-f]{64}$/
 const RESET_CODE_PATTERN = /^\d{6}$/
 const CHANNEL_PATTERN = /^(public|pack|dead|private:[\w-]{1,64}|role:[a-z_]{1,40})$/
@@ -52,7 +54,11 @@ const COMMAND_PARSERS: { [Type in CommandBody['type']]: Parser<Extract<CommandBo
   },
   chat: ({ channel, text: rawText }) => {
     const text = cleanChatText(rawText)
-    return text && matches(channel, CHANNEL_PATTERN) ? { type: 'chat', channel: channel as ChannelId, text } : null
+    return text && typeof rawText === 'string' && matches(channel, CHANNEL_PATTERN) ? { type: 'chat', channel: channel as ChannelId, text: rawText.normalize('NFC') } : null
+  },
+  play: ({ action }) => {
+    const parsed = isFields(action) ? parseAction(action) : null
+    return parsed && { type: 'play', action: parsed }
   },
   leave: () => ({ type: 'leave' }),
 }
@@ -68,7 +74,13 @@ const HOST_PARSERS: { [Name in HostCommand['name']]: Parser<HostCommand> } = {
     matches(memberId, ID_PATTERN) ? { name: 'allow_password_reset', memberId } : null,
   remove_member: ({ memberId }) => (matches(memberId, ID_PATTERN) ? { name: 'remove_member', memberId } : null),
   start: () => ({ name: 'start' }),
+  add_time: () => ({ name: 'add_time' }),
+  open_vote: () => ({ name: 'open_vote' }),
+  pause: () => ({ name: 'pause' }),
+  resume: () => ({ name: 'resume' }),
+  cancel: () => ({ name: 'cancel' }),
   retry_save: () => ({ name: 'retry_save' }),
+  return_to_lobby: () => ({ name: 'return_to_lobby' }),
 }
 
 export type ParsedMessage = { message: ClientMessage } | { message: null; id: string | null }
@@ -77,13 +89,20 @@ export function parseClientMessage(data: string): ParsedMessage {
   const fields = data.length <= MESSAGE_MAX_LENGTH ? parseFields(data) : null
   if (!fields) return { message: null, id: null }
   if (fields.type === 'hello') return { message: parseHello(fields), id: null }
+  if (fields.type === 'history') {
+    const { id, gameId, after, cursor } = fields
+    if (!matches(id, ID_PATTERN) || !isGameId(gameId) || (after !== undefined && !matches(after, ID_PATTERN)) || (cursor !== undefined && !isCursor(cursor))) {
+      return { message: null, id: null }
+    }
+    return { message: { type: 'history', id, gameId, after, cursor } }
+  }
 
   const id = matches(fields.id, ID_PATTERN) ? fields.id : null
   const body = parseCommandBody(fields)
   if (!id || !body) return { message: null, id }
 
   const { gameId, stepId } = fields
-  if (!isGameId(gameId) || !matches(stepId, ID_PATTERN)) return { message: null, id }
+  if (!isGameId(gameId) || !matches(stepId, STEP_PATTERN)) return { message: null, id }
   return { message: { id, gameId, stepId, ...body } }
 }
 
@@ -113,6 +132,46 @@ function parseHostCommand(fields: Fields): HostCommand | null {
   const { name } = fields
   if (typeof name !== 'string' || !Object.hasOwn(HOST_PARSERS, name)) return null
   return HOST_PARSERS[name as HostCommand['name']](fields)
+}
+
+type PlayAction = Extract<CommandBody, { type: 'play' }>['action']
+type Submission = Extract<PlayAction, { type: 'submit' }>
+
+function parseAction({ type, task, choice, locked, ballot, targetId, fromId }: Fields): PlayAction | null {
+  switch (type) {
+    case 'submit': {
+      if (!matches(task, TASK_PATTERN) || typeof locked !== 'boolean') return null
+      if (choice === null) return { type, task: task as Submission['task'], choice, locked }
+      const parsed = isFields(choice) ? parseChoice(choice) : null
+      return parsed && { type, task: task as Submission['task'], choice: parsed, locked }
+    }
+    case 'vote':
+      if (!isFields(ballot)) return null
+      if (ballot.kind === 'skip') return { type, ballot: { kind: 'skip' } }
+      return ballot.kind === 'player' && matches(ballot.targetId, ID_PATTERN)
+        ? { type, ballot: { kind: 'player', targetId: ballot.targetId } }
+        : null
+    case 'shoot':
+      return matches(targetId, ID_PATTERN) ? { type, targetId } : null
+    case 'pardon':
+      return { type }
+    case 'relic':
+      return fromId === null || matches(fromId, ID_PATTERN) ? { type, fromId } : null
+    default:
+      return null
+  }
+}
+
+function parseChoice({ targetIds, save, poison, extraBite, convert, side, burn, direction }: Fields): Submission['choice'] {
+  if (!Array.isArray(targetIds) || targetIds.length > MAX_ROOM_PLAYERS || !targetIds.every((id) => matches(id, ID_PATTERN))) return null
+  if ([save, poison, extraBite].some((id) => id !== undefined && !matches(id, ID_PATTERN))) return null
+  if ((convert !== undefined && typeof convert !== 'boolean') || (burn !== undefined && typeof burn !== 'boolean')) return null
+  if (side !== undefined && side !== 'wolf' && side !== 'village') return null
+  if (direction !== undefined && direction !== 'left' && direction !== 'right') return null
+  return {
+    targetIds, convert, burn, side, direction,
+    save: save as string | undefined, poison: poison as string | undefined, extraBite: extraBite as string | undefined,
+  }
 }
 
 function parseHello({ protocol, seatKey, cursor }: Fields): ClientMessage | null {

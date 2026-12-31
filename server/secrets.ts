@@ -23,6 +23,10 @@ export function hashSeatKey(seatKey: string): string {
   return createHash('sha256').update(seatKey).digest('hex')
 }
 
+export function fingerprintView(view: string): string {
+  return createHash('sha256').update(view).digest('hex')
+}
+
 export function hashAddress(address: string, roomSecret: string): string {
   return createHmac('sha256', roomSecret).update(address).digest('hex').slice(0, 32)
 }

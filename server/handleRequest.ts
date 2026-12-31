@@ -39,15 +39,20 @@ async function openSocket(request: Request, env: Env, rawCode: string): Promise<
 
   const limiter = getLimiter(request, env)
   const codeTry = await limiter.startCodeTry()
-  if (codeTry === 'refused') return refuseSocket('too_many_attempts')
+  if (codeTry.kind === 'refused') return refuseSocket('too_many_attempts')
   const headers = new Headers(request.headers)
   headers.set(ADDRESS_HEADER, getAddress(request))
-  if (codeTry === 'seat_only') headers.set(SEAT_ONLY_HEADER, '1')
+  if (codeTry.kind === 'seat_only') headers.set(SEAT_ONLY_HEADER, '1')
   else headers.delete(SEAT_ONLY_HEADER)
-  const response = await env.ROOMS.getByName(code).fetch(new Request(request, { headers }))
-  if (codeTry === 'open') await limiter.finishCodeTry(response.status !== 404)
-  if (response.status === 101) return response
-  return refuseSocket(codeTry === 'open' ? 'room_not_found' : 'too_many_attempts')
+  let isRoomFound = false
+  try {
+    const response = await env.ROOMS.getByName(code).fetch(new Request(request, { headers }))
+    isRoomFound = response.status !== 404
+    if (response.status === 101) return response
+    return refuseSocket(codeTry.kind === 'open' ? 'room_not_found' : 'too_many_attempts')
+  } finally {
+    if (codeTry.kind === 'open') await limiter.finishCodeTry(codeTry.reservation, isRoomFound)
+  }
 }
 
 // a browser page cannot read the status of a refused upgrade, only the code of a closed socket
