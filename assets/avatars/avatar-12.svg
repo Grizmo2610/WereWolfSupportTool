@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path id="avatar-12-sky" fill="#20495b" d="M0 0H256V256H0Z"/>
+  <path id="avatar-12-mountains" fill="#315c70" d="M0 145L56 92L88 120L143 65L177 97L198 82L256 133V256H0Z"/>
+  <path id="avatar-12-foothills" fill="#244a59" d="M0 178C47 155 75 159 113 176C169 200 204 155 256 159V256H0Z"/>
+  <g id="avatar-12-subject" transform="translate(5.12 5.12) scale(0.96)">
+    <path id="avatar-12-pine" fill="#718e86" d="M171 59L194 94H183L205 124H191L213 152H178V182H168V152H145L159 125H147L165 94H155Z"/>
+    <path id="avatar-12-cottage" fill="#a58d78" d="M63 132L113 98L167 132V191H63Z"/>
+    <path id="avatar-12-cottage-side" fill="#826b60" d="M147 130L169 130V191H147Z"/>
+    <path id="avatar-12-roof" fill="#bca78d" d="M49 132L109 83C112 80 116 80 120 83L182 132L172 142L113 101L59 143Z"/>
+    <path id="avatar-12-roof-shadow" fill="#7d8990" d="M113 97L119 85L182 132L172 142Z"/>
+    <path id="avatar-12-door" fill="#525a60" d="M104 159H127V191H104Z"/>
+    <path id="avatar-12-window-light" fill="#eab475" d="M75 144H94V161H75ZM134 145H149V162H134Z"/>
+    <path id="avatar-12-window-bars" fill="#9d7b61" d="M83 144H87V161H83ZM140 145H143V162H140Z"/>
+    <path id="avatar-12-ground" fill="#8a9e93" d="M54 188C77 182 102 189 125 192C151 197 172 193 194 183C177 204 150 209 121 205C100 202 78 196 54 200Z"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path id="avatar-04-sky" fill="#4c414c" d="M0 0H256V256H0Z"/>
+  <path id="avatar-04-mountains" fill="#634e58" d="M0 145L56 92L88 120L143 65L177 97L198 82L256 133V256H0Z"/>
+  <path id="avatar-04-foothills" fill="#423947" d="M0 178C47 155 75 159 113 176C169 200 204 155 256 159V256H0Z"/>
+  <g id="avatar-04-subject" transform="translate(16.64 16.64) scale(0.87)">
+    <path id="avatar-04-frame" fill="#b38e68" d="M58 60H198V76H184V199H197V211H59V199H72V76H58ZM87 76V199H169V76Z M45 49H55L61 74H50ZM201 49H211L206 74H195Z"/>
+    <path id="avatar-04-warp" fill="#dbc8a5" d="M94 72H100V184H94ZM112 72H118V184H112ZM130 72H136V184H130ZM148 72H154V184H148ZM161 72H166V184H161Z"/>
+    <path id="avatar-04-woven" fill="#8aa5a8" d="M85 124C114 116 145 125 171 119V175C144 185 116 176 85 187Z"/>
+    <path id="avatar-04-woven-band" fill="#ccc1a4" d="M85 137C112 128 140 142 171 130V139C143 151 111 138 85 147Z"/>
+    <path id="avatar-04-shuttle" fill="#dcaa6e" d="M88 160C102 147 130 144 160 151L172 157L160 166C135 176 106 176 88 160Z"/>
+    <path id="avatar-04-shuttle-center" fill="#705664" d="M115 159C124 154 143 154 149 159C141 165 125 166 115 159Z"/>
+  </g>
+</svg>

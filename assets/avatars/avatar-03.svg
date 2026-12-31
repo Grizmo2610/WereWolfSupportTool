@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path id="avatar-03-sky" fill="#263e55" d="M0 0H256V256H0Z"/>
+  <path id="avatar-03-mountains" fill="#355873" d="M0 145L56 92L88 120L143 65L177 97L198 82L256 133V256H0Z"/>
+  <path id="avatar-03-foothills" fill="#243f54" d="M0 178C47 155 75 159 113 176C169 200 204 155 256 159V256H0Z"/>
+  <path id="avatar-03-coat" fill="#627e8a" d="M89 138C113 128 162 131 180 150C192 163 200 180 200 193C167 215 86 212 58 194C58 173 72 148 89 138Z"/>
+  <path id="avatar-03-collar" fill="#8ba2a5" d="M105 132L117 138L141 152L152 138L168 143L149 172L135 164Z"/>
+  <path id="avatar-03-neck" fill="#af7a5c" d="M111 113H148L148 138C144 150 117 149 111 140Z"/>
+  <path id="avatar-03-face" fill="#d4a17d" d="M98 82C109 61 139 56 157 72C175 89 161 121 143 131C128 139 105 126 101 111C97 99 94 90 98 82Z"/>
+  <path id="avatar-03-knit-cap" fill="#9da8a2" d="M91 87C85 67 99 52 118 46C139 40 160 52 166 70C170 82 165 89 162 93C144 86 117 88 93 99Z"/>
+  <path id="avatar-03-cap-fold" fill="#b6b9a5" d="M90 85C109 75 141 70 166 75L167 87C142 83 118 91 93 99Z"/>
+  <path id="avatar-03-fish" fill="#c2c8b6" d="M80 177C99 154 131 151 157 168L176 154L175 188L157 183C129 205 99 201 80 177Z"/>
+  <path id="avatar-03-fish-plane" fill="#829fa1" d="M80 177C106 174 136 169 157 168L176 154L175 175L156 176C128 191 102 190 80 177Z"/>
+  <path id="avatar-03-fish-eye" fill="#354e59" d="M94 175C95 170 102 170 104 175C103 179 96 181 94 175Z"/>
+  <path id="avatar-03-grip" fill="#d4a17d" d="M136 183C144 175 152 178 156 185C160 194 154 202 146 202C136 201 132 190 136 183Z"/>
+</svg>

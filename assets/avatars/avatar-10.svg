@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path id="avatar-10-sky" fill="#43525d" d="M0 0H256V256H0Z"/>
+  <path id="avatar-10-mountains" fill="#556a73" d="M0 145L56 92L88 120L143 65L177 97L198 82L256 133V256H0Z"/>
+  <path id="avatar-10-foothills" fill="#374c56" d="M0 178C47 155 75 159 113 176C169 200 204 155 256 159V256H0Z"/>
+  <g id="avatar-10-subject" transform="translate(7.68 7.68) scale(0.94)">
+    <path id="avatar-10-tail" fill="#c8bca7" d="M167 162C181 145 200 153 202 169C204 186 183 195 165 184Z"/>
+    <path id="avatar-10-body" fill="#a6937b" d="M99 113C131 99 164 118 175 147C187 176 178 196 170 202C144 214 84 210 65 198C53 185 68 151 99 113Z"/>
+    <path id="avatar-10-haunch" fill="#8f7b70" d="M129 137C151 130 169 149 170 170C173 190 152 206 131 207H94C104 198 119 198 124 187C135 167 119 149 129 137Z"/>
+    <path id="avatar-10-ears" fill="#ae9a83" d="M92 121C75 100 64 67 72 43C75 33 81 33 89 46C103 65 112 91 110 112ZM110 111C106 87 113 55 127 37C135 27 142 32 143 43C141 76 129 104 121 116Z"/>
+    <path id="avatar-10-inner-ears" fill="#d0ab97" d="M82 49C95 73 98 93 100 103L93 103C83 85 79 66 82 49ZM131 46C130 70 123 91 117 103L114 101C115 81 121 61 131 46Z"/>
+    <path id="avatar-10-head" fill="#c8b59a" d="M69 115C80 106 94 101 110 105C128 109 135 125 128 139C122 153 103 159 84 158C65 156 53 149 54 137C55 130 62 123 69 115Z"/>
+    <path id="avatar-10-eye" fill="#655d59" d="M75 129C75 123 86 122 86 128C87 134 76 135 75 129Z"/>
+    <path id="avatar-10-paw" fill="#d3bea0" d="M82 183C96 181 105 186 105 194C105 203 92 206 74 204C62 202 60 195 66 189Z"/>
+  </g>
+</svg>
