@@ -426,7 +426,7 @@ Hình: 12 avatar mẫu đã có trong app.
 Bước tiếp theo, theo thứ tự:
 
 1. Hoàn tất bản sửa 10 lỗi luật, chạy lại các phép thử (gồm so 800 ván một máy trước và sau), soát lại rồi commit.
-2. Sửa phần còn lại của server: giới hạn số lần đoán mã đặt lại mật khẩu, lưu đúng khóa khi mạng chậm, trả đúng lượt thử mã phòng, khách chưa vào không đẩy khách khác ra, chia nhỏ lịch sử chat, cập nhật khi phòng tạm không có chủ, làm mới hạn 7 ngày khi đang mở phòng.
+2. Sửa phần còn lại của server: lưu đúng khóa khi mạng chậm, trả đúng lượt thử mã phòng, khách chưa vào không đẩy khách khác ra, chia nhỏ lịch sử chat, cập nhật khi phòng tạm không có chủ, làm mới hạn 7 ngày khi đang mở phòng.
 3. Nối luật vào server, cho người chơi thử chơi trọn ván qua kết nối thật, soát lại.
 4. Làm cài đặt phòng, màn chơi và chat trong ván cho điện thoại và máy tính.
 
@@ -450,7 +450,7 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Server tự dẫn ván online, không cần quản trò. Chủ phòng cũng là người chơi, chỉnh giờ và luật.
 - Mọi người có cùng quỹ giờ ban đêm. Chỉ hết đêm khi server tính xong kết quả. Mọi người chốt sớm thì đêm kết thúc sớm, chủ phòng tắt được.
 - Xem thẻ buổi sáng đầu ván có 30 giây riêng. Chạm để xem thẻ, không phải giữ.
-- Tên đặt sau khi vào phòng, chỉ cần không trùng trong phòng. Mật khẩu đơn giản để người khác không xem được vai. Thông tin chỉ lưu trên máy người chơi, hết hạn sau 7 ngày không chơi.
+- Tên đặt sau khi vào phòng, chỉ cần không trùng trong phòng. Mật khẩu đơn giản để người khác không xem được vai. Quên mật khẩu thì vào bằng tên khác, không có chức năng đặt lại. Thông tin chỉ lưu trên máy người chơi, hết hạn sau 7 ngày không chơi.
 - Có khoảng mười avatar mẫu và thư viện tên ngẫu nhiên.
 - Nhật ký hiện trong chat: chat chung ghi việc cả làng thấy, kênh riêng ghi việc mình đã làm và kết quả.
 - Sói có chat riêng, chỉ viết được vào ban đêm. Cặp đôi, Song Sinh, Bà Ngoại và Khăn Đỏ không có chat riêng.

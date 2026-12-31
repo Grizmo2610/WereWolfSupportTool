@@ -12,9 +12,6 @@ import { runGameInput, startGame } from './gameHook.ts'
 import { findNextHost, giveHostTo } from './host.ts'
 import { logPublic, rejectWith, type Outcome, type RoomContext } from './outcome.ts'
 import type { MemberRow } from './roomDatabase.ts'
-import { createResetCode } from './secrets.ts'
-
-const PASSWORD_RESET_WINDOW_MS = 10 * 60 * 1000
 
 export function runSeatCommand(context: RoomContext, member: MemberRow, command: StepRef & SeatCommandBody): Outcome {
   const { room } = context
@@ -109,12 +106,6 @@ function runMemberCommand(
 ): Outcome {
   const target = context.members.find((member) => member.id === memberId)
   if (!target) return rejectWith('unknown_member')
-  if (name === 'allow_password_reset') {
-    const resetCode = createResetCode()
-    context.db.allowPasswordReset(target.id, resetCode, context.now + PASSWORD_RESET_WINDOW_MS)
-    const lines = [logPublic(context, { code: 'password_reset_allowed', name: target.name })]
-    return { value: { resetCode }, lines, changesView: true }
-  }
   if (target.id === host.id) return rejectWith('not_allowed')
   if (name === 'transfer_host') {
     if (target.kind !== 'player') return rejectWith('not_allowed')

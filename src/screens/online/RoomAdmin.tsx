@@ -9,13 +9,11 @@ import { OnlineError } from './OnlineError.tsx'
 
 const MEMBER_ACTIONS = [
   { action: 'transferHost', label: 'transfer_host', confirm: 'transfer_confirm' },
-  { action: 'allowPasswordReset', label: 'allow_reset', confirm: 'reset_confirm' },
   { action: 'removeMember', label: 'remove_member', confirm: 'remove_confirm' },
 ] as const
 
 export function RoomAdmin({ member, onDone, canRemove = true }: { member: OnlineMember; onDone: () => void; canRemove?: boolean }) {
   const { online, common } = uiText
-  const [resetCode, setResetCode] = useState<string>()
   const [selected, setSelected] = useState<(typeof MEMBER_ACTIONS)[number]>()
   const [busy, setBusy] = useState(false)
   const canManage = useRoomStore((store) => store.status === 'open' && store.room?.hostId === store.room?.youId)
@@ -25,20 +23,12 @@ export function RoomAdmin({ member, onDone, canRemove = true }: { member: Online
     setBusy(true)
     const result = await useRoomStore.getState()[selected.action](member.id)
     setBusy(false)
-    if (result.ok && 'resetCode' in result && result.resetCode) setResetCode(result.resetCode)
-    else if (result.ok) onDone()
+    if (result.ok) onDone()
   }
 
   return (
     <div className="grid gap-3">
-      {resetCode ? (
-        <div className="grid gap-2">
-          <label htmlFor="host-reset-code" className="font-semibold">{online.reset_code}</label>
-          <input id="host-reset-code" className="online-input font-display tracking-widest" readOnly value={resetCode}
-            onFocus={(event) => event.currentTarget.select()} />
-          <p className="text-sm text-text-2">{format(online.reset_code_share, { name: member.name })}</p>
-        </div>
-      ) : selected ? (
+      {selected ? (
         <>
           <p className="wrap-anywhere">{format(online[selected.confirm], { name: member.name })}</p>
           <Button tone={selected.action === 'removeMember' ? 'danger' : 'primary'}
@@ -46,14 +36,11 @@ export function RoomAdmin({ member, onDone, canRemove = true }: { member: Online
           <Button tone="secondary" disabled={busy} onClick={() => setSelected(undefined)}>{common.cancel}</Button>
         </>
       ) : MEMBER_ACTIONS.filter(({ action }) =>
-        (action !== 'transferHost' || member.kind === 'player') && (action !== 'removeMember' || canRemove)).map((item) => {
-        const resetPending = item.action === 'allowPasswordReset' && member.canResetPassword
-        return (
-          <Button key={item.action} tone="secondary" disabled={!canManage} onClick={() => setSelected(item)}>
-            {resetPending ? online.renew_reset_code : online[item.label]}
-          </Button>
-        )
-      })}
+        (action !== 'transferHost' || member.kind === 'player') && (action !== 'removeMember' || canRemove)).map((item) => (
+        <Button key={item.action} tone="secondary" disabled={!canManage} onClick={() => setSelected(item)}>
+          {online[item.label]}
+        </Button>
+      ))}
       <OnlineError />
     </div>
   )

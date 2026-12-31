@@ -29,7 +29,7 @@ export type OnlineError =
   | 'too_many_rooms'
   | 'server_error'
 
-export type ActionResult = { ok: true; resetCode?: string } | { ok: false; error: OnlineError; retryAfterMs?: number }
+export type ActionResult = { ok: true } | { ok: false; error: OnlineError; retryAfterMs?: number }
 
 export interface OnlineMember extends RoomMember {
   isOnline: boolean
@@ -60,14 +60,12 @@ interface RoomActions {
   createRoom: () => Promise<ActionResult>
   openRoom: (code: string) => ActionResult
   join: (profile: { name: string; password: string; avatar: number; as?: MemberKind }) => Promise<ActionResult>
-  claimSeat: (credentials: { name: string; password: string; resetCode?: string }) => Promise<ActionResult>
+  claimSeat: (credentials: { name: string; password: string }) => Promise<ActionResult>
   setProfile: (profile: { name: string; avatar: number }) => Promise<ActionResult>
   sendChat: (text: string, channel?: ChannelId) => Promise<ActionResult>
   setSettings: (settings: RoomSettings) => Promise<ActionResult>
   setSeatOrder: (order: MemberId[]) => Promise<ActionResult>
   transferHost: (memberId: MemberId) => Promise<ActionResult>
-  // resolves with `resetCode`, which only the host sees and passes on; it works once within 10 minutes
-  allowPasswordReset: (memberId: MemberId) => Promise<ActionResult>
   removeMember: (memberId: MemberId) => Promise<ActionResult>
   startGame: () => Promise<ActionResult>
   retrySave: () => Promise<ActionResult>
@@ -202,14 +200,12 @@ export const useRoomStore = create<RoomState & RoomActions>((set, get) => {
     },
     join: ({ name, password, avatar, as = 'player' }) =>
       send({ type: 'join', as, name, password, avatar, seatKey: createSeatKey() }),
-    claimSeat: ({ name, password, resetCode }) =>
-      send({ type: 'claim_seat', name, password, seatKey: createSeatKey(), ...(resetCode && { resetCode }) }),
+    claimSeat: ({ name, password }) => send({ type: 'claim_seat', name, password, seatKey: createSeatKey() }),
     setProfile: ({ name, avatar }) => send({ type: 'set_profile', name, avatar }),
     sendChat: (text, channel = 'public') => send({ type: 'chat', channel, text }),
     setSettings: (settings) => sendHost({ name: 'set_settings', settings }),
     setSeatOrder: (order) => sendHost({ name: 'set_seat_order', order }),
     transferHost: (memberId) => sendHost({ name: 'transfer_host', memberId }),
-    allowPasswordReset: (memberId) => sendHost({ name: 'allow_password_reset', memberId }),
     removeMember: (memberId) => sendHost({ name: 'remove_member', memberId }),
     startGame: () => sendHost({ name: 'start' }),
     retrySave: () => sendHost({ name: 'retry_save' }),

@@ -361,7 +361,7 @@ Không gửi cho ai trước khi hết ván: trạng thái chờ công bố, s�
 | Có phát bắn | Ai bị bắn chết |
 | Đóng phiếu | Ai bầu cho ai, có hiệu lực hay không |
 | Kết quả bỏ phiếu | Ai bị treo, ai được tha, Hoàng Tử lộ vai, hòa phiếu, hoặc không ai bị treo |
-| Việc của phòng | Đổi chủ phòng, đặt lại mật khẩu, tạm dừng, chạy tiếp |
+| Việc của phòng | Đổi chủ phòng, tạm dừng, chạy tiếp |
 
 - Tin chết ban đêm không ghi nguyên nhân, như app hiện nay. Bị treo và bị bắn thì làng thấy trực tiếp. Người chết cũng không được báo nguyên nhân của mình (mặc định).
 - Người chết theo khi có người bị treo hoặc bị bắn thì không nêu trong ngày. Sáng hôm sau mới công bố.
@@ -381,7 +381,7 @@ Không gửi cho ai trước khi hết ván: trạng thái chờ công bố, s�
 | Không có khóa, đúng tên và mật khẩu | Cấp khóa mới, hủy khóa cũ, máy cũ bị đưa ra ngoài |
 | Sai mật khẩu | Không cho biết gì về ghế. Sai 5 lần trong 10 phút thì khóa ghế đó 10 phút với địa chỉ mạng đang thử (mặc định) |
 | Cùng một khóa mở ở hai nơi | Kết nối sau được dùng, kết nối trước nhận tin đã mở ở nơi khác |
-| Quên mật khẩu | Chủ phòng cho phép đặt lại. Cả phòng thấy thông báo, khóa cũ bị hủy |
+| Quên mật khẩu | Không đặt lại được, chủ phòng cũng không mở được ghế của người khác. Người chơi vào lại bằng tên khác. Ván đang chạy thì vào làm người xem |
 | Vào khi ván đang chạy, không có ghế | Vào làm người xem. Ván sau được xếp ghế nếu còn chỗ |
 | Rời phòng khi ván đang chạy | Ghế giữ nguyên, xử lý như mất kết nối (mặc định) |
 | Mời ra khỏi phòng | Chủ phòng chỉ làm được ở Phòng chờ và Kết thúc (mặc định) |
@@ -494,7 +494,7 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 | `hello` | Phiên bản giao thức, khóa ghế nếu có, con trỏ tin nhắn của riêng người đó |
 | `join`, `claim_seat` | Tên, mật khẩu, avatar. `claim_seat` để vào lại ghế cũ |
 | `set_profile` | Đổi tên hoặc avatar ở Phòng chờ |
-| `host` | Một lệnh của chủ phòng: cài đặt, xếp chỗ, bắt đầu, thêm giờ, mở bỏ phiếu, tạm dừng, chạy tiếp, thử lưu lại (`retry_save`, chỉ ở `error`), hủy, ván mới, chuyển quyền, cho đặt lại mật khẩu, mời ra |
+| `host` | Một lệnh của chủ phòng: cài đặt, xếp chỗ, bắt đầu, thêm giờ, mở bỏ phiếu, tạm dừng, chạy tiếp, thử lưu lại (`retry_save`, chỉ ở `error`), hủy, ván mới, chuyển quyền, mời ra |
 | `submit` | `task`, lựa chọn hoặc bỏ qua, chốt hay chưa |
 | `vote` | Người được bầu hoặc Bỏ qua |
 | `shoot`, `pardon`, `relic` | Kỹ năng ban ngày |

@@ -1,4 +1,4 @@
-import { createHash, createHmac, pbkdf2Sync, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, pbkdf2Sync, randomBytes, timingSafeEqual } from 'node:crypto'
 
 import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '../src/online/protocol.ts'
 
@@ -37,10 +37,6 @@ export function createId(): string {
 
 export function createSecret(): string {
   return randomBytes(HASH_BYTES).toString('hex')
-}
-
-export function createResetCode(): string {
-  return randomInt(1_000_000).toString().padStart(6, '0')
 }
 
 export function createRoomCode(): string {

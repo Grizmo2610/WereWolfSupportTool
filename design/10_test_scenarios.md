@@ -764,7 +764,7 @@ Theo [11 - Chơi online](11_online.md) và mục "Xử lý đặc biệt khi ch�
 |---|---|---|---|
 | ON79 | An là Tiên Tri | Đêm 1 An chốt soi Dũng, ngắt mạng trước khi có dấu đã nhận, rồi nối lại | Lựa chọn được tính một lần, kết quả hiện lại đúng |
 | ON80 | Dũng là Sói | Đêm 1 Dũng mở ghế trên trình duyệt thứ hai bằng tên và mật khẩu | Máy mới thấy đủ tin của kênh Sói và lựa chọn đã gửi. Máy cũ không nhận thêm gì |
-| ON81 | An quên mật khẩu | Chủ phòng cho đặt lại, An đặt mật khẩu mới | Cả phòng thấy thông báo. Mật khẩu cũ và khóa cũ không dùng được |
+| ON81 | An quên mật khẩu, máy đã mất khóa ghế | An nhập sai mật khẩu, rồi vào bằng tên khác ở Phòng chờ. Làm lại khi ván đang chạy | App gợi ý vào bằng tên khác. Ở Phòng chờ, An có ghế mới. Khi ván đang chạy, An chỉ được xem. Không ai mở được ghế cũ của An, kể cả chủ phòng |
 | ON82 | Ván đã kết thúc | Chủ phòng bấm **Ván mới** | Giữ danh sách người, người xem được xếp ghế. Không còn vai và tin nhắn của ván cũ |
 | ON83 | Phòng không có thao tác nào | Trên server thử, đẩy giờ tới 7 ngày sau thao tác cuối | Phòng bị xóa, link cũ báo phòng không còn |
 

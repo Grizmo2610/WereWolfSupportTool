@@ -38,8 +38,6 @@ const SCHEMA = `
     label TEXT,
     password TEXT NOT NULL,
     key_hash TEXT NOT NULL,
-    reset_code TEXT,
-    reset_until INTEGER,
     joined_at INTEGER NOT NULL
   );
   CREATE TABLE lines (
@@ -65,10 +63,9 @@ const ADDED_TABLES = `
   CREATE TABLE IF NOT EXISTS failed_tries (
     member_id TEXT NOT NULL,
     address TEXT NOT NULL,
-    secret_kind TEXT NOT NULL,
     failed_at TEXT NOT NULL,
     locked_until INTEGER,
-    PRIMARY KEY (member_id, address, secret_kind)
+    PRIMARY KEY (member_id, address)
   );
   CREATE TABLE IF NOT EXISTS online_game (
     singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
@@ -102,8 +99,6 @@ export type MemberRow = {
   label: string | null
   password: string
   key_hash: string
-  reset_code: string | null
-  reset_until: number | null
   joined_at: number
 }
 
@@ -125,9 +120,6 @@ export interface DeferredReceipt {
 
 type LineRow = { position: number; id: string; channel: ChannelId; at: number; body: string }
 
-// a forgotten password must not lock out the reset code, so the two are counted apart
-export type SecretKind = 'password' | 'reset_code'
-
 export interface FailedTries {
   failedAt: number[]
   lockedUntil: number | null
@@ -136,7 +128,6 @@ export interface FailedTries {
 export interface TryKey {
   memberId: MemberId
   address: string
-  kind: SecretKind
 }
 
 export class RoomDatabase {
@@ -153,13 +144,23 @@ export class RoomDatabase {
   }
 
   migrate() {
+    this.removePasswordResets()
     this.sql.exec(ADDED_TABLES)
     this.sql.exec('CREATE INDEX IF NOT EXISTS lines_by_channel ON lines (channel); CREATE INDEX IF NOT EXISTS lines_by_id ON lines (id)')
-    const columns = this.sql.exec<{ name: string }>('PRAGMA table_info(members)').toArray().map(({ name }) => name)
-    if (!columns.includes('reset_code')) {
-      this.sql.exec('ALTER TABLE members ADD COLUMN reset_code TEXT')
-      this.sql.exec('UPDATE members SET reset_until = NULL')
-    }
+  }
+
+  // rooms made by earlier builds could hold a code that opened a seat without its password
+  private removePasswordResets() {
+    if (this.listColumns('failed_tries').includes('secret_kind')) this.sql.exec('DROP TABLE failed_tries')
+    const unused = this.listColumns('members').filter((name) => name === 'reset_code' || name === 'reset_until')
+    if (unused.length === 0) return
+    unused.forEach((name) => this.sql.exec(`ALTER TABLE members DROP COLUMN ${name}`))
+    this.sql.exec("DELETE FROM replies WHERE json_extract(reply, '$.value.resetCode') IS NOT NULL")
+    this.sql.exec("DELETE FROM lines WHERE json_extract(body, '$.event.code') IN ('password_reset_allowed', 'password_reset_done')")
+  }
+
+  private listColumns(table: 'members' | 'failed_tries'): string[] {
+    return this.sql.exec<{ name: string }>(`PRAGMA table_info(${table})`).toArray().map(({ name }) => name)
   }
 
   getGame(): OnlineGame | null {
@@ -233,7 +234,7 @@ export class RoomDatabase {
     return this.sql.exec<MemberRow>('SELECT * FROM members ORDER BY seat IS NULL, seat, joined_at, id').toArray()
   }
 
-  addMember(member: Omit<MemberRow, 'reset_code' | 'reset_until'>) {
+  addMember(member: MemberRow) {
     this.sql.exec(
       `INSERT INTO members (id, kind, name, name_key, avatar, seat, label, password, key_hash, joined_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -248,20 +249,6 @@ export class RoomDatabase {
 
   setSeatKey(memberId: MemberId, keyHash: string) {
     this.sql.exec('UPDATE members SET key_hash = ? WHERE id = ?', keyHash, memberId)
-  }
-
-  setPassword(memberId: MemberId, password: string) {
-    this.sql.exec('UPDATE members SET password = ?, reset_code = NULL, reset_until = NULL WHERE id = ?', password, memberId)
-    this.sql.exec('DELETE FROM failed_tries WHERE member_id = ?', memberId)
-  }
-
-  allowPasswordReset(memberId: MemberId, code: string, until: number) {
-    this.sql.exec('UPDATE members SET reset_code = ?, reset_until = ? WHERE id = ?', code, until, memberId)
-    this.sql.exec("DELETE FROM failed_tries WHERE member_id = ? AND secret_kind = 'reset_code'", memberId)
-  }
-
-  clearPasswordReset(memberId: MemberId) {
-    this.sql.exec('UPDATE members SET reset_code = NULL, reset_until = NULL WHERE id = ?', memberId)
   }
 
   setSeats(order: readonly MemberId[]) {
@@ -335,28 +322,24 @@ export class RoomDatabase {
     this.sql.exec('DELETE FROM replies WHERE at < ?', now - REPLY_LIFETIME_MS)
   }
 
-  getFailedTries({ memberId, address, kind }: TryKey): FailedTries {
+  getFailedTries({ memberId, address }: TryKey): FailedTries {
     const row = this.sql
       .exec<{ failed_at: string; locked_until: number | null }>(
-        'SELECT failed_at, locked_until FROM failed_tries WHERE member_id = ? AND address = ? AND secret_kind = ?',
-        memberId, address, kind,
+        'SELECT failed_at, locked_until FROM failed_tries WHERE member_id = ? AND address = ?', memberId, address,
       )
       .toArray()[0]
     return { failedAt: row ? (JSON.parse(row.failed_at) as number[]) : [], lockedUntil: row?.locked_until ?? null }
   }
 
-  setFailedTries({ memberId, address, kind }: TryKey, { failedAt, lockedUntil }: FailedTries) {
+  setFailedTries({ memberId, address }: TryKey, { failedAt, lockedUntil }: FailedTries) {
     this.sql.exec(
-      `INSERT OR REPLACE INTO failed_tries (member_id, address, secret_kind, failed_at, locked_until)
-       VALUES (?, ?, ?, ?, ?)`,
-      memberId, address, kind, JSON.stringify(failedAt), lockedUntil,
+      'INSERT OR REPLACE INTO failed_tries (member_id, address, failed_at, locked_until) VALUES (?, ?, ?, ?)',
+      memberId, address, JSON.stringify(failedAt), lockedUntil,
     )
   }
 
-  clearFailedTries({ memberId, address, kind }: TryKey) {
-    this.sql.exec(
-      'DELETE FROM failed_tries WHERE member_id = ? AND address = ? AND secret_kind = ?', memberId, address, kind,
-    )
+  clearFailedTries({ memberId, address }: TryKey) {
+    this.sql.exec('DELETE FROM failed_tries WHERE member_id = ? AND address = ?', memberId, address)
   }
 
   // only a safety net against a flooded room; the last deleted line is replaced by a notice everyone can read

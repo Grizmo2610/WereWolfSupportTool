@@ -51,7 +51,6 @@ export interface RoomMember {
   seat: number | null
   // set only for simulated players of the development server
   label: string | null
-  canResetPassword: boolean
 }
 
 export interface RoomView extends StepRef {
@@ -86,7 +85,7 @@ export type RoomEvent =
   | { code: 'member_renamed'; name: string; newName: string }
   // lines before this one were deleted to save space
   | { code: 'history_trimmed' }
-  | { code: 'host_changed' | 'password_reset_allowed' | 'password_reset_done'; name: string }
+  | { code: 'host_changed'; name: string }
 
 export type LineBody =
   | { kind: 'chat'; author: LineAuthor; text: string }
@@ -101,12 +100,12 @@ export type LineCursor = Partial<Record<ChannelId, string>>
 export type HostCommand =
   | { name: 'set_settings'; settings: RoomSettings }
   | { name: 'set_seat_order'; order: MemberId[] }
-  | { name: 'transfer_host' | 'allow_password_reset' | 'remove_member'; memberId: MemberId }
+  | { name: 'transfer_host' | 'remove_member'; memberId: MemberId }
   | { name: 'start' | 'return_to_lobby' | GameHostCommand }
 
 export type CommandBody =
   | { type: 'join'; as: MemberKind; name: string; password: string; avatar: number; seatKey: string }
-  | { type: 'claim_seat'; name: string; password: string; seatKey: string; resetCode?: string }
+  | { type: 'claim_seat'; name: string; password: string; seatKey: string }
   | { type: 'set_profile'; name: string; avatar: number }
   | { type: 'host'; command: HostCommand }
   | { type: 'chat'; channel: ChannelId; text: string }
@@ -149,7 +148,6 @@ export type RejectCode =
   | 'spectators_full'
   | 'game_running'
   | 'wrong_password'
-  | 'wrong_reset_code'
   | 'seat_locked'
   | 'seat_order_outdated'
   | 'unknown_member'
@@ -159,8 +157,6 @@ export type RejectCode =
 
 // private to the sender of the command
 export interface CommandValue {
-  // lets the owner of a seat set a new password; the host passes it on
-  resetCode?: string
   answer?: Exclude<GameLineBody, { kind: 'chat' }>
 }
 

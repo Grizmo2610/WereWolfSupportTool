@@ -298,7 +298,7 @@ export class RoomObject extends DurableObject<Env> {
     const viewer = members.find((member) => member.id === memberId)
     if (!viewer) return
     const page = getMissedLines(this.db, game, viewer, cursor, members)
-    const view = buildView(room, members, viewer, now, game)
+    const view = buildView(room, members, viewer, game)
     this.connections.send(socket, {
       type: 'welcome',
       requestId,
@@ -338,7 +338,7 @@ export class RoomObject extends DurableObject<Env> {
       if (!isGreeted || socket === except) continue
       const viewer = members.find((member) => member.id === memberId)
       if (viewer) {
-        const view = buildView(room, members, viewer, now, game)
+        const view = buildView(room, members, viewer, game)
         const version = this.connections.nextViewVersion(socket, view)
         if (version !== null) this.connections.send(socket, { type: 'view', version, serverTime: now, view })
       } else if (!memberId) {

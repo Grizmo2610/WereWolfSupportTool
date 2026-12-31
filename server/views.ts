@@ -5,7 +5,7 @@ import { canReadLine, getChannelAccess, listChannels, type ChannelAccess, type V
 import { gameViewer } from './gameHook.ts'
 import type { MemberRow, RoomDatabase, RoomRow, StoredLine } from './roomDatabase.ts'
 
-export function buildView(room: RoomRow, members: readonly MemberRow[], viewer: MemberRow, now: number, game: OnlineGame | null): RoomView {
+export function buildView(room: RoomRow, members: readonly MemberRow[], viewer: MemberRow, game: OnlineGame | null): RoomView {
   return {
     code: room.code,
     gameId: room.game_id,
@@ -14,8 +14,8 @@ export function buildView(room: RoomRow, members: readonly MemberRow[], viewer: 
     hostId: room.host_id,
     youId: viewer.id,
     game: game ? getView(game, gameViewer(viewer)) : null,
-    members: members.map(({ id, kind, name, avatar, seat, label, reset_until }) => ({
-      id, kind, name, avatar, seat, label, canResetPassword: reset_until !== null && now < reset_until,
+    members: members.map(({ id, kind, name, avatar, seat, label }) => ({
+      id, kind, name, avatar, seat, label,
     })),
     settings: JSON.parse(room.settings) as RoomSettings,
   }
