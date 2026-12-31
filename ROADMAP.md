@@ -415,6 +415,23 @@ Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker tr
 
 Hình song song: Codex vẽ 12 avatar mẫu, app dùng hình tạm trong lúc chờ.
 
+### Tạm dừng ngày 31/12/2026, làm tiếp từ đây
+
+- **Phần 0, 0b, 0c, 1:** xong, đã commit và đẩy lên nhánh `online-v0.2.1`. Phần 1 chưa thử điện thoại thật, 4G và APK.
+- **Phần 2, 3, 4, phần luật:** `src/core/online/` đã commit, có luật cho đủ 57 vai. Lượt soát tìm ra 10 lỗi. Bản sửa đang nằm trong thư mục làm việc, chưa commit, chưa thử xong và chưa soát lại.
+- **Phần 2, nối luật vào server:** chưa có thay đổi nào trong `server/` và `src/online/`.
+- **Server phòng:** soát lại 14 lỗi thì 9 lỗi đã hết, 5 lỗi mới sửa một phần, có thêm vài lỗi mới. Chưa sửa.
+- **Màn chơi, Phần 5, 6, 7:** chưa làm.
+
+Bước tiếp theo, theo thứ tự:
+
+1. Hoàn tất bản sửa 10 lỗi luật, chạy lại các phép thử (gồm so 800 ván một máy trước và sau), soát lại rồi commit.
+2. Sửa phần còn lại của server: giới hạn số lần đoán mã đặt lại mật khẩu, lưu đúng khóa khi mạng chậm, trả đúng lượt thử mã phòng, khách chưa vào không đẩy khách khác ra, chia nhỏ lịch sử chat, cập nhật khi phòng tạm không có chủ, làm mới hạn 7 ngày khi đang mở phòng.
+3. Nối luật vào server, cho người chơi thử chơi trọn ván qua kết nối thật, soát lại.
+4. Làm cài đặt phòng, màn chơi và chat trong ván cho điện thoại và máy tính.
+
+Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, không đưa lên GitHub.
+
 ### Quyết định đã chốt (không hỏi lại)
 
 - Server tự dẫn ván online, không cần quản trò. Chủ phòng cũng là người chơi, chỉnh giờ và luật.
