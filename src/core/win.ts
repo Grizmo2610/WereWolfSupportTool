@@ -8,7 +8,10 @@ const THIRD_SIDE_ROLES: readonly RoleId[] = ['solo_killer', 'arsonist', 'cult_le
 // a new Cupid may still pair the last two players, which beats every other win
 export function awaitsLastCouple(state: GameState): boolean {
   const living = listPlayers(state).filter((player) => player.life === 'alive')
-  const pairing = state.bonus?.turn.id === 'cupid' || state.notices.some((notice) => notice.roleId === 'cupid')
+  // online a new Cupid may already be dead without knowing, and then the last two are not theirs to join
+  const isCupid = (id: string) => !state.setup.online || getPlayer(state, id).life === 'alive'
+  const pairing = (state.bonus?.turn.id === 'cupid' && isCupid(state.bonus.playerId)) ||
+    state.notices.some((notice) => notice.roleId === 'cupid' && isCupid(notice.playerId))
   return pairing && living.length === 2 && !living.some(({ id }) => state.couples.some((couple) => couple.includes(id)))
 }
 

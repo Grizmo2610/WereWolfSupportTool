@@ -92,17 +92,31 @@ export interface ShownCard {
   round: number
 }
 
+// the input that closed a step, and when it came, so that the retry gives the same result
+export interface SaveRetry {
+  phase: OnlinePhase
+  stepId: string
+  input: RetriedInput
+  receivedAt: number
+  attempt: number
+  // null: waits for the host
+  nextAt: number | null
+}
+
+export type RetriedInput = Exclude<OnlineInput, { type: 'save_failed' }>
+
 export interface OnlineGame extends Clock {
   gameId: string
   stepId: string
   stepCount: number
   // the night's step id, still good until the cutoff of the step that follows it
   graceStepId?: string
+  // everyone had settled their night before its time was up
+  closedEarly?: true
   game: Game
   phase: OnlinePhase
   pausedFrom?: PausedFrom
-  // nextAt null: waits for the host
-  saveRetry?: { phase: OnlinePhase; attempt: number; nextAt: number | null }
+  saveRetry?: SaveRetry
   settings: OnlineSettings
   submissions: Record<PlayerId, Submission[]>
   ballots: Record<PlayerId, Ballot>
@@ -178,7 +192,8 @@ export type LineBody =
   | { kind: 'bond'; bond: Bond['kind']; playerId: PlayerId }
   | { kind: 'new_role'; roleId: RoleId }
   | { kind: 'vote_removed'; playerId: PlayerId }
-  | { kind: 'shot_result'; targetId: PlayerId; hit: boolean }
+  // all the shooter hears, whether or not the shot had any effect
+  | { kind: 'shot_fired'; targetId: PlayerId }
 
 // order counts every line of the game, so it must never reach a device
 export interface ChannelLine {
@@ -203,8 +218,9 @@ export type OnlineInput =
   | { type: 'host'; gameId: string; stepId: string; command: GameHostCommand }
   // every player of the game who is connected right now
   | { type: 'presence'; onlineIds: PlayerId[] }
-  // the result of the step that just closed could not be stored; given to the state from before it
-  | { type: 'save_failed' }
+  // the result of the step that just closed could not be stored; given to the state from before it.
+  // failed: what closed the step and when it was received; missing means a tick at this very moment
+  | { type: 'save_failed'; failed?: { input: RetriedInput; now: number } }
 
 export type OnlineReject = 'stale_game' | 'stale_step' | 'too_late' | 'not_allowed' | 'not_available' | 'invalid' | 'locked'
 

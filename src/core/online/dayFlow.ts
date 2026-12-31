@@ -1,5 +1,5 @@
 import { getLynchVictimId, canPardon } from '../day.ts'
-import { isWolf, getPlayer, isInPlay, listPlayers } from '../players.ts'
+import { getPlayer, isInPlay, listPlayers } from '../players.ts'
 import { syncMemberships } from './channels.ts'
 import { isInDeck, openPhase } from './clock.ts'
 import { finishGame } from './ending.ts'
@@ -117,15 +117,16 @@ export function shoot(run: Run, playerId: PlayerId, targetId: PlayerId): OnlineR
   if (!isOpen || shooter.roleId !== 'bounty_hunter' || !isInPlay(shooter) || hasShot(run, playerId)) return 'not_allowed'
   const target = core.players[targetId]
   if (!target || !isInPlay(target) || targetId === playerId) return 'invalid'
+  // without effect for someone who has died unannounced, whose own receipt must look the same
   if (shooter.life !== 'alive') {
     change(run, { emptyShots: { ...state.emptyShots, [playerId]: core.round } })
+    tell(run, playerId, { kind: 'shot_fired', targetId })
     return undefined
   }
   const roleId = core.pendingDeaths.find((death) => death.playerId === targetId)?.roleId ?? target.roleId
   if (!send(run, { type: 'bounty_shot', actorIds: [playerId], targetIds: [targetId] })) return 'invalid'
+  tell(run, playerId, { kind: 'shot_fired', targetId })
   say(run, 'public', { kind: 'shot', ...announceDeath(run, targetId, roleId) })
-  run.answer = { kind: 'shot_result', targetId, hit: isWolf(target) }
-  tell(run, playerId, run.answer)
   tellNewRoles(run)
   syncMemberships(run)
   if (run.core.winner) finishGame(run)

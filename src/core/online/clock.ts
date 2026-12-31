@@ -3,7 +3,7 @@ import { isInPlay, listPlayers } from '../players.ts'
 import { change, readCore, say, type Run } from './run.ts'
 import { AWAY_LIMIT_MS, GRACE_MS } from './settings.ts'
 import { isNightDone } from './tasks.ts'
-import type { OnlineGame, OnlinePhase, PauseReason } from './types.ts'
+import type { Clock, OnlineGame, OnlinePhase, PauseReason } from './types.ts'
 
 const UNPAUSABLE_PHASES: ReadonlySet<OnlinePhase> = new Set<OnlinePhase>(['resolving', 'end', 'paused', 'error'])
 
@@ -14,15 +14,28 @@ export function openPhase(run: Run, phase: OnlinePhase, durationMs: number | nul
 
 // the night's choices still arrive until the cutoff, which is all this step waits for
 export function openResolving(run: Run, closedAt: number) {
-  const { stepId } = run.state
+  const { stepId, deadline, earliestEnd } = run.state
+  const isEarly = deadline !== null && closedAt < deadline
   setPhase(run, 'resolving', { deadline: closedAt + GRACE_MS, cutoff: closedAt + GRACE_MS })
-  change(run, { graceStepId: stepId })
+  change(run, { graceStepId: stepId, closedEarly: isEarly || undefined, fullDeadline: isEarly ? deadline : undefined, earliestEnd })
+}
+
+export function reopenNightIfUnsettled(run: Run): boolean {
+  const { closedEarly, fullDeadline, earliestEnd } = run.state
+  if (!closedEarly || fullDeadline === undefined || run.now > fullDeadline + GRACE_MS || isNightDone(run.state, run.core)) return false
+  if (run.now >= fullDeadline) {
+    change(run, { closedEarly: undefined, deadline: fullDeadline + GRACE_MS, cutoff: fullDeadline + GRACE_MS })
+    return true
+  }
+  setPhase(run, 'night', { deadline: fullDeadline, cutoff: fullDeadline + GRACE_MS })
+  change(run, { earliestEnd })
+  return true
 }
 
 function setPhase(run: Run, phase: OnlinePhase, clock: Pick<OnlineGame, 'deadline' | 'cutoff'>) {
   const stepCount = run.state.stepCount + 1
   change(run, {
-    phase, stepCount, stepId: `${run.core.round}.${stepCount}`, graceStepId: undefined, earliestEnd: undefined, fullDeadline: undefined, ...clock,
+    phase, stepCount, stepId: `${run.core.round}.${stepCount}`, graceStepId: undefined, closedEarly: undefined, earliestEnd: undefined, fullDeadline: undefined, ...clock,
   })
 }
 
@@ -56,16 +69,13 @@ export function resumeGame(run: Run) {
   const { pausedFrom } = run.state
   if (!pausedFrom) return
   const { phase, pausedAt, clock } = pausedFrom
-  const shift = <Time extends number | null | undefined>(time: Time) => (typeof time === 'number' ? time + run.now - pausedAt : time) as Time
-  change(run, {
-    phase,
-    pausedFrom: undefined,
-    deadline: shift(clock.deadline),
-    cutoff: shift(clock.cutoff),
-    earliestEnd: shift(clock.earliestEnd),
-    fullDeadline: shift(clock.fullDeadline),
-  })
+  change(run, { phase, pausedFrom: undefined, ...shiftClock(clock, run.now - pausedAt) })
   say(run, 'public', { kind: 'resumed' })
+}
+
+export function shiftClock({ deadline, cutoff, earliestEnd, fullDeadline }: Clock, byMs: number): Clock {
+  const shift = <Time extends number | null | undefined>(time: Time) => (typeof time === 'number' ? time + byMs : time) as Time
+  return { deadline: shift(deadline), cutoff: shift(cutoff), earliestEnd: shift(earliestEnd), fullDeadline: shift(fullDeadline) }
 }
 
 export function isMostlyAway({ game, offlineIds }: OnlineGame): boolean {

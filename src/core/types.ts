@@ -168,6 +168,8 @@ export interface NightTurn {
   minTargetCount?: number
   oncePerGame?: boolean
   required?: boolean
+  // online only: the turn belongs to this holder of the role alone
+  actorId?: string
 }
 
 export type TurnStage = 'assign' | 'act' | 'done'

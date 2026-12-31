@@ -115,12 +115,18 @@ function startNight(state: GameState): GameState {
     if (!roleChangesAtNight) next = settleWinner(next)
   }
   if (!roleChangesAtNight || next.round > 1) next = soberUp(next)
-  next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
+  next = { ...next, notices: next.notices.filter(({ playerId }) => mayStillAct(next, playerId)) }
   if (roleChangesAtNight && next.round > 1) next = settleWinner(next)
   if (next.round > 1) next = wakeFangWolves(next)
   next = { ...next, relicOffer: buildRelicOffer(next), hanged: [] }
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
+}
+
+// online, someone who has died unannounced still plays the turn of a new role, since nobody has told them
+function mayStillAct(state: GameState, id: string): boolean {
+  const { life } = getPlayer(state, id)
+  return life === 'alive' || (state.setup.online === true && life === 'pending')
 }
 
 // a tamed wolf who has died or stopped being a wolf keeps what they have
@@ -225,7 +231,9 @@ function rememberAura(state: GameState, seerId: string, targetId: string): GameS
 function closeNotice(state: GameState): GameState {
   const [notice, ...notices] = state.notices
   const turn = notice && getBonusTurn(notice.roleId)
-  return { ...state, notices, bonus: notice && turn ? { playerId: notice.playerId, turn } : null }
+  if (!notice || !turn) return { ...state, notices, bonus: null }
+  const { playerId } = notice
+  return { ...state, notices, bonus: { playerId, turn: state.setup.online ? { ...turn, actorId: playerId } : turn } }
 }
 
 function settleAfterNotice(before: GameState, after: GameState): GameState {

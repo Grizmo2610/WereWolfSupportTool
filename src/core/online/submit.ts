@@ -38,7 +38,7 @@ export function pairLovers(run: Run, cupidId: PlayerId, ids: readonly PlayerId[]
   const { state, core } = run
   const taken = [...core.couples, ...state.pairs.map((pair) => pair.ids)].flat()
   const [first, second] = ids
-  if (first === undefined || second === undefined || getPlayer(core, cupidId).life !== 'alive') return false
+  if (first === undefined || second === undefined || getPlayer(core, cupidId).life === 'dead') return false
   if (ids.some((id) => taken.includes(id) || getPlayer(core, id).life === 'dead')) return false
   change(run, {
     pairs: [...state.pairs, { cupidId, ids: [first, second] }],

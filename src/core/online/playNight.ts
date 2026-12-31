@@ -2,7 +2,6 @@ import { getActors, getCurrentTurn, isActionComplete } from '../night.ts'
 import { getPlayer, listPlayers } from '../players.ts'
 import { isGamblerRight } from '../resolver.ts'
 import { getStandIn, redirectAim } from '../standIn.ts'
-import { getBonusTurn } from '../turns.ts'
 import type { NightTurn, TurnId } from '../types.ts'
 import { listSharers } from './channels.ts'
 import { rememberRole } from './roleNews.ts'
@@ -48,8 +47,6 @@ function dropUnfinished(run: Run, { tasks }: NightNews) {
 }
 
 function playOwedTurns(run: Run, news: NightNews) {
-  const isAlive = (id: PlayerId) => getPlayer(run.core, id).life === 'alive'
-  run.state.owedTurns.filter((id) => !isAlive(id)).forEach((id) => pretendOwedTurn(run, news, id))
   while (run.core.notices.length > 0 || run.core.bonus) {
     if (run.core.bonus) playOwedTurn(run, news, run.core.bonus)
     else if (!send(run, { type: 'notice_done' })) return
@@ -71,16 +68,6 @@ function chooseOwed(run: Run, news: NightNews, playerId: PlayerId, turn: NightTu
   if (turn.id === 'cupid') return choice && isPaired(run, playerId, choice) ? choice : undefined
   if (choice && isActionComplete(run.core, turn, choice)) return choice
   return drawRequired(run, news, playerId, turn, taskId)
-}
-
-// the turn has no effect, but the player who has died without knowing must not notice
-function pretendOwedTurn(run: Run, news: NightNews, playerId: PlayerId) {
-  const { roleId } = getPlayer(run.core, playerId)
-  const turn = roleId === null ? undefined : getBonusTurn(roleId)
-  if (!turn || roleId === null) return
-  const choice = findSubmission(run.state, playerId, `bonus:${roleId}`)?.choice ??
-    drawRequired(run, news, playerId, turn, `bonus:${roleId}`)
-  if (choice) noteMark(run, playerId, turn.id, choice)
 }
 
 function drawRequired(run: Run, news: NightNews, playerId: PlayerId, turn: NightTurn, taskId: TaskId): Choice | undefined {
@@ -109,7 +96,7 @@ function playTurn(run: Run, news: NightNews, turn: NightTurn) {
   const choice = chooseTogether(run, news, turn, actorIds)
   const isPlayed = choice !== undefined && isActionComplete(run.core, turn, choice) && act(run, turn, actorIds, choice)
   if (!isPlayed) send(run, { type: 'skip_action', data: { turn: turn.id } })
-  noteOutcome(run, news, turn, actorIds, choice)
+  noteOutcome(run, news, turn, actorIds, choice, isPlayed)
 }
 
 function chooseTogether(run: Run, news: NightNews, turn: NightTurn, actorIds: readonly PlayerId[]): Choice | undefined {
@@ -129,7 +116,7 @@ function act(run: Run, turn: NightTurn, actorIds: PlayerId[], { targetIds, ...da
   return send(run, { type: 'night_action', actorIds, targetIds, data: { turn: turn.id, ...data } })
 }
 
-function noteOutcome(run: Run, news: NightNews, turn: NightTurn, actorIds: PlayerId[], choice: Choice | undefined) {
+function noteOutcome(run: Run, news: NightNews, turn: NightTurn, actorIds: PlayerId[], choice: Choice | undefined, applied: boolean) {
   const [firstId = ''] = actorIds
   if (turn.id === 'wolf_pack') {
     const { targetIds = [], extraBite, convert = false } = choice ?? {}
@@ -139,9 +126,10 @@ function noteOutcome(run: Run, news: NightNews, turn: NightTurn, actorIds: Playe
     say(run, `role:${turn.id}`, { kind: 'shared_choice', turn: turn.id, choice: choice ?? null })
   }
   if (!choice) return
+  noteLanding(run, news, turn.id, actorIds, choice, applied)
+  if (!applied) return
   if (turn.kind === 'side') rememberRole(run, firstId, choice.side === 'wolf' ? 'werewolf' : 'villager')
   noteMark(run, firstId, turn.id, choice)
-  noteLanding(run, news, turn.id, actorIds, choice)
   noteResult(run, news, turn.id, actorIds, choice.targetIds)
 }
 
@@ -163,13 +151,16 @@ function noteMark(run: Run, playerId: PlayerId, turn: TurnId, { targetIds }: Cho
 }
 
 // a stand-in is never mentioned: the holder only hears that it did not work
-function noteLanding(run: Run, news: NightNews, turn: TurnId, playerIds: PlayerId[], { targetIds, burn }: Choice) {
+function noteLanding(run: Run, news: NightNews, turn: TurnId, playerIds: PlayerId[], { targetIds, burn }: Choice, applied: boolean) {
   if (turn !== 'cult_leader' && turn !== 'arsonist') return
   const list = turn === 'cult_leader' ? 'recruited' : 'doused'
   const { landed } = run.state
-  if (burn) return change(run, { landed: { ...landed, doused: [] } })
+  if (burn) {
+    if (applied) change(run, { landed: { ...landed, doused: [] } })
+    return
+  }
   const [targetId = ''] = targetIds
-  const success = redirectAim(getStandIn(run.core), targetId) === targetId
+  const success = applied && redirectAim(getStandIn(run.core), targetId) === targetId
   if (success) change(run, { landed: { ...landed, [list]: [...new Set([...landed[list], targetId])] } })
   news.results.push({ playerIds, line: { kind: 'landed', round: run.core.round, turn, targetId, success } })
 }

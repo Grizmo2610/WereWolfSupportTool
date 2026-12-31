@@ -1,15 +1,16 @@
 import { writeLine } from './chat.ts'
 import {
-  canPause, getAwayLimit, getEarlyEnd, isMostlyAway, openResolving, pauseGame, readStepId, refreshAway, resumeGame,
+  canPause, getAwayLimit, getEarlyEnd, isMostlyAway, openResolving, pauseGame, readStepId, refreshAway, reopenNightIfUnsettled, resumeGame, shiftClock,
 } from './clock.ts'
 import { resolveNight } from './dawn.ts'
 import { castBallot, chooseRelic, closeVote, openDiscussion, openVote, pardon, settleLynch, shoot } from './dayFlow.ts'
 import { cancelGame } from './ending.ts'
 import { openNight } from './nightfall.ts'
 import { change, finishRun, startRun, type Run } from './run.ts'
-import { ADDED_TIME_MS, GRACE_MS, MAX_IDLE_ROUNDS, SAVE_RETRY_DELAYS_MS } from './settings.ts'
+import { ADDED_TIME_MS, GRACE_MS, MAX_IDLE_ROUNDS } from './settings.ts'
 import { submitChoice } from './submit.ts'
-import type { GameHostCommand, OnlineGame, OnlineInput, OnlineReject, PlayerAction, PlayerId, StepResult } from './types.ts'
+import { reopenFailedStep, replaceHeldChoice, scheduleRetry } from './saveRetry.ts'
+import type { GameHostCommand, OnlineGame, OnlineInput, OnlineReject, PlayerAction, PlayerId, SaveRetry, StepResult } from './types.ts'
 
 type StepCommand = Extract<OnlineInput, { gameId: string }>
 
@@ -31,7 +32,7 @@ function applyInput(run: Run, input: OnlineInput): OnlineReject | undefined {
     case 'presence':
       return notePresence(run, input.onlineIds)
     case 'save_failed':
-      return scheduleRetry(run)
+      return scheduleRetry(run, input.failed ?? { input: { type: 'tick' }, now: run.now }, step)
     case 'player':
       return findStepProblem(run, input) ?? act(run, input.playerId, input.action)
     case 'host':
@@ -48,22 +49,30 @@ function findStepProblem({ state, core, now }: Run, { gameId, stepId, ...input }
   if (!core.players[input.playerId]) return 'not_allowed'
   const { action } = input
   const step = readStepId(stepId)
-  const isCurrent = stepId === state.stepId || (action.type === 'submit' && stepId === state.graceStepId)
-  if (!isCurrent && action.type === 'chat' && step?.round === core.round && step.count < state.stepCount) return undefined
-  if (!isCurrent) return step && step.count < state.stepCount ? 'too_late' : 'stale_step'
-  if (state.phase === 'paused' || state.phase === 'error') return 'not_available'
+  const isOlder = step !== undefined && step.count < state.stepCount
+  // the form is locked once the night has closed, and only what was sent before still counts
+  if (action.type === 'submit' && state.phase === 'resolving' && stepId !== state.graceStepId) return isOlder || stepId === state.stepId ? 'too_late' : 'stale_step'
+  const isLateChat = action.type === 'chat' && isOlder && step.round === core.round
+  if (stepId !== state.stepId && stepId !== state.graceStepId && !isLateChat) return isOlder ? 'too_late' : 'stale_step'
+  if (state.phase === 'paused' || state.phase === 'error' || isStepHeld(state, action)) return 'not_available'
   return state.cutoff !== null && now > state.cutoff ? 'too_late' : undefined
 }
 
-function findHostProblem({ state }: Run, { gameId, stepId, command }: Extract<StepCommand, { type: 'host' }>): OnlineReject | undefined {
+function findHostProblem({ state }: Run, { gameId, stepId }: Extract<StepCommand, { type: 'host' }>): OnlineReject | undefined {
   if (gameId !== state.gameId) return 'stale_game'
-  // stopping a game means the same thing in every step
-  return stepId === state.stepId || command === 'pause' || command === 'cancel' ? undefined : 'stale_step'
+  if (stepId !== state.stepId) return 'stale_step'
+  return state.saveRetry && state.phase !== 'error' ? 'not_available' : undefined
+}
+
+// a closed step that waits to be stored again takes nothing new, except the last choices of a night
+function isStepHeld({ saveRetry, phase }: OnlineGame, action: PlayerAction): boolean {
+  return saveRetry !== undefined && !(phase === 'night' && action.type === 'submit')
 }
 
 function act(run: Run, playerId: PlayerId, action: PlayerAction): OnlineReject | undefined {
   const reject = applyAction(run, playerId, action)
   if (!reject && !run.state.roundHadInput) change(run, { roundHadInput: true })
+  if (!reject && action.type === 'submit') replaceHeldChoice(run, playerId, action.task)
   return reject
 }
 
@@ -106,7 +115,9 @@ function command(run: Run, name: GameHostCommand): OnlineReject | undefined {
       cancelGame(run)
       return undefined
     case 'retry_save':
-      return phase === 'error' ? retrySave(run) : 'not_available'
+      if (phase !== 'error') return 'not_available'
+      reopenFailedStep(run)
+      return undefined
   }
 }
 
@@ -116,33 +127,35 @@ function addTime(run: Run): undefined {
   change(run, { deadline, cutoff: deadline + GRACE_MS })
 }
 
-function scheduleRetry(run: Run): undefined {
-  const { state, now } = run
-  const attempt = (state.saveRetry?.attempt ?? 0) + 1
-  const phase = state.phase === 'error' ? state.saveRetry?.phase ?? state.phase : state.phase
-  const delay = SAVE_RETRY_DELAYS_MS[attempt - 1]
-  if (delay !== undefined) return change(run, { saveRetry: { phase, attempt, nextAt: now + delay } }) as undefined
-  const stepCount = state.stepCount + 1
-  change(run, { phase: 'error', stepCount, stepId: `${run.core.round}.${stepCount}`, saveRetry: { phase, attempt, nextAt: null } })
-}
-
-function retrySave(run: Run): undefined {
-  const { saveRetry } = run.state
-  if (saveRetry) change(run, { phase: saveRetry.phase, saveRetry: { phase: saveRetry.phase, attempt: 0, nextAt: run.now } })
-}
-
 function advance(run: Run) {
+  const { saveRetry } = run.state
+  if (saveRetry && !repeatFailedStep(run, saveRetry)) return
   // every turn of this loop closes a step, and a step opened now is never over yet
   while (closeDueStep(run)) refreshAway(run)
+}
+
+// judged at the moment the input came in, so it counts exactly as it did the first time
+function repeatFailedStep(run: Run, { input, receivedAt, nextAt }: SaveRetry): boolean {
+  const { now, state, answer } = run
+  if (nextAt === null || now < nextAt) return false
+  change(run, { saveRetry: undefined })
+  run.now = receivedAt
+  // a refusal means the same input has got through meanwhile, and the step closes all the same
+  applyInput(run, input)
+  refreshAway(run)
+  while (closeDueStep(run)) refreshAway(run)
+  run.now = now
+  // only whoever sent the present input reads the answer
+  run.answer = answer
+  // a new step starts when people can see it, but the cutoff of a night never moves
+  const isOpened = run.state.stepId !== state.stepId && run.state.phase !== 'resolving'
+  if (isOpened) change(run, shiftClock(run.state, now - receivedAt))
+  return true
 }
 
 function closeDueStep(run: Run): boolean {
   const { state, now } = run
   if (state.phase === 'end' || state.phase === 'paused' || state.phase === 'error') return false
-  if (state.saveRetry) {
-    if (state.saveRetry.nextAt === null || now < state.saveRetry.nextAt) return false
-    change(run, { saveRetry: undefined })
-  }
   const awayLimit = getAwayLimit(state)
   if (awayLimit !== null && now >= awayLimit) {
     pauseGame(run, 'away')
@@ -168,7 +181,8 @@ function closeStep(run: Run) {
     case 'reveal':
       return openNight(run)
     case 'resolving':
-      return resolveNight(run)
+      if (!reopenNightIfUnsettled(run)) resolveNight(run)
+      return
     case 'dawn':
       return openDiscussion(run)
     case 'discussion':

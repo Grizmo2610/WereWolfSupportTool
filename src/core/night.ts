@@ -37,7 +37,7 @@ export function getRoleToAssign(state: GameState, turn: NightTurn): RoleId | und
 
 export function getActors(state: GameState, turn: NightTurn): PlayerState[] {
   return listHolders(state, turn.roles).filter((player) =>
-    isInPlay(player) && !(turn.id === 'wolf_pack' && isSleepingFang(state, player)) && canAct(player, turn))
+    isInPlay(player) && (turn.actorId === undefined || player.id === turn.actorId) && !(turn.id === 'wolf_pack' && isSleepingFang(state, player)) && canAct(player, turn))
 }
 
 function canAct(player: PlayerState, turn: NightTurn): boolean {

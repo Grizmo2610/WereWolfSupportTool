@@ -1,7 +1,6 @@
 import { drawTargets, getActors, getCurrentTurn, isPackSick } from '../night.ts'
-import { getPlayer, listHolders, listPlayers } from '../players.ts'
+import { listHolders, listPlayers } from '../players.ts'
 import { getBonusTurn } from '../turns.ts'
-import type { GameState } from '../types.ts'
 import { awaitsLastCouple } from '../win.ts'
 import { syncMemberships } from './channels.ts'
 import { openPhase } from './clock.ts'
@@ -13,14 +12,13 @@ import { describeResult } from './submit.ts'
 import { areResultsLate } from './tasks.ts'
 
 export function openNight(run: Run) {
-  const before = run.core
   send(run, { type: 'start_night' })
   if (!run.core.winner) handOverRelic(run)
   pairLastCouple(run)
   if (run.core.winner) return finishGame(run)
   change(run, {
     submissions: {}, answeredTurns: [], pairs: [], roundHadInput: false, relicChoice: undefined, verdict: undefined,
-    owedTurns: listOwedTurns(before, run.core),
+    owedTurns: run.core.notices.filter(({ roleId }) => getBonusTurn(roleId)).map(({ playerId }) => playerId),
   })
   const { settings } = run.state
   openPhase(run, 'night', toMs(run.core.round === 1 ? settings.firstNightSeconds : settings.nightSeconds))
@@ -50,12 +48,6 @@ export function pairLastCouple(run: Run) {
   if (!bonus) return
   const targetIds = listPlayers(run.core).filter(({ life }) => life === 'alive').map(({ id }) => id)
   send(run, { type: 'bonus_action', actorIds: [bonus.playerId], targetIds, data: { turn: 'cupid' } })
-}
-
-// core forgets the new role of someone who has died unannounced, but their device must not show it
-function listOwedTurns(before: GameState, after: GameState): string[] {
-  const secretlyDead = before.notices.filter(({ playerId }) => getPlayer(after, playerId).life === 'pending')
-  return [...after.notices, ...secretlyDead].filter(({ roleId }) => getBonusTurn(roleId)).map(({ playerId }) => playerId)
 }
 
 function buryGhost(run: Run) {

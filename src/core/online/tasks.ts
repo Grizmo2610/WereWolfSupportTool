@@ -38,7 +38,7 @@ export function listTasks(state: OnlineGame, core: GameState, playerId: PlayerId
   if (!core.night || !player || !isInPlay(player)) return []
   const bonus = state.owedTurns.includes(playerId) && player.roleId !== null ? getBonusTurn(player.roleId) : undefined
   const tasks: Task[] = [
-    ...(bonus && player.roleId !== null ? [{ id: `bonus:${player.roleId}` as const, turn: bonus }] : []),
+    ...(bonus && player.roleId !== null ? [{ id: `bonus:${player.roleId}` as const, turn: { ...bonus, actorId: playerId } }] : []),
     ...core.night.turns.filter((turn) => isChooser(state, core, turn, player)).map((turn) => ({ id: turn.id, turn })),
   ]
   return tasks.length > 0 ? tasks : [SUSPECT]
