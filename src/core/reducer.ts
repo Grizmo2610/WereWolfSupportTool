@@ -3,7 +3,7 @@ import { canPardon, findReadyMayor, findSpiritCaller, getLynchVictimId } from '.
 import { dealRoles } from './deal.ts'
 import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import { drawTargets, findTamed, getCurrentTurn, getOpeningStage, getRoleToAssign, isTameable } from './night.ts'
-import { changeRole, clearWound, getPlayer, isWolf, listHolders, listPlayers, updatePlayer } from './players.ts'
+import { changeRole, clearWound, getNamedActor, getPlayer, isWolf, listHolders, listPlayers, updatePlayer } from './players.ts'
 import { buildRelicOffer } from './relic.ts'
 import { resolveNight } from './resolver.ts'
 import { giveRole, passOnRoles, soberUp, swapRoles, wakeFangWolves } from './roleChanges.ts'
@@ -76,7 +76,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'start_vote':
       return updateDay(state, { step: 'vote' })
     case 'lynch':
-      return lynch(state, event.targetIds[0], event.data)
+      return lynch(state, event.targetIds[0], event.data, getNamedActor(state.setup, event))
     case 'spirit_reveal':
       return revealSpirit(state)
     case 'spirit_ask':
@@ -84,7 +84,7 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'ghost_clue':
       return updateDay(state, { clue: event.data.clue })
     case 'bounty_shot':
-      return shoot(state, event.targetIds[0])
+      return shoot(state, event.targetIds[0], getNamedActor(state.setup, event))
     case 'relic_take':
       return takeRelic(state, event.targetIds[0])
     case 'relic_skip':
@@ -234,7 +234,7 @@ function settleAfterNotice(before: GameState, after: GameState): GameState {
 
 // a late hoodlum may pick two players whose deaths already hand over the win
 function settleBonus(before: GameState, turn: TurnId, after: GameState): GameState {
-  return turn === 'hoodlum' ? settleWinner(after) : settleAfterNotice(before, after)
+  return turn === 'hoodlum' && !after.setup.online ? settleWinner(after) : settleAfterNotice(before, after)
 }
 
 function finishNight(state: GameState): GameState {
@@ -251,7 +251,24 @@ function finishNight(state: GameState): GameState {
     lynchesLeft: resolved.doubleLynchRound === state.round ? 2 : 1,
     lastLynch: null,
   }
-  return settleWinner({ ...resolved, phase: 'day', night: null, day })
+  const settled = settleWinner({ ...resolved, phase: 'day', night: null, day })
+  return state.setup.online && !settled.winner ? changeRolesAtDawn(settled) : settled
+}
+
+// online, everyone wakes up with their new role instead of getting it when the next night starts
+function changeRolesAtDawn(state: GameState): GameState {
+  const { pendingSwap, pendingConversions, heirsWaiting } = state
+  let next: GameState = { ...state, pendingSwap: null, pendingConversions: [], heirsWaiting: [] }
+  if (pendingSwap?.some((id) => getPlayer(state, id).life !== 'dead')) {
+    next = updateDay(swapRoles(next, pendingSwap), { swapped: true })
+  }
+  next = tame(next)
+  for (const id of pendingConversions) {
+    const player = getPlayer(next, id)
+    if (player.life === 'alive' && !isWolf(player)) next = giveRole(next, id, 'werewolf')
+  }
+  next = passOnRoles(next, heirsWaiting)
+  return settleWinner({ ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') })
 }
 
 // with cards, whoever nobody claimed by the end of night 1 holds a plain villager card
@@ -261,7 +278,7 @@ function assignVillagers(state: GameState): GameState {
     .reduce((current, player) => updatePlayer(current, player.id, { roleId: 'villager' }), state)
 }
 
-function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boolean; pardon?: boolean } = {}): GameState {
+function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boolean; pardon?: boolean } = {}, mayorId?: string): GameState {
   const targetId = getLynchVictimId(state, chosenId, data.tie)
   const lynchesLeft = (state.day?.lynchesLeft ?? 1) - 1
   const show = (next: GameState, spared = false, pardonedBy?: string) => updateDay(next, {
@@ -276,7 +293,7 @@ function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boo
   if (roleId === 'prince' && !usedAbilities.includes('prince')) {
     return show(updatePlayer(state, targetId, { usedAbilities: [...usedAbilities, 'prince'] }), true)
   }
-  const mayor = data.pardon && canPardon(state, targetId) ? findReadyMayor(state) : undefined
+  const mayor = data.pardon && canPardon(state, targetId, mayorId) ? findReadyMayor(state, mayorId) : undefined
   if (mayor) {
     const next = updatePlayer(state, mayor.id, { usedAbilities: [...mayor.usedAbilities, 'mayor'] })
     return { ...show(next, false, mayor.id), winner: findWinner(next) }
@@ -287,12 +304,12 @@ function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boo
 }
 
 // a wolf leaves the hunter the ammo; anyone else costs the role, after the shot has run its course
-function shoot(state: GameState, targetId: string | undefined): GameState {
-  const shooter = getBountyShooter(state)
-  if (!shooter || targetId === undefined || !canShootAt(state, targetId)) return state
+function shoot(state: GameState, targetId: string | undefined, shooterId?: string): GameState {
+  const shooter = getBountyShooter(state, shooterId)
+  if (!shooter || targetId === undefined || !canShootAt(state, targetId, shooterId)) return state
   const target = getPlayer(state, targetId)
   const hit = isWolf(target)
-  let next = updatePlayer(state, shooter.id, { revealed: true })
+  let next = state.setup.online ? state : updatePlayer(state, shooter.id, { revealed: true })
   if (target.life === 'pending') {
     next = announceEarly(next, targetId)
   } else {

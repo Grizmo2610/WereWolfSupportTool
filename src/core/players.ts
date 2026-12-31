@@ -1,5 +1,5 @@
 import { getFaction, type RoleId } from './roles/roleIds.ts'
-import type { GameState, PlayerState } from './types.ts'
+import type { EventInput, GameSetup, GameState, PlayerState } from './types.ts'
 
 export function getPlayer(state: GameState, id: string): PlayerState {
   const player = state.players[id]
@@ -27,6 +27,16 @@ export function winsWithWolves(player: PlayerState): boolean {
 // the fang wolf bites on night 1 and then sleeps until no other wolf can bite
 export function isSleepingFang(state: GameState, player: PlayerState): boolean {
   return player.roleId === 'fang_wolf' && state.round > 1 && !player.fangAwake
+}
+
+// online the pack cannot be told who these wolves are, so it may choose them and the bite does nothing
+export function isUnknownToPack(state: GameState, player: PlayerState): boolean {
+  return state.setup.online === true && (player.roleId === 'medium' || isSleepingFang(state, player))
+}
+
+// online, several players may hold the same day skill, so the event says who uses it
+export function getNamedActor(setup: GameSetup, event: Pick<EventInput, 'actorIds'>): string | undefined {
+  return setup.online ? event.actorIds?.[0] ?? '' : undefined
 }
 
 export function listHolders(state: GameState, roles: readonly RoleId[]): PlayerState[] {

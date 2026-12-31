@@ -1,4 +1,4 @@
-import { getPlayer, isInPlay, isSleepingFang, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
+import { getPlayer, isInPlay, isSleepingFang, isUnknownToPack, isWolf, listHolders, listPlayers, winsWithWolves } from './players.ts'
 import { pickRandom } from './random.ts'
 import { getFaction, type RoleId } from './roles/roleIds.ts'
 import { findLivingFrom, getNeighbors } from './seats.ts'
@@ -63,6 +63,12 @@ export function getOpeningStage(state: GameState, turn: NightTurn): TurnStage {
   return nothingToDo ? 'done' : 'act'
 }
 
+// online every witch shares the turn, while a host only ever deals with the first one
+function listPotionHolders(state: GameState, turn: NightTurn): PlayerState[] {
+  const witches = getActors(state, turn)
+  return state.setup.online ? witches : witches.slice(0, 1)
+}
+
 export function canUsePotion(witch: PlayerState, potion: string): boolean {
   return !witch.usedAbilities.includes(potion)
 }
@@ -88,13 +94,14 @@ export function getInvalidReason(state: GameState, turn: NightTurn, targetId: st
   const target = state.players[targetId]
   if (!target || !isInPlay(target)) return 'dead'
   // the hoodlum's targets must really be alive, or an unannounced death would count at once
-  if (turn.id === 'hoodlum' && target.life !== 'alive') return 'dead'
+  // (online the choice stands, since refusing it would give that death away)
+  if (turn.id === 'hoodlum' && target.life !== 'alive' && !state.setup.online) return 'dead'
   if (turn.id === 'seer' || turn.id === 'mystic_seer' || turn.id === 'wolf_seer') {
     if (getActors(state, turn).some(({ id }) => id === targetId)) return 'seer_self'
   }
-  if (turn.kind === 'witch' && potion === 'poison' && getActors(state, turn)[0]?.id === targetId) return 'witch_poison_self'
+  if (turn.kind === 'witch' && potion === 'poison' && listPotionHolders(state, turn).some(({ id }) => id === targetId)) return 'witch_poison_self'
   if (NOT_SELF.has(turn.id) && getActors(state, turn).some((actor) => actor.id === targetId)) return 'self'
-  if (turn.id === 'wolf_pack' && isWolf(target)) return 'wolf_teammate'
+  if (turn.id === 'wolf_pack' && isWolf(target) && !isUnknownToPack(state, target)) return 'wolf_teammate'
   if (turn.id === 'trail_reader' && getTrailGroup(state, targetId).length < 3) return 'no_three'
   if (turn.id === 'stand_in' && stoodForLastNight(state, turn, targetId)) return 'stood_last_night'
   if (turn.id === 'guard') return getGuardProblem(state, turn, targetId)
@@ -154,10 +161,11 @@ export function isActionComplete(state: GameState, turn: NightTurn, action: Pick
   }
   const count = Number(action.save !== undefined) + Number(action.poison !== undefined)
   if (count === 0 || (count === 2 && !state.setup.options.witch_two_potions)) return false
-  const [witch] = getActors(state, turn)
-  return witch !== undefined &&
-    (action.save === undefined || (canUsePotion(witch, POTION_SAVE) && !getInvalidReason(state, turn, action.save, 'save'))) &&
-    (action.poison === undefined || (canUsePotion(witch, POTION_POISON) && !getInvalidReason(state, turn, action.poison, 'poison')))
+  const witches = listPotionHolders(state, turn)
+  const hasPotion = (potion: string) => witches.some((witch) => canUsePotion(witch, potion))
+  return witches.length > 0 &&
+    (action.save === undefined || (hasPotion(POTION_SAVE) && !getInvalidReason(state, turn, action.save, 'save'))) &&
+    (action.poison === undefined || (hasPotion(POTION_POISON) && !getInvalidReason(state, turn, action.poison, 'poison')))
 }
 
 // the draw depends only on the seed and the night, so undoing it brings the same name back

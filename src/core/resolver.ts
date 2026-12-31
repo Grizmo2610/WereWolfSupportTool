@@ -1,8 +1,8 @@
 import { addDeath, addNightDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
 import {
-  ALPHA_CONVERT, findReadyAlpha, findReadyRavenous, getTurnResult, POTION_POISON, POTION_SAVE, RAVENOUS_BITE,
+  ALPHA_CONVERT, canUsePotion, findReadyAlpha, findReadyRavenous, getTurnResult, POTION_POISON, POTION_SAVE, RAVENOUS_BITE,
 } from './night.ts'
-import { clearWound, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { clearWound, getPlayer, isUnknownToPack, isWolf, listPlayers, updatePlayer } from './players.ts'
 import { giveRole, passOnRoles, swapRoles } from './roleChanges.ts'
 import { randomFraction } from './random.ts'
 import { findLivingFrom } from './seats.ts'
@@ -166,7 +166,9 @@ function judgeBites(state: GameState, actions: NightActions): BiteOutcome[] {
   const targetIds = action?.targetIds.slice(0, limit) ?? []
   // the extra bite comes last, so it is never the one the alpha converts
   if (action?.extraBite !== undefined) targetIds.push(action.extraBite)
-  const bites = targetIds.map((id, index) => judgeBite(state, actions, id, index === 0 && action?.convert === true))
+  const bites = targetIds.map((id, index) => isUnknownToPack(state, getPlayer(state, id))
+    ? {}
+    : judgeBite(state, actions, id, index === 0 && action?.convert === true))
   const [huntedId] = actions.silver_wolf?.targetIds ?? []
   if (huntedId !== undefined) bites.push({ ...judgeBite(state, actions, huntedId, false), cause: 'silver_wolf' })
   return bites
@@ -209,9 +211,15 @@ function spendAbilities(state: GameState, actions: NightActions): GameState {
   const reading = trail && getTurnResult(state, 'trail_reader', trail.targetIds)
   if (reading?.kind === 'has_wolf' && !reading.found) spend(trail?.actorIds[0], 'trail_reader')
   const { witch } = actions
-  if (witch?.poison !== undefined) spend(witch.actorIds[0], POTION_POISON)
+  const spendPotion = (potion: string) => {
+    const holders = state.setup.online
+      ? witch?.actorIds.filter((id) => canUsePotion(getPlayer(state, id), potion))
+      : witch?.actorIds.slice(0, 1)
+    holders?.forEach((id) => spend(id, potion))
+  }
+  if (witch?.poison !== undefined) spendPotion(POTION_POISON)
   if (witch?.save !== undefined && isSavePotionSpent(state, actions, witch.save)) {
-    spend(witch.actorIds[0], POTION_SAVE)
+    spendPotion(POTION_SAVE)
     next = state.setup.delayedBites ? clearWound(next, witch.save) : updatePlayer(next, witch.save, { doomedRound: undefined })
   }
   return next

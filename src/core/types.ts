@@ -35,6 +35,8 @@ export interface GameSetup {
   thirdSideRules?: true
   // Older saved games let the village vote for a prince who has shown the card.
   princeVoteImmunity?: true
+  // played on every player's own device, with role changes at dawn
+  online?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board
@@ -204,6 +206,8 @@ export interface DayState {
   asked?: { targetId: string; answer: boolean }
   // the ghost's hint of the day
   clue?: string
+  // online only: two roles changed hands this morning
+  swapped?: true
 }
 
 // hit: the target was a wolf, so the ammo is kept

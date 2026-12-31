@@ -2,9 +2,10 @@ import { canShootAt } from './bounty.ts'
 import { canAskSpirit, canGiveClue, canPardon, canRevealSpirit, getLynchVictimId, isInGame, isVoteImmune } from './day.ts'
 import { getCurrentTurn, isActionComplete } from './night.ts'
 import { DEFAULT_CHOICE_OPTIONS, DEFAULT_RULE_OPTIONS } from './options.ts'
-import { replay } from './reducer.ts'
+import { applyEvent, replay } from './reducer.ts'
 import { canTakeRelic } from './relic.ts'
 import { isSeatOrderAllowed } from './seats.ts'
+import { getNamedActor } from './players.ts'
 import type { EventInput, Game, GameEvent, GameSetup, GameState } from './types.ts'
 
 export const SCHEMA_VERSION = 1
@@ -37,13 +38,13 @@ export function appendEvent(game: Game, state: GameState, input: EventInput): Ga
   }
   if (input.type === 'bounty_shot') {
     const [targetId] = input.targetIds ?? []
-    if (targetId === undefined || !canShootAt(state, targetId)) return game
+    if (targetId === undefined || !canShootAt(state, targetId, getNamedActor(game, input))) return game
   }
   if (input.type === 'lynch' && !input.data?.tie && isVoteImmune(state, input.targetIds?.[0])) return game
   if (input.type === 'lynch' && input.data) {
     if (input.data.tie && !isInGame(state, 'scapegoat')) return game
     const victimId = getLynchVictimId(state, input.targetIds?.[0], input.data.tie)
-    if (input.data.pardon && !canPardon(state, victimId)) return game
+    if (input.data.pardon && !canPardon(state, victimId, getNamedActor(game, input))) return game
   }
   if (input.type === 'spirit_reveal' && !canRevealSpirit(state)) return game
   if (input.type === 'spirit_ask' && !canAskSpirit(state, input.targetIds?.[0])) return game
@@ -60,7 +61,9 @@ export function appendEvent(game: Game, state: GameState, input: EventInput): Ga
     round: state.round,
     phase: state.phase,
   }
-  return withEvents(game, [...game.events, event])
+  const events = [...game.events, event]
+  // an online night adds dozens of events at once, so it does not start over for each of them
+  return game.online ? withState(game, events, applyEvent(state, event)) : withEvents(game, events)
 }
 
 export function undoLastStep(game: Game): Game {
@@ -78,6 +81,9 @@ function findUndoIndex(game: Game): number {
 }
 
 function withEvents(game: Game, events: GameEvent[]): Game {
-  const { status, winner } = replay(game, events)
+  return withState(game, events, replay(game, events))
+}
+
+function withState(game: Game, events: GameEvent[], { status, winner }: GameState): Game {
   return { ...game, events, revision: game.revision + 1, status, winner: winner ?? undefined }
 }

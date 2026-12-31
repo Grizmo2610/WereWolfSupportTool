@@ -8,8 +8,9 @@ export function isInGame(state: GameState, roleId: RoleId): boolean {
   return countInDeck(state, roleId) > 0 || listHolders(state, [roleId]).length > 0
 }
 
-function findLiving(state: GameState, roleId: RoleId): PlayerState | undefined {
-  return listHolders(state, [roleId]).find((player) => player.life === 'alive')
+function findLiving(state: GameState, roleId: RoleId, playerId?: string): PlayerState | undefined {
+  return listHolders(state, [roleId])
+    .find((player) => player.life === 'alive' && (playerId === undefined || player.id === playerId))
 }
 
 function isDayOpen(state: GameState): boolean {
@@ -28,14 +29,14 @@ export function isVoteImmune(state: GameState, targetId: string | undefined): bo
   return roleId === 'prince' && usedAbilities.includes('prince')
 }
 
-export function findReadyMayor(state: GameState): PlayerState | undefined {
-  const mayor = findLiving(state, 'mayor')
+export function findReadyMayor(state: GameState, mayorId?: string): PlayerState | undefined {
+  const mayor = findLiving(state, 'mayor', mayorId)
   return mayor && !mayor.usedAbilities.includes('mayor') ? mayor : undefined
 }
 
 // nothing to save from when the player is already dead or the prince escapes alone
-export function canPardon(state: GameState, victimId: string | undefined): boolean {
-  if (victimId === undefined || findReadyMayor(state) === undefined) return false
+export function canPardon(state: GameState, victimId: string | undefined, mayorId?: string): boolean {
+  if (victimId === undefined || findReadyMayor(state, mayorId) === undefined) return false
   const { life, roleId, usedAbilities } = getPlayer(state, victimId)
   return life === 'alive' && !(roleId === 'prince' && !usedAbilities.includes('prince'))
 }
