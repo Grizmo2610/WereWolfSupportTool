@@ -1,4 +1,4 @@
-import { changeRole, getPlayer, listHolders } from './players.ts'
+import { changeRole, getPlayer, isWolf, listHolders, listPlayers, updatePlayer } from './players.ts'
 import { pickRandom, randomFraction } from './random.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import { countInDeck } from './turns.ts'
@@ -40,6 +40,17 @@ export function swapRoles(state: GameState, pair: readonly string[]): GameState 
   const [first, second] = pair.map((id) => getPlayer(state, id))
   if (!first?.roleId || !second?.roleId || (first.life === 'dead' && second.life === 'dead')) return state
   return giveRole(giveRole(state, first.id, second.roleId), second.id, first.roleId)
+}
+
+const NON_BITING_WOLF_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['vegetarian_wolf', 'medium'])
+
+export function wakeFangWolves(state: GameState): GameState {
+  const living = listPlayers(state).filter((player) => player.life === 'alive')
+  const canBite = (player: GameState['players'][string]) =>
+    isWolf(player) && player.roleId !== null && !NON_BITING_WOLF_IDS.has(player.roleId)
+  return listLiving(state, 'fang_wolf')
+    .filter(({ id }) => !living.some((other) => other.id !== id && canBite(other)))
+    .reduce((current, { id }) => updatePlayer(current, id, { fangAwake: true }), state)
 }
 
 export function soberUp(state: GameState): GameState {

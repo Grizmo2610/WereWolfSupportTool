@@ -45,10 +45,19 @@ function TurnOutcome({ turn }: { turn: NightTurn }) {
     return <p className="text-xl font-semibold text-warning">{message}</p>
   }
   if (turn.kind === 'assign') return <p className="text-base text-text-2">{night.assigned}</p>
+  if (turn.id === 'ghost') return <p className="text-base text-text-2">{night.ghost_done}</p>
   if (turn.kind === 'meet') return <p className="text-base text-text-2">{night.met}</p>
   if (!action && turn.id === 'silver_wolf') return <p className="text-xl font-semibold">{night.silver_wolf_skipped}</p>
   if (!action) return <p className="text-xl font-semibold">{turn.id === 'stand_in' ? night.stand_in_skipped : night.skipped}</p>
-  if (action.targetIds.length === 0 && turn.kind === 'draw') return <p className="text-xl font-semibold">{night.no_wolf_left}</p>
+  if (action.burn) return <p className="text-xl font-semibold">{night.burned}</p>
+  // the reached wolf is never named, since the tamer may be looking
+  if (action.direction !== undefined) {
+    return <p className="text-xl font-semibold">{format(night.tamed, { side: night[`side_${action.direction}`] })}</p>
+  }
+  if (action.side !== undefined) return <p className="text-xl font-semibold">{night[`chose_${action.side}`]}</p>
+  if (action.targetIds.length === 0 && turn.kind === 'draw') {
+    return <p className="text-xl font-semibold">{turn.id === 'aura_seer' ? night.aura_none : night.no_wolf_left}</p>
+  }
 
   const result = getTurnResult(state, turn.id, action.targetIds)
   if (result) {
@@ -91,6 +100,7 @@ const RESULT_INTROS: Record<TurnResult['kind'], string> = {
   same_side: uiText.night.pair,
   has_wolf: uiText.night.around,
   wolf_name: uiText.night.one_wolf,
+  aura: uiText.night.aura_intro,
 }
 
 function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): string {
@@ -100,5 +110,6 @@ function getChosenText(state: GameState, turn: NightTurn, action: TurnAction): s
   if (action.convert) return night.converting
   if (turn.id === 'stand_in') return night.stand_in_chosen
   if (turn.id === 'silver_wolf') return night.silver_wolf_chosen
+  if (turn.id === 'arsonist') return night.doused_chosen
   return turn.id === 'wolf_pack' ? night.biting : night.chosen
 }

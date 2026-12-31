@@ -17,6 +17,9 @@ const WINNER_CLASSES: Record<Winner, string> = {
   silver_wolf: 'border-wolf text-wolf',
   village: 'border-village text-village',
   wolf: 'border-wolf text-wolf',
+  arsonist: NEUTRAL_CLASSES,
+  hoodlum: NEUTRAL_CLASSES,
+  nobody: 'border-line-strong text-text',
 }
 
 export function WinnerPanel({ winner }: { winner: Winner }) {

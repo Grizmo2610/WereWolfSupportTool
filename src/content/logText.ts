@@ -13,6 +13,8 @@ const TARGET_LINES: Partial<Record<TurnId, string>> = {
   guard: lines.target_guard,
   stand_in: lines.target_stand_in,
   silver_wolf: lines.target_silver_wolf,
+  aura_seer: lines.target_aura_seer,
+  arsonist: lines.target_arsonist,
 }
 
 export function getTurnName(turn: TurnId): string {
@@ -31,6 +33,7 @@ export function getResultText(result: TurnResult): string | undefined {
     case 'has_wolf':
       return result.found ? night.has_wolf : night.no_wolf
     case 'wolf_name':
+    case 'aura':
       return undefined
   }
 }
@@ -48,6 +51,14 @@ export function getLogText(line: LogLine): string {
       return format(lines.assign, { role: getRoleText(line.roleId).name, names: line.names.join(', ') })
     case 'target':
       return getTargetText(line)
+    case 'side_choice':
+      return lines[`side_choice_${line.side}`]
+    case 'burn':
+      return format(lines.burn, { names: line.names.join(', ') })
+    case 'tame':
+      return line.name === undefined
+        ? format(lines.tame_none, { side: uiText.night[`side_${line.direction}`] })
+        : format(lines.tame, { side: uiText.night[`side_${line.direction}`], name: line.name })
     case 'hidden_target':
       return format(lines.hidden_target, { role: getTurnName(line.turn) })
     case 'witch':
@@ -62,6 +73,14 @@ export function getLogText(line: LogLine): string {
       return getDeathsText(line.deaths)
     case 'lynch':
       return getLynchText(line)
+    case 'spirit_reveal':
+      return format(lines.spirit_reveal, { name: line.name })
+    case 'spirit_ask':
+      return format(lines.spirit_ask, { name: line.name, answer: line.answer ? uiText.spirit.yes : uiText.spirit.no })
+    case 'ghost_clue':
+      return format(lines.ghost_clue, { clue: line.clue })
+    case 'ghost_death':
+      return format(lines.ghost_death, { name: line.name })
     case 'shot':
       return getShotText(line)
     case 'relic':
@@ -79,7 +98,7 @@ export function getLogText(line: LogLine): string {
 
 function getTargetText({ turn, names, convert, extra, result }: Extract<LogLine, { kind: 'target' }>): string {
   const [first, ...rest] = names
-  const name = names.join(', ') || uiText.night.no_wolf_left
+  const name = names.join(', ') || (turn === 'aura_seer' ? uiText.night.aura_none_short : uiText.night.no_wolf_left)
   if (turn === 'wolf_pack') {
     const biteNames = convert ? rest : names
     return [
@@ -96,8 +115,13 @@ function getTargetText({ turn, names, convert, extra, result }: Extract<LogLine,
   return format(template, { role: getTurnName(turn), name, result: resultText ?? '' })
 }
 
-function getLynchText({ name, spared, followers }: Extract<LogLine, { kind: 'lynch' }>): string {
+function getLynchText({ name, spared, followers, tie, mayor }: Extract<LogLine, { kind: 'lynch' }>): string {
+  if (tie) {
+    const outcome = name === undefined ? lines.tie_nobody : getLynchText({ kind: 'lynch', name, spared, followers, mayor })
+    return format(lines.tie, { outcome })
+  }
   if (name === undefined) return lines.lynch_nobody
+  if (mayor !== undefined) return format(lines.lynch_pardoned, { name, mayor })
   if (spared) return format(lines.lynch_spared, { name })
   return followers.length > 0 ? format(lines.lynch_followers, { name, followers: followers.join(', ') }) : format(lines.lynch, { name })
 }

@@ -486,3 +486,161 @@ Ván 6 người: An, Bình, Chi, Dũng, Hà, Khoa. Bình là Sói thường, Dũ
 | V3 | Ván có bài, ở lượt Sói | Chọn mục tiêu. Mở và đóng Log, Bảng điều khiển. Kiểm tra màn dọc và ngang | Ô đã chọn có viền vàng, nút Xác nhận chuyển sang trạng thái bật. Thanh trên và thanh dưới giữ được vị trí trên màn hình. |
 | V4 | Ván đang thảo luận ban ngày | Bật đồng hồ, tạm dừng, chạy tiếp, kết thúc sớm rồi bỏ phiếu | Nút và thanh mới vẫn thực hiện đúng từng thao tác. Hộp xác nhận mở và chốt được kết quả. |
 | V5 | Ván không bài | Phát đủ thẻ và giữ nút trả máy cho quản trò | Truyền máy và giữ để mở hoạt động như trước. |
+
+## 24. Mười ba vai mới, Ngoại Cảm và luật kết thúc ván
+
+Theo mục 20 của `03_game_engine.md`. Chạy sau khi code xong toàn bộ các vai. Dùng **Ván mẫu** (Dũng là Sói) trừ khi ghi khác.
+
+### Phiên bản
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| T4 | Mở bản web và APK bản 0.1.3, thay cho T3 | Ở Trang chủ, xem chân trang | Có dòng "Phiên bản 0.1.3" |
+
+### Kết thúc ván
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| W1 | Ván nhỏ, Dũng là Sói, Chi là Sát Nhân | Đêm 1 Sói cắn An, Sát Nhân bỏ qua | Còn Bình, Chi, Dũng, ván tiếp tục |
+| W2 | Tiếp W1 | Treo Bình | Còn Sát Nhân và 1 Sói: Sát Nhân thắng |
+| W3 | Ván mẫu 6 người, Dũng và Khoa là Sói, Chi là Sát Nhân | Qua đêm và ngày cho tới khi còn Dũng, Khoa, Chi | Ván chưa kết thúc, đêm vẫn chạy |
+| W4 | Tiếp W3 | Treo Chi | Sói thắng |
+| W5 | Ván nhỏ, Dũng là Sói, Chi là Chủ Giáo Phái | Đêm 1 cắn An. Ngày 1 treo Bình | Còn Chi và Dũng, Chi chưa thu phục Dũng: ván tiếp tục |
+| W6 | Ván mẫu có Chủ Giáo Phái | Treo hết Sói khi Chủ Giáo Phái còn sống và chưa đủ giáo phái | Dân chưa thắng |
+| W7 | Có Kẻ Phóng Hỏa và Sát Nhân | Loại tất cả người khác | Ván tiếp tục đến khi còn một người |
+| W8 | Kẻ Phóng Hỏa tẩm mọi người còn sống, kể cả đòn cuối làm chết hết | Đốt khi cũng có đòn khác giết Kẻ Phóng Hỏa | Kết quả "Không ai thắng" |
+| W9 | Ván lưu trước bản 0.1.3, có Sát Nhân và 2 Sói | Mở lại, đưa về số Sói bằng số người còn lại | Sói thắng như luật cũ |
+| W10 | Kẻ Phá Rối đã chết khi ra "Không ai thắng" (còn sống thì không thể ra kết quả này) | Xem màn kết quả | Kẻ Phá Rối không được ghi thắng |
+| W11 | Ván nhỏ, Chi là Sát Nhân, tắt tùy chọn | Đêm 1 Sói cắn Chi | Chi chết |
+| W12 | Như W11, bật **Sát Nhân không thể bị Sói cắn** | Đêm 1 Sói chọn Chi | Chọn được, chốt đêm Chi sống |
+| W13 | Bật tùy chọn, Dũng là Sói Đầu Đàn | Bật kỹ năng lên Sát Nhân | Sát Nhân không đổi vai, kỹ năng mất |
+| W14 | Bật tùy chọn, có Sói Bạc | Đêm 2 săn riêng Sát Nhân | Sát Nhân sống |
+| W15 | Bật tùy chọn, có Kẻ Phóng Hỏa | Đêm 1 Sói cắn Kẻ Phóng Hỏa | Kẻ Phóng Hỏa chết |
+
+### Ngoại Cảm
+
+Ván mẫu có Ngoại Cảm, Chủ Giáo Phái, Con Lai, Kẻ Chán Đời.
+
+| Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|
+| Y1 | Màn cài đặt Ngoại Cảm | Ba lựa chọn, mặc định "Tính mọi phe". Đổi cài đặt Tiên Tri không đổi Ngoại Cảm |
+| Y2 | So Con Lai với Dân thường | Cùng phe |
+| Y3 | So Kẻ Chán Đời với Dân thường | Khác phe ở cả ba lựa chọn |
+| Y4 | Chiêu mộ Dũng (Sói), đêm sau so Dũng với một Sói khác, ở cả ba lựa chọn | Cùng, khác, cùng theo thứ tự mọi phe, hiện tại, ban đầu |
+| Y5 | So Dũng đã bị chiêu mộ với một Dân đã bị chiêu mộ | Cùng, cùng, khác |
+| Y6 | Ván lưu trước bản 0.1.3 có Ngoại Cảm | Con Lai vẫn cùng phe Sói như cũ |
+
+### Sói Huấn Luyện, Nanh Sói, Kẻ Phản Bội
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| J1 | An là Sói Huấn Luyện | Đêm 1 chọn theo Sói | An thức cùng Dũng ngay đêm đó, Tiên Tri soi ra Sói |
+| J2 | Như J1 | Chọn theo Dân | An là Dân thường, Sói cắn được |
+| J3 | Ván không có Sói nào ngoài Sói Huấn Luyện | Xem màn Tạo ván | Báo thiếu Sói |
+| J4 | Như J1 | Tìm nút bỏ qua lượt | Không có, phải chọn |
+| J5 | Như J1 | Chọn phe, hoàn tác, chọn phe kia, tải lại app | Vai theo lần chọn cuối |
+| J6 | An là Nanh Sói, Dũng là Sói | Đi qua đêm 1, 2 | Đêm 1 An thức cùng đàn, đêm 2 ngủ |
+| J7 | Như J6 | Treo Dũng ngày 1, sang đêm 2 | An thức và cắn được |
+| J8 | An là Nanh Sói, Bình là Sói Ăn Chay, Dũng là Sói | Dũng chết | An thức dù Sói Ăn Chay còn sống |
+| J9 | Như J7, sau đó có Kẻ Bị Nguyền hóa Sói | Sang đêm kế | An vẫn thức |
+| J10 | An là Nanh Sói đang ngủ | Ngoại Cảm, Thám Tử và xét quân số | An tính là Sói |
+| J11 | Chi là Kẻ Phản Bội | Sói cắn Chi | Chi chết như người thường |
+| J12 | Như J11 | Tiên Tri soi Chi; Ngoại Cảm so Chi với Dũng | Dân làng; cùng phe |
+| J13 | Ván nhỏ, Chi là Kẻ Phản Bội | Đạt 1 Sói và 1 Dân | Sói thắng, Chi được ghi thắng kể cả đã chết |
+| J14 | Như J11 | Treo Dũng | Dân thắng, Kẻ Phản Bội không thắng |
+| J15 | Kẻ Phản Bội và Sói Bạc | Sói Bạc thắng một mình | Kẻ Phản Bội không thắng |
+
+### Tiên Tri Hào Quang, Ông Già, Du Côn
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| J16 | An là Tiên Tri Hào Quang | Đêm 1 | App chỉ một người không phải Dân thường, không phải An, không hiện phe hay vai |
+| J17 | Như J16 | Hoàn tác rồi làm lại, tải lại app | Cùng một người |
+| J18 | Ván có 3 vai ngoài Dân thường và Tiên Tri Hào Quang | Đi qua nhiều đêm | Chỉ hết từng người mới lặp lại |
+| J19 | Không dựng được khi ván còn chạy: luôn còn một Sói hoặc vai phe thứ ba | Không chạy | Bỏ kịch bản này |
+| J20 | Màn Tạo ván | Chọn Tiên Tri Hào Quang với dưới 2 Dân thường | Không bắt đầu được |
+| J21 | An là Ông Già | Đi qua đêm 1, 2 | Không chết vì tuổi |
+| J22 | Như J21 | Sói bỏ qua đến đêm 8 | An chết muộn nhất đêm 8, sáng công bố như thường, log quản trò ghi nguyên nhân |
+| J23 | Như J21, có Phù Thủy | Cứu An đêm Ông Già chết | An sống đêm đó, đêm sau xét tiếp |
+| J24 | Như J21, có Bảo Vệ | Bảo vệ An vào đêm An chết vì tuổi | Vẫn có thể chết vì tuổi |
+| J25 | Đêm Ông Già chết | Hoàn tác, chốt lại | Kết quả không đổi |
+| J26 | An là Du Côn | Đêm 1 chọn Bình, Chi; thử chọn mình, thử bỏ qua | Không chọn được mình, không bỏ qua được |
+| J27 | Như J26 | Sói cắn Bình, ngày treo Chi | Du Côn thắng ngay khi Chi chết |
+| J28 | Như J26, An là mục tiêu của đòn làm chết mục tiêu cuối (cặp đôi với Chi) | Treo Chi | Du Côn không thắng |
+| J29 | Như J26 | Treo Dũng khi Du Côn còn sống | Dân chưa thắng |
+| J30 | Như J26, có Người Thế Thân chọn Bình đêm 1 | Qua ván | Mục tiêu vẫn là Bình |
+| J31 | Nhân Bản chọn Du Côn, Du Côn chết | Đầu đêm sau | Nhân Bản được chọn 2 người một lần |
+
+### Thị Trưởng, Kẻ Thế Tội, Gọi Hồn, Hồn Ma
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| Z1 | An là Thị Trưởng | Treo Bình, An lộ vai cứu | Bình sống, không bỏ phiếu lại, không kéo ai chết theo |
+| Z2 | Như Z1 | Treo An, An tự cứu | An sống |
+| Z3 | Như Z1 | Đã cứu một lần, treo lượt sau | Không còn lựa chọn cứu |
+| Z4 | Thị Trưởng, Kẻ Chán Đời | Treo Kẻ Chán Đời rồi cứu | Ván tiếp tục |
+| Z5 | Thị Trưởng, Sói Con | Treo Sói Con rồi cứu | Không có đêm cắn 2 người |
+| Z6 | Thị Trưởng cứu | Hoàn tác, chọn không cứu | Người bị treo chết, kỹ năng còn |
+| Z7 | An là Kẻ Thế Tội, mức 4 | Xem màn bỏ phiếu | Có **Hòa phiếu** và dòng nhắc mức 4 |
+| Z8 | Như Z7, 5 người bỏ phiếu hòa | Bấm **Hòa phiếu** | An chết như bị treo |
+| Z9 | Như Z7, chỉ 2 người bỏ phiếu hòa | Bấm **Không ai** | Không ai chết |
+| Z10 | Kẻ Thế Tội đã chết | Bấm **Hòa phiếu** | Không ai chết, nút vẫn hiện |
+| Z11 | Người Nhặt Di Vật, Kẻ Thế Tội chết do hòa | Đầu đêm sau | Được mời nhận vai Kẻ Thế Tội |
+| Z12 | An là Gọi Hồn, Bình đã công bố chết | Lộ vai ở ngày 2, hỏi Bình | App ghi người được hỏi và có hay không |
+| Z13 | Như Z12 | Hỏi thêm câu thứ hai trong ngày | Không được |
+| Z14 | Như Z12, có người chết chưa công bố | Mở danh sách người được hỏi | Không có người đó |
+| Z15 | Như Z12, An bị cấm nói | Hỏi | Vẫn được |
+| Z16 | An chết | Ngày sau | Không còn quyền hỏi |
+| Z17 | An là Hồn Ma | Đêm 1 | Hồn Ma được gọi đầu tiên, chết ngay, báo cho cả làng, không chọn được ở lượt nào |
+| Z18 | Như Z17 | Mỗi ngày ghi 1 ký tự hoặc icon, thử bỏ trống | Log ghi đúng, bỏ trống được |
+| Z19 | Như Z17, ván nhỏ | Xét quân số sau đêm 1 | Hồn Ma không tính là người sống |
+| Z20 | Như Z17, Dân thắng | Xem kết quả | Hồn Ma thắng cùng Dân |
+| Z21 | Z17, có Gọi Hồn | Hỏi Hồn Ma | Hỏi được |
+
+### Thầy Tu
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| I1 | An là Thầy Tu | Đêm 1 bỏ qua, đêm 2 chọn Bình, đêm 3 xem lượt | Chỉ dùng được một lần, đêm 3 gọi giả |
+| I2 | Như I1, chọn chính mình | Sói cắn An | An sống |
+| I3 | Thầy Tu giữ Bình | Lần lượt: Sói cắn, độc, Nữ Thợ Săn, Sát Nhân, Con Bạc, cặp đôi chết, Khủng Bố nổ | Bình sống qua mọi đêm |
+| I4 | Thầy Tu giữ Bình | Treo Bình, hoặc Xạ Thủ bắn, hoặc đốt | Bình chết |
+| I5 | Bình là Kẻ Bị Nguyền được giữ | Sói cắn | Không hóa Sói |
+| I6 | Bình bị Thanh Niên Cứng cắn đêm trước | Đêm sau Thầy Tu chọn Bình | Bình không chết |
+| I7 | Người Thế Thân được ban phép, chọn Chi | Sói cắn Chi | Không ai chết |
+| I8 | Thầy Tu chết sau khi đã ban phép | Sói cắn người được giữ | Vẫn sống |
+| I9 | Thầy Tu giữ Bình | Chủ Giáo Phái chiêu mộ, Pháp Sư cấm nói Bình | Cả hai vẫn có tác dụng |
+| I10 | Như I2 | Hoàn tác lượt chọn, tải lại app | Lượt còn nguyên, chưa mất kỹ năng |
+
+### Kẻ Phóng Hỏa
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| I11 | An là Kẻ Phóng Hỏa | Đêm 1 tẩm Bình, đêm 2 tẩm Chi, đêm 3 đốt | Bình và Chi chết cùng sáng 3 |
+| I12 | Như I11 | Thử tẩm chính mình, tẩm lại Bình | Không chọn được |
+| I13 | Sau I11 | Đêm sau xem lựa chọn đốt khi chưa tẩm ai | Không ai chết |
+| I14 | Bình bị tẩm, có Bảo Vệ, Mục Sư, Thầy Tu che Bình | Đốt | Bình chết |
+| I15 | Bình bị tẩm, có Phù Thủy | Đốt, Phù Thủy cứu Bình | Bình sống, người khác bị tẩm vẫn chết |
+| I16 | Người Thế Thân chọn Bình | Tẩm Bình, đêm sau đốt | Xăng nằm trên Người Thế Thân, Người Thế Thân chết |
+| I17 | Bình và Chi là cặp đôi, Bình bị tẩm | Đốt | Cả hai chết |
+| I18 | Kẻ Phóng Hỏa còn 1 người khác | Xét thắng | Kẻ Phóng Hỏa thắng |
+| I19 | Sau khi tẩm | Hoàn tác, tải lại, mở lại ván | Danh sách xăng đúng như trước |
+
+### Người Thuần Hóa
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| I20 | An là Người Thuần Hóa, Dũng là Sói | Đêm 1 chọn một hướng | Không hiện tên Sói; Dũng vẫn cắn đêm 1; đầu đêm 2 Dũng được báo riêng thành Dân thường và Dân thắng |
+| I21 | Hai Sói hai bên, một là Sói Đầu Đàn | Chọn hướng tới Sói Đầu Đàn | Người đó thành Sói thường |
+| I22 | Bà Đồng nằm trước Sói theo hướng chọn | Chọn hướng đó | Bỏ qua Bà Đồng, trúng Sói kế tiếp |
+| I23 | Sói tìm thấy chết trước đầu đêm sau | Sang đêm | Không đổi gì, kỹ năng đã mất |
+| I24 | Sói Con bị thuần hóa | Sang đêm | Không có đêm cắn 2 người |
+| I25 | Có Sát Nhân, Sói cuối bị thuần hóa | Sang đêm | Ván tiếp tục |
+
+### Ván cũ và chơi khi tắt mạng
+
+| Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| W16 | Ván lưu bằng bản 0.1.2, đang chơi và đã xong | Mở lại bằng bản 0.1.3 | Lượt, kết quả và log giữ nguyên |
+| W17 | Bản PWA đã tải đủ, ván có vai mới | Tắt mạng, tải lại, chơi tiếp một đêm và một ngày | Chạy bình thường, hình vai hiển thị |
+| W18 | Màn Tạo ván khi vai mới còn ẩn | Xem danh sách vai và trang xem thẻ | Không có vai đang ẩn |

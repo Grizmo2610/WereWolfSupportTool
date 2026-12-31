@@ -48,11 +48,11 @@ jobs:
           cd android
           check 'assembleDebug' ./gradlew assembleDebug
           check 'Debug APK exists' test -s app/build/outputs/apk/debug/app-debug.apk
-          check 'Copy versioned APK' cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Werewolf-0.1.2.apk
+          check 'Copy versioned APK' cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Werewolf-0.1.3.apk
       - uses: actions/upload-artifact@v7
         with:
-          name: Werewolf-0.1.2
-          path: android/app/build/outputs/apk/debug/Werewolf-0.1.2.apk
+          name: Werewolf-0.1.3
+          path: android/app/build/outputs/apk/debug/Werewolf-0.1.3.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -74,7 +74,7 @@ jobs:
           java-version: 21
       - uses: actions/download-artifact@v7
         with:
-          name: Werewolf-0.1.2
+          name: Werewolf-0.1.3
           path: test-results/apk
       - name: Enable KVM
         run: |
@@ -87,7 +87,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: node build/android/smoke.mjs ${{ matrix.api-level }} test-results/apk/Werewolf-0.1.2.apk
+          script: node build/android/smoke.mjs ${{ matrix.api-level }} test-results/apk/Werewolf-0.1.3.apk
       - uses: actions/upload-artifact@v7
         if: always()
         with:

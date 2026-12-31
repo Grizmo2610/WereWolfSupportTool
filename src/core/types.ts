@@ -4,9 +4,9 @@ import type { RoleId } from './roles/roleIds.ts'
 export type GameMode = 'no-card' | 'with-card'
 export type GameStatus = 'active' | 'finished' | 'cancelled'
 export type Phase = 'setup' | 'night' | 'day'
-export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village'
+export type Winner = 'couple' | 'twin' | 'fool' | 'solo_killer' | 'cult_leader' | 'lone_wolf' | 'silver_wolf' | 'wolf' | 'village' | 'arsonist' | 'hoodlum' | 'nobody'
 export type DeathCause =
-  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty'
+  | 'wolf' | 'poison' | 'huntress' | 'solo_killer' | 'gambler' | 'vampire' | 'couple' | 'hunter' | 'terrorist' | 'lynch' | 'rust' | 'silver_wolf' | 'bounty' | 'old_age' | 'fire'
 
 export type RoleCounts = Partial<Record<RoleId, number>>
 
@@ -31,6 +31,8 @@ export interface GameSetup {
   roleChangesAtNight?: true
   // Older saved games replay with their original bite rules and order of role changes.
   delayedBites?: true
+  // Older saved games ignore third sides when deciding whether the village or the wolves have won.
+  thirdSideRules?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board
@@ -56,6 +58,12 @@ export interface Game extends GameSetup {
 
 export type TurnId = 'wolf_pack' | RoleId
 
+// the side the trained wolf picks on night 1
+export type ChosenSide = 'wolf' | 'village'
+
+// left runs down the seat numbers
+export type TamingDirection = 'left' | 'right'
+
 export interface NightActionData {
   turn: TurnId
   save?: string
@@ -64,6 +72,11 @@ export interface NightActionData {
   convert?: boolean
   // the ravenous wolf's one extra bite, on top of the pack's targets
   extraBite?: string
+  side?: ChosenSide
+  // the arsonist lights everyone who was doused instead of dousing someone
+  burn?: boolean
+  // the way the tamer looks for the nearest wolf
+  direction?: TamingDirection
 }
 
 export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
@@ -78,7 +91,11 @@ export type EventInput = { actorIds?: string[]; targetIds?: string[] } & (
   | { type: 'resolve_night' }
   | { type: 'start_discussion' }
   | { type: 'start_vote' }
-  | { type: 'lynch' }
+  // tie: the vote is level, pardon: the mayor saves whoever was about to die
+  | { type: 'lynch'; data?: { tie?: boolean; pardon?: boolean } }
+  | { type: 'spirit_reveal' }
+  | { type: 'spirit_ask'; data: { answer: boolean } }
+  | { type: 'ghost_clue'; data: { clue: string } }
   | { type: 'bounty_shot' }
   | { type: 'relic_take' }
   | { type: 'relic_skip' }
@@ -107,9 +124,18 @@ export interface PlayerState {
   usedAbilities: string[]
   lastGuarded?: { targetId: string; round: number }
   blessed?: boolean
+  // blessed by the monk: nothing but fire kills this player at night
+  warded?: boolean
+  // soaked in petrol until the arsonist next lights it
+  doused?: boolean
   inCult?: boolean
   markedTarget?: string
   cloneTarget?: string
+  hoodlumTargets?: string[]
+  // players already pointed out to this aura seer in the current cycle
+  seenAuras?: string[]
+  // a fang wolf that has woken up again stays awake
+  fangAwake?: boolean
   // the night at whose end a bite wound takes effect; it kills unless doomedAs is set
   doomedRound?: number
   doomedAs?: 'wolf'
@@ -127,8 +153,8 @@ export interface Death {
   cause: DeathCause
 }
 
-// assign: only names the holder; meet: players open their eyes; draw: the app picks the target
-export type TurnKind = 'target' | 'witch' | 'assign' | 'meet' | 'draw'
+// arson: douse or burn; direction: left or right; assign: only names the holder; meet: players open their eyes; draw: the app picks the target; side: the holder picks a side
+export type TurnKind = 'target' | 'witch' | 'assign' | 'meet' | 'draw' | 'side' | 'arson' | 'direction'
 
 export interface NightTurn {
   id: TurnId
@@ -150,6 +176,9 @@ export interface TurnAction {
   poison?: string
   convert?: boolean
   extraBite?: string
+  side?: ChosenSide
+  burn?: boolean
+  direction?: TamingDirection
 }
 
 export interface NightState {
@@ -169,6 +198,10 @@ export interface DayState {
   lynchesLeft: number
   lastLynch: LynchResult | null
   lastShot?: ShotResult
+  // the spirit caller's question of the day
+  asked?: { targetId: string; answer: boolean }
+  // the ghost's hint of the day
+  clue?: string
 }
 
 // hit: the target was a wolf, so the ammo is kept
@@ -192,6 +225,8 @@ export interface RelicOffer {
 export interface LynchResult {
   playerId: string | null
   spared: boolean
+  pardonedBy?: string
+  tie?: boolean
 }
 
 export interface RoleNotice {
@@ -211,6 +246,8 @@ export interface GameState {
   heirsWaiting: string[]
   pendingConversions: string[]
   pendingSwap: string[] | null
+  // the wolf the tamer reached, who changes when the next night starts
+  pendingTamed: string | null
   drainedId: string | null
   wolvesSickRound: number | null
   doubleLynchRound: number | null

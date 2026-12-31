@@ -2,14 +2,21 @@
 
 ## Chưa phát hành
 
+## [0.1.3] — 2026-12-31
+
 ### Thêm mới
 
 - Chân Trang chủ có link tới GitHub, báo lỗi và đề xuất tính năng. Bản APK có thêm link mở bản web.
 - Bảy vai mới: Xạ Thủ Lĩnh Thưởng bắn vào ban ngày; Người Thế Thân chịu thay người khác trong đêm; Vệ Binh Gươm Mẻ để lại vết thương cho Sói; Người Nhặt Di Vật nhận vai của người bị treo; Người Đọc Dấu soi nhóm ba người; Sói Cuồng Săn giúp đàn cắn thêm một người; Sói Bạc săn riêng vào đêm chẵn và thắng một mình.
 - Chân Trang chủ hiện số phiên bản của app.
+- Mười ba vai mới: Thị Trưởng cứu người bị treo; Tiên Tri Hào Quang được chỉ người có vai; Thầy Tu giữ một người khỏi chết ban đêm; Ông Già chết dần vì tuổi; Hồn Ma gợi ý mỗi ngày; Gọi Hồn hỏi người đã chết; Kẻ Thế Tội chết thay khi hòa phiếu; Người Thuần Hóa làm Sói mất kỹ năng; Sói Huấn Luyện tự chọn phe; Nanh Sói thức lại khi đàn hết Sói biết cắn; Kẻ Phản Bội thắng cùng Sói; Du Côn thắng khi hai mục tiêu chết; Kẻ Phóng Hỏa tẩm xăng rồi đốt.
+- Chọn được cách Ngoại Cảm so phe: **Tính mọi phe**, **Phe hiện tại** hoặc **Phe ban đầu**.
+- Bật được **Sát Nhân không thể bị Sói cắn** trong cài đặt của Sát Nhân Đơn Độc.
 
 ### Thay đổi
 
+- Còn vai phe thứ ba sống thì phe Dân và phe Sói chưa thắng; không còn ai sống thì kết quả là **Không ai thắng**. Ván đã lưu giữ luật cũ.
+- Ngoại Cảm so theo phe thật (Con Lai là Dân) và coi mỗi vai Trung lập là một phe riêng.
 - Trang chủ có cảnh làng vùng núi phủ kín màn hình, với bố cục SVG riêng cho hướng dọc và hướng ngang.
 - Cảnh làng cũng phủ kín các màn tạo ván, quản trò, truyền máy, kết quả và Lịch sử. Màn quản trò đổi sắc độ giữa đêm và ngày.
 - Đổi nút chính sang vàng đồng, chỉnh nút phụ, công tắc và thanh thao tác theo màu xanh của khung thẻ.
@@ -19,6 +26,7 @@
 
 - Bổ sung bảy mặt thẻ SVG, tên, phe và luật dự kiến trong tài liệu Nhân vật.
 - Chốt luật bảy vai mới, thêm kịch bản test và hướng dẫn chơi cho các vai này.
+- Ghi luật, kịch bản test, mặt thẻ SVG và hướng dẫn chơi cho mười ba vai tiếp theo, Ngoại Cảm ba lựa chọn và luật kết thúc ván mới.
 - Thêm tài liệu quy trình thêm thẻ nhân vật mới.
 - Bảng Nhân vật hiển thị thẻ, ngày cập nhật và trạng thái theo mốc phát hành.
 - Cập nhật ảnh bảng quản trò trong README theo giao diện mới.

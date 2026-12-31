@@ -7,7 +7,8 @@ import { format } from '../../content/format.ts'
 import { getRoleArt } from '../../content/roleArt.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
-import { isWolf, listPlayers } from '../../core/players.ts'
+import { isSpiritRevealed } from '../../core/day.ts'
+import { isWolf, listHolders, listPlayers } from '../../core/players.ts'
 import type { PlayerState } from '../../core/types.ts'
 import { usePrivateScreen } from '../../platform/usePrivateScreen.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -67,6 +68,11 @@ function RoleFace({ player, open }: { player: PlayerState; open: boolean }) {
     state.couples.some((couple) => couple.includes(player.id)) && host.in_couple,
     player.inCult && host.in_cult,
     player.blessed && host.blessed,
+    player.warded && host.warded,
+    player.doused && host.doused,
+    state.pendingTamed === player.id && host.awaiting_taming,
+    listHolders(state, ['hoodlum']).some((hoodlum) => hoodlum.life === 'alive' && hoodlum.hoodlumTargets?.includes(player.id)) &&
+      host.hoodlum_target,
   ].filter(Boolean)
   const hasPendingWound = player.doomedRound !== undefined && player.doomedRound >= state.round
   let woundNote
@@ -105,6 +111,12 @@ function PublicNotes({ player }: { player: PlayerState }) {
     <>
       {player.life === 'dead' && <p className="text-center text-xs text-danger">{host.dead}</p>}
       {notes.length > 0 && <p className="text-center text-xs text-text-2">{notes.join(', ')}</p>}
+      {player.roleId === 'mayor' && player.usedAbilities.includes('mayor') && (
+        <p className="text-center text-xs text-text-2">{day.mayor_revealed}</p>
+      )}
+      {player.roleId === 'spirit_caller' && isSpiritRevealed(player) && (
+        <p className="text-center text-xs text-text-2">{uiText.spirit.revealed}</p>
+      )}
       {player.revealed && <p className="text-center text-xs text-text-2">{day.shot_revealed}</p>}
     </>
   )

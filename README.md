@@ -47,7 +47,7 @@ The project is a frontend-only app with four main parts:
 ### Core Features
 
 * **Two Game Modes**: The app deals the roles and the phone is passed around, or the host deals real cards and assigns roles during night 1.
-* **Role Management**: 44 roles for 4 to 24 players, including day-time shots, night substitution and private role inheritance. Roles with their own rules have a settings button.
+* **Role Management**: 57 roles for 4 to 24 players, including day-time shots and pardons, night substitution and private role inheritance. Roles with their own rules have a settings button.
 * **Private Roles**: Players hold a card to see it and can set a password. On the host's list, cards stay face down until the host taps them.
 * **Day & Night Cycles**: Night calls with narration, death announcements, a discussion timer and voting.
 * **Log, Undo & History**: Go back one step at a time, read the log by night and day, and reopen finished games.
@@ -147,7 +147,7 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 3. **Night Phase** — The host reads the narration and records each role's choice.
 4. **Day Phase** — The app shows what to announce and runs the discussion timer.
 5. **Voting** — The host records who is eliminated, or that nobody is.
-6. **Victory Condition** — Villagers win when all werewolves are gone, and werewolves win when they equal or outnumber the others. Lovers and neutral roles have their own ways to win.
+6. **Victory Condition** — Villagers win when all werewolves are gone, and werewolves win when they equal or outnumber the others, though neither side wins while a neutral killer, cult leader or hoodlum is alive. Lovers and neutral roles have their own ways to win.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -156,7 +156,7 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 ## Roadmap
 
 * [x] System architecture and design documentation
-* [x] Game engine with 44 roles
+* [x] Game engine with 57 roles
 * [x] Both game modes, log, undo and history
 * [x] UI animations, home screen install and offline play
 * [x] Full test scenario run in the browser

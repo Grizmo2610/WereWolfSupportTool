@@ -5,16 +5,23 @@ import { getNarration } from '../../content/narration.ts'
 import { getRoleText } from '../../content/roles.ts'
 import { uiText } from '../../content/ui.ts'
 import { getActors, getRoleToAssign, isFakeTurn, isPackSick, isResultShown } from '../../core/night.ts'
-import { isInPlay, listHolders } from '../../core/players.ts'
-import type { NightState, NightTurn } from '../../core/types.ts'
+import { isInPlay, isSleepingFang, listHolders } from '../../core/players.ts'
+import type { NightState, NightTurn, TurnId } from '../../core/types.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
 import { AssignPanel } from './AssignPanel.tsx'
+import { DirectionPanel } from './DirectionPanel.tsx'
 import { Narration } from './Narration.tsx'
+import { SidePanel } from './SidePanel.tsx'
 import { StickyActions } from './StickyActions.tsx'
 import { TargetPanel } from './TargetPanel.tsx'
 import { TurnDonePanel } from './TurnDonePanel.tsx'
 import { WitchPanel } from './WitchPanel.tsx'
+
+const DRAW_HINTS: Partial<Record<TurnId, string>> = {
+  red_hood: uiText.night.draw_red_hood,
+  aura_seer: uiText.night.draw_aura,
+}
 
 export function NightTurnView({ night, turn }: { night: NightState; turn: NightTurn }) {
   const { state } = useGame()
@@ -42,20 +49,26 @@ export function NightTurnView({ night, turn }: { night: NightState; turn: NightT
         </h1>
         {!fake && !isResultShown(state) && holders.length > 0 && (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {holders.map(({ id, name, roleId }) => (
-              <li key={id} className="flex min-w-0 items-start gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2">
-                <span className="shrink-0 rounded-md bg-elevated px-2 py-1 text-xs font-semibold text-text-2">
-                  {format(uiText.common.seat, { seat: state.seatOrder.indexOf(id) + 1 })}
-                </span>
-                <div className="min-w-0 wrap-anywhere">
-                  <p className="font-bold">{name}</p>
-                  <p className="text-sm text-text-2">{roleId ? getRoleText(roleId).name : uiText.host.unknown_role}</p>
-                  {turn.id === 'wolf_pack' && roleId === 'vegetarian_wolf' && (
-                    <p className="text-sm text-text-2">{uiText.night.wakes_without_bite}</p>
-                  )}
-                </div>
-              </li>
-            ))}
+            {holders.map((player) => {
+              const { id, name, roleId } = player
+              return (
+                <li key={id} className="flex min-w-0 items-start gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2">
+                  <span className="shrink-0 rounded-md bg-elevated px-2 py-1 text-xs font-semibold text-text-2">
+                    {format(uiText.common.seat, { seat: state.seatOrder.indexOf(id) + 1 })}
+                  </span>
+                  <div className="min-w-0 wrap-anywhere">
+                    <p className="font-bold">{name}</p>
+                    <p className="text-sm text-text-2">{roleId ? getRoleText(roleId).name : uiText.host.unknown_role}</p>
+                    {turn.id === 'wolf_pack' && roleId === 'vegetarian_wolf' && (
+                      <p className="text-sm text-text-2">{uiText.night.wakes_without_bite}</p>
+                    )}
+                    {turn.id === 'wolf_pack' && isSleepingFang(state, player) && (
+                      <p className="text-sm text-text-2">{uiText.night.fang_asleep}</p>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         )}
       </header>
@@ -74,10 +87,12 @@ function ActionPanel({ turn }: { turn: NightTurn }) {
   const actorIds = getActors(state, turn).map((player) => player.id)
 
   if (turn.kind === 'witch') return <WitchPanel turn={turn} />
+  if (turn.kind === 'side') return <SidePanel turn={turn} actorIds={actorIds} />
+  if (turn.kind === 'direction') return <DirectionPanel turn={turn} actorIds={actorIds} />
   if (turn.kind === 'draw') {
     return (
       <>
-        <p className="text-lg text-text-2">{turn.id === 'red_hood' ? night.draw_red_hood : night.draw_gambler}</p>
+        <p className="text-lg text-text-2">{DRAW_HINTS[turn.id] ?? night.draw_gambler}</p>
         <StickyActions>
           <Button className="col-span-2" onClick={() => dispatch({ type: 'night_action', actorIds, data: { turn: turn.id } })}>
             {night.draw_confirm}

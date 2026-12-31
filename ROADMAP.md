@@ -350,19 +350,23 @@ Hazel duyệt luật ngày 31/12/2026. Luật chi tiết từng vai ở [bản �
 
 ### Các đợt
 
-- [ ] Đợt 0, chuẩn bị: commit riêng phần cảnh làng và màu nút đang để trong máy. Ghi luật vào `design/01`, `design/03`, kịch bản vào `design/10`. Khai báo 13 id đang ẩn, chữ cho 13 vai, hình tạm, cài đặt chọn mức, phiên bản 0.1.3.
-- [ ] Đợt 1, luật chung: ván tiếp tục khi còn phe thứ ba, kết quả "Không ai thắng", tùy chọn Sói không cắn được Sát Nhân, Ngoại Cảm ba lựa chọn, tách "là Sói" với "thắng cùng Sói". Ván đã lưu giữ luật cũ.
-- [ ] Đợt 2, vai ban đêm: Kẻ Phản Bội, Nanh Sói, Sói Huấn Luyện, Tiên Tri Hào Quang, Ông Già, Du Côn.
-- [ ] Đợt 3, vai ban ngày: Thị Trưởng, Kẻ Thế Tội, Gọi Hồn, Hồn Ma.
-- [ ] Đợt 4, vai đụng nhiều luật: Thầy Tu, Kẻ Phóng Hỏa, Người Thuần Hóa.
-- [ ] Đợt 5, kiểm tra: đọc chéo từng dòng luật thắng thua, Thầy Tu và Kẻ Phóng Hỏa. Chạy kịch bản của 13 vai, các vai bị ảnh hưởng, mở lại ván cũ và chơi khi tắt mạng. Sửa lỗi, chạy lại phần đã sửa.
-- [ ] Đợt 6, hoàn tất: hướng dẫn chơi, README, `CHANGELOG.md`, thẻ chuyển sang In review. Push khi Hazel cho phép.
+- [x] Đợt 0, chuẩn bị: commit riêng phần cảnh làng và màu nút đang để trong máy. Ghi luật vào `design/01`, `design/03`, kịch bản vào `design/10`. Khai báo 13 id đang ẩn, chữ cho 13 vai, hình tạm, cài đặt chọn mức, phiên bản 0.1.3.
+- [x] Đợt 1, luật chung: ván tiếp tục khi còn phe thứ ba, kết quả "Không ai thắng", tùy chọn Sói không cắn được Sát Nhân, Ngoại Cảm ba lựa chọn, tách "là Sói" với "thắng cùng Sói". Ván đã lưu giữ luật cũ.
+- [x] Đợt 2, vai ban đêm: Kẻ Phản Bội, Nanh Sói, Sói Huấn Luyện, Tiên Tri Hào Quang, Ông Già, Du Côn.
+- [x] Đợt 3, vai ban ngày: Thị Trưởng, Kẻ Thế Tội, Gọi Hồn, Hồn Ma.
+- [x] Đợt 4, vai đụng nhiều luật: Thầy Tu, Kẻ Phóng Hỏa, Người Thuần Hóa.
+- [x] Đợt 5, kiểm tra: đọc chéo từng dòng luật thắng thua, Thầy Tu và Kẻ Phóng Hỏa. Chạy kịch bản của 13 vai, các vai bị ảnh hưởng, mở lại ván cũ và chơi khi tắt mạng. Sửa lỗi, chạy lại phần đã sửa.
+- [x] Đợt 6, hoàn tất: hướng dẫn chơi, README, `CHANGELOG.md`, thẻ chuyển sang In review. Push khi Hazel cho phép.
 
 Luồng Hình, song song từ Đợt 0 khi Codex có hạn mức:
-- [ ] Hình đợt 1: Hồn Ma, Kẻ Phóng Hỏa, Nanh Sói, Sói Huấn Luyện, Thị Trưởng.
-- [ ] Hình đợt 2: Thầy Tu, Gọi Hồn, Tiên Tri Hào Quang, Du Côn.
-- [ ] Hình đợt 3: Kẻ Phản Bội, Ông Già, Kẻ Thế Tội, Người Thuần Hóa.
-- [ ] Xuất 13 thẻ PNG, so cả bộ, sửa hình dễ nhầm (Thầy Tu với Mục Sư, Gọi Hồn với Bà Đồng, Nanh Sói với các Sói khác).
+- [x] Hình đợt 1: Hồn Ma, Kẻ Phóng Hỏa, Nanh Sói, Sói Huấn Luyện, Thị Trưởng.
+- [x] Hình đợt 2: Thầy Tu, Gọi Hồn, Tiên Tri Hào Quang, Du Côn.
+- [x] Hình đợt 3: Kẻ Phản Bội, Ông Già, Kẻ Thế Tội, Người Thuần Hóa.
+- [x] Xuất 13 thẻ PNG, so cả bộ, sửa hình dễ nhầm (Thầy Tu với Mục Sư, Gọi Hồn với Bà Đồng, Nanh Sói với các Sói khác).
+
+Kết quả (31/12/2026): 13 vai đã code, review, vẽ và chạy kịch bản; thẻ ở trạng thái In review. Kịch bản mục 24 đạt, trừ J19 không thể xảy ra; các mục cũ đã chạy lại. Chưa chạy: mục chỉ dành cho APK, Q24, F17, R12, máy thật.
+
+2026-12-31: Hazel cho phép đưa lên mạng. Ghi mục 0.1.3 trong `CHANGELOG.md`, chuyển thẻ sang Hiện tại, đẩy `main` và build APK 0.1.3.
 
 ### Quyết định đã chốt (không hỏi lại)
 

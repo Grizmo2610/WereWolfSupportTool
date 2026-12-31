@@ -3,6 +3,7 @@ import type { GameMode, RoleCounts } from './types.ts'
 
 export const MIN_PLAYERS = 4
 export const MAX_PLAYERS = 24
+const MIN_AURA_VILLAGERS = 2
 
 const REPEATABLE_ROLE_IDS: ReadonlySet<RoleId> = new Set<RoleId>(['villager', 'werewolf'])
 
@@ -19,6 +20,7 @@ export type SetupProblem =
   | 'twin_pair'
   | 'grandmother_needs_red_hood'
   | 'red_hood_needs_grandmother'
+  | 'aura_seer_needs_villagers'
 
 export function getMaxCount(roleId: RoleId): number {
   if (REPEATABLE_ROLE_IDS.has(roleId)) return MAX_PLAYERS
@@ -54,6 +56,9 @@ export function findRoleProblems(mode: GameMode, roleCounts: RoleCounts, playerC
   if (count('twin') === 1) problems.push('twin_pair')
   if (count('grandmother') > count('red_hood')) problems.push('grandmother_needs_red_hood')
   if (count('red_hood') > count('grandmother')) problems.push('red_hood_needs_grandmother')
+  // with cards, the seats nobody picked a role for become plain villagers
+  const villagers = count('villager') + (mode === 'with-card' ? Math.max(playerCount - total, 0) : 0)
+  if (count('aura_seer') > 0 && villagers < MIN_AURA_VILLAGERS) problems.push('aura_seer_needs_villagers')
   return problems
 }
 

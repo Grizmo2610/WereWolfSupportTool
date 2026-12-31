@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
-import { DEFAULT_RULE_OPTIONS, type RuleOptionId } from '../../core/options.ts'
+import {
+  DEFAULT_CHOICE_OPTIONS, DEFAULT_RULE_OPTIONS, type ChoiceOptionId, type ChoiceOptions, type RuleOptionId,
+} from '../../core/options.ts'
 import type { RoleId } from '../../core/roles/roleIds.ts'
 import { countRoles, fillWithVillagers, findNameProblems, findRoleProblems, MIN_PLAYERS } from '../../core/setup.ts'
 import type { GameMode, GameSetup, RoleCounts } from '../../core/types.ts'
@@ -21,7 +23,7 @@ export function useGameDraft() {
   const [mode, setMode] = useState<GameMode>('no-card')
   const [players, setPlayers] = useState(() => Array.from({ length: MIN_PLAYERS }, createPlayer))
   const [roleCounts, setRoleCounts] = useState(DEFAULT_ROLES)
-  const [options, setOptions] = useState(DEFAULT_RULE_OPTIONS)
+  const [options, setOptions] = useState({ ...DEFAULT_RULE_OPTIONS, ...DEFAULT_CHOICE_OPTIONS })
   const [minutes, setMinutes] = useState(DEFAULT_MINUTES)
   const [playerPasswords, setPlayerPasswords] = useState(false)
 
@@ -35,7 +37,7 @@ export function useGameDraft() {
       seed: crypto.randomUUID(),
       players: players.map(({ id, name }, seat) => ({ id, name: name.trim(), seat })),
       roleCounts: fillWithVillagers(roleCounts, players.length),
-      options,
+      options: { ...options, scapegoat_min_voters: Math.min(options.scapegoat_min_voters, players.length) },
       discussionSeconds: minutes * 60,
       playerPasswords: mode === 'no-card' && playerPasswords,
     }
@@ -60,6 +62,8 @@ export function useGameDraft() {
     orderPlayers: setPlayers,
     changeRole,
     toggleOption: (id: RuleOptionId) => setOptions((current) => ({ ...current, [id]: !current[id] })),
+    chooseOption: <Id extends ChoiceOptionId>(id: Id, value: ChoiceOptions[Id]) =>
+      setOptions((current) => ({ ...current, [id]: value })),
     setMinutes,
     buildSetup,
   }

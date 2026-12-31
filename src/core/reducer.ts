@@ -1,16 +1,17 @@
 import { canShootAt, getBountyShooter } from './bounty.ts'
+import { canPardon, findReadyMayor, findSpiritCaller, getLynchVictimId } from './day.ts'
 import { dealRoles } from './deal.ts'
 import { addDeath, listDeaths, markDeath, scheduleWolfCubDeath, spreadDeaths, type DeathCauses } from './deaths.ts'
-import { drawTargets, getCurrentTurn, getOpeningStage, getRoleToAssign } from './night.ts'
-import { changeRole, getPlayer, isWolf, listPlayers, updatePlayer } from './players.ts'
+import { drawTargets, findTamed, getCurrentTurn, getOpeningStage, getRoleToAssign, isTameable } from './night.ts'
+import { changeRole, clearWound, getPlayer, isWolf, listHolders, listPlayers, updatePlayer } from './players.ts'
 import { buildRelicOffer } from './relic.ts'
 import { resolveNight } from './resolver.ts'
-import { giveRole, passOnRoles, soberUp, swapRoles } from './roleChanges.ts'
+import { giveRole, passOnRoles, soberUp, swapRoles, wakeFangWolves } from './roleChanges.ts'
 import type { RoleId } from './roles/roleIds.ts'
 import { isSeatOrderAllowed } from './seats.ts'
 import { getStandIn, redirectAim } from './standIn.ts'
 import { buildTurns, getBonusTurn } from './turns.ts'
-import type { DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TurnId } from './types.ts'
+import type { ChosenSide, DayState, DeathCause, GameEvent, GameSetup, GameState, NightState, TamingDirection, TurnId } from './types.ts'
 import { awaitsLastCouple, findWinner, settleWinner } from './win.ts'
 
 export function createInitialState(setup: GameSetup): GameState {
@@ -29,6 +30,7 @@ export function createInitialState(setup: GameSetup): GameState {
     heirsWaiting: [],
     pendingConversions: [],
     pendingSwap: null,
+    pendingTamed: null,
     drainedId: null,
     wolvesSickRound: null,
     doubleLynchRound: null,
@@ -60,11 +62,11 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'skip_action':
       return updateNight(state, { stage: 'done' })
     case 'next_turn':
-      return openTurn(state, (state.night?.turnIndex ?? 0) + 1)
+      return openTurn(leaveGhostTurn(state), (state.night?.turnIndex ?? 0) + 1)
     case 'notice_done':
       return settleAfterNotice(state, closeNotice(state))
     case 'bonus_action':
-      return settleAfterNotice(state, { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null })
+      return settleBonus(state, event.data.turn, { ...applyMark(state, event.data.turn, event.actorIds, event.targetIds), bonus: null })
     case 'bonus_skip':
       return settleAfterNotice(state, { ...state, bonus: null })
     case 'resolve_night':
@@ -74,7 +76,13 @@ export function applyEvent(state: GameState, event: GameEvent): GameState {
     case 'start_vote':
       return updateDay(state, { step: 'vote' })
     case 'lynch':
-      return lynch(state, event.targetIds[0])
+      return lynch(state, event.targetIds[0], event.data)
+    case 'spirit_reveal':
+      return revealSpirit(state)
+    case 'spirit_ask':
+      return updateDay(state, { asked: { targetId: event.targetIds[0] ?? '', answer: event.data.answer } })
+    case 'ghost_clue':
+      return updateDay(state, { clue: event.data.clue })
     case 'bounty_shot':
       return shoot(state, event.targetIds[0])
     case 'relic_take':
@@ -96,6 +104,7 @@ function startNight(state: GameState): GameState {
   if (next.doubleBiteRound !== next.round) next = { ...next, doubleBiteRound: null }
   if (state.drainedId !== null) next = killDuringDay(next, state.drainedId, 'vampire', 'pending')
   if (delayedBites && state.pendingSwap) next = { ...swapRoles(next, state.pendingSwap), pendingSwap: null }
+  next = tame(next)
   for (const id of state.pendingConversions) {
     const player = getPlayer(next, id)
     if (player.life === 'alive' && (!delayedBites || !isWolf(player))) next = giveRole(next, id, 'werewolf')
@@ -108,9 +117,31 @@ function startNight(state: GameState): GameState {
   if (!roleChangesAtNight || next.round > 1) next = soberUp(next)
   next = { ...next, notices: next.notices.filter(({ playerId }) => getPlayer(next, playerId).life === 'alive') }
   if (roleChangesAtNight && next.round > 1) next = settleWinner(next)
+  if (next.round > 1) next = wakeFangWolves(next)
   next = { ...next, relicOffer: buildRelicOffer(next), hanged: [] }
   const night: NightState = { turns: buildTurns(next), turnIndex: 0, stage: 'done', actions: {} }
   return openTurn({ ...next, night }, 0)
+}
+
+// a tamed wolf who has died or stopped being a wolf keeps what they have
+function tame(state: GameState): GameState {
+  const id = state.pendingTamed
+  if (id === null) return state
+  const next = { ...state, pendingTamed: null }
+  const player = getPlayer(next, id)
+  if (player.life !== 'alive' || !isTameable(player)) return next
+  return giveRole(next, id, player.roleId === 'werewolf' ? 'villager' : 'werewolf')
+}
+
+// the ghost dies once called, which sets off nothing at all
+function leaveGhostTurn(state: GameState): GameState {
+  if (getCurrentTurn(state)?.id !== 'ghost') return state
+  return listHolders(state, ['ghost']).reduce((current, { id }) => markDeath(current, id, 'dead'), state)
+}
+
+function revealSpirit(state: GameState): GameState {
+  const caller = findSpiritCaller(state)
+  return caller ? updatePlayer(state, caller.id, { usedAbilities: [...caller.usedAbilities, 'spirit_caller'] }) : state
 }
 
 // the new role is used this very night, so the turns are worked out again
@@ -118,7 +149,7 @@ function takeRelic(state: GameState, fromId: string | undefined): GameState {
   const { relicOffer, night } = state
   const taken = relicOffer?.candidates.find((candidate) => candidate.fromId === fromId)
   if (!relicOffer?.playerId || !taken || !night) return state
-  const next = { ...giveRole(state, relicOffer.playerId, taken.roleId), relicOffer: null }
+  const next = wakeFangWolves({ ...giveRole(state, relicOffer.playerId, taken.roleId), relicOffer: null })
   return settleWinner(openTurn({ ...next, night: { ...night, turns: buildTurns(next) } }, 0))
 }
 
@@ -139,9 +170,22 @@ function recordAction(state: GameState, event: Extract<GameEvent, { type: 'night
   if (!state.night) return state
   const { actorIds, data } = event
   const turn = getCurrentTurn(state)
-  const targetIds = turn?.kind === 'draw' ? drawTargets(state, turn) : event.targetIds
+  const targetIds = turn?.kind === 'draw' ? drawTargets(state, turn)
+    : data.direction !== undefined ? listTamed(state, actorIds[0], data.direction)
+    : event.targetIds
   const actions = { ...state.night.actions, [data.turn]: { ...data, actorIds, targetIds } }
-  return applyMark(updateNight(state, { actions, stage: 'done' }), data.turn, actorIds, targetIds)
+  const next = applyMark(updateNight(state, { actions, stage: 'done' }), data.turn, actorIds, targetIds)
+  return data.side === undefined ? next : takeSide(next, actorIds, data.side)
+}
+
+function listTamed(state: GameState, tamerId: string | undefined, direction: TamingDirection): string[] {
+  const id = tamerId === undefined ? undefined : findTamed(state, tamerId, direction)
+  return id === undefined ? [] : [id]
+}
+
+// the holder picks the side in person, so there is nothing to tell them later
+function takeSide(state: GameState, actorIds: string[], side: ChosenSide): GameState {
+  return actorIds.reduce((current, id) => changeRole(current, id, side === 'wolf' ? 'werewolf' : 'villager'), state)
 }
 
 // these choices already count on the night they are made
@@ -149,13 +193,33 @@ function applyMark(state: GameState, turn: TurnId, actorIds: string[], targetIds
   const [actorId] = actorIds
   const [targetId] = targetIds
   if (actorId === undefined) return state
+  if (turn === 'monk' && targetId !== undefined) return ward(state, targetId)
+  if (turn === 'arsonist' && targetId !== undefined) return douse(state, targetId)
   if (turn === 'cupid') return { ...state, couples: [...state.couples, targetIds] }
   if (turn === 'hunter') {
     const marked = updatePlayer(state, actorId, { markedTarget: targetId })
     return updateNight(marked, { newMarks: [...(marked.night?.newMarks ?? []), actorId] })
   }
   if (turn === 'clone') return updatePlayer(state, actorId, { cloneTarget: targetId })
+  if (turn === 'hoodlum') return updatePlayer(state, actorId, { hoodlumTargets: targetIds })
+  if (turn === 'aura_seer' && targetId !== undefined) return rememberAura(state, actorId, targetId)
   return state
+}
+
+// the blessing also lifts whatever wound is still waiting
+function ward(state: GameState, id: string): GameState {
+  return updatePlayer(clearWound(state, id), id, { warded: true, rustRound: undefined })
+}
+
+function douse(state: GameState, targetId: string): GameState {
+  const id = redirectAim(getStandIn(state), targetId)
+  return id === undefined ? state : updatePlayer(state, id, { doused: true })
+}
+
+// a name already on the list only comes up again when a new cycle starts
+function rememberAura(state: GameState, seerId: string, targetId: string): GameState {
+  const seen = getPlayer(state, seerId).seenAuras ?? []
+  return updatePlayer(state, seerId, { seenAuras: seen.includes(targetId) ? [targetId] : [...seen, targetId] })
 }
 
 function closeNotice(state: GameState): GameState {
@@ -166,6 +230,11 @@ function closeNotice(state: GameState): GameState {
 
 function settleAfterNotice(before: GameState, after: GameState): GameState {
   return awaitsLastCouple(before) ? settleWinner(after) : after
+}
+
+// a late hoodlum may pick two players whose deaths already hand over the win
+function settleBonus(before: GameState, turn: TurnId, after: GameState): GameState {
+  return turn === 'hoodlum' ? settleWinner(after) : settleAfterNotice(before, after)
 }
 
 function finishNight(state: GameState): GameState {
@@ -192,16 +261,25 @@ function assignVillagers(state: GameState): GameState {
     .reduce((current, player) => updatePlayer(current, player.id, { roleId: 'villager' }), state)
 }
 
-function lynch(state: GameState, targetId: string | undefined): GameState {
+function lynch(state: GameState, chosenId: string | undefined, data: { tie?: boolean; pardon?: boolean } = {}): GameState {
+  const targetId = getLynchVictimId(state, chosenId, data.tie)
   const lynchesLeft = (state.day?.lynchesLeft ?? 1) - 1
-  const show = (next: GameState, spared = false) =>
-    updateDay(next, { step: 'result', lynchesLeft, lastLynch: { playerId: targetId ?? null, spared } })
+  const show = (next: GameState, spared = false, pardonedBy?: string) => updateDay(next, {
+    step: 'result',
+    lynchesLeft,
+    lastLynch: { playerId: targetId ?? null, spared, pardonedBy, tie: data.tie },
+  })
   if (targetId === undefined) return show(state)
 
   const { roleId, life, usedAbilities } = getPlayer(state, targetId)
   if (life === 'pending') return show(announceEarly(state, targetId))
   if (roleId === 'prince' && !usedAbilities.includes('prince')) {
     return show(updatePlayer(state, targetId, { usedAbilities: [...usedAbilities, 'prince'] }), true)
+  }
+  const mayor = data.pardon && canPardon(state, targetId) ? findReadyMayor(state) : undefined
+  if (mayor) {
+    const next = updatePlayer(state, mayor.id, { usedAbilities: [...mayor.usedAbilities, 'mayor'] })
+    return { ...show(next, false, mayor.id), winner: findWinner(next) }
   }
   const next = killDuringDay(state, targetId, 'lynch', 'dead')
   const hanged = roleId === null ? next.hanged : [...next.hanged, { fromId: targetId, roleId }]

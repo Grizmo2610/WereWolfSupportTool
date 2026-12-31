@@ -8,7 +8,14 @@ import type { Death, DeathCause, GameState } from './types.ts'
 export type DeathCauses = Map<string, DeathCause>
 
 export function addDeath(state: GameState, causes: DeathCauses, id: string, cause: DeathCause, savedId?: string) {
-  if (id !== savedId && !causes.has(id) && getPlayer(state, id).life === 'alive') causes.set(id, cause)
+  if (id !== savedId && !causes.has(id) && getPlayer(state, id).life === 'alive' && !isWardedFrom(state, id, cause)) {
+    causes.set(id, cause)
+  }
+}
+
+// the monk's blessing stops every death of the night except fire
+function isWardedFrom(state: GameState, id: string, cause: DeathCause): boolean {
+  return state.phase === 'night' && cause !== 'fire' && getPlayer(state, id).warded === true
 }
 
 // something that happens to a player tonight, which the stand-in takes over for the chosen one
@@ -21,8 +28,8 @@ export function addNightDeath(
   standIn?: StandIn,
 ) {
   if (id !== standIn?.targetId) return addDeath(state, causes, id, cause, savedId)
-  // saving the chosen one stops it, while saving the stand-in does not
-  if (id !== savedId) addDeath(state, causes, standIn.actorId, cause)
+  // saving or blessing the chosen one stops it, while saving the stand-in does not
+  if (id !== savedId && !isWardedFrom(state, id, cause)) addDeath(state, causes, standIn.actorId, cause)
 }
 
 // a Map also visits entries added while it is being read, so this runs until nobody new dies
