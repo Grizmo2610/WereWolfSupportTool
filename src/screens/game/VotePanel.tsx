@@ -6,7 +6,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
 import { OptionSwitch } from '../../components/OptionSwitch.tsx'
 import { format } from '../../content/format.ts'
 import { uiText } from '../../content/ui.ts'
-import { canPardon, getLynchVictimId, isInGame } from '../../core/day.ts'
+import { canPardon, getLynchVictimId, isInGame, isVoteImmune } from '../../core/day.ts'
 import { getPlayer, isInPlay } from '../../core/players.ts'
 import { useGameStore } from '../../store/gameStore.ts'
 import { useGame } from '../../store/useGame.ts'
@@ -62,7 +62,7 @@ export function VotePanel() {
       <p className="mt-1 mb-4 text-base text-text-2">{day.vote_hint}</p>
       <PlayerPicker
         selectedIds={targetIds}
-        getProblem={(player) => (isInPlay(player) ? undefined : invalid.dead)}
+        getProblem={(player) => (!isInPlay(player) ? invalid.dead : isVoteImmune(state, player.id) ? invalid.prince_revealed : undefined)}
         getNote={(player) => {
           const labels = [state.day?.muted.includes(player.id) && day.muted, state.day?.voteless.includes(player.id) && day.voteless]
           return labels.filter(Boolean).join(', ') || undefined

@@ -33,6 +33,8 @@ export interface GameSetup {
   delayedBites?: true
   // Older saved games ignore third sides when deciding whether the village or the wolves have won.
   thirdSideRules?: true
+  // Older saved games let the village vote for a prince who has shown the card.
+  princeVoteImmunity?: true
 }
 
 // saved with the game, so a reload while a player holds the phone never opens the host board

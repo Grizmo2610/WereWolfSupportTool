@@ -223,9 +223,9 @@ old_hag:
 prince:
   name: "Hoàng Tử"
   short: "Lần đầu bị làng bỏ phiếu treo, bạn lộ bài và không chết."
-  skill: "Khi bị treo lần đầu, bạn phải lộ mình là Hoàng Tử trước cả làng và sống tiếp."
+  skill: "Khi bị treo lần đầu, bạn phải lộ mình là Hoàng Tử trước cả làng và sống tiếp. Từ đó làng không bỏ phiếu treo bạn được nữa."
   when: "Tự động xảy ra trong lần đầu bạn bị treo."
-  limit: "Chỉ có tác dụng một lần. Kỹ năng này không cứu bạn khỏi các cái chết trong đêm."
+  limit: "Bạn vẫn được bỏ phiếu như mọi người. Kỹ năng này không cứu bạn khỏi các cái chết trong đêm. Nếu bị đổi sang vai khác thì làng lại treo bạn được."
   win: "Bạn thắng cùng phe Dân làng khi hết Sói và không còn vai phe thứ ba."
 
 tough_youth:

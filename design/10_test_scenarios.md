@@ -166,7 +166,7 @@ Dùng ván mẫu.
 |---|---|---|---|
 | G1 | Ngày 1 | Bật đồng hồ, tạm dừng, chạy tiếp, để hết giờ | Tạm dừng thì số đứng yên. Sắp hết giờ thì đổi màu cảnh báo. Hết giờ chỉ báo, đứng ở 0:00, không tự sang bước vote |
 | G2 | Ngày 1 | Chọn "Không ai", xác nhận | Không ai chết, có nút **Sang đêm** |
-| G3 | An là Hoàng Tử | Ngày 1 treo An. Ngày 2 treo An lần nữa | Ngày 1 An lộ bài và sống. Ngày 2 An chết |
+| G3 | An là Hoàng Tử | Ngày 1 treo An. Ngày 2 thử treo An lần nữa, rồi treo Bình | Ngày 1 An lộ bài và sống. Ngày 2 ô của An ghi "Hoàng Tử đã lộ bài", không chọn được; Bình vẫn treo được. Ván đã lưu trước bản 0.2.1 vẫn treo được An và An chết |
 | G4 | An là Sói Con. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 treo Bình rồi Chi. Sang ngày 3 | Ngày 2 app nhắc được treo 2 người, xử lý xong Bình mới tới lượt thứ hai, Bình bị mờ. Ngày 3 chỉ treo 1 người |
 | G5 | An là Sói Con, Bình là Kẻ Chán Đời. Bật "Lộ role khi chết" và "Sói Con chết: làng treo 2 người" | Ngày 1 treo An. Ngày 2 treo Bình | Kẻ Chán Đời thắng ngay, không treo người thứ hai |
 | G6 | An là Cupid, ghép Bình với Hà | Ngày 1 treo Bình. Sang ngày 2 | Bình và Hà chết. Ngày 1 chỉ đọc Bình, sáng 2 đọc Hà |

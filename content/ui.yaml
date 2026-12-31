@@ -324,6 +324,7 @@ invalid:
   no_three: "Cần đủ 3 người còn sống"
   pack_target: "Đã chọn ở lượt Đàn Sói"
   extra_bite_target: "Đã chọn cho đòn cắn thêm"
+  prince_revealed: "Hoàng Tử đã lộ bài"
   doused: "Đã tẩm xăng"
 notice:
   close_eyes: "Mời cả làng nhắm mắt trước khi tiếp tục."

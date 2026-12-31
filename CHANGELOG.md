@@ -2,6 +2,10 @@
 
 ## Chưa phát hành
 
+### Thay đổi
+
+- Hoàng Tử đã lộ bài thì làng không bỏ phiếu treo được nữa. Ván đã lưu giữ luật cũ.
+
 ### Tài liệu
 
 - Giải thích trạng thái thẻ chuyển từ tài liệu Nhân vật sang hướng dẫn thêm thẻ mới. Tài liệu Nhân vật chỉ còn bảng các vai.

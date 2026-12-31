@@ -21,6 +21,13 @@ export function getLynchVictimId(state: GameState, targetId: string | undefined,
   return tie ? findLiving(state, 'scapegoat')?.id : targetId
 }
 
+// a prince who has shown the card can no longer be voted for, until the role itself changes hands
+export function isVoteImmune(state: GameState, targetId: string | undefined): boolean {
+  if (!state.setup.princeVoteImmunity || targetId === undefined) return false
+  const { roleId, usedAbilities } = getPlayer(state, targetId)
+  return roleId === 'prince' && usedAbilities.includes('prince')
+}
+
 export function findReadyMayor(state: GameState): PlayerState | undefined {
   const mayor = findLiving(state, 'mayor')
   return mayor && !mayor.usedAbilities.includes('mayor') ? mayor : undefined

@@ -82,7 +82,7 @@ Làm rõ thêm:
   - Vẫn tính là hàng xóm (mục 12).
   - Người kế thừa chỉ nhận role sau khi cái chết được công bố.
 - Kẻ Phá Rối đã dùng kỹ năng và bật thông báo: sáng hôm sau quản trò báo cho cả làng là kỹ năng đã được dùng, không nói đổi ai. Chỉ áp dụng cho ván cũ, ván mới không báo công khai (mục 15).
-- Hoàng Tử: lần đầu bị treo thì lộ bài, không chết.
+- Hoàng Tử: lần đầu bị treo thì lộ bài, không chết. Đã lộ bài thì không bị bỏ phiếu treo nữa, kể cả lượt treo thứ hai trong ngày, nhưng vẫn được bỏ phiếu. Bị đổi sang vai khác thì treo được như thường. Người mới nhận vai Hoàng Tử có kỹ năng như mới. Ván đã lưu từ trước giữ luật cũ: lần treo sau thì chết.
 - Kẻ Chán Đời bị treo: thắng, hết ván.
 - Sói Con chết: đêm kế tiếp đàn Sói được cắn 2 người. Khi bật "Lộ role khi chết" thì có thể chọn làng treo 2 người vào ngày hôm sau (mục 17).
 - Ma Cà Rồng: nạn nhân chết sau buổi họp nếu Phù Thủy không cứu.

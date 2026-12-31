@@ -59,7 +59,7 @@ export const UI_SCHEMA = {
   ],
   invalid: [
     'dead', 'wolf_teammate', 'guarded_last_night', 'stood_last_night', 'guard_self', 'assigned', 'self', 'seer_self',
-    'witch_poison_self', 'in_couple', 'in_cult', 'no_three', 'pack_target', 'extra_bite_target', 'doused',
+    'witch_poison_self', 'in_couple', 'in_cult', 'no_three', 'pack_target', 'extra_bite_target', 'prince_revealed', 'doused',
   ],
   notice: ['title', 'changed', 'hint', 'show', 'skip', 'bonus_hint', 'bonus_impossible', 'continue', 'close_eyes'],
   relic: ['choices', 'silent_hint', 'empty_hint', 'undo', 'take', 'handover_hint', 'bonus_hint'],

@@ -1,5 +1,5 @@
 import { canShootAt } from './bounty.ts'
-import { canAskSpirit, canGiveClue, canPardon, canRevealSpirit, getLynchVictimId, isInGame } from './day.ts'
+import { canAskSpirit, canGiveClue, canPardon, canRevealSpirit, getLynchVictimId, isInGame, isVoteImmune } from './day.ts'
 import { getCurrentTurn, isActionComplete } from './night.ts'
 import { DEFAULT_CHOICE_OPTIONS, DEFAULT_RULE_OPTIONS } from './options.ts'
 import { replay } from './reducer.ts'
@@ -20,7 +20,7 @@ export function createGame(setup: GameSetup, id: string, createdAt: string): Gam
     clairvoyant_sides: setup.options.clairvoyant_sides ?? DEFAULT_CHOICE_OPTIONS.clairvoyant_sides,
     scapegoat_min_voters: setup.options.scapegoat_min_voters ?? DEFAULT_CHOICE_OPTIONS.scapegoat_min_voters,
   }
-  const rules = { roleChangesAtNight: true, delayedBites: true, thirdSideRules: true } as const
+  const rules = { roleChangesAtNight: true, delayedBites: true, thirdSideRules: true, princeVoteImmunity: true } as const
   return { ...setup, ...rules, options, schemaVersion: SCHEMA_VERSION, id, createdAt, status: 'active', events: [], revision: 1 }
 }
 
@@ -39,6 +39,7 @@ export function appendEvent(game: Game, state: GameState, input: EventInput): Ga
     const [targetId] = input.targetIds ?? []
     if (targetId === undefined || !canShootAt(state, targetId)) return game
   }
+  if (input.type === 'lynch' && !input.data?.tie && isVoteImmune(state, input.targetIds?.[0])) return game
   if (input.type === 'lynch' && input.data) {
     if (input.data.tie && !isInGame(state, 'scapegoat')) return game
     const victimId = getLynchVictimId(state, input.targetIds?.[0], input.data.tie)
