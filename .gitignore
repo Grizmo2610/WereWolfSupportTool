@@ -26,6 +26,8 @@ images/role-previews/
 .env
 .env.*
 !.env.example
+!.env.production
+!.env.app
 !.env.*.example
 *.local
 
