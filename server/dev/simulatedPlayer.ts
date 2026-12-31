@@ -75,7 +75,9 @@ export class SimulatedPlayer {
     if (view.stepId === this.stepId) return
     this.stepId = view.stepId
     for (const { afterMs, action } of this.options.behavior.getStepActions(view, this.getRandom())) {
-      this.schedule(afterMs, () => this.act(action))
+      this.schedule(afterMs, () => {
+        if (this.view?.gameId === view.gameId && this.stepId === view.stepId) this.act(action)
+      })
     }
   }
 
@@ -89,9 +91,12 @@ export class SimulatedPlayer {
   }
 
   private act(action: PlayerAction) {
-    if (action.kind === 'chat') void this.client.send({ type: 'chat', channel: 'public', text: action.text })
+    if (action.kind === 'play') void this.client.send({ type: 'play', action: action.action })
+    else if (action.kind === 'chat' && (!this.view?.game || this.view.game.writable.includes('public'))) {
+      void this.client.send({ type: 'chat', channel: 'public', text: action.text })
+    }
     else if (action.kind === 'drop') this.client.drop(action.forMs)
-    else void this.client.send({ type: 'leave' })
+    else if (action.kind === 'leave') void this.client.send({ type: 'leave' })
   }
 
   private getRandom(): SeededRandom {

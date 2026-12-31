@@ -7,6 +7,7 @@
     "dev": "vite",
     "dev:room": "wrangler dev --config server/dev/wrangler.jsonc",
     "players": "node server/dev/cli.ts",
+    "players:batch": "node server/dev/playBatch.ts",
     "typecheck": "tsc --noEmit && npm run typecheck:room",
     "typecheck:room": "tsc --noEmit -p server && tsc --noEmit -p server/dev",
     "lint": "eslint .",

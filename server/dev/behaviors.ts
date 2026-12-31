@@ -1,7 +1,9 @@
 import { randomFraction } from '../../src/core/random.ts'
 import type { RoomView } from '../../src/online/protocol.ts'
+import { chooseGameActions, type GameAction } from './gameChoices.ts'
 
 export type PlayerAction =
+  | { kind: 'play'; action: GameAction }
   | { kind: 'chat'; text: string }
   | { kind: 'drop'; forMs: number }
   | { kind: 'leave' }
@@ -17,7 +19,6 @@ export type SeededRandom = (turn: number, purpose: string) => number
 export interface Behavior {
   // what to do next in the room, or null to stay quiet for good
   getNextAction: (turn: number, random: SeededRandom) => TimedAction | null
-  // TODO: parts 2 to 5 answer the open step here with a legal night pick, vote or day skill of the view
   getStepActions: (view: RoomView, random: SeededRandom) => TimedAction[]
 }
 
@@ -33,7 +34,7 @@ const noStepActions = () => []
 export function createBehavior(name: BehaviorName, script: readonly TimedAction[]): Behavior {
   switch (name) {
     case 'random':
-      return { getNextAction: chatSometimes, getStepActions: noStepActions }
+      return { getNextAction: chatSometimes, getStepActions: playStep }
     case 'scripted':
       return { getNextAction: (turn) => script[turn] ?? null, getStepActions: noStepActions }
     case 'idle':
@@ -41,9 +42,18 @@ export function createBehavior(name: BehaviorName, script: readonly TimedAction[
     case 'drop':
       return {
         getNextAction: (turn, random) => (turn % 2 === 0 ? chatSometimes(turn, random) : dropSometimes(turn, random)),
-        getStepActions: noStepActions,
+        getStepActions: playStep,
       }
   }
+}
+
+function playStep({ game }: RoomView, random: SeededRandom): TimedAction[] {
+  if (!game) return []
+  const randomForStep = (purpose: string) => random(game.round, game.stepId + ':' + purpose)
+  const sharedVote = randomFraction(game.gameId, game.round, game.stepId + ':vote')
+  return chooseGameActions(game, randomForStep, sharedVote).map((action, index) => ({
+    afterMs: 750 + index * 250 + Math.floor(randomForStep('delay') * 2000), action: { kind: 'play', action },
+  }))
 }
 
 export function createSeededRandom(seed: string, playerName: string): SeededRandom {
