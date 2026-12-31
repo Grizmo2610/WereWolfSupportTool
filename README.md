@@ -49,7 +49,7 @@ The face-to-face mode runs entirely in the browser. Only online play needs the r
 
 * **Two Game Modes**: The app deals the roles and the phone is passed around, or the host deals real cards and assigns roles during night 1.
 * **Role Management**: 57 roles for 4 to 24 players, including day-time shots and pardons, night substitution and private role inheritance. Roles with their own rules have a settings button.
-* **Private Roles**: On a shared device, players hold a card to see it and can set a password. On the host's list, cards stay face down until the host taps them.
+* **Private Roles**: On a shared device, players hold their card to reveal it. The host can enable optional player passwords before the deal. On the host's list, cards stay face down until the host taps them.
 * **Day & Night Cycles**: Night calls with narration, death announcements, a discussion timer and voting.
 * **Log, Undo & History**: Go back one step at a time, read the log by night and day, and reopen finished games.
 * **Offline Support**: Every step is saved, and the app can be installed on the home screen.
@@ -102,7 +102,7 @@ Explore the system design and architecture documents:
 
 ### Prerequisites
 
-* Node.js 20.19+ (20.x) or 22.13+
+* Node.js 24 or later
 * npm
 
 ### 1. Clone the Repository
@@ -124,7 +124,7 @@ npm install
 npm run dev
 ```
 
-For a local online room, start `npm run dev:room` in another terminal and open **Chơi online**. Use Node.js 24 for the room server and the simulated players. `npm run players -- ROOM_CODE --count 5` fills seats with simulated players, and `npm run players:batch` runs 50 games against the shared rules. Production builds already point to the room server of the live site, set in `.env.production`.
+For a local online room, start `npm run dev:room` in another terminal and open **Chơi online** in the Vite development app. `npm run players -- ROOM_CODE --count 5` fills seats with simulated players, and `npm run players:batch` runs 50 games against the shared rules. Production builds already point to the room server of the live site, set in `.env.production`.
 
 ### 3. Build and Try It Offline
 
@@ -174,9 +174,9 @@ For online play, open **Chơi online**, create a room and share its code or link
 * [ ] Full test scenario run on real phones
 * [x] Rules guide, card album and settings in the main menu
 * [x] Online play on the live site
-* [ ] Online play checked on real phones and mobile data
-* [ ] Android APK with online play
-* [ ] Version 0.2.1 release
+* [ ] Online play checked on real phones and mobile data (room creation passed over Wi-Fi on the OPPO A53)
+* [x] Android APK with online play
+* [x] Version 0.2.1 release
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 

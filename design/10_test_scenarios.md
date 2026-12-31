@@ -28,6 +28,8 @@
 ## 3. Phát role và giữ kín role
 Dùng chế độ không bài, 8 người theo thứ tự ghế của ván mẫu, có 1 Sói, 1 Tiên Tri và 6 Dân thường, trừ khi ghi khác.
 
+Khi kiểm tra luồng phát thẻ hiện tại, theo M4 ở mục 13. Với B1–B2, kiểm tra nút **Chuyển máy** sau khi thả thẻ. B3 và B5 áp dụng khi xem lại thẻ sau khi phát xong.
+
 | Mã | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|
 | B1 | Máy đang ở lượt của An | An giữ thẻ rồi thả tay | Đang giữ: hiện tên role, phe, mô tả ngắn, không có nút. Thả tay: thẻ úp, hiện **Xem chi tiết** và **Chuyển máy** |

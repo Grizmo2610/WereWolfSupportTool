@@ -480,6 +480,26 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - 31/12/2026: Hazel cho đưa giao diện mới lên trang chính, commit `a2feaf5`, server giữ nguyên. Đưa lên trang chính xong đã thử lại: tạo phòng, 4 người vào, bắt đầu ván, mở Thẻ trong ván và Cài đặt giữa ván, tải lại trang vẫn giữ chỗ, hủy ván; ván một máy lưu từ bản cũ mở lại đúng màn. Chưa thử điện thoại thật và APK.
 - 31/12/2026: đối chiếu README, `AGENTS.md`, `CHANGELOG.md`, `design/` và `docs/` với app hiện tại. Từ nay mỗi thay đổi phải cập nhật README cùng lúc, quy định ở `AGENTS.md` mục 2.
 
+### Chạy lại sau khi lấy bản mới nhất
+
+- GitHub có ba nhánh. `main` và `online-v0.2.1` cùng ở `f580e54`, `android-app` ở `9cf00c3`.
+- A2 dùng 4 người: thiếu hoặc thừa 1 vai thì không đi tiếp được, đủ vai thì vào được màn phát thẻ. B2, phần phát thẻ của M4 và ON109 đạt với thẻ đầu: giữ để xem, thả để úp, mở rồi đóng Cài đặt vẫn ở lượt An và chuyển máy sang Bình.
+- ON1 đạt trên Worker cục bộ: tên `aN` trùng với `An`, nút tên ngẫu nhiên đưa ra tên khác và người chơi thứ hai vào được bằng tên riêng. Kiểm tra phần phòng chờ của ON103 với bộ mặc định 4 người: thấy 4 loại thẻ và số lượng từng loại. Bắt đầu ván với bốn trình duyệt riêng, cả bốn cùng vào màn Xem thẻ với 30 giây.
+- ON27 đạt trên bản build PWA: tắt mạng, tải lại, mở Luật chơi và Album thẻ có 57 vai, không có Ma Cà Rồng. Đổi Cảnh nền động trong Cài đặt, tải lại vẫn giữ lựa chọn.
+- ON25 kết thúc đủ 50 ván mô phỏng, bao phủ 57 vai. `typecheck`, `lint`, `build`, `build:room` và `build:app` qua trên Node.js 26.15.1. `build:app` gồm build web và đồng bộ Capacitor.
+- Bản web của `android-app` build riêng thành công, mở được Trang chủ và bước chọn Không bài hoặc Có bài. Chưa chạy lại toàn bộ kịch bản hoặc thử APK, máy thật và 4G.
+
+### Chạy thử APK debug trên OPPO A53
+
+- Cài và mở APK debug 0.1.3 qua ADB trên Android 12. Trang chủ hiển thị được, Album thẻ tải đúng minh họa Sói Cô Độc mới.
+- Qua Wi-Fi, mở Chơi online và tạo phòng. Server trả mã phòng và app mở màn chọn chỗ. Chưa chơi trọn ván hoặc chạy L1–L10 và kiểm tra 4G.
+
+### Phát hành 0.2.1
+
+- Web và APK dùng phiên bản 0.2.1 từ `package.json`. Trang chính cập nhật qua nhánh `main`; APK debug tải từ bản phát hành `v0.2.1` trên GitHub.
+- Bản phát hành có minh họa Sói Cô Độc mới. Mẫu thẻ và SVG cũ lưu tại `assets/archive/lone_wolf/`.
+- APK debug 0.2.1 cài đè và mở được trên OPPO A53 chạy Android 12. Android ghi nhận `versionName=0.2.1`, `versionCode=201`.
+
 ### Quyết định đã chốt (không hỏi lại)
 
 - Server tự dẫn ván online, không cần quản trò. Chủ phòng cũng là người chơi, chỉnh giờ và luật.

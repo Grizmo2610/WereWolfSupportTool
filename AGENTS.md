@@ -4,7 +4,7 @@
 - Web chơi Ma Sói, có hai cách chơi: ván trên một thiết bị do quản trò điều khiển và ván online trong phòng riêng, mỗi người một máy.
 - Ván trên một thiết bị chỉ cần frontend và chơi được khi tắt mạng. Ván online cần mạng và server phòng trong `server/`.
 - Hai chế độ của ván trên một thiết bị: không bài (truyền máy xem role) và có bài (quản trò gán role vào tên trong đêm 1).
-- Trạng thái: trang chính https://werewolfsupporttool.pages.dev đã có cả hai cách chơi. Bản 0.2.1 chưa phát hành, `package.json` vẫn ghi 0.1.3. Việc còn lại xem cuối `ROADMAP.md`.
+- Trạng thái: bản 0.2.1 có cả hai cách chơi trên trang chính và APK Android. Việc còn lại xem cuối `ROADMAP.md`.
 - Tech stack: React, Vite, TypeScript, Zustand, TailwindCSS, Framer Motion, IndexedDB, PWA, Capacitor cho app Android, Cloudflare Workers và Durable Objects cho server phòng.
 - Tài liệu nằm trong `design/`, bắt đầu từ `00_overview_and_architecture.md`. Khi `01` hoặc `02` khác `03` thì theo `03`.
 - Tài liệu và UI viết tiếng Việt; code và comment viết tiếng Anh. Chi tiết trong `09_code_style.md`.
@@ -44,16 +44,17 @@
 | Phiên bản 0.1.1 | đã nâng phiên bản, ghi `CHANGELOG.md` và đưa lên `main`; khóa ký APK chưa làm |
 | Phần 9: app Android mở được | in progress |
 | Phần 10: chạy đúng như một app điện thoại | in progress |
-| Phần 11: xuất APK và thử máy thật | in progress, đã cập nhật kịch bản kiểm tra API 35 và 26 |
+| Phần 11: xuất APK và thử máy thật | đã cài APK debug trên OPPO A53 chạy Android 12, mở Album và tạo phòng online qua Wi-Fi; còn bộ kịch bản máy thật và thử 4G |
 | Nền làng vùng núi | đã dùng SVG dọc và ngang ở Trang chủ, Tạo ván, quản trò, truyền máy, kết quả và Lịch sử |
 | Nút và thanh thao tác | đã chỉnh theo màu vàng đồng, xanh navy và viền xanh xám; V1–V5 đạt trên web, ảnh README đã cập nhật |
 | Kiểm tra lại web 0.1.3 | V3 có lỗi thanh trên cuộn khỏi màn hình; V2, V4, V5, W1–W2 và W17 đạt ở các lượt đã chạy; chi tiết ở ROADMAP phần 6.4 |
 | Bảy vai bổ sung | đã phát hành trong bản 0.1.3; chưa thử trên điện thoại |
 | Mười ba vai mới, Ngoại Cảm và luật kết thúc ván | đã phát hành trong bản 0.1.3 ngày 31/12/2026; chưa thử máy thật |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
-| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | đã có trên trang chính, server phòng chạy trên Cloudflare; chưa phát hành; còn chạy nốt kịch bản, thử máy thật, 4G, APK và sửa các lỗi đã soát ra, xem cuối `ROADMAP.md` |
+| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | web và APK phát hành cùng phiên bản, server phòng chạy trên Cloudflare; còn chạy nốt kịch bản, thử 4G và sửa các lỗi đã soát ra, xem cuối `ROADMAP.md` |
 | Góp ý khi chơi online thử | đã thêm Thẻ trong ván, nút Cài đặt ở góc mọi màn và sắp lại màn chơi online; đã thử trên trình duyệt và đưa lên trang chính ngày 31/12/2026; chưa thử điện thoại thật và APK |
 | Đối chiếu tài liệu với app ngày 31/12/2026 | đã cập nhật README, `design/`, `docs/`, ROADMAP và CHANGELOG |
+| Chạy lại bản `f580e54` sau khi fetch | đã kiểm tra tạo ván một máy, truyền thẻ, PWA offline và phòng online cục bộ; yêu cầu Node.js và kết quả chi tiết xem cuối `ROADMAP.md` |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md).

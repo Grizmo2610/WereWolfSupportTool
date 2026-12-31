@@ -11,6 +11,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      apk_name: ${{ steps.apk.outputs.name }}
     env:
       CAP_TELEMETRY_DISABLED: '1'
     steps:
@@ -23,6 +25,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build the debug APK
+        id: apk
         shell: bash
         run: |
           set -o pipefail
@@ -45,14 +48,16 @@ jobs:
           check 'npm run lint' npm run lint
           check 'npm run build:app' npm run build:app
           check 'Android SDK 37' "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0'
+          apk_name="Werewolf-$(node -p 'require("./package.json").version')"
           cd android
           check 'assembleDebug' ./gradlew assembleDebug
           check 'Debug APK exists' test -s app/build/outputs/apk/debug/app-debug.apk
-          check 'Copy versioned APK' cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Werewolf-0.1.3.apk
+          check 'Copy versioned APK' cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/${apk_name}.apk"
+          printf 'name=%s\n' "$apk_name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         with:
-          name: Werewolf-0.1.3
-          path: android/app/build/outputs/apk/debug/Werewolf-0.1.3.apk
+          name: ${{ steps.apk.outputs.name }}
+          path: android/app/build/outputs/apk/debug/${{ steps.apk.outputs.name }}.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -74,7 +79,7 @@ jobs:
           java-version: 21
       - uses: actions/download-artifact@v7
         with:
-          name: Werewolf-0.1.3
+          name: ${{ needs.build.outputs.apk_name }}
           path: test-results/apk
       - name: Enable KVM
         run: |
@@ -87,7 +92,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: node build/android/smoke.mjs ${{ matrix.api-level }} test-results/apk/Werewolf-0.1.3.apk
+          script: node build/android/smoke.mjs ${{ matrix.api-level }} test-results/apk/${{ needs.build.outputs.apk_name }}.apk
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -2,6 +2,8 @@
 
 ## Chưa phát hành
 
+## [0.2.1] — 2027-01-01
+
 ### Thêm mới
 
 - Trang chủ có thêm **Luật chơi**, **Album thẻ** đủ 57 vai và **Cài đặt**. Cả ba dùng được khi tắt mạng, Cài đặt mở được khi đang trong ván.
@@ -14,6 +16,7 @@
 
 ### Thay đổi
 
+- Thẻ Sói Cô Độc dùng minh họa sói trắng có sừng trong ván, Album thẻ và ảnh thẻ PNG.
 - Nút **Hiệu ứng chuyển động** chuyển từ Trang chủ và bảng điều khiển vào Cài đặt.
 - Màn chơi online được sắp lại: chạm vào ô người chơi để chọn, câu hướng dẫn ở trên, nút **Chốt** và **Bỏ qua** luôn ở cùng một chỗ. Điện thoại có bàn chơi ở trên, chat ở dưới và thu gọn được. Laptop đủ 24 người không phải cuộn.
 - Mục **Cài đặt** trong bảng điều khiển của quản trò chuyển ra nút ở góc.
@@ -26,6 +29,10 @@
 
 ### Tài liệu
 
+- Cập nhật hướng dẫn cài APK dành cho Android và ghi rõ bản APK hỗ trợ Chơi online.
+- Ghi kết quả mở APK debug, xem thẻ Sói Cô Độc và tạo phòng qua Wi-Fi trên OPPO A53 chạy Android 12.
+- Cập nhật yêu cầu Node.js 24 trở lên trong README, cách mở phòng online cục bộ và tùy chọn mật khẩu khi truyền máy.
+- Nối các kịch bản giữ kín vai cũ với M4 để ghi đúng nút hiện khi phát thẻ và khi xem lại thẻ.
 - Giải thích trạng thái thẻ chuyển từ tài liệu Nhân vật sang hướng dẫn thêm thẻ mới. Tài liệu Nhân vật chỉ còn bảng các vai.
 - Thêm `design/11_online.md`, mục "Xử lý đặc biệt khi chơi online" trong tài liệu Nhân vật và kịch bản ON1–ON109.
 - Đối chiếu README, `design/` và `docs/` với app hiện tại: thêm chơi online, server phòng, Cài đặt ở góc và Thẻ trong ván; thay ảnh bảng quản trò trong README.
