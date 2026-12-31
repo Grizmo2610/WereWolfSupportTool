@@ -8,7 +8,7 @@ import { normalizeRoomCode } from '../../src/online/protocol.ts'
 import { SIMULATED_HEADER } from './devHeaders.ts'
 import { addPlayers, parseGroupRequest } from './playerGroup.ts'
 
-const USAGE = `Usage: npm run players -- [room code] [--count 8] [--behavior random|scripted|idle|drop]
+const USAGE = `Usage: npm run players -- [room code] [--count 8] [--behavior random|slow|scripted|idle|drop]
   [--seed text] [--script file.json] [--server http://localhost:8787]
 Without a room code a new room is created. Ctrl+C removes the connections, the seats stay.
 `

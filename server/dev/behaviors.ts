@@ -22,7 +22,7 @@ export interface Behavior {
   getStepActions: (view: RoomView, random: SeededRandom) => TimedAction[]
 }
 
-export const BEHAVIOR_NAMES = ['random', 'scripted', 'idle', 'drop'] as const
+export const BEHAVIOR_NAMES = ['random', 'slow', 'scripted', 'idle', 'drop'] as const
 export type BehaviorName = (typeof BEHAVIOR_NAMES)[number]
 
 const CHAT_LINES = [
@@ -35,6 +35,8 @@ export function createBehavior(name: BehaviorName, script: readonly TimedAction[
   switch (name) {
     case 'random':
       return { getNextAction: chatSometimes, getStepActions: playStep }
+    case 'slow':
+      return { getNextAction: chatSometimes, getStepActions: playStepSlowly }
     case 'scripted':
       return { getNextAction: (turn) => script[turn] ?? null, getStepActions: noStepActions }
     case 'idle':
@@ -51,9 +53,13 @@ function playStep({ game }: RoomView, random: SeededRandom): TimedAction[] {
   if (!game) return []
   const randomForStep = (purpose: string) => random(game.round, game.stepId + ':' + purpose)
   const sharedVote = randomFraction(game.gameId, game.round, game.stepId + ':vote')
-  return chooseGameActions(game, randomForStep, sharedVote).map((action, index) => ({
-    afterMs: 750 + index * 250 + Math.floor(randomForStep('delay') * 2000), action: { kind: 'play', action },
-  }))
+  return chooseGameActions(game, randomForStep, sharedVote).map((action) => ({ afterMs: 0, action: { kind: 'play', action } }))
+}
+
+// answers after a pause like a person, for scenarios about timing
+function playStepSlowly(view: RoomView, random: SeededRandom): TimedAction[] {
+  const pauseMs = getDelay(random(view.game?.round ?? 0, view.game?.stepId + ':delay'), 750, 2750)
+  return playStep(view, random).map((step, index) => ({ ...step, afterMs: pauseMs + index * 250 }))
 }
 
 export function createSeededRandom(seed: string, playerName: string): SeededRandom {
