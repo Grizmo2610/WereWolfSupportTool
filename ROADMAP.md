@@ -521,3 +521,9 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Máy tính: đồng hồ, danh sách vai và chat ở cột trái, thẻ úp của người chơi ở bên phải. Điện thoại: bàn chơi ở trên, chat ở dưới.
 - Kiểm tra bằng kịch bản và người chơi thử do máy điều khiển, chỉ có trên server thử.
 - Menu có Luật chơi, Album thẻ và Cài đặt. Cài đặt gồm giao diện, âm thanh, hiệu ứng và ngôn ngữ. Hiện chỉ có tiếng Việt.
+
+## Bản 0.3 và các hạng mục tiếp theo
+
+- [ ] **Bản 0.3 — Chơi kịch bản và sự kiện.** Cho phép chọn kịch bản khi tạo ván. Kịch bản xác định bộ vai, luật tùy chọn và các sự kiện có thể xuất hiện trong ván. Tiếp tục đặc tả trong [Kịch bản](design/02_scenarios.md).
+- [ ] **Ngôn ngữ, âm thanh và hiệu ứng.** Bổ sung tiếng Anh bên cạnh tiếng Việt, gồm giao diện, mô tả thẻ và lời dẫn. Thêm âm báo, nhạc nền và hiệu ứng trong ván, cho phép chỉnh hoặc tắt trong Cài đặt.
+- [ ] **Tùy chỉnh và tự thêm vai.** Cho phép tải lên vai, tạo vai mới, chỉnh thông tin và thay hình minh họa của thẻ. Chốt phạm vi tùy chỉnh kỹ năng và cách dùng vai tùy chỉnh ở chế độ một máy và online trước khi triển khai.

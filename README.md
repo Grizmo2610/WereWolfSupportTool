@@ -177,6 +177,9 @@ For online play, open **Chơi online**, create a room and share its code or link
 * [ ] Online play checked on real phones and mobile data (room creation passed over Wi-Fi on the OPPO A53)
 * [x] Android APK with online play
 * [x] Version 0.2.1 release
+* [ ] Version 0.3 scenarios and in-game events
+* [ ] English localization, expanded audio, background music, and effects
+* [ ] Custom roles, role uploads, and replaceable card artwork
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 
@@ -185,6 +188,8 @@ See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) 
 ---
 
 ## Contributing
+
+Use the [GitHub issue forms](https://github.com/Grizmo2610/WereWolfSupportTool/issues/new/choose) for bug reports, feature requests, and new role proposals. Attach editable, original vector SVGs when supplying card artwork. See the [card contribution guide](design/06_new_card.md) for the artwork requirements.
 
 1. Fork the project
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)

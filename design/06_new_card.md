@@ -55,3 +55,9 @@ Vai mới cũng phải chơi được online:
 - Sửa `src/core/` thì phải đưa server phòng lên lại, theo `08_infrastructure.md`.
 
 Luật giữ trong `src/core/` dưới dạng TypeScript thuần. Mỗi thao tác của quản trò là một event, phát lại event phải cho cùng kết quả. Quy ước mã nguồn theo `09_code_style.md`.
+
+## 5. Tệp minh họa gửi kèm đề xuất
+
+- Nếu có hình để dùng trên thẻ, gửi tệp `.svg` vector gốc có thể chỉnh sửa, ưu tiên `viewBox="0 0 512 512"`. Chỉ vẽ minh họa nhân vật. App dựng riêng khung, tên và nhãn phe.
+- Tệp phải được vẽ bằng hình và đường vector. Ảnh PNG hoặc JPG chuyển tự động sang SVG, hay ảnh raster nhúng trong SVG, không đáp ứng yêu cầu.
+- Ghi tác giả, nguồn và giấy phép sử dụng nếu lấy hình từ bên ngoài. Nếu chưa có tệp minh họa, có thể gửi mô tả hoặc bản phác để đề xuất ý tưởng.

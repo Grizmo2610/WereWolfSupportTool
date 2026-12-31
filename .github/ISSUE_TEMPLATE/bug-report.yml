@@ -3,6 +3,10 @@ description: Gửi các bước tái hiện lỗi trong app Ma Sói.
 title: "[Lỗi] "
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Tìm issue tương tự trước khi gửi. Thay phần sau `[Lỗi]` bằng tiêu đề nêu màn hình và lỗi, ví dụ `[Lỗi] Tải lại giữa đêm làm mất ghế online`.
   - type: dropdown
     id: platform
     attributes:
@@ -16,39 +20,45 @@ body:
     id: version
     attributes:
       label: Phiên bản app
-      placeholder: "Ví dụ 0.1.1. Nếu không rõ, ghi Không rõ."
+      description: Xem số phiên bản ở cuối Trang chủ. Nếu dùng web, ghi thêm địa chỉ trang đang mở.
+      placeholder: "Ví dụ 0.2.1 trên werewolfsupporttool.pages.dev. Nếu chưa xác định được, ghi Không rõ."
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Thiết bị và trình duyệt
-      placeholder: "Ví dụ Samsung A54, Android 14, Chrome 132."
+      label: Thiết bị và môi trường
+      description: Ghi mẫu máy, hệ điều hành và trình duyệt hoặc Android System WebView nếu biết. Nếu nghi lỗi mạng, ghi lúc xảy ra đang dùng Wi-Fi, dữ liệu di động hay đã tắt mạng.
+      placeholder: "Ví dụ OPPO A53, Android 12, bản APK, Wi-Fi."
   - type: textarea
     id: steps
     attributes:
       label: Các bước tái hiện
-      description: Nếu lỗi xảy ra trong ván, ghi chế độ có bài hay không bài, vai liên quan và bước đang chơi.
+      description: Liệt kê từng thao tác từ Trang chủ hoặc từ màn hình bắt đầu. Nếu xảy ra trong ván, ghi chế độ một máy có bài, một máy không bài hoặc online, cùng vai, tùy chọn và bước liên quan.
       placeholder: |
-        1. Tạo ván ở chế độ…
-        2. Chọn…
-        3. Bấm…
+        1. Tạo phòng online và bắt đầu ván 4 người.
+        2. Đợi đến đêm 1 rồi tải lại trang.
+        3. Mở lại phòng bằng mã cũ.
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
       label: Kết quả thực tế
+      description: Ghi màn hình hoặc thông báo lỗi bạn thấy và tần suất xảy ra.
+      placeholder: "Ví dụ app quay về màn nhập tên ở cả 3 lần thử."
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: Kết quả mong đợi
+      description: Nêu app cần làm gì sau bước cuối.
+      placeholder: "Ví dụ app mở lại đúng ghế ở đêm 1."
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Ảnh, video hoặc thông báo lỗi
-      description: Đính kèm nếu có. Có thể ghi thêm lỗi xảy ra mỗi lần hay thỉnh thoảng.
+      description: Đính kèm ảnh, video ngắn hoặc trích thông báo lỗi nếu có. Che mật khẩu, mã phòng còn dùng và dữ liệu cá nhân trước khi gửi.

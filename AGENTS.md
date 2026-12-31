@@ -55,7 +55,8 @@
 | Góp ý khi chơi online thử | đã thêm Thẻ trong ván, nút Cài đặt ở góc mọi màn và sắp lại màn chơi online; đã thử trên trình duyệt và đưa lên trang chính ngày 31/12/2026; chưa thử điện thoại thật và APK |
 | Đối chiếu tài liệu với app ngày 31/12/2026 | đã cập nhật README, `design/`, `docs/`, ROADMAP và CHANGELOG |
 | Chạy lại bản `f580e54` sau khi fetch | đã kiểm tra tạo ván một máy, truyền thẻ, PWA offline và phòng online cục bộ; yêu cầu Node.js và kết quả chi tiết xem cuối `ROADMAP.md` |
-| Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
+| Mẫu nhận góp ý GitHub | có hướng dẫn và ví dụ cho báo lỗi, yêu cầu tính năng, đề xuất thẻ mới; minh họa thẻ gửi kèm cần SVG vector gốc |
+| Bản 0.3 và các hạng mục tiếp theo | dự kiến chơi kịch bản và sự kiện ở bản 0.3; thêm tiếng Anh, âm thanh, nhạc nền, hiệu ứng và vai tùy chỉnh |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md).
 

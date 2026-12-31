@@ -3,11 +3,18 @@ description: Đề xuất một vai mới và cách vai đó hoạt động tron
 title: "[Thẻ nhân vật mới] "
 labels: [enhancement, new-role]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Đề xuất một vai mỗi lần. Thay phần sau `[Thẻ nhân vật mới]` bằng tên vai, ví dụ `[Thẻ nhân vật mới] Người Gác Cổng`.
+
+        Điền tên, phe, kỹ năng và điều kiện thắng. Nếu cách dùng khác nhau giữa ván một máy và ván online, ghi rõ từng chế độ.
   - type: input
     id: role-name
     attributes:
       label: Tên nhân vật
       description: Ghi tên tiếng Việt dự kiến và tên tiếng Anh nếu có.
+      placeholder: "Ví dụ Người Gác Cổng (Gatekeeper)."
     validations:
       required: true
   - type: dropdown
@@ -25,23 +32,27 @@ body:
     id: ability
     attributes:
       label: Kỹ năng
-      description: Ghi nhân vật làm gì, chọn ai, dùng vào lúc nào và có bao nhiêu lượt.
+      description: Ghi thời điểm dùng, mục tiêu hợp lệ, tác dụng, số lần dùng và điều gì xảy ra nếu bỏ qua. Nếu vai không có kỹ năng, ghi rõ.
+      placeholder: "Ví dụ mỗi ván một lần, vào ban đêm, chọn một người còn sống khác mình để bảo vệ khỏi một cú cắn. Bỏ qua thì giữ lượt dùng."
     validations:
       required: true
   - type: textarea
     id: win-condition
     attributes:
       label: Điều kiện thắng
-      description: Ghi vai thắng cùng phe hay có mục tiêu riêng.
+      description: Ghi vai thắng cùng phe hay có mục tiêu riêng. Nêu rõ có cần còn sống và thắng lúc nào nếu có điều kiện riêng.
+      placeholder: "Ví dụ thắng cùng phe Dân làng, kể cả khi đã chết."
     validations:
       required: true
   - type: textarea
     id: interactions
     attributes:
       label: Ví dụ và tương tác với vai hiện có
-      description: Nếu có, ghi một ví dụ trong ván hoặc trường hợp cần chốt thêm.
+      description: Nếu có, mô tả một lượt chơi từ lúc chọn mục tiêu đến khi có kết quả. Ghi trường hợp tương tác với vai hiện có, thứ tự xử lý hoặc điểm còn chưa chốt.
   - type: textarea
     id: artwork
     attributes:
-      label: Ý tưởng minh họa
-      description: Có thể mô tả dáng, trang phục hoặc đạo cụ của nhân vật.
+      label: Minh họa và tệp SVG gốc
+      description: |
+        Nếu chưa có hình, mô tả dáng, trang phục hoặc đạo cụ. Nếu gửi hình, đính kèm tệp .svg vector gốc có thể chỉnh sửa, vẽ bằng đường vector. Ảnh PNG hoặc JPG chuyển tự động sang SVG, hay ảnh raster nhúng trong SVG, không đáp ứng yêu cầu.
+        Ưu tiên viewBox="0 0 512 512". Chỉ gửi hình nhân vật vì khung, tên và nhãn phe được dựng riêng. Ghi tác giả, nguồn và giấy phép sử dụng nếu hình lấy từ bên ngoài.

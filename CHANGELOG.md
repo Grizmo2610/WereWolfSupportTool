@@ -2,6 +2,11 @@
 
 ## Chưa phát hành
 
+### Tài liệu
+
+- Bổ sung hướng dẫn và ví dụ cho các mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ mới. Hình gửi để dùng làm minh họa thẻ cần là SVG vector gốc.
+- Ghi kế hoạch chơi kịch bản và sự kiện cho bản 0.3, cùng các hạng mục tiếng Anh, âm thanh, nhạc nền, hiệu ứng và vai tùy chỉnh.
+
 ## [0.2.1] — 2027-01-01
 
 ### Thêm mới
