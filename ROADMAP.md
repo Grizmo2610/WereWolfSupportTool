@@ -449,6 +449,7 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Trang chính đã có Chơi online: chơi trọn một ván 6 người, ván một máy đã lưu từ bản trước vẫn mở được, tạo được ván một máy mới. Khi thử từ một máy, kết nối bị khựng khoảng 8 giây vài lần; lúc đó tải trang web thường cũng khựng. Cần thử lại ở mạng khác và 4G.
 - 31/12/2026, sửa theo góp ý của Hazel trên trang chính: thêm Thẻ trong ván, đưa Cài đặt ra góc mọi màn, sắp lại màn chơi online (`design/07_ui.md` mục 13). Chỉ đổi giao diện, server giữ nguyên.
 - Đã thử ON103–ON109 trên trình duyệt với server cục bộ: chơi trọn ván 6 người, ván 24 người tới đêm 2, tám vai có thao tác đêm khác nhau và Xạ Thủ Lĩnh Thưởng bắn ban ngày. Trang thử nối được server thật. Còn điện thoại thật và APK. Đưa lên trang chính chờ Hazel duyệt.
+- 31/12/2026: Hazel cho đưa giao diện mới lên trang chính, commit `a2feaf5`, server giữ nguyên. Đã thử trên trang chính: tạo phòng, 4 người vào, bắt đầu ván, mở Thẻ trong ván và Cài đặt giữa ván, tải lại trang vẫn giữ chỗ, hủy ván; ván một máy lưu từ bản cũ mở lại đúng màn. Chưa thử điện thoại thật và APK.
 
 ### Quyết định đã chốt (không hỏi lại)
 

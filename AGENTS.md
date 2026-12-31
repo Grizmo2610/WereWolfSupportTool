@@ -51,7 +51,7 @@
 | Mười ba vai mới, Ngoại Cảm và luật kết thúc ván | đã phát hành trong bản 0.1.3 ngày 31/12/2026; chưa thử máy thật |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
 | Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | đã chơi trọn ván trên server cục bộ và chạy 50 ván mô phỏng đủ 57 vai; server phòng đã chạy trên Cloudflare, đã chơi trọn hai ván trên trang thử; còn kiểm tra toàn bộ kịch bản, máy thật và phát hành, xem cuối `ROADMAP.md` |
-| Góp ý khi chơi online thử | đã thêm Thẻ trong ván, nút Cài đặt ở góc mọi màn và sắp lại màn chơi online; đã thử trên trình duyệt, chưa đưa lên trang chính |
+| Góp ý khi chơi online thử | đã thêm Thẻ trong ván, nút Cài đặt ở góc mọi màn và sắp lại màn chơi online; đã thử trên trình duyệt và đưa lên trang chính ngày 31/12/2026; chưa thử điện thoại thật và APK |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
