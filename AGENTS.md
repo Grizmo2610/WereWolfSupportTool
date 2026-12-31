@@ -8,6 +8,7 @@
 - Tài liệu nằm trong `design/`, bắt đầu từ `00_overview_and_architecture.md`. Khi `01` hoặc `02` khác `03` thì theo `03`.
 - Tài liệu và UI viết tiếng Việt; code và comment viết tiếng Anh. Chi tiết trong `09_code_style.md`.
 - Quản trò điều khiển mọi bước của ván; người chơi chỉ cầm máy để xem role. App không tự chuyển bước.
+- Bản online (đang làm): luật chung trong `design/11_online.md`, phần riêng của từng vai trong `design/01_characters.md`. Khi chơi online, server tự chuyển bước theo giờ.
 - Phong cách hình ảnh giữ theo `07_ui` mục 1–5 và hai thẻ mẫu trong `images/`.
 - Tài nguyên thật của app (SVG role, icon) nằm trong `assets/`, hình role ở `assets/roles/<tên_role>.svg`. `images/` chỉ chứa ảnh mẫu và ảnh demo.
 - Kiểm tra bằng cách chạy thử trực tiếp trên app theo các kịch bản sử dụng trong `design/10_test_scenarios.md`, chưa viết test tự động.

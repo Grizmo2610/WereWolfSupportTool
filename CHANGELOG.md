@@ -15,6 +15,7 @@
 ### Tài liệu
 
 - Giải thích trạng thái thẻ chuyển từ tài liệu Nhân vật sang hướng dẫn thêm thẻ mới. Tài liệu Nhân vật chỉ còn bảng các vai.
+- Thêm `design/11_online.md`, mục "Xử lý đặc biệt khi chơi online" trong tài liệu Nhân vật và kịch bản ON1–ON102.
 - Ghi kế hoạch bản 0.2.1 vào `ROADMAP.md`: chơi online, màn Luật chơi, Album thẻ và Cài đặt.
 
 ## [0.1.3] — 2026-12-31

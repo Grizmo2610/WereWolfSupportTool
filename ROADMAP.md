@@ -402,7 +402,7 @@ Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker tr
 
 ### Các phần
 
-- [ ] Phần 0, tài liệu: `design/11_online.md`, kịch bản online trong `design/10`, luật online cho đủ 57 vai.
+- [x] Phần 0, tài liệu: `design/11_online.md`, kịch bản online trong `design/10`, luật online cho đủ 57 vai.
 - [x] Phần 0b, Hoàng Tử bản một máy: đã lộ vai thì không bị bỏ phiếu nữa. Ván đã lưu giữ luật cũ.
 - [x] Phần 0c, menu: màn Luật chơi, Album thẻ, Cài đặt. Dùng được khi tắt mạng.
 - [ ] Phần 1, phòng chờ: tạo và vào phòng, tên, mật khẩu, avatar, chat chung, tự nối lại, công cụ người chơi thử.

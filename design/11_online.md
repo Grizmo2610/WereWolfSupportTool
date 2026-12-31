@@ -11,7 +11,7 @@ Từ dùng trong file:
 
 ## 1. Vòng ván online
 
-Phòng chờ → Xem thẻ → [Đêm → Tính kết quả → Công bố → Thảo luận → Bỏ phiếu → Chờ Thị Trưởng → Kết quả bỏ phiếu] × N → Kết thúc. **Tạm dừng** chen được vào mọi bước, trừ Phòng chờ, Tính kết quả và Kết thúc.
+Phòng chờ → Xem thẻ → [Đêm → Tính kết quả → Công bố → Thảo luận → Bỏ phiếu → Chờ Thị Trưởng → Kết quả bỏ phiếu] × N → Kết thúc. **Tạm dừng** chen được vào mọi bước, trừ Phòng chờ, Tính kết quả và Kết thúc. **Lỗi lưu** (`error`) chỉ xảy ra khi không lưu được kết quả của một bước.
 
 | Bước | Mã | Giờ mặc định | Khoảng chỉnh | Ai làm gì | Hết giờ thì |
 |---|---|---|---|---|---|
@@ -23,11 +23,16 @@ Phòng chờ → Xem thẻ → [Đêm → Tính kết quả → Công bố → T
 | Thảo luận | `discussion` | 5 phút | 1–20 phút | Chat chung, dùng kỹ năng ban ngày. Chủ phòng thêm từng 1 phút, hoặc mở bỏ phiếu bất kỳ lúc nào | Tự mở bỏ phiếu, hoặc đứng ở 0:00 chờ chủ phòng bấm, theo lựa chọn khi tạo ván |
 | Bỏ phiếu | `vote` | 45 giây | 20–180 giây | Người có quyền bầu theo mục 6. Vẫn chat chung | Đếm phiếu. Người chưa bầu tính là không tham gia |
 | Chờ Thị Trưởng | `mayor` | 10 giây | Không chỉnh | Thị Trưởng bấm cứu được. Ai thấy tên người sắp bị treo thì theo mục 6 | Xử lý lượt treo |
-| Kết quả bỏ phiếu | `vote_result` | 10 giây. Ván có Người Nhặt Di Vật là 15 giây (mặc định) | Không chỉnh | Xem kết quả. Người Nhặt Di Vật chọn di vật | Sang đêm, hoặc sang lượt bỏ phiếu thứ hai của ngày treo 2 người |
+| Kết quả bỏ phiếu | `vote_result` | 10 giây. Ván có Người Nhặt Di Vật thì kết quả cuối trong ngày là 15 giây (mặc định) | Không chỉnh | Xem kết quả. Người Nhặt Di Vật chọn di vật, chỉ ở kết quả cuối trong ngày | Sang đêm, hoặc sang lượt bỏ phiếu thứ hai của ngày treo 2 người |
 | Kết thúc | `end` | Không giới hạn | | Xem vai, nhật ký và mọi kênh. Chủ phòng bấm **Ván mới** | |
 | Tạm dừng | `paused` | Không giới hạn | | Xem được, không chọn và không chat được (mặc định). Lựa chọn đã gửi vẫn giữ | Chủ phòng cho chạy tiếp thì đồng hồ chạy tiếp từ số giây còn lại |
 
-**Mốc đóng nhận:** máy hiện giờ hết bước. Server nhận lựa chọn tới đúng 2 giây sau giờ đó theo đồng hồ của server, đúng mốc vẫn nhận, sau mốc thì từ chối với lý do hết giờ. Mốc này dùng chung cho Đêm, Bỏ phiếu, Chờ Thị Trưởng và Kết quả bỏ phiếu. Bước kết thúc sớm thì giờ hết bước dời về lúc đó.
+**Mốc đóng nhận:** mỗi bước có đúng một mốc, là 2 giây sau giờ hết bước hiện trên máy.
+
+- Server ghi giờ nhận cho mỗi tin theo đồng hồ của mình. Giờ nhận trước hoặc đúng mốc thì tính, sau mốc thì từ chối với lý do hết giờ.
+- Alarm đóng bước đặt sau mốc 1 mili giây. Khi chạy, server xử lý hết tin có giờ nhận không quá mốc rồi mới đóng bước. Alarm chạy sớm hơn mốc thì đặt lại, không đóng.
+- Bước Chờ Thị Trưởng dài đúng 10 giây tính tới mốc, đã gồm 2 giây này, nên máy hiện 8 giây.
+- Bước kết thúc sớm thì giờ hết bước dời về lúc đó và mốc tính lại theo.
 
 **Lưu kết quả bị lỗi:** server thử lại 5 lần, cách nhau 1, 2, 4, 8 và 16 giây (mặc định). Vẫn lỗi thì phòng chuyển sang trạng thái `error`: mọi máy hiện "Chưa lưu được kết quả", không máy nào nhận kết quả, lựa chọn đã khóa giữ nguyên. Chủ phòng bấm **Thử lại**, hoặc server khởi động lại thì tự tính lại từ lựa chọn đã lưu và ra cùng kết quả.
 
@@ -135,7 +140,7 @@ Bảng này chỉ ghi phần cần khi viết code. Luật online của từng v
 | 29 | `rust_guard` | Vệ Binh Gươm Mẻ | Mỗi đêm | `suspect` | Không | Không có | Có |
 | 30 | `relic_keeper` | Người Nhặt Di Vật | Kết quả bỏ phiếu | `day` 1 di vật; đêm là `suspect` | Không | Đầu đêm | Có |
 | 31 | `trail_reader` | Người Đọc Dấu | Mỗi đêm còn kỹ năng | `target 1` | Không | Có* | Không |
-| 32 | `mayor` | Thị Trưởng | Chờ Thị Trưởng | `day` nút cứu; đêm là `suspect` | Không | Hết bước | Có |
+| 32 | `mayor` | Thị Trưởng | Chờ Thị Trưởng | `day` nút cứu; đêm là `suspect` | Không | Hết bước | Không |
 | 33 | `aura_seer` | Tiên Tri Hào Quang | Mỗi đêm | `draw`, kèm `suspect` | Không | Đầu đêm* | Có |
 | 34 | `monk` | Thầy Tu | Một đêm | `target 1` | Không | Không có | Có |
 | 35 | `old_man` | Ông Già | Mỗi đêm | `suspect` | Không | Không có | Có |
@@ -195,7 +200,7 @@ Kết quả theo luật nằm ở `03` và `01`. Bảng này ghi cách server x�
 | Nanh Sói thức | Các Sói khác | Xét ở đầu đêm, không xét lại giữa đêm |
 | Con Bạc | Ai sắp hóa Sói trong đêm | Tính bằng `isGamblerRight` sau khi mọi lượt của đêm đã vào core và ngay trước `resolve_night`. Kết quả chỉ gửi ở bước Công bố |
 | Vai chỉ gọi ở đêm 1, nhận giữa ván | Vai mới | Lượt bổ sung nằm chung trong bảng của đêm kế tiếp, dùng một lần. Hết giờ, server gửi `notice_done` và `bonus_action` hoặc `bonus_skip` trước mọi lượt thường. Dấu Thợ Săn đặt lúc này vẫn chuyển được sang Người Thế Thân |
-| Hai người cùng vai | Lựa chọn của nhau | Theo mục 7. Vai có kết quả ngay thì chỉ gửi khi cả hai đã chốt giống nhau. Khác nhau thì tính lúc hết đêm |
+| Từ hai người cùng vai | Lựa chọn của nhau | Theo mục 7. Vai có kết quả ngay thì chỉ gửi khi mọi người có quyền chọn trong lượt đó đã chốt cùng một lựa chọn hợp lệ. Chưa đủ hoặc khác nhau thì tính lúc hết đêm |
 
 ### Lý do khóa ô được phép gửi
 
@@ -205,13 +210,13 @@ Máy người chơi không tự tính ô nào bị khóa. Server gửi danh sác
 |---|---|
 | `dead` | Gửi khi người đó đã chết. Riêng Du Côn, core còn trả `dead` cho người chờ công bố: không gửi và không chặn |
 | `self`, `seer_self`, `witch_poison_self`, `guard_self` | Chỉ gửi cho ô của chính người nhận |
-| `guarded_last_night`, `stood_last_night` | Chỉ gửi khi trùng với lựa chọn đêm trước của chính người nhận |
+| `guarded_last_night`, `stood_last_night` | Chỉ gửi khi người nhận đã tự chọn người đó đêm trước, hoặc đã đọc lựa chọn chung đó ở kênh Cùng vai. Không lấy thẳng `lastGuarded` hay `lastStoodFor` của core để dựng bảng |
 | `no_three` | Gửi, suy ra được từ số người còn sống theo làng |
 | `wolf_teammate` | Chỉ gửi cho người đang ở trong kênh Sói. Core còn trả lý do này cho Bà Đồng và Nanh Sói đang ngủ: không gửi và không chặn |
 | `in_couple` | Không gửi và không chặn |
 | `in_cult`, `doused` | Chỉ gửi với người nằm trong danh sách thành công của vai đó. Người dính do Người Thế Thân thì không gửi và không chặn |
 
-Core xét `self`, `seer_self`, `guard_self` và lựa chọn đêm trước theo cả nhóm cùng giữ vai. Ô bị khóa vì người cùng vai thì không gửi lý do và không chặn. Lúc đếm, phiếu mà core không nhận cho cả nhóm thì bị bỏ.
+Core xét `self`, `seer_self`, `guard_self` và lựa chọn đêm trước theo cả nhóm cùng giữ vai. Ô bị khóa vì người cùng vai thì không gửi lý do và không chặn. Lúc đếm, phiếu mà core không nhận cho cả nhóm thì bị bỏ, không báo lỗi nêu tên mục tiêu.
 
 Người chơi chọn một ô mà core không nhận vì lý do họ không được biết thì server trả dấu đã nhận như thường, rồi bỏ qua lựa chọn đó lúc tính. Không bao giờ gửi lỗi riêng cho trường hợp này.
 
@@ -286,7 +291,7 @@ Thứ tự lấy từ `startNight()` và `resolveNight()`, chia làm hai lần. 
 - Người bị bắn trong lúc bỏ phiếu: phiếu của họ và phiếu bầu cho họ đều bị gỡ. Ai mất phiếu thì được bầu lại nếu còn giờ.
 - Hoàng Tử đã lộ vai có ô bị khóa, theo `isVoteImmune` của core. Người đó bị đổi vai thì ô mở lại, nên cả làng biết người này không còn là Hoàng Tử. Đây là điều được chấp nhận công khai, vai mới vẫn giữ kín.
 - **Ngày treo 2 người:** xong lượt đầu thì mở ngay lượt hai, không thảo luận thêm (mặc định). S, K, V, P đếm lại từ đầu. Lượt đầu không có hiệu lực vẫn mất lượt đó. Có phe thắng sau lượt đầu thì không có lượt hai.
-- **Chờ Thị Trưởng:** ván có Thị Trưởng trong danh sách vai thì mọi lượt có người sắp bị treo đều chờ đủ 10 giây, kể cả khi Thị Trưởng đã chết, đã dùng kỹ năng, hoặc người sắp bị treo là Hoàng Tử. Người nhiều phiếu nhất thì cả làng thấy tên trong lúc chờ. Lượt không có ai sắp bị treo thì không chờ, trừ trường hợp hòa phiếu ở dòng dưới. Ván không có Thị Trưởng thì bỏ bước này và xử lý lượt treo ngay khi đóng phiếu.
+- **Chờ Thị Trưởng:** ván có Thị Trưởng trong danh sách vai thì mọi lượt có hiệu lực và có một người nhiều phiếu nhất đều chờ đủ 10 giây như nhau. Kể cả khi Thị Trưởng đã chết hoặc đã dùng kỹ năng, và khi người đó là Hoàng Tử chưa lộ vai nên sẽ sống. Lần cứu hợp lệ đầu tiên được khóa, không rút lại được, và vẫn chờ tới mốc đóng nhận. Cả làng thấy tên người nhiều phiếu nhất trong lúc chờ. Lượt không có hiệu lực hoặc hòa phiếu thì không chờ, trừ trường hợp ở dòng dưới. Ván không có Thị Trưởng thì bỏ bước này và xử lý lượt treo ngay khi đóng phiếu.
 - **Hòa phiếu có hiệu lực khi ván có cả Thị Trưởng và Kẻ Thế Tội:** luôn chờ đủ 10 giây, dù Kẻ Thế Tội còn sống hay không. Trong lúc chờ chỉ Thị Trưởng thấy tên người sắp chết, hoặc thấy không có ai. Cả làng chỉ thấy "Đang chờ kết quả". Thị Trưởng cứu thì kênh Chung ghi hòa phiếu và không ai chết, giống khi Kẻ Thế Tội đã chết, để không lộ vai.
 
 ## 7. Luật thay cho quản trò
@@ -300,14 +305,15 @@ Thứ tự lấy từ `startNight()` và `resolveNight()`, chia làm hai lần. 
 - Đêm đàn nhiễm bệnh thì không có phiếu, không có đòn thêm và không có lượt săn riêng.
 - Kênh Sói có một dòng cho mỗi Sói ghi lựa chọn hiện tại, đổi thì sửa dòng đó (mặc định). Dòng này nằm trong `view`, không phải tin chat. Kênh Cùng vai cũng vậy. Hết giờ ghi mục tiêu cuối cùng. Không ghi đòn cắn có tác dụng hay không.
 
-### Hai người cùng giữ một vai
+### Từ hai người cùng giữ một vai
 
-- Hai người dùng chung một lượt, như `03` mục 4. Cách chọn giống phiếu của đàn: ai được nhiều phiếu hơn thì lấy, bằng nhau thì ngẫu nhiên theo `seed`. Chỉ một người chọn thì lấy lựa chọn đó. Vai chọn hai người thì cả cặp là một phiếu.
-- Hai Phù Thủy bầu theo cả cặp cứu và độc: mỗi cặp (cứu ai, độc ai) là một phiếu, mỗi người chỉ chọn được bình mình còn. Bình đã dùng bị trừ ở mọi Phù Thủy còn bình loại đó. Bình cứu không bị trừ theo luật "Cứu nhầm vẫn mất bình" thì không ai bị trừ. Không độc được Phù Thủy còn lại.
-- Kỹ năng dùng một lần khác trong lượt chung thì trừ của người ngồi ghế trước, như core hiện nay. Người kia còn kỹ năng của mình.
+- Có thể có ba người cùng vai, ví dụ Tiên Tri Tập Sự, Nhân Bản và Người Nhặt Di Vật cùng nhận vai Tiên Tri từ một lượt treo. Mọi quy tắc dưới đây tính trên tất cả người còn quyền chọn.
+- Cả nhóm dùng chung một lượt, như `03` mục 4. Cách chọn giống phiếu của đàn: ai được nhiều phiếu hơn thì lấy, bằng nhau thì ngẫu nhiên theo `seed`. Chỉ một người chọn thì lấy lựa chọn đó. Vai chọn hai người thì cả cặp là một phiếu.
+- Các Phù Thủy bầu theo cả cặp cứu và độc: mỗi cặp (cứu ai, độc ai) là một phiếu, mỗi người chỉ chọn được bình mình còn. Bình đã dùng bị trừ ở mọi Phù Thủy còn bình loại đó. Bình cứu không bị trừ theo luật "Cứu nhầm vẫn mất bình" thì không ai bị trừ. Không độc được Phù Thủy khác trong nhóm.
+- Kỹ năng dùng một lần khác trong lượt chung thì trừ của người ngồi ghế trước, như core hiện nay. Những người khác còn kỹ năng của mình.
 - Lượt bổ sung của vai chỉ gọi ở đêm 1 và kỹ năng ban ngày thì tính riêng từng người, không chọn chung.
-- Hai Thị Trưởng: mỗi người có một lần cứu riêng. Mỗi lượt treo chỉ được cứu một lần, server nhận ai trước thì tính người đó và chỉ trừ kỹ năng của người đó.
-- Hai Xạ Thủ: mỗi người có đạn riêng. Cả bàn chỉ có một phát mỗi ngày theo `shotRound`, server nhận ai trước thì tính người đó. Người bắn trượt mới mất vai.
+- Các Thị Trưởng: mỗi người có một lần cứu riêng. Mỗi lượt treo chỉ được cứu một lần, server nhận ai trước thì tính người đó và chỉ trừ kỹ năng của người đó.
+- Các Xạ Thủ: mỗi người có đạn riêng. Cả bàn chỉ có một phát mỗi ngày theo `shotRound`, server nhận ai trước thì tính người đó. Người bắn trượt mới mất vai.
 
 ### Người chờ công bố
 
@@ -329,7 +335,7 @@ Server dựng gói dữ liệu riêng cho từng người bằng cách liệt k�
 
 | Trường | Chính mình | Cùng đàn Sói | Đã chết | Người xem | Sau khi hết ván |
 |---|---|---|---|---|---|
-| Bước, vòng, giờ hết bước, chủ phòng, luật, giờ, danh sách vai trong ván | Có | Có | Có | Có | Có |
+| `gameId`, `stepId`, bước, vòng, giờ hết bước, chủ phòng, luật, giờ, danh sách vai trong ván | Có | Có | Có | Có | Có |
 | Ghế, tên, avatar, đang kết nối hay không của mọi người | Có | Có | Có | Có | Có |
 | Ai đã công bố chết | Có | Có | Có | Có | Có |
 | Vai đã công khai: Hồn Ma, Hoàng Tử đã lộ, người chết khi bật lộ vai | Có | Có | Có | Có | Có |
@@ -338,7 +344,8 @@ Server dựng gói dữ liệu riêng cho từng người bằng cách liệt k�
 | Ai trong đàn, phiếu cắn hiện tại của đàn | Không | Có | Không | Không | Có |
 | Người cùng nhóm: cặp đôi, Song Sinh, Bà Ngoại và Khăn Đỏ | Nhóm của mình | Nhóm của mình | Nhóm của mình | Không | Có |
 | Danh sách riêng: người đã chiêu mộ, người đã tẩm xăng, người đã đánh dấu | Của mình | Của mình | Của mình | Không | Có |
-| Di vật: tên và vai của người bị treo | Chỉ Người Nhặt Di Vật, ở bước Kết quả bỏ phiếu, kể cả khi tắt lộ vai | Không | Không | Không | Có |
+| Người sắp bị treo (`candidate`), ở bước Chờ Thị Trưởng | Một người nhiều phiếu nhất: có. Hòa phiếu: chỉ Thị Trưởng | Như cột trước | Một người nhiều phiếu nhất: có. Hòa phiếu: không | Như cột trước | Có |
+| Di vật: tên và vai của những người thực sự chết vì bị treo trong ngày | Chỉ Người Nhặt Di Vật, ở kết quả bỏ phiếu cuối trong ngày, kể cả khi tắt lộ vai | Không | Không | Không | Có |
 | Tin nhắn và nhật ký | Theo mục 2 | Theo mục 2 | Theo mục 2 | Theo mục 2 | Tất cả |
 | Nguyên nhân chết, vết cắn, vết thương, bước chuyển của Người Thế Thân, `seed` | Không | Không | Không | Không | Có |
 
@@ -431,10 +438,10 @@ Bộ dẫn ván không dùng các event `spirit_reveal`, `spirit_ask`, `reorder_
 | Hết đêm | Lượt bổ sung: `notice_done`, `bonus_action` hoặc `bonus_skip`. Từng lượt theo thứ tự: `night_action` hoặc `skip_action`, rồi `next_turn`. Cuối cùng `resolve_night` |
 | Đầu ngày hoặc đầu đêm, `awaitsLastCouple` đúng | `notice_done` tới lượt của Cupid mới, rồi `bonus_action` ghép hai người còn lại. Core xét thắng ngay sau đó |
 | Ban ngày | `start_discussion`, `start_vote`, `bounty_shot`, `ghost_clue` |
-| Hết bước Chờ Thị Trưởng, hoặc ngay khi đóng phiếu nếu lượt đó không có bước này | `lynch`, kèm `tie` hoặc `pardon`. Mọi lượt đều gửi, kể cả không có hiệu lực. Không ai bị treo thì `targetIds` rỗng |
+| Hết bước Chờ Thị Trưởng, hoặc ngay khi đóng phiếu nếu lượt đó không có bước này | `lynch`, kèm `pardon` nếu có người cứu. Chỉ kèm `tie` khi ván có Kẻ Thế Tội, vì core từ chối `tie` khi không có vai này. Ván không có thì gửi `targetIds` rỗng, còn kết quả hòa phiếu do phần online ghi vào kênh Chung. Mọi lượt đều gửi, kể cả không có hiệu lực. Không ai bị treo thì `targetIds` rỗng |
 | Hết ván | `end_game` hoặc `cancel_game` |
 
-`appendEvent` trả lại ván cũ khi event không hợp lệ và không báo lỗi. Bộ dẫn ván phải so số event trước và sau, sai thì ghi lỗi và gửi `skip_action` để đêm không bị kẹt.
+`appendEvent` trả lại ván cũ khi event không hợp lệ và không báo lỗi. Bộ dẫn ván phải so số event trước và sau, sai thì ghi lỗi rồi gửi event thay thế: ban đêm là `skip_action` hoặc `bonus_skip`, lượt treo là `lynch` với `targetIds` rỗng và không kèm `tie` hay `pardon`.
 
 ### Kiểu chính
 
@@ -443,9 +450,11 @@ interface OnlineGame {
   gameId: string                      // new for every game played in the room
   stepId: string                      // new each time a phase opens
   game: Game                          // core events, the only source of rules state
-  phase: OnlinePhase                  // one of the codes in section 1, lobby excluded
+  phase: OnlinePhase                  // the codes in section 1 and error, lobby excluded
   deadline: number | null             // epoch ms, null when nothing is timed
+  cutoff: number | null               // the one instant that decides whether an input counts
   pausedFrom?: { phase: OnlinePhase; remainingMs: number }
+  saveRetry?: { phase: OnlinePhase; attempt: number; nextAt: number | null }   // null: waits for the host
   settings: OnlineSettings            // durations, early end, auto vote, public swap notice
   submissions: Record<PlayerId, Submission[]>   // current night only
   ballots: Record<PlayerId, Ballot>             // current vote only
@@ -477,14 +486,15 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 
 - Sai `gameId` thì từ chối. Sai `stepId` thì cũng từ chối, nên lệnh cứu tới muộn không rơi vào lượt treo sau. Mã của bước vừa hết giờ còn dùng được tới mốc đóng nhận.
 - Riêng `chat` gửi từ bước trước vẫn nhận nếu cùng vòng và lúc nhận người đó còn quyền viết ở kênh ấy.
-- `id` của lệnh, lựa chọn và phản hồi riêng được lưu trong cùng một giao dịch. Gặp lại `id` đã có thì gửi lại đúng phản hồi đã lưu, không xử lý lần nữa, kể cả sau khi server khởi động lại.
+- `id` của lệnh, lựa chọn và phản hồi riêng được lưu trong cùng một giao dịch, theo khóa `(gameId, ghế, id)`.
+- Thứ tự kiểm tra: xác thực ghế của kết nối, kiểm tra `gameId`, tìm phản hồi đã lưu theo khóa trên, rồi mới kiểm tra `stepId` và mốc đóng nhận. Có phản hồi đã lưu thì gửi lại đúng phản hồi đó và không xử lý lần nữa, kể cả khi bước đã đóng hoặc server vừa khởi động lại. Ghế khác gửi cùng `id` thì không nhận được phản hồi này.
 
 | Máy gửi | Nội dung |
 |---|---|
 | `hello` | Phiên bản giao thức, khóa ghế nếu có, con trỏ tin nhắn của riêng người đó |
 | `join`, `claim_seat` | Tên, mật khẩu, avatar. `claim_seat` để vào lại ghế cũ |
 | `set_profile` | Đổi tên hoặc avatar ở Phòng chờ |
-| `host` | Một lệnh của chủ phòng: cài đặt, xếp chỗ, bắt đầu, thêm giờ, mở bỏ phiếu, tạm dừng, chạy tiếp, hủy, ván mới, chuyển quyền, cho đặt lại mật khẩu, mời ra |
+| `host` | Một lệnh của chủ phòng: cài đặt, xếp chỗ, bắt đầu, thêm giờ, mở bỏ phiếu, tạm dừng, chạy tiếp, thử lưu lại (`retry_save`, chỉ ở `error`), hủy, ván mới, chuyển quyền, cho đặt lại mật khẩu, mời ra |
 | `submit` | `task`, lựa chọn hoặc bỏ qua, chốt hay chưa |
 | `vote` | Người được bầu hoặc Bỏ qua |
 | `shoot`, `pardon`, `relic` | Kỹ năng ban ngày |
@@ -492,8 +502,8 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 
 | Server gửi | Nội dung |
 |---|---|
-| `welcome` | Khóa ghế mới nếu có, toàn bộ `ClientView`, tin bị lỡ |
-| `view` | `ClientView` mới, kèm số phiên bản đếm riêng cho người nhận. Máy bỏ gói cũ hơn. Chỉ gửi khi phần người đó được thấy có thay đổi |
+| `welcome` | Khóa ghế mới nếu có, toàn bộ `ClientView` gồm `gameId` và `stepId`, tin bị lỡ |
+| `view` | `ClientView` mới gồm `gameId` và `stepId`, kèm số phiên bản đếm riêng cho người nhận. Máy bỏ gói cũ hơn. Chỉ gửi khi phần người đó được thấy có thay đổi |
 | `lines` | Tin chat và nhật ký thuộc kênh người đó được đọc |
 | `ack` | `id` đã lưu, kèm kết quả nếu là loại có kết quả ngay |
 | `reject` | `id` và lý do chung: hết giờ, không có quyền, không hợp lệ, gửi quá nhanh |
@@ -503,8 +513,8 @@ Mọi tin là JSON qua WebSocket. Tin từ máy có `id` do máy tạo. Mọi ti
 - Con trỏ tin nhắn là mã ngẫu nhiên của tin cuối đã nhận ở từng kênh người đó được đọc, không phải số thứ tự toàn phòng. Server gửi các tin được đọc sau mã đó. Kênh vừa được mở quyền thì chưa có con trỏ, nên server gửi toàn bộ phần được đọc.
 - Server lưu xong mới gửi `ack`. Máy chưa nhận `ack` thì gửi lại khi nối lại.
 - Sang bước mới, server gửi `view` cho mọi máy cùng lúc, sau khi đã lưu.
-- Durable Object chỉ có một alarm. Server đặt alarm theo mốc gần nhất trong: mốc đóng nhận hoặc hết bước, thử lưu lại, chuyển chủ phòng, tự tạm dừng, xóa phòng.
-- SQLite giữ: phòng và cài đặt, ghế kèm băm mật khẩu và băm khóa, event của ván, `gameId`, `stepId`, lựa chọn của bước hiện tại, `id` lệnh kèm phản hồi riêng, tin nhắn, khoảng thời gian thuộc kênh. Dựng lại được toàn bộ sau khi Durable Object ngủ hoặc khởi động lại.
+- Durable Object chỉ có một alarm. Server đặt alarm theo mốc gần nhất trong: ngay sau mốc đóng nhận hoặc lúc hết bước, thử lưu lại, chuyển chủ phòng, tự tạm dừng, xóa phòng.
+- SQLite giữ: phòng và cài đặt, ghế kèm băm mật khẩu và băm khóa, event của ván, `gameId`, `stepId`, bước hiện tại, giờ hết bước, mốc đóng nhận, bước đang tạm dừng và số giây còn lại, lần thử lưu đang chờ, lựa chọn của bước hiện tại, `id` lệnh kèm phản hồi riêng, tin nhắn, khoảng thời gian thuộc kênh. Dựng lại được toàn bộ sau khi Durable Object ngủ hoặc khởi động lại.
 
 ## 11. Các quyết định (mặc định)
 
