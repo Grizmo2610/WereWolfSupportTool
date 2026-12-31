@@ -15,3 +15,14 @@ Bổ sung 29/12/2026.
 - Số phiên bản lấy từ `package.json` cho cả hai bản.
 - Khóa ký và `android/keystore.properties` không đưa lên git. Mất khóa thì không cài đè bản mới được.
 - Phát bằng file APK trên GitHub Releases, muốn cập nhật thì cài APK mới đè lên.
+
+## Server phòng online
+Bổ sung 31/12/2026.
+
+- Phần online chạy trên Cloudflare Workers, tên `werewolf-room`, gói miễn phí, cùng tài khoản với trang web. Cấu hình nằm trong `server/wrangler.jsonc`. `server/dev/` chỉ dùng tại máy, không đưa lên mạng.
+- Địa chỉ server đặt ở biến `VITE_ROOM_SERVER` trong `.env.production` (trang web) và `.env.app` (app Android). Đây là địa chỉ công khai, không phải bí mật. `npm run dev` vẫn dùng server tại máy.
+- Trang được phép kết nối nằm ở `ALLOWED_ORIGINS` trong `server/wrangler.jsonc`. Thêm trang mới thì sửa ở đây rồi đưa server lên lại.
+- Đẩy code lên GitHub chỉ cập nhật trang web, không cập nhật server. Sửa `server/`, `src/core/` hoặc phần dùng chung trong `src/online/` thì phải đưa server lên lại.
+- Đưa server lên: chạy `npx wrangler login` một lần, rồi `npx wrangler deploy --cwd server`. Server đưa lên trước, trang web sau.
+- Quay lại bản trước: `npx wrangler rollback --name werewolf-room`.
+- Tắt phần online: xóa giá trị `VITE_ROOM_SERVER` rồi build lại, nút Chơi online sẽ ẩn. Xóa hẳn server bằng `npx wrangler delete --name werewolf-room`, mọi phòng đang lưu cũng mất.

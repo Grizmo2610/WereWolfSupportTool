@@ -443,7 +443,9 @@ Chi tiết từng lỗi nằm trong file cục bộ `review-online.local.md`, kh
 - Kiểm tra thêm trên core: ON3, ON7, ON10–ON17 và 10 lỗi đã ghi trong lượt soát luật, gồm lỗi đang tính đêm, kết quả nhắm nhầm Người Thế Thân và phản hồi của Xạ Thủ đang chờ công bố chết.
 - ON25 chạy bằng `npm run players:batch`. Cả 50 ván kết thúc trong giới hạn 40 vòng, bao phủ 57 vai và không có event luật bị từ chối. Bộ chạy này kiểm tra core theo đồng hồ mô phỏng. Các ván thử trên trình duyệt và WebSocket dùng Worker cục bộ.
 - Kiểm tra nâng cấp với schema SQLite của phòng cũ: giữ phòng, ghế, khóa và tin nhắn. Chạy lại bước nâng cấp lần hai vẫn đọc được dữ liệu.
-- Phần 7 còn chạy các kịch bản chưa thử, kiểm tra thiết bị thật và phát hành. Nhánh thử có thể đẩy lên GitHub theo quyền đã cấp. Bản phát hành, `main`, tag và Worker production chờ Hazel duyệt.
+- Phần 7 còn chạy các kịch bản chưa thử, kiểm tra thiết bị thật và phát hành. Nhánh thử có thể đẩy lên GitHub theo quyền đã cấp. Bản phát hành và tag chờ Hazel duyệt.
+- 31/12/2026: Hazel cho đưa bản online lên trang chính và dùng địa chỉ `werewolf-room.hoangtuantu893.workers.dev`. Server chạy trên Cloudflare Workers, cách đưa lên và nơi đặt địa chỉ ghi trong `design/08_infrastructure.md`, mục "Server phòng online".
+- Đã chơi trọn hai ván 6 người trên trang thử với server thật, mỗi người một trình duyệt: chat, ban đêm, bầu treo Sói, tải lại trang giữa đêm, vào lại ghế trên máy khác bằng mật khẩu. Còn điện thoại thật, 4G và APK.
 
 ### Quyết định đã chốt (không hỏi lại)
 

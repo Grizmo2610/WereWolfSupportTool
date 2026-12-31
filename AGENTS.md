@@ -50,7 +50,7 @@
 | Bảy vai bổ sung | đã phát hành trong bản 0.1.3; chưa thử trên điện thoại |
 | Mười ba vai mới, Ngoại Cảm và luật kết thúc ván | đã phát hành trong bản 0.1.3 ngày 31/12/2026; chưa thử máy thật |
 | Bảng Nhân vật | đã thêm cột thẻ, ngày cập nhật và trạng thái theo mốc phát hành |
-| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | đã chơi trọn ván trên server cục bộ và chạy 50 ván mô phỏng đủ 57 vai; còn kiểm tra toàn bộ kịch bản, máy thật và phát hành, xem cuối `ROADMAP.md` |
+| Bản 0.2.1: chơi online, Luật chơi, Album thẻ, Cài đặt | đã chơi trọn ván trên server cục bộ và chạy 50 ván mô phỏng đủ 57 vai; server phòng đã chạy trên Cloudflare, đã chơi trọn hai ván trên trang thử; còn kiểm tra toàn bộ kịch bản, máy thật và phát hành, xem cuối `ROADMAP.md` |
 | Mẫu nhận góp ý GitHub | đã thêm mẫu báo lỗi, yêu cầu tính năng và đề xuất thẻ nhân vật mới |
 
 Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP.md](ROADMAP.md). Cập nhật cả hai nơi sau mỗi bước.
@@ -79,6 +79,7 @@ Todo chi tiết, phân công và tiến độ từng phần nằm trong [ROADMAP
 | Phân vai, gọi đêm, xử lý hành động, ban ngày, thắng thua | [Luật và engine](design/03_game_engine.md), đối chiếu [danh mục vai trò](design/01_characters.md). Kịch bản trong `02` dành cho giai đoạn sau. |
 | Hai chế độ chơi, thao tác quản trò, màn hình và log | [Luồng và màn hình](design/04_flow.md) và [tương tác UI](design/07_ui.md). |
 | Thẻ vai trò và responsive | [Thiết kế UI](design/07_ui.md), [mẫu Dân làng](images/dan-lang-card-reference.png) và [mẫu Sói](images/soi-card-reference.png). Dùng SVG cho minh họa và HTML/CSS cho khung, tên, nhãn phe. |
+| Server phòng online, cách đưa lên và địa chỉ | [Triển khai](design/08_infrastructure.md), mục "Server phòng online". |
 | Lưu, mở lại ván và chạy offline | [Lưu trữ](design/05_storage.md) và [triển khai PWA](design/08_infrastructure.md). |
 | Quy ước mã nguồn và kiểm tra | [Code style](design/09_code_style.md) và [kịch bản chạy thử](design/10_test_scenarios.md). |
 

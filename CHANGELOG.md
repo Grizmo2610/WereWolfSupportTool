@@ -8,6 +8,7 @@
 - Âm báo khi sang đêm, sang ngày và sắp hết giờ thảo luận. Chỉnh âm lượng, tắt âm thanh, rung và cảnh nền động trong Cài đặt.
 - Chơi Ma Sói online qua phòng riêng với 4–24 người. Chủ phòng chọn bộ vai, luật và thời gian. Server chia vai, dẫn ván theo giờ, xử lý kỹ năng và bỏ phiếu.
 - Kênh chat Chung, Riêng, Sói, Người chết và Cùng vai. Có thể vào xem ván, trở lại ghế cũ, chuyển chủ phòng, tạm dừng và chơi ván mới cùng nhóm.
+- Trang web kết nối tới server phòng trên Cloudflare Workers. Hướng dẫn đưa server lên nằm trong `design/08_infrastructure.md`.
 
 ### Thay đổi
 
