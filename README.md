@@ -17,7 +17,7 @@
 <h3 align="center">Ma Sói (Werewolf Host Assistant)</h3>
 
   <p align="center">
-    Offline web app that helps the host run a face-to-face game of Werewolf / Mafia
+    Web app for Werewolf / Mafia: host a face-to-face game offline, or play online in a private room
     <br />
     <a href="design/00_overview_and_architecture.md"><strong>Explore the docs »</strong></a>
     <br />
@@ -36,23 +36,26 @@
 
 [![Werewolf host dashboard during the night phase][product-screenshot]](https://werewolfsupporttool.pages.dev)
 
-**Ma Sói** replaces the host's notebook in a face-to-face game of Werewolf. The app calls each role in order with narration to read aloud, records what happens at night, and works out who dies and which side wins. The host confirms every step on one shared device, and the game keeps working without a network. The interface is in Vietnamese.
+**Ma Sói** replaces the host's notebook in a face-to-face game of Werewolf. The app calls each role in order with narration to read aloud, records what happens at night, and works out who dies and which side wins. The host confirms every step on one shared device, and the game keeps working without a network. Groups who are apart can play online instead: everyone joins a private room from their own device and the server runs the game. The interface is in Vietnamese.
 
-The project is a frontend-only app with four main parts:
+The face-to-face mode runs entirely in the browser. Only online play needs the room server. The project has five main parts:
 1. **Game Engine (`/src/core`)**: Pure TypeScript rules that rebuild the state and the log from the same list of events.
 2. **React Web App (`/src`)**: Web client built with Vite and Tailwind CSS. Games are saved on the device in IndexedDB.
-3. **Text and Artwork (`/content`, `/assets`)**: Role descriptions, narration and labels in YAML, and an SVG illustration for each role.
-4. **Design Specifications (`/design`)**: Design documents covering architecture, rules, screens, storage, UI and test scenarios.
+3. **Room Server (`/server`)**: Cloudflare Worker with one Durable Object per online room. It uses the same rules as the web app.
+4. **Text and Artwork (`/content`, `/assets`)**: Role descriptions, narration and labels in YAML, and an SVG illustration for each role.
+5. **Design Specifications (`/design`)**: Design documents covering architecture, rules, screens, storage, UI and test scenarios.
 
 ### Core Features
 
 * **Two Game Modes**: The app deals the roles and the phone is passed around, or the host deals real cards and assigns roles during night 1.
 * **Role Management**: 57 roles for 4 to 24 players, including day-time shots and pardons, night substitution and private role inheritance. Roles with their own rules have a settings button.
-* **Private Roles**: Players hold a card to see it and can set a password. On the host's list, cards stay face down until the host taps them.
+* **Private Roles**: On a shared device, players hold a card to see it and can set a password. On the host's list, cards stay face down until the host taps them.
 * **Day & Night Cycles**: Night calls with narration, death announcements, a discussion timer and voting.
 * **Log, Undo & History**: Go back one step at a time, read the log by night and day, and reopen finished games.
 * **Offline Support**: Every step is saved, and the app can be installed on the home screen.
-* **Online Play (v0.2.1 development branch)**: Play in a private room on separate devices. The server deals roles, runs the game clock, resolves actions and votes, and sends each player the chat channels they can read.
+* **Online Play**: 4 to 24 players join a private room by code or link. The server deals roles, runs the game clock, resolves actions and votes, and sends each player only the chat channels they can read.
+* **Cards in the Game**: Online players can open the list of cards in play at any time and read what each one does. The list never shows who holds a card.
+* **Guide, Album & Settings**: Read the rules and browse all 57 cards from the home screen. Change sound and motion from the corner button on any screen.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -121,7 +124,7 @@ npm install
 npm run dev
 ```
 
-For a local online room on the v0.2.1 development branch, start `npm run dev:room` in another terminal and open **Chơi online**. Use Node.js 24 for the room simulator. `npm run players -- ROOM_CODE --count 5` fills seats with simulated players, and `npm run players:batch` runs 50 games against the shared rules.
+For a local online room, start `npm run dev:room` in another terminal and open **Chơi online**. Use Node.js 24 for the room server and the simulated players. `npm run players -- ROOM_CODE --count 5` fills seats with simulated players, and `npm run players:batch` runs 50 games against the shared rules. Production builds already point to the room server of the live site, set in `.env.production`.
 
 ### 3. Build and Try It Offline
 
@@ -153,6 +156,8 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 5. **Voting** — The host records who is eliminated, or that nobody is.
 6. **Victory Condition** — Villagers win when all werewolves are gone, and werewolves win when they equal or outnumber the others, though neither side wins while a neutral killer, cult leader or hoodlum is alive. Lovers and neutral roles have their own ways to win.
 
+For online play, open **Chơi online**, create a room and share its code or link. The room host picks the roles, rules and step times. The server then moves the game from step to step.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -168,7 +173,10 @@ The Android test APK requires Android 8 or later and Android System WebView 111 
 * [x] First run of the Android test APK on a real phone
 * [ ] Full test scenario run on real phones
 * [x] Rules guide, card album and settings in the main menu
-* [ ] Release online play after the full scenario run and real-device checks
+* [x] Online play on the live site
+* [ ] Online play checked on real phones and mobile data
+* [ ] Android APK with online play
+* [ ] Version 0.2.1 release
 
 See the [open issues](https://github.com/Grizmo2610/WereWolfSupportTool/issues) for a full list of proposed features and known issues.
 
