@@ -12,7 +12,7 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 | Seer | Tiên Tri | Mỗi đêm chọn 1 người, biết người đó là Sói hay Dân làng. Phe Trung lập hiện là Dân làng, trừ khi bật tùy chọn hiện Trung lập. | <img src="../assets/roles/seer.svg" alt="Thẻ Tiên Tri" width="96"> | 30/12/2026 | Hiện tại |
 | Apprentice Seer | Tiên Tri Tập Sự | Ngủ yên cho đến khi Tiên Tri thật chết — kế thừa kỹ năng của Tiên Tri. | <img src="../assets/roles/apprentice_seer.svg" alt="Thẻ Tiên Tri Tập Sự" width="96"> | 30/12/2026 | Hiện tại |
 | Mystic Seer | Tiên Tri Bí Ẩn | Phiên bản mạnh hơn: biết đúng role, không chỉ phe. | <img src="../assets/roles/mystic_seer.svg" alt="Thẻ Tiên Tri Bí Ẩn" width="96"> | 30/12/2026 | Hiện tại |
-| Clairvoyant | Ngoại Cảm | Mỗi đêm chọn 2 người, biết 2 người đó có cùng phe không (không biết phe nào). | <img src="../assets/roles/clairvoyant.svg" alt="Thẻ Ngoại Cảm" width="96"> | 31/12/2026 | Sửa đổi |
+| Clairvoyant | Ngoại Cảm | Mỗi đêm chọn 2 người, biết 2 người đó có cùng phe không (không biết phe nào). | <img src="../assets/roles/clairvoyant.svg" alt="Thẻ Ngoại Cảm" width="96"> | 31/12/2026 | Hiện tại |
 | Detective | Thám Tử | Dùng một lần: chọn 1 người, biết trong 3 người gồm người đó và 2 người còn sống ngồi gần nhất hai bên có ít nhất 1 Sói hay không. | <img src="../assets/roles/detective.svg" alt="Thẻ Thám Tử" width="96"> | 29/12/2026 | Hiện tại |
 | Guard | Bảo Vệ | Mỗi đêm bảo vệ 1 người khỏi bị Sói giết. Không được chọn cùng người 2 đêm liên tiếp. | <img src="../assets/roles/guard.svg" alt="Thẻ Bảo Vệ" width="96"> | 29/12/2026 | Hiện tại |
 | Priest | Mục Sư | Dùng một lần: làm mục tiêu miễn nhiễm hoàn toàn với đòn Sói (các nguyên nhân chết khác vẫn áp dụng). Không gỡ được vết cắn từ đêm trước. | <img src="../assets/roles/priest.svg" alt="Thẻ Mục Sư" width="96"> | 30/12/2026 | Hiện tại |
@@ -34,21 +34,21 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 | Tough Youth | Thanh Niên Cứng | Nếu bị Sói cắn, chết vào cuối đêm kế tiếp thay vì ngay lập tức. Bị cắn bằng kỹ năng của Sói Đầu Đàn thì giữ vai hết đêm kế tiếp, sang đầu đêm sau đó mới thành Sói. Bình cứu gỡ được vết cắn trong cả hai đêm. | <img src="../assets/roles/tough_youth.svg" alt="Thẻ Thanh Niên Cứng" width="96"> | 30/12/2026 | Hiện tại |
 | Gambler | Con Bạc | Mỗi đêm (trừ đêm 1): nhắm ngẫu nhiên 1 người — nếu là Sói người đó chết; nếu không, Gambler chết. | <img src="../assets/roles/gambler.svg" alt="Thẻ Con Bạc" width="96"> | 30/12/2026 | Hiện tại |
 | Drunkard | Bợm Nhậu | Dân làng bình thường; từ đêm 2 có xác suất ngẫu nhiên "tỉnh rượu" và nhận role mới ngẫu nhiên. | <img src="../assets/roles/drunkard.svg" alt="Thẻ Bợm Nhậu" width="96"> | 30/12/2026 | Hiện tại |
-| Bounty Hunter | Xạ Thủ Lĩnh Thưởng | Công khai thẻ vào ban ngày để bắn, tối đa một phát mỗi ngày. Bắn trúng Sói thì giữ đạn cho ngày sau. Bắn người ngoài phe Sói thì hết đạn và thành Dân thường. | <img src="../assets/roles/bounty_hunter.svg" alt="Thẻ Xạ Thủ Lĩnh Thưởng" width="96"> | 30/12/2026 | In review |
-| Stand-in | Người Thế Thân | Chỉ có tác dụng ban đêm. Mỗi đêm chọn một người khác mình, không trùng người của đêm trước, hoặc bỏ qua. Mọi thứ xảy ra với người đó trong đêm chuyển sang Người Thế Thân, trừ chết theo người yêu. Đang thay thì đòn hay tác dụng nhắm vào chính Người Thế Thân bị vô hiệu. | <img src="../assets/roles/stand_in.svg" alt="Thẻ Người Thế Thân" width="96"> | 30/12/2026 | In review |
-| Rust Guard | Vệ Binh Gươm Mẻ | Nếu bị đàn Sói cắn chết, để lại một vết thương chết chậm cho con Sói còn sống đầu tiên về phía trái. | <img src="../assets/roles/rust_guard.svg" alt="Thẻ Vệ Binh Gươm Mẻ" width="96"> | 30/12/2026 | In review |
-| Relic Keeper | Người Nhặt Di Vật | Đầu đêm sau khi có người bị treo chết, được gọi riêng để nhận hoặc bỏ qua vai của người đó, không công khai. Người đang trong cặp do Cupid ghép mất quyền dùng kỹ năng. | <img src="../assets/roles/relic_keeper.svg" alt="Thẻ Người Nhặt Di Vật" width="96"> | 30/12/2026 | In review |
-| Trail Reader | Người Đọc Dấu | Kiểm tra một người được chọn ở giữa và hai hàng xóm còn sống gần nhất của họ. Có Sói thì giữ kỹ năng. Không có Sói thì mất kỹ năng. | <img src="../assets/roles/trail_reader.svg" alt="Thẻ Người Đọc Dấu" width="96"> | 30/12/2026 | In review |
-| Mayor | Thị Trưởng | Một lần: lộ vai để cứu người vừa bị làng chọn treo, kể cả chính mình. | <img src="../assets/roles/mayor.svg" alt="Thẻ Thị Trưởng" width="96"> | 31/12/2026 | In review |
-| Aura Seer | Tiên Tri Hào Quang | Mỗi đêm được chỉ một người không phải Dân thường, không biết phe hay vai. | <img src="../assets/roles/aura_seer.svg" alt="Thẻ Tiên Tri Hào Quang" width="96"> | 31/12/2026 | In review |
-| Monk | Thầy Tu | Một lần: chọn 1 người, người đó không chết ban đêm đến hết ván, trừ chết vì lửa. | <img src="../assets/roles/monk.svg" alt="Thẻ Thầy Tu" width="96"> | 31/12/2026 | In review |
-| Old Man | Ông Già | Từ đêm 3 có thể chết vì tuổi già, khả năng tăng dần tới 100% ở đêm 8. | <img src="../assets/roles/old_man.svg" alt="Thẻ Ông Già" width="96"> | 31/12/2026 | In review |
-| Ghost | Hồn Ma | Chết ngay đêm 1. Mỗi ngày đưa ra 1 chữ cái, 1 chữ số hoặc 1 icon. | <img src="../assets/roles/ghost.svg" alt="Thẻ Hồn Ma" width="96"> | 31/12/2026 | In review |
-| Spirit Caller | Gọi Hồn | Lộ vai ban ngày, sau đó mỗi ngày hỏi người đã chết một câu có/không. | <img src="../assets/roles/spirit_caller.svg" alt="Thẻ Gọi Hồn" width="96"> | 31/12/2026 | In review |
-| Scapegoat | Kẻ Thế Tội | Chết thay khi làng hòa phiếu đủ số người bỏ phiếu đã cài. | <img src="../assets/roles/scapegoat.svg" alt="Thẻ Kẻ Thế Tội" width="96"> | 31/12/2026 | In review |
-| Tamer | Người Thuần Hóa | Một lần: chọn trái hoặc phải để thuần hóa con Sói gần nhất theo hướng đó. | <img src="../assets/roles/tamer.svg" alt="Thẻ Người Thuần Hóa" width="96"> | 31/12/2026 | In review |
-| Trained Wolf | Sói Huấn Luyện | Đêm 1 tự chọn theo Sói (thành Sói) hoặc theo Dân (thành Dân thường). | <img src="../assets/roles/trained_wolf.svg" alt="Thẻ Sói Huấn Luyện" width="96"> | 31/12/2026 | In review |
-| Traitor | Kẻ Phản Bội | Vẫn là Dân, không biết Sói, nhưng thắng cùng phe Sói. | <img src="../assets/roles/traitor.svg" alt="Thẻ Kẻ Phản Bội" width="96"> | 31/12/2026 | In review |
+| Bounty Hunter | Xạ Thủ Lĩnh Thưởng | Công khai thẻ vào ban ngày để bắn, tối đa một phát mỗi ngày. Bắn trúng Sói thì giữ đạn cho ngày sau. Bắn người ngoài phe Sói thì hết đạn và thành Dân thường. | <img src="../assets/roles/bounty_hunter.svg" alt="Thẻ Xạ Thủ Lĩnh Thưởng" width="96"> | 31/12/2026 | Hiện tại |
+| Stand-in | Người Thế Thân | Chỉ có tác dụng ban đêm. Mỗi đêm chọn một người khác mình, không trùng người của đêm trước, hoặc bỏ qua. Mọi thứ xảy ra với người đó trong đêm chuyển sang Người Thế Thân, trừ chết theo người yêu. Đang thay thì đòn hay tác dụng nhắm vào chính Người Thế Thân bị vô hiệu. | <img src="../assets/roles/stand_in.svg" alt="Thẻ Người Thế Thân" width="96"> | 31/12/2026 | Hiện tại |
+| Rust Guard | Vệ Binh Gươm Mẻ | Nếu bị đàn Sói cắn chết, để lại một vết thương chết chậm cho con Sói còn sống đầu tiên về phía trái. | <img src="../assets/roles/rust_guard.svg" alt="Thẻ Vệ Binh Gươm Mẻ" width="96"> | 31/12/2026 | Hiện tại |
+| Relic Keeper | Người Nhặt Di Vật | Đầu đêm sau khi có người bị treo chết, được gọi riêng để nhận hoặc bỏ qua vai của người đó, không công khai. Người đang trong cặp do Cupid ghép mất quyền dùng kỹ năng. | <img src="../assets/roles/relic_keeper.svg" alt="Thẻ Người Nhặt Di Vật" width="96"> | 31/12/2026 | Hiện tại |
+| Trail Reader | Người Đọc Dấu | Kiểm tra một người được chọn ở giữa và hai hàng xóm còn sống gần nhất của họ. Có Sói thì giữ kỹ năng. Không có Sói thì mất kỹ năng. | <img src="../assets/roles/trail_reader.svg" alt="Thẻ Người Đọc Dấu" width="96"> | 31/12/2026 | Hiện tại |
+| Mayor | Thị Trưởng | Một lần: lộ vai để cứu người vừa bị làng chọn treo, kể cả chính mình. | <img src="../assets/roles/mayor.svg" alt="Thẻ Thị Trưởng" width="96"> | 31/12/2026 | Hiện tại |
+| Aura Seer | Tiên Tri Hào Quang | Mỗi đêm được chỉ một người không phải Dân thường, không biết phe hay vai. | <img src="../assets/roles/aura_seer.svg" alt="Thẻ Tiên Tri Hào Quang" width="96"> | 31/12/2026 | Hiện tại |
+| Monk | Thầy Tu | Một lần: chọn 1 người, người đó không chết ban đêm đến hết ván, trừ chết vì lửa. | <img src="../assets/roles/monk.svg" alt="Thẻ Thầy Tu" width="96"> | 31/12/2026 | Hiện tại |
+| Old Man | Ông Già | Từ đêm 3 có thể chết vì tuổi già, khả năng tăng dần tới 100% ở đêm 8. | <img src="../assets/roles/old_man.svg" alt="Thẻ Ông Già" width="96"> | 31/12/2026 | Hiện tại |
+| Ghost | Hồn Ma | Chết ngay đêm 1. Mỗi ngày đưa ra 1 chữ cái, 1 chữ số hoặc 1 icon. | <img src="../assets/roles/ghost.svg" alt="Thẻ Hồn Ma" width="96"> | 31/12/2026 | Hiện tại |
+| Spirit Caller | Gọi Hồn | Lộ vai ban ngày, sau đó mỗi ngày hỏi người đã chết một câu có/không. | <img src="../assets/roles/spirit_caller.svg" alt="Thẻ Gọi Hồn" width="96"> | 31/12/2026 | Hiện tại |
+| Scapegoat | Kẻ Thế Tội | Chết thay khi làng hòa phiếu đủ số người bỏ phiếu đã cài. | <img src="../assets/roles/scapegoat.svg" alt="Thẻ Kẻ Thế Tội" width="96"> | 31/12/2026 | Hiện tại |
+| Tamer | Người Thuần Hóa | Một lần: chọn trái hoặc phải để thuần hóa con Sói gần nhất theo hướng đó. | <img src="../assets/roles/tamer.svg" alt="Thẻ Người Thuần Hóa" width="96"> | 31/12/2026 | Hiện tại |
+| Trained Wolf | Sói Huấn Luyện | Đêm 1 tự chọn theo Sói (thành Sói) hoặc theo Dân (thành Dân thường). | <img src="../assets/roles/trained_wolf.svg" alt="Thẻ Sói Huấn Luyện" width="96"> | 31/12/2026 | Hiện tại |
+| Traitor | Kẻ Phản Bội | Vẫn là Dân, không biết Sói, nhưng thắng cùng phe Sói. | <img src="../assets/roles/traitor.svg" alt="Thẻ Kẻ Phản Bội" width="96"> | 31/12/2026 | Hiện tại |
 
 ## Phe Sói
 
@@ -61,9 +61,9 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 | Vegetarian Wolf | Sói Ăn Chay | Không tham gia vote giết; vẫn thắng cùng phe Sói. | <img src="../assets/roles/vegetarian_wolf.svg" alt="Thẻ Sói Ăn Chay" width="96"> | 29/12/2026 | Hiện tại |
 | Wolf Seer | Sói Tiên Tri | Sói có kỹ năng điều tra phe như Tiên Tri. | <img src="../assets/roles/wolf_seer.svg" alt="Thẻ Sói Tiên Tri" width="96"> | 30/12/2026 | Hiện tại |
 | Medium | Bà Đồng | Không thức cùng đàn; bí mật theo dõi Tiên Tri — trở thành Sói Tiên Tri nếu Tiên Tri thật chết. | <img src="../assets/roles/medium.svg" alt="Thẻ Bà Đồng" width="96"> | 30/12/2026 | Hiện tại |
-| Ravenous Wolf | Sói Cuồng Săn | Kích hoạt để đàn Sói được cắn thêm một mục tiêu trong đêm. | <img src="../assets/roles/ravenous_wolf.svg" alt="Thẻ Sói Cuồng Săn" width="96"> | 30/12/2026 | In review |
-| Silver Wolf | Sói Bạc | Cứ hai đêm được săn riêng và có thể chọn cả Sói. Thắng khi là người sống duy nhất. | <img src="../assets/roles/silver_wolf.svg" alt="Thẻ Sói Bạc" width="96"> | 30/12/2026 | In review |
-| Fang Wolf | Nanh Sói | Cắn cùng đàn đêm 1 rồi ngủ, thức lại khi không còn Sói nào khác biết cắn. | <img src="../assets/roles/fang_wolf.svg" alt="Thẻ Nanh Sói" width="96"> | 31/12/2026 | In review |
+| Ravenous Wolf | Sói Cuồng Săn | Kích hoạt để đàn Sói được cắn thêm một mục tiêu trong đêm. | <img src="../assets/roles/ravenous_wolf.svg" alt="Thẻ Sói Cuồng Săn" width="96"> | 31/12/2026 | Hiện tại |
+| Silver Wolf | Sói Bạc | Cứ hai đêm được săn riêng và có thể chọn cả Sói. Thắng khi là người sống duy nhất. | <img src="../assets/roles/silver_wolf.svg" alt="Thẻ Sói Bạc" width="96"> | 31/12/2026 | Hiện tại |
+| Fang Wolf | Nanh Sói | Cắn cùng đàn đêm 1 rồi ngủ, thức lại khi không còn Sói nào khác biết cắn. | <img src="../assets/roles/fang_wolf.svg" alt="Thẻ Nanh Sói" width="96"> | 31/12/2026 | Hiện tại |
 
 ## Phe Trung lập
 
@@ -74,8 +74,8 @@ Ba phe: Dân làng, Sói, Trung lập. Tên tiếng Việt giữ nguyên song so
 | Cult Leader | Chủ Giáo Phái | Mỗi đêm chiêu mộ 1 người vào giáo phái; thắng khi tất cả người sống đều là thành viên. | <img src="../assets/roles/cult_leader.svg" alt="Thẻ Chủ Giáo Phái" width="96"> | 29/12/2026 | Hiện tại |
 | Vampire | Ma Cà Rồng | Hút máu 1 người/đêm — cái chết chỉ được công bố sau khi cuộc họp ngày hôm sau kết thúc; vẫn có thể được cứu. | <img src="../assets/roles/vampire.svg" alt="Thẻ Ma Cà Rồng" width="96"> | 29/12/2026 | Vô hiệu hóa |
 | Saboteur | Kẻ Phá Rối | Dùng một lần: chọn 2 người khác để hoán đổi role, phe và điều kiện thắng. Hai người nhận role với kỹ năng như mới. Một trong hai người chết trước khi đổi thì vẫn đổi. Vết cắn ở lại với người bị cắn, không đổi theo role. Thắng cùng phe thắng nếu còn sống khi ván kết thúc. | <img src="../assets/roles/saboteur.svg" alt="Thẻ Kẻ Phá Rối" width="96"> | 30/12/2026 | Hiện tại |
-| Hoodlum | Du Côn | Đêm 1 chọn 2 người. Thắng một mình khi cả hai đã chết mà mình còn sống. | <img src="../assets/roles/hoodlum.svg" alt="Thẻ Du Côn" width="96"> | 31/12/2026 | In review |
-| Arsonist | Kẻ Phóng Hỏa | Mỗi đêm tẩm xăng 1 người hoặc đốt tất cả người đã tẩm. Thắng khi sống sót cuối. | <img src="../assets/roles/arsonist.svg" alt="Thẻ Kẻ Phóng Hỏa" width="96"> | 31/12/2026 | In review |
+| Hoodlum | Du Côn | Đêm 1 chọn 2 người. Thắng một mình khi cả hai đã chết mà mình còn sống. | <img src="../assets/roles/hoodlum.svg" alt="Thẻ Du Côn" width="96"> | 31/12/2026 | Hiện tại |
+| Arsonist | Kẻ Phóng Hỏa | Mỗi đêm tẩm xăng 1 người hoặc đốt tất cả người đã tẩm. Thắng khi sống sót cuối. | <img src="../assets/roles/arsonist.svg" alt="Thẻ Kẻ Phóng Hỏa" width="96"> | 31/12/2026 | Hiện tại |
 
 ## Trạng thái thẻ
 
@@ -93,3 +93,4 @@ Dùng v0.1.1 làm mốc cho các thẻ đã có trong bản này. Với thẻ ph
 - Mười ba vai ghi ngày 31/12/2026 ở trên đã có trong app bản 0.1.3, trạng thái **In review**. Luật đầy đủ ở mục 20 của [Luật và engine](03_game_engine.md).
 - Sói Huấn Luyện nằm ở bảng Dân làng vì chưa chọn phe thì không phải Sói.
 - Ngoại Cảm sẽ đổi từ bản 0.1.3: so theo phe thật (Con Lai thành phe Dân), mỗi vai Trung lập là một phe riêng, có cài đặt riêng ba lựa chọn "Tính mọi phe" (mặc định), "Phe hiện tại", "Phe ban đầu".
+- Bản 0.1.3 phát hành ngày 31/12/2026. Các thẻ thêm hoặc sửa trong bản này chuyển sang **Hiện tại** và lấy 0.1.3 làm mốc chuẩn.

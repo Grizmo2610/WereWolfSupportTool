@@ -2,6 +2,8 @@
 
 ## Chưa phát hành
 
+## [0.1.3] — 2026-12-31
+
 ### Thêm mới
 
 - Chân Trang chủ có link tới GitHub, báo lỗi và đề xuất tính năng. Bản APK có thêm link mở bản web.

@@ -364,7 +364,9 @@ Luồng Hình, song song từ Đợt 0 khi Codex có hạn mức:
 - [x] Hình đợt 3: Kẻ Phản Bội, Ông Già, Kẻ Thế Tội, Người Thuần Hóa.
 - [x] Xuất 13 thẻ PNG, so cả bộ, sửa hình dễ nhầm (Thầy Tu với Mục Sư, Gọi Hồn với Bà Đồng, Nanh Sói với các Sói khác).
 
-Kết quả (31/12/2026): 13 vai đã code, review, vẽ và chạy kịch bản; thẻ ở trạng thái In review. Kịch bản mục 24 đạt, trừ J19 không thể xảy ra; các mục cũ đã chạy lại. Chưa chạy: mục chỉ dành cho APK, Q24, F17, R12, máy thật. Chưa push.
+Kết quả (31/12/2026): 13 vai đã code, review, vẽ và chạy kịch bản; thẻ ở trạng thái In review. Kịch bản mục 24 đạt, trừ J19 không thể xảy ra; các mục cũ đã chạy lại. Chưa chạy: mục chỉ dành cho APK, Q24, F17, R12, máy thật.
+
+2026-12-31: Hazel cho phép đưa lên mạng. Ghi mục 0.1.3 trong `CHANGELOG.md`, chuyển thẻ sang Hiện tại, đẩy `main` và build APK 0.1.3.
 
 ### Quyết định đã chốt (không hỏi lại)
 
