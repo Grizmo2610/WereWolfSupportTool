@@ -14,6 +14,24 @@ home:
   no_active_game: "Chưa có ván nào đang chơi"
   replace_title: "Bắt đầu ván khác?"
   replace_message: "Ván đang chơi sẽ được lưu vào Lịch sử với trạng thái đã hủy."
+menu:
+  label: "Menu trang chủ"
+  guide: "Luật chơi"
+  album: "Album thẻ"
+  settings: "Cài đặt"
+album:
+  search: "Tìm theo tên vai trò"
+  empty: "Không tìm thấy vai trò nào."
+settings:
+  appearance: "Giao diện"
+  scenery: "Cảnh nền động"
+  audio: "Âm thanh"
+  sound: "Bật âm thanh"
+  volume: "Âm lượng"
+  vibration: "Rung"
+  preview: "Thử âm thanh"
+  language: "Ngôn ngữ"
+  vietnamese: "Tiếng Việt"
 links:
   source: "GitHub"
   report_bug: "Báo lỗi"

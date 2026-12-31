@@ -6,7 +6,7 @@ import type { EventInput, Game, GameSetup, GameState } from '../core/types.ts'
 import { listGames, readRevision, saveGames, StaleGameError } from '../storage/gameStorage.ts'
 import { createPasscode } from '../storage/passcode.ts'
 
-export type Screen = 'home' | 'setup' | 'game' | 'history'
+export type Screen = 'home' | 'setup' | 'game' | 'history' | 'guide' | 'album' | 'settings'
 type StorageProblem = 'save_failed' | 'load_failed' | 'changed_elsewhere'
 
 interface GameStore {

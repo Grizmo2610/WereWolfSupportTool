@@ -2,8 +2,14 @@
 
 ## Chưa phát hành
 
+### Thêm mới
+
+- Trang chủ có thêm **Luật chơi**, **Album thẻ** đủ 57 vai và **Cài đặt**. Cả ba dùng được khi tắt mạng, Cài đặt mở được khi đang trong ván.
+- Âm báo khi sang đêm, sang ngày và sắp hết giờ thảo luận. Chỉnh âm lượng, tắt âm thanh, rung và cảnh nền động trong Cài đặt.
+
 ### Thay đổi
 
+- Nút **Hiệu ứng chuyển động** chuyển từ Trang chủ và bảng điều khiển vào Cài đặt.
 - Hoàng Tử đã lộ bài thì làng không bỏ phiếu treo được nữa. Ván đã lưu giữ luật cũ.
 
 ### Tài liệu

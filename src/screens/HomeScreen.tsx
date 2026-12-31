@@ -1,9 +1,8 @@
 import { AnimatePresence } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '../components/Button.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
-import { MotionSwitch } from '../components/MotionSwitch.tsx'
 import { Page } from '../components/Page.tsx'
 import { ProjectLinks } from '../components/ProjectLinks.tsx'
 import { UpdateNotice } from '../components/UpdateNotice.tsx'
@@ -13,12 +12,23 @@ import { uiText } from '../content/ui.ts'
 import { useGameStore } from '../store/gameStore.ts'
 import './HomeScreen.css'
 
+const SECONDARY_SCREENS = ['guide', 'album', 'settings'] as const
+let lastMenuEntry: (typeof SECONDARY_SCREENS)[number] | undefined
+
 export function HomeScreen() {
-  const { app, home } = uiText
+  const { app, home, menu } = uiText
   const open = useGameStore((store) => store.open)
   const loaded = useGameStore((store) => store.loaded)
   const hasActiveGame = useGameStore((store) => store.game?.status === 'active')
   const [replacing, setReplacing] = useState(false)
+  const nav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (lastMenuEntry) {
+      nav.current?.querySelector<HTMLButtonElement>(`[data-menu-entry="${lastMenuEntry}"]`)?.focus({ preventScroll: true })
+      lastMenuEntry = undefined
+    }
+  }, [])
 
   return (
     <Page
@@ -35,13 +45,24 @@ export function HomeScreen() {
           <p className="mt-2 text-base text-balance">{app.tagline}</p>
         </header>
         <div className="home-actions">
-          <nav className="home-menu flex w-full flex-col gap-2">
+          <nav ref={nav} aria-label={menu.label} className="home-menu flex w-full flex-col gap-2">
             <Button disabled={!loaded} onClick={() => (hasActiveGame ? setReplacing(true) : open('setup'))}>{home.new_game}</Button>
             <Button tone="secondary" disabled={!hasActiveGame} onClick={() => open('game')}>{home.continue_game}</Button>
             <Button tone="secondary" disabled={!loaded} onClick={() => open('history')}>{home.history}</Button>
+            <div className="grid grid-cols-3 gap-1.5">
+              {SECONDARY_SCREENS.map((entry) => (
+                <Button key={entry} tone="secondary" className="min-w-0 px-1! py-2! text-sm!" disabled={!loaded} data-menu-entry={entry}
+                  onClick={() => {
+                    lastMenuEntry = entry
+                    open(entry)
+                  }}
+                >
+                  {menu[entry]}
+                </Button>
+              ))}
+            </div>
             {/* an update may change the rules, so a game in progress is finished first */}
             <UpdateNotice postponed={!loaded || hasActiveGame} />
-            <MotionSwitch />
             {loaded && !hasActiveGame && <p className="text-center text-sm text-text">{home.no_active_game}</p>}
           </nav>
           <ProjectLinks />

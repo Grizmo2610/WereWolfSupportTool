@@ -6,6 +6,7 @@ import { PrivacyScreen } from '@capacitor/privacy-screen'
 
 import { SCHEMA_VERSION, getGameState } from '../core/game.ts'
 import type { Game } from '../core/types.ts'
+import { useSettingsStore } from '../store/settingsStore.ts'
 import type { Platform } from './types.ts'
 
 const directory = Directory.Data
@@ -37,7 +38,9 @@ const isMissing = (error: unknown) =>
 
 export const platform: Platform = {
   isApp: true,
-  vibrate: (duration) => ignoreFailure(Haptics.vibrate({ duration })),
+  vibrate: (duration) => {
+    if (useSettingsStore.getState().vibration) ignoreFailure(Haptics.vibrate({ duration }))
+  },
   setScreenAwake: (awake) => ignoreFailure(awake ? KeepAwake.keepAwake() : KeepAwake.allowSleep()),
   setPrivate: (isPrivate) => ignoreFailure(isPrivate ? PrivacyScreen.enable() : PrivacyScreen.disable()),
   listenForPause: (handler) => {

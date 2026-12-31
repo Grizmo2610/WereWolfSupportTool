@@ -403,8 +403,8 @@ Công nghệ đề xuất: web vẫn ở Cloudflare Pages, thêm một Worker tr
 ### Các phần
 
 - [ ] Phần 0, tài liệu: `design/11_online.md`, kịch bản online trong `design/10`, luật online cho đủ 57 vai.
-- [ ] Phần 0b, Hoàng Tử bản một máy: đã lộ vai thì không bị bỏ phiếu nữa. Ván đã lưu giữ luật cũ.
-- [ ] Phần 0c, menu: màn Luật chơi, Album thẻ, Cài đặt. Dùng được khi tắt mạng.
+- [x] Phần 0b, Hoàng Tử bản một máy: đã lộ vai thì không bị bỏ phiếu nữa. Ván đã lưu giữ luật cũ.
+- [x] Phần 0c, menu: màn Luật chơi, Album thẻ, Cài đặt. Dùng được khi tắt mạng.
 - [ ] Phần 1, phòng chờ: tạo và vào phòng, tên, mật khẩu, avatar, chat chung, tự nối lại, công cụ người chơi thử.
 - [ ] Phần 2, bộ dẫn ván: giờ đêm, tính kết quả, đổi vai, bỏ phiếu, kênh Chung, Riêng và Sói, với 5 vai cơ bản.
 - [ ] Phần 3, các vai ban đêm còn lại.

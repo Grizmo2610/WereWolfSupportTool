@@ -1,10 +1,13 @@
+import { useSettingsStore } from '../store/settingsStore.ts'
 import type { Platform } from './types.ts'
 
 const nothing = () => undefined
 
 export const platform: Platform = {
   isApp: false,
-  vibrate: (durationMs) => void navigator.vibrate?.(durationMs),
+  vibrate: (durationMs) => {
+    if (useSettingsStore.getState().vibration) navigator.vibrate?.(durationMs)
+  },
   setScreenAwake: nothing,
   setPrivate: nothing,
   listenForPause: () => nothing,

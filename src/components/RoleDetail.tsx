@@ -11,7 +11,8 @@ const DETAIL_SECTIONS = ['skill', 'when', 'limit', 'win'] as const
 
 interface RoleDetailProps {
   roleIds: readonly CardId[]
-  options: RuleOptions
+  // left out when the card is read outside a game
+  options?: RuleOptions
   onClose: () => void
 }
 
@@ -63,11 +64,11 @@ export function RoleDetail({ roleIds, options, onClose }: RoleDetailProps) {
   )
 }
 
-function RoleEntry({ roleId, options }: { roleId: CardId; options: RuleOptions }) {
+function RoleEntry({ roleId, options }: { roleId: CardId; options?: RuleOptions }) {
   const art = getRoleArt(roleId)
   const side = getCardSide(roleId)
   const text = getRoleText(roleId)
-  const notes = getRoleNotes(roleId, options).filter((note) => note.trim())
+  const notes = options ? getRoleNotes(roleId, options).filter((note) => note.trim()) : []
   const labels = uiText.role_detail
 
   return (

@@ -6,6 +6,9 @@ const ROLE_RULE_KEYS = [
 export const UI_SCHEMA = {
   app: ['title', 'tagline', 'save_failed', 'load_failed', 'changed_elsewhere', 'reload', 'update_ready', 'update'],
   home: ['new_game', 'continue_game', 'history', 'no_active_game', 'replace_title', 'replace_message'],
+  menu: ['label', 'guide', 'album', 'settings'],
+  album: ['search', 'empty'],
+  settings: ['appearance', 'scenery', 'audio', 'sound', 'volume', 'vibration', 'preview', 'language', 'vietnamese'],
   links: ['source', 'report_bug', 'request_feature', 'website', 'version'],
   history: [
     'loading', 'empty', 'players', 'finished', 'back', 'delete', 'delete_title', 'delete_message',
@@ -101,6 +104,13 @@ export const LOG_SCHEMA = {
 export const CONTENT_SCHEMAS: Record<string, Record<string, readonly string[]>> = {
   'ui.yaml': UI_SCHEMA,
   'log.yaml': LOG_SCHEMA,
+  'guide.yaml': {
+    overview: ['title', 'prepare', 'host'],
+    modes: ['title', 'no_card', 'with_card'],
+    night: ['title', 'start', 'turn', 'resolve'],
+    day: ['title', 'announce', 'discuss', 'vote'],
+    win: ['title', 'village', 'wolf', 'neutral', 'other'],
+  },
 }
 
 type Schema = Record<string, readonly string[]>

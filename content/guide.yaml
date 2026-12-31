@@ -1,0 +1,24 @@
+overview:
+  title: "Bắt đầu chơi"
+  prepare: "Cần từ 4 đến 24 người chơi và một quản trò. Ngồi thành vòng rồi nhập tên và xếp chỗ đúng thứ tự. Ghế cuối nằm cạnh ghế đầu."
+  host: "Quản trò chọn vai, thời gian thảo luận và luật chung. Quản trò gọi lượt, ghi lựa chọn và quyết định khi nào sang bước tiếp theo."
+modes:
+  title: "Hai cách chơi trên một máy"
+  no_card: "Không bài. App chia vai ngẫu nhiên. Chuyền máy theo tên hiện trên màn hình. Mỗi người giữ thẻ để xem, thả tay để úp rồi bấm Chuyển máy. Người cuối trả máy cho quản trò."
+  with_card: "Có bài. Quản trò chia bài thật và người chơi tự xem bài của mình. Trong đêm đầu, quản trò gán vai theo người thức dậy. Ai chưa được gán là Dân thường."
+night:
+  title: "Một đêm diễn ra thế nào?"
+  start: "Cả làng nhắm mắt. Quản trò đọc lời dẫn và gọi từng vai dậy."
+  turn: "Người được gọi chỉ mục tiêu. Quản trò ghi lựa chọn hoặc bỏ qua nếu được phép. Báo riêng kết quả soi bằng ký hiệu tay hoặc cho đúng người xem màn hình."
+  resolve: "Cho vai đó ngủ rồi sang lượt kế. Khi hết lượt, kiểm tra tóm tắt, bấm Chốt đêm và xác nhận."
+day:
+  title: "Một ngày diễn ra thế nào?"
+  announce: "Gọi cả làng dậy và đọc phần công bố. Kiểm tra ai bị cấm nói, cấm bỏ phiếu hoặc có hiệu ứng trong ngày."
+  discuss: "Bắt đầu thảo luận và bật đồng hồ. Quản trò có thể tạm dừng hoặc kết thúc sớm. Hết giờ, quản trò tự bấm Sang bỏ phiếu."
+  vote: "Cả làng bỏ phiếu ngoài đời. Quản trò ghi người bị treo hoặc chọn Không ai. Công bố kết quả, ghi lượt bỏ phiếu thứ hai nếu có, rồi sang đêm."
+win:
+  title: "Ai thắng?"
+  village: "Phe Dân làng thắng khi hết Sói và không còn vai phe thứ ba sống."
+  wolf: "Phe Sói thắng khi số Sói bằng hoặc nhiều hơn số người không phải Sói và không còn vai phe thứ ba sống. Sói Bạc và Sói Cô Độc có điều kiện riêng."
+  neutral: "Vai Trung lập có mục tiêu riêng. Kẻ Chán Đời cần bị treo. Chủ Giáo Phái cần mọi người còn sống đều thuộc giáo phái. Du Côn cần sống khi cả hai mục tiêu đã chết. Sát Nhân Đơn Độc và Kẻ Phóng Hỏa cần sống một mình hoặc cùng một người không phải đối thủ còn lại trong hai vai này."
+  other: "Cặp đôi và Song Sinh thắng khi là hai người sống cuối cùng. Xem điều kiện cụ thể của từng vai trong Album thẻ."
