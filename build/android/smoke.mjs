@@ -405,6 +405,8 @@ try {
   mkdirSync(output, { recursive: true })
   // Fresh emulator images may still be in setup mode, which blocks switching to the launcher.
   bestEffort(() => adb('shell', 'settings put global device_provisioned 1; settings put secure user_setup_complete 1'))
+  // A hung emulator launcher raises a dialog that steals the Back key; crashes are still caught through logcat.
+  bestEffort(() => adb('shell', 'settings put global hide_error_dialogs 1; am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'))
   await check('APK installed', () => adb('install', '-r', apk))
   await check('App opened without crashing', async () => {
     try {
